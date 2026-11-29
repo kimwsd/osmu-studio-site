@@ -9,7 +9,7 @@
 #studio-footer a { color:inherit; font:inherit; text-decoration:none; }
 #studio-footer a:hover { text-decoration:underline; text-underline-offset:.2em; }
 #studio-footer a:focus-visible { outline:2px solid #665f9f; outline-offset:3px; }
-#studio-footer .sf-brand { display:block; width:min(56%,734px); }
+#studio-footer .sf-brand { display:block; width:min(56%,734px); margin-inline:auto; }
 #studio-footer .sf-brand img { display:block; width:100%; height:auto; filter:brightness(0); opacity:.18; }
 #studio-footer .sf-row { display:flex; align-items:flex-start; gap:clamp(28px,7vw,120px); margin-top:82px; }
 #studio-footer .sf-links { display:flex; gap:clamp(20px,4vw,60px); font-weight:700; }
