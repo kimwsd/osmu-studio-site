@@ -25,7 +25,7 @@
 .vj-chart .vj-stage {fill:#d5cfeb;font-size:17px;font-weight:650}
 .vj-axis-bg {fill:#171722}
 .vj-chart .vj-total {fill:#c4c4df;font-size:14px;font-weight:600}
-.vj-chart .vj-name {fill:#f5f3ff;font-size:18px;font-weight:640}
+.vj-chart .vj-name {fill:#f5f3ff;font-size:16px;font-weight:640}
 .vj-chart [data-node="meet"] text {fill:#25253b}
 .vf-journey:has(input[value="a"]:checked) path:not([data-origin="a"]),
 .vf-journey:has(input[value="b"]:checked) path:not([data-origin="b"]),
@@ -40,9 +40,9 @@
 .vj-details {padding-block:14px 18px;font-size:14px;color:#d4cde9}
 .vj-details summary {cursor:pointer;width:fit-content}
 .vj-details ol {margin:12px 0 0;padding:0;list-style:none}
-.vj-details li {display:grid;grid-template-columns:1.5fr 1.4fr 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #424154;line-height:1.45}
+.vj-details li {display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #424154;line-height:1.45}
 .vj-details li b {color:#dae6ff}
-@container(max-width:660px){
+@container(max-width:840px){
   .vj-chart {padding-inline:8px}
   .vj-chart svg.vj-landscape {display:none}
   .vj-chart svg.vj-portrait {display:block;max-width:430px;margin-inline:auto}
@@ -55,7 +55,7 @@
   .vj-details li {grid-template-columns:1fr auto;gap:3px}
   .vj-details li span {grid-column:1}
   .vj-details li span:not(:first-child)::before {content:"→ ";color:#a7a3c1}
-  .vj-details li b {grid-column:2;grid-row:1 / 4}
+  .vj-details li b {grid-column:2;grid-row:1 / 6}
 }
 @media(prefers-reduced-motion:reduce){.vj-chart path {transition:none}}
 
