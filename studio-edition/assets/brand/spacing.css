@@ -1,0 +1,62 @@
+/* Section edges scale independently of text, controls and the artwork inside them. */
+:root {
+  --osmu-section-edge: clamp(32px, 4vw, 60px);
+  --osmu-section-gap: clamp(20px, 2.5vw, 38px);
+}
+
+/* The shared header now occupies its own row above the home hero. */
+body:has(#osmu-sitebar) #main-top:has(> [data-framer-name="hero"]) { padding-top: 0 }
+#main-top > :is(#services, #marketing-questions, #studio-outputs, #studio-method,
+  [data-framer-name="why"], [data-framer-name="casestudy"], [data-framer-name="insight"]) {
+  padding-block: var(--osmu-section-edge);
+  row-gap: var(--osmu-section-gap);
+}
+
+/* The four illustrated service templates use named blocks for their sections. */
+body [data-framer-name^="02_"][data-framer-name]:has(> .osmu-figure-section) > div[data-framer-name] {
+  padding-block: var(--osmu-section-edge);
+}
+body [data-framer-name^="02_"]:has(> .osmu-figure-section)
+  > :is([data-framer-name="01"], [data-framer-name="02"], [data-framer-name="01_VP"],
+        [data-framer-name^="02_"], [data-framer-name^="05_"], [data-framer-name^="06_"],
+        [data-framer-name="04_활용솔루션"], [data-framer-name="레퍼런스"], #campaign-scope) {
+  row-gap: var(--osmu-section-gap);
+}
+body [data-framer-name^="02_"]:has(> .osmu-figure-section)
+  > [data-framer-name] > :is([data-framer-name="Frame 121"], [data-framer-name="Frame 137"],
+        [data-framer-name="Frame 150"], [data-framer-name="Frame 162"],
+        [data-framer-name="Frame 163"], [data-framer-name="Frame 164"], [data-framer-name="Frame 171"]) {
+  row-gap: var(--osmu-section-gap);
+}
+body #service-figure.osmu-figure-section { padding-block: var(--osmu-section-gap) }
+.sd-page > .sd-hero { margin-bottom: var(--osmu-section-gap) }
+.sd-page > .sd-editorial { margin-bottom: var(--osmu-section-gap) }
+.sd-page > :is(.sd-scope,.sd-related) { padding-block: var(--osmu-section-gap) }
+.sd-page > .osmu-answer { padding-block: var(--osmu-section-gap) }
+
+/* Service collections and the two solution layouts. */
+body [data-osmu-collection] .oc-content { padding-block: var(--osmu-section-edge) }
+body [data-osmu-collection] .oc-title { margin-bottom: var(--osmu-section-gap) }
+body [data-osmu-collection] #insight-topic-index,
+body [data-osmu-collection] .oc-filters { margin-top: var(--osmu-section-gap) }
+body [data-osmu-collection] .oc-content > .oc-project { margin-bottom: var(--osmu-section-gap) }
+body [data-osmu-collection] .oc-tools { row-gap: var(--osmu-section-gap) }
+.sm-main .sm-head { padding-block: var(--osmu-section-gap) 22px }
+.sm-main .sm-map-heading, .sm-main .brief-example { margin-top: var(--osmu-section-gap) }
+.sm-main .sm-audiences { margin-block: var(--osmu-section-gap) }
+
+/* Published articles, contact, tools, pricing and legal pages. */
+main#main > .page-hero { padding-block: var(--osmu-section-edge) var(--osmu-section-gap) }
+main#main > :is(.section,.cta-section) { padding-block: var(--osmu-section-edge) }
+main#main .article-body-grid { padding-bottom: var(--osmu-section-edge) }
+main#main .article-body > section { margin-block: var(--osmu-section-gap) }
+
+body :is([data-framer-name="Desktop"], [data-framer-name="Phone"]):has(> div [data-framer-name="Frame 102"]) {
+  padding-block: var(--osmu-section-gap); row-gap: var(--osmu-section-gap);
+}
+body div:has(> [data-framer-name="Frame 102"]) { row-gap: var(--osmu-section-gap) }
+
+@media(max-width:809px) {
+  :root { --osmu-section-edge: 32px; --osmu-section-gap: 22px }
+  #main-top > #marketing-questions { padding-bottom: 12px }
+}

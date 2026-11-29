@@ -97,7 +97,7 @@ for slug in routes:
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
     else:
         nav_base="/assets/osmu-original/navigation/"
-        for css in ["/assets/brand/typography.css",nav_base+"menu.css"]:
+        for css in ["/assets/brand/typography.css",nav_base+"menu.css","/assets/brand/spacing.css"]:
             etree.SubElement(d.find("head"),"link",rel="stylesheet",href=css)
         etree.SubElement(d.find("head"),"script",src=nav_base+"menu.js",defer="defer")
         # Next Link should leave its router when opening one of the static screens.
