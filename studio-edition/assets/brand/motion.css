@@ -119,3 +119,27 @@ a[data-osmu-keyword]:active .framer-text {color:#19182a !important;}
   #report-examples .report-zoom {grid-column:1;grid-row:2;margin:5px 4px}
   #report-examples .report-stats {margin-top:14px}
 }
+
+.osmu-answer.service-brief {
+  display:grid;
+  grid-template-columns:minmax(220px, .78fr) minmax(0, 1.22fr);
+  gap:0 clamp(24px,5vw,72px);
+  align-items:baseline;
+  box-sizing:border-box;
+  width:min(100%,1120px);
+  margin-inline:auto;
+  padding:clamp(24px,4vw,52px) clamp(20px,4vw,48px);
+  background:#f2f2f8;
+  color:#1c1d2c;
+  border-radius:20px;
+}
+.service-brief h2,.service-brief h3,.service-brief p {min-width:0;overflow-wrap:anywhere}
+.osmu-answer.service-brief h2 {font-size:clamp(24px,2.4vw,34px);line-height:1.25;color:#222238}
+.osmu-answer.service-brief h3 {margin:0;color:#39364e;font-weight:650;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+.osmu-answer.service-brief p {max-width:none;color:#424454;font-size:clamp(15px,1.2vw,17px);line-height:1.7}
+.service-brief h3,.service-brief h3+p {align-self:stretch;border-top:1px solid #d5d4e3;padding-top:15px;margin-top:15px!important}
+@media(max-width:740px){
+  .osmu-answer.service-brief {grid-template-columns:1fr;border-radius:14px}
+  .osmu-answer.service-brief h2,.osmu-answer.service-brief h3 {margin-bottom:7px}
+  .service-brief h3+p {border:0;padding:0;margin-top:0!important}
+}
