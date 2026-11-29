@@ -36,8 +36,21 @@ for(const url of [...urls,origin+'/admin/']){
 for(const href of localLinks){
  const url=new URL(href,origin),route=url.pathname;
  const file=join('out',/\.[a-z0-9]+$/i.test(route)?route:route+'/index.html');
- try{await stat(file)}catch{errors.push('Missing linked page '+route);continue}
- if(url.hash){const html=pages.get(route)||await readFile(file,'utf8');const id=decodeURIComponent(url.hash.slice(1));if(![...html.matchAll(/\bid="([^"]*)"/g)].some(m=>m[1]===id))errors.push('Missing anchor '+href)}
+ // Next-only pages and the studio overlay are validated together before assembly.
+ const edition=file.replace(/^out[\\/]/,'studio-edition/');
+ let found=false,anchorFound=false;
+ const id=decodeURIComponent(url.hash.slice(1));
+ for(const target of [file,edition]){
+   try{
+     if(!(await stat(target)).isFile())continue;
+     found=true;
+     if(!id)break;
+     const source=await readFile(target,'utf8');
+     if([...source.matchAll(/\bid="([^"]*)"/g)].some(m=>m[1]===id)){anchorFound=true;break;}
+   }catch(error){if(error.code!=='ENOENT')throw error}
+ }
+ if(!found)errors.push('Missing linked page '+route);
+ else if(id&&!anchorFound)errors.push('Missing anchor '+href);
 }
 for(const asset of assets){try{await stat(join('out',decodeURIComponent(asset)))}catch{errors.push('Missing asset '+asset)}}
 const robots=await readFile('out/robots.txt','utf8');

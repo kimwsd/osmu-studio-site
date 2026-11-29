@@ -66,3 +66,46 @@
 [data-service-menu-trigger]:focus-visible { outline: 2px solid #bfb7ff; outline-offset: -2px; }
 #osmu-navigation[data-view="mobile"] details + details,
 #osmu-navigation[data-view="mobile"] .osmu-nav-quick { border-top: 1px solid #373748; margin-top: 4px; padding-top: 4px; }
+/* Keep the header's height in document flow; the navigation row belongs to the viewport. */
+html:has(#osmu-sitebar) { scroll-padding-top: 68px; }
+#osmu-sitebar {
+  --bar-height: 58px; display: block; position: static; height: var(--bar-height);
+  min-height: var(--bar-height); width: 100%; margin: 0; padding: 0; border: 0; background: #111218;
+}
+#osmu-sitebar .osmu-bar-row {
+  position: fixed; inset: 0 0 auto; z-index: 2147482900; box-sizing: border-box;
+  width: 100%; max-width: none; height: var(--bar-height); margin: 0; border: 0;
+  padding: 0 max(4vw, calc((100vw - 1420px)/2)); display: flex; align-items: center;
+  gap: clamp(22px,3vw,48px); background: #111218; color: #f2f1fa;
+  font: 600 16px/1 Pretendard,system-ui,sans-serif; letter-spacing: -.02em;
+}
+#osmu-sitebar .osmu-bar-row a,#osmu-sitebar .osmu-bar-row button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  box-sizing: border-box; margin: 0; padding: 0; min-height: 42px; border: 0; background: transparent;
+  color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+#osmu-sitebar .osmu-bar-items { display:flex; align-items:center; gap:clamp(20px,2.65vw,44px); }
+#osmu-sitebar .osmu-bar-brand img { display:block; width:138px; height:24px; object-fit:contain; filter:brightness(0) invert(1); }
+#osmu-sitebar .osmu-bar-row button svg { display:block; flex:none; width:20px; height:20px; stroke-width:2.4; color:#cbc7df; transition:transform .16s ease-out; }
+#osmu-sitebar .osmu-bar-items button[aria-expanded="true"] svg { transform:rotate(180deg); color:#d5cfff; }
+#osmu-sitebar .osmu-bar-row :is(a,button):is(:hover,:focus-visible),#osmu-sitebar button[aria-expanded="true"] { color:#cec9ff; }
+#osmu-sitebar :focus-visible { outline:2px solid #bfb7ff; outline-offset:3px; border-radius:4px; }
+#osmu-sitebar .osmu-bar-row .osmu-bar-contact { margin-left:auto; min-height:36px; padding:0 17px; border:1px solid #484758; border-radius:10px; color:#c4bef2; font-weight:700; }
+#osmu-sitebar .osmu-bar-row .osmu-bar-three { gap:1px; flex-direction:column; font-size:20px; font-weight:800; }
+#osmu-sitebar .osmu-bar-three small { font:650 8px/1.4 Pretendard,sans-serif; background:#d1cefb; color:#242532; padding:0 6px; border-radius:8px; }
+#osmu-sitebar .osmu-bar-row .osmu-bar-mobile { display:none; }
+@media(max-width:880px) {
+  #osmu-sitebar { --bar-height:54px; }
+  #osmu-sitebar .osmu-bar-row { padding:0 16px; gap:12px; }
+  #osmu-sitebar .osmu-bar-brand img { width:112px; }
+  #osmu-sitebar .osmu-bar-items { display:none; }
+  #osmu-sitebar .osmu-bar-row .osmu-bar-mobile { display:inline-flex; width:44px; height:44px; }
+  #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg { width:24px; height:24px; }
+  #osmu-sitebar .osmu-bar-mobile path { transform-origin:center; transition:transform .16s ease-out; }
+  #osmu-sitebar .osmu-bar-mobile[aria-expanded="true"] path:first-child { transform:rotate(45deg) translateY(5px); }
+  #osmu-sitebar .osmu-bar-mobile[aria-expanded="true"] path:last-child { transform:rotate(-45deg) translateY(-5px); }
+  #osmu-sitebar .osmu-bar-row .osmu-bar-contact { min-height:34px; padding:0 10px; font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #osmu-sitebar .osmu-bar-row button svg,#osmu-sitebar .osmu-bar-mobile path { transition:none; }
+}

@@ -1,9 +1,8 @@
 (() => {
-  const menu = document.getElementById("osmu-navigation");
+  let menu = document.getElementById("osmu-navigation");
   if (!menu) return;
-  const triggers = document.querySelectorAll("[data-service-menu-trigger]");
-  const groups = menu.querySelectorAll("[data-navigation-group]");
-  const quick = menu.querySelector(".osmu-nav-quick");
+
+
   const focusSelector = 'a[href],button:not(:disabled),summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]';
   let opener = null;
   let hoverOnly = false;
@@ -44,12 +43,13 @@
   function open(trigger, viaHover = false) {
     clearTimeout(leaveTimer);
     if (opener !== trigger) close();
+    menu = document.getElementById("osmu-navigation");
     opener = trigger;
     hoverOnly = viaHover;
     const view = trigger.dataset.serviceMenuTrigger;
     menu.dataset.view = view;
-    quick.hidden = view !== "mobile";
-    for (const group of groups) {
+    menu.querySelector(".osmu-nav-quick").hidden = view !== "mobile";
+    for (const group of menu.querySelectorAll("[data-navigation-group]")) {
       const kind = group.dataset.navigationGroup;
       group.hidden = view !== "mobile" && view !== kind;
       group.open = view === "mobile" ? kind === "services" : !group.hidden;
@@ -67,8 +67,11 @@
     }, 200);
   }
 
-  for (const trigger of triggers) {
-    trigger.addEventListener("click", event => {
+  // Delegation keeps the controls usable when a hydrated utility page replaces its header nodes.
+  const triggerFor = event => event.target.closest?.("[data-service-menu-trigger]");
+  document.addEventListener("click", event => {
+      const trigger = triggerFor(event);
+      if (!trigger) return;
       event.preventDefault();
       if (opener === trigger && !hoverOnly) close();
       else {
@@ -76,7 +79,9 @@
         if (event.detail === 0) focusable(menu)[0]?.focus();
       }
     });
-    trigger.addEventListener("keydown", event => {
+  document.addEventListener("keydown", event => {
+      const trigger = triggerFor(event);
+      if (!trigger) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         open(trigger);
@@ -94,21 +99,23 @@
         }
       }
     });
-    if (trigger.dataset.serviceMenuTrigger !== "mobile") {
-      trigger.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse" && opener !== trigger) open(trigger, true);
-        else clearTimeout(leaveTimer);
-      });
-      trigger.addEventListener("pointerleave", deferClose);
-    }
-  }
-
-  menu.addEventListener("pointerenter", () => clearTimeout(leaveTimer));
-  menu.addEventListener("pointerleave", deferClose);
-  menu.addEventListener("click", event => {
-    if (event.target.closest("a")) close();
+  document.addEventListener("pointerover", event => {
+    if(event.pointerType !== "mouse") return;
+    const trigger = triggerFor(event);
+    if(trigger && trigger.dataset.serviceMenuTrigger !== "mobile"){
+      if(opener !== trigger) open(trigger, true);
+      else clearTimeout(leaveTimer);
+    } else if(menu.contains(event.target)) clearTimeout(leaveTimer);
   });
-  menu.addEventListener("keydown", event => {
+  document.addEventListener("pointerout", event => {
+    if(!opener || (event.relatedTarget && (opener.contains(event.relatedTarget) || menu.contains(event.relatedTarget)))) return;
+    if(opener.contains(event.target) || menu.contains(event.target)) deferClose();
+  });
+  document.addEventListener("click", event => {
+    if (menu.contains(event.target) && event.target.closest("a")) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (!menu.contains(event.target)) return;
     const items = focusable(menu);
     const current = items.indexOf(document.activeElement);
     if (current < 0) return;
@@ -143,6 +150,7 @@
   }
   document.addEventListener("pointerdown", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
+  document.documentElement.dataset.osmuNavReady = "true";
   window.addEventListener("resize", position);
   window.addEventListener("scroll", position, {passive: true});
 })();

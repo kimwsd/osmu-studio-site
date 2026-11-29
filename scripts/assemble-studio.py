@@ -96,6 +96,10 @@ for slug in routes:
             li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
     else:
+        nav_base="/assets/osmu-original/navigation/"
+        for css in ["/assets/brand/typography.css",nav_base+"menu.css"]:
+            etree.SubElement(d.find("head"),"link",rel="stylesheet",href=css)
+        etree.SubElement(d.find("head"),"script",src=nav_base+"menu.js",defer="defer")
         # Next Link should leave its router when opening one of the static screens.
         etree.SubElement(d.find("head"),"script",src="/edition-links.js",defer="defer")
     save(path,d)
@@ -116,7 +120,7 @@ document.addEventListener('click',event=>{
  event.preventDefault();location.assign(u.href);
 },true);
 """,encoding="utf8")
-(DEST/"404.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>페이지를 찾을 수 없습니다 | OSMU STUDIO</title><main><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 공개가 종료된 페이지입니다.</p><a href="/">OSMU STUDIO 홈</a> · <a href="/solutions/">솔루션 보기</a></main></html>',encoding="utf8")
+(DEST/"404.html").write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>페이지를 찾을 수 없습니다 | OSMU STUDIO</title></head><body><main><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 공개가 종료된 페이지입니다.</p><a href="/">OSMU STUDIO 홈</a> · <a href="/solutions/">솔루션 보기</a></main></body></html>',encoding="utf8")
 # Saved campaign links on known retired paths can still carry visitors to their successor.
 # A direct request always gets the host's real HTTP 404, including for search crawlers.
 campaigns={old:new for old,new in fallbacks.items() if old not in routes}
@@ -135,6 +139,17 @@ if(to){
 (DEST/"campaign-migration.js").write_text(campaign_js,encoding="utf8")
 p404=DEST/"404.html"
 p404.write_text(p404.read_text("utf8").replace("<main>",'<script defer src="/campaign-migration.js"></script><main>'),encoding="utf8")
+# The real HTTP 404 also offers the public navigation.
+missing=doc(p404)
+home=doc(page_path("/"))
+for node in home.xpath('//*[@id="osmu-sitebar" or @id="osmu-navigation"]'):
+    for link in node.xpath('.//*[@aria-current]'):link.attrib.pop("aria-current")
+    if node.get("id")=="osmu-sitebar":missing.find("body").insert(0,node)
+    else:missing.find("body").append(node)
+for css in ["/assets/brand/typography.css","/assets/osmu-original/navigation/menu.css"]:
+    etree.SubElement(missing.find("head"),"link",rel="stylesheet",href=css)
+etree.SubElement(missing.find("head"),"script",src="/assets/osmu-original/navigation/menu.js",defer="defer")
+save(p404,missing)
 xml=etree.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
 titles=[]
 for slug in sorted(current):
