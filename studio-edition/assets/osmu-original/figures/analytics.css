@@ -105,3 +105,36 @@ figure.vf-data {
   .vf-data .vd-readout {margin-top:24px; padding-top:13px}
   .vf-data .vd-case p {font-size:13px}
 }
+
+/* Place the connector between the two editable terms in each measurement row. */
+.framer-9xavi9 [data-framer-name="Frame 170"] div:has(> [data-framer-background-image-wrapper] > [data-osmu-icon="turn-ink"]) {
+  --connector-size:clamp(24px,3.4vw,42px);
+  display:grid;
+  grid-template-columns:1fr var(--connector-size) 1fr;
+  column-gap:clamp(10px,1.15vw,18px);
+  align-items:center;
+
+  > [data-framer-background-image-wrapper] {
+    position:static !important;
+    grid-area:1 / 2;
+    width:var(--connector-size);
+    height:var(--connector-size);
+  }
+  > [data-framer-component-type="RichTextContainer"] {
+    position:static;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    margin:0;
+    padding:0;
+    grid-area:1 / 1;
+    justify-self:end;
+  }
+  > [data-framer-component-type="RichTextContainer"] ~ [data-framer-component-type="RichTextContainer"] {
+    grid-column:3;
+    justify-self:start;
+  }
+}
+@media (max-width:809px) {
+  .framer-9xavi9 [data-osmu-icon="turn-ink"] {filter:brightness(0) invert(.82)}
+}
