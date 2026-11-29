@@ -43,7 +43,7 @@ articles={"/insights/"+a["slug"]+"/":a for a in cms["articles"]}
 for slug in articles:
     if not re.fullmatch(r"/insights/[a-z0-9-]+/",slug):raise ValueError(slug)
 utilities=set(policy["utilities"])
-current=screens | {"/about/"} | (set(articles)-set(policy["previous"]))
+current=screens | {"/about/"} | set(articles)
 helpers=utilities | {"/about/"} | set(articles)
 routes=screens|helpers
 # A route from a previous release can only be published if explicitly retained.

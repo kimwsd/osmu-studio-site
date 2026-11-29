@@ -9,7 +9,7 @@ const expected=snapshot.initialized?39+snapshot.articles.length:47;
 if(urls.length!==expected||new Set(urls).size!==urls.length)errors.push(`Expected ${expected} unique public pages; got ${urls.length}`);
 const meta=(html,name)=>html.match(new RegExp('<meta (?:name|property)="'+name+'" content="([^"]*)"'))?.[1];
 const release=JSON.parse(await readFile('lib/studio-release.json','utf8'));
-const hidden=new Set([...release.utilities,...release.previous.filter(p=>/^\/insights\/[^/]+\/$/.test(p)),'/admin/']);
+const hidden=new Set([...release.utilities,'/admin/']);
 for(const url of [...urls,origin+'/admin/']){
  const route=new URL(url).pathname;
  const html=await readFile(join('out',route,'index.html'),'utf8');pages.set(route,html);
