@@ -21,25 +21,22 @@
   }
 }
 #studio-outputs, #studio-method {scroll-margin-top:72px}
-/* The original square composition stays intact on both landscape and portrait screens. */
+/* Center the moving columns within the full hero, including its poster frame. */
 [data-framer-name="hero"] > [data-osmu-film="columns"] {
   position:absolute;
   inset:0!important;width:100%!important;height:100%!important;transform:none!important;
   pointer-events:none;overflow:hidden;background:#0d0e14;isolation:isolate;
 }
 [data-osmu-film="columns"] > video {
-  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;
-  object-position:right center;mix-blend-mode:screen;
+  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;
+  object-position:50% 50%;
 }
 [data-osmu-film="columns"]::after {
   content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 15%,rgba(13,14,20,.72) 50%,rgba(13,14,20,.66) 78%,transparent);
+  background:radial-gradient(ellipse at 50% 47%,rgba(10,10,18,.68) 0%,rgba(10,10,18,.51) 34%,rgba(10,10,18,.16) 78%);
 }
 @media (max-width:809px) {
-  [data-osmu-film="columns"] > video {
-    height:clamp(184px,27%,270px);object-position:center;top:-2%;
-  }
   [data-osmu-film="columns"]::after {
-    background:linear-gradient(to bottom,transparent 15%,rgba(13,14,20,.65) 22%,#0d0e14 30%);
+    background:linear-gradient(to bottom,rgba(10,10,18,.12) 4%,rgba(10,10,18,.63) 30%,rgba(10,10,18,.66) 53%,rgba(10,10,18,.18) 88%);
   }
 }
