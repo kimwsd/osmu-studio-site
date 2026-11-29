@@ -37,3 +37,15 @@ a[data-osmu-keyword]:active .framer-text {color:#19182a !important;}
   @keyframes osmu-menu-in {from {opacity:0;translate:0 -3px} to {opacity:1;translate:0 0}}
 }
 .ref-marquee[data-motion-paused] {animation-play-state:paused!important}
+
+#service-data {width:min(100%,1120px);font-size:clamp(15px,1.1vw,17px);scroll-margin-top:72px}
+#service-data dl {margin:1.35rem 0 0}
+#service-data dl > div {display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,2.8fr);gap:.45rem 1.5rem;padding:.85rem 0;border-top:1px solid #484859}
+#service-data dt {font-weight:700;color:#cfccff}
+#service-data dd {margin:0;color:#edecf5}
+#service-data .osmu-data-sources {display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin-top:.8rem;font-size:.875rem}
+#service-data .osmu-data-sources strong {color:#e0dfe9}
+#service-data .osmu-data-sources a {color:#c7dfff;text-decoration:underline;text-underline-offset:.22em}
+@media (max-width:620px) {
+  #service-data dl > div {grid-template-columns:minmax(0,1fr);gap:.2rem}
+}
