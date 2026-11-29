@@ -32,6 +32,8 @@ jobs:
         run: node --test tests/contact-validation.test.mjs tests/contact-delivery.test.mjs tests/cms-preservation.test.mjs tests/cms-status.test.mjs tests/admin-navigation.test.mjs tests/crm.test.mjs tests/operations.test.mjs tests/tracking.test.mjs tests/analytics-report.test.mjs tests/measurement-dashboard.test.mjs tests/meta-ads.test.mjs tests/marketing-metrics.test.mjs tests/inquiry-count.test.mjs tests/inquiry-crm.test.mjs
       - name: Fetch published CMS snapshot
         run: npm run cms:sync
+      - name: Verify free marketing calculator examples and boundary cases
+        run: node --test tests/free-calculators.test.mjs
       - run: npm run build
       - run: npm run typecheck
       - name: Validate public pages, metadata, links, and media

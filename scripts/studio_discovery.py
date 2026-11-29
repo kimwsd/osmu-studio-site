@@ -60,6 +60,8 @@ def enrich_graph(document, graph, slug, origin):
         items = [("홈", origin + "/")]
         if slug.startswith("/solutions/") and slug != "/solutions/":
             items.append(("솔루션", origin + "/solutions/"))
+        if slug.startswith("/tools/") and slug != "/tools/":
+            items.append(("무료 마케팅 도구", origin + "/tools/"))
         items.append((h1, canonical))
         breadcrumb_id = canonical + "#breadcrumb"
         page["breadcrumb"] = {"@id": breadcrumb_id}

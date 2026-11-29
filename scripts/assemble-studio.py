@@ -7,6 +7,7 @@ from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
 from studio_work import render_work
+from studio_calculators import publish_calculators
 from studio_insights import render_home_insights, render_journal
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
@@ -37,6 +38,7 @@ if DEST.exists():raise SystemExit("Use an empty pages-dist for each release.")
 copytree(EDITION,DEST)
 screens={route(p,EDITION) for p in EDITION.rglob("index.html")}
 assert len(screens)==17 and "/" in screens
+screens.update(publish_calculators(DEST, ORIGIN, doc, save))
 articles={"/insights/"+a["slug"]+"/":a for a in cms["articles"]}
 for slug in articles:
     if not re.fullmatch(r"/insights/[a-z0-9-]+/",slug):raise ValueError(slug)
