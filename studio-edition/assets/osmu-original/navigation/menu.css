@@ -123,3 +123,21 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
   #osmu-sitebar .osmu-bar-row .osmu-bar-contact {transition:none}
   #osmu-sitebar .osmu-bar-row button svg,#osmu-sitebar .osmu-bar-mobile path { transition:none; }
 }
+
+/* Service symbols match their hero illustrations. */
+.osmu-nav-offer:is([href$="/services/journey/"],[href$="services/journey/index.html"]), .so-sector[for="so-select-journey"] { --service-symbol:url("../services/sculptures/journey-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/website/"],[href$="services/web/index.html"]), .so-sector[for="so-select-website"] { --service-symbol:url("../services/sculptures/website-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/content/"],[href$="services/content/index.html"]), .so-sector[for="so-select-content"] { --service-symbol:url("../services/sculptures/content-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/3eo/"],[href$="services/demand/index.html"]), .so-sector[for="so-select-search"] { --service-symbol:url("../services/sculptures/search-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/performance/"],[href$="services/media/index.html"]), .so-sector[for="so-select-performance"] { --service-symbol:url("../services/sculptures/performance-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/ax/"],[href$="services/ax/index.html"]), .so-sector[for="so-select-ax"] { --service-symbol:url("../services/sculptures/ax-icon.webp"); }
+#osmu-navigation .osmu-nav-offer:is([href*="services/"]) .osmu-nav-icon,
+#osmu-navigation .osmu-nav-offer:is([href*="services/"]):hover .osmu-nav-icon {
+  background: #181925 var(--service-symbol) center / 94% auto no-repeat;
+}
+#osmu-navigation .osmu-nav-offer[href*="services/"] .osmu-nav-icon svg,
+.so-sector .so-sector-label svg {display:none}
+.so-sector .so-sector-label::before {
+  content:""; display:block; width:clamp(23px,6.2cqw,37px); aspect-ratio:1.5;
+  background:var(--service-symbol) center / contain no-repeat;
+}

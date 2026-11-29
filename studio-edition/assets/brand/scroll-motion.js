@@ -6,15 +6,15 @@
     "#main-top > section:not([data-framer-name='hero']) :is(h2,h3,[data-heading-motion])",
     "#service-figure", "#service-data > h2", "#report-examples h3", "#report-examples figure",
     "[data-framer-name='Body'] > div > [data-framer-name] :is(h2,h3,[data-heading-motion])",
-    ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
+    ".stage-copy", ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
     ".oc-title", ".oc-intro", ".oc-card", ".oc-project", ".oc-tools > a", ".oc-industry", ".oc-feature",
     ".sm-head", "#solution-catalog > a", ".sm-map-heading", ".sm-spread", ".sm-audiences h2",
     ".sp-intro", ".sp-use h2", ".sp-results h2", ".sp-results figure",
     "main#main > .page-hero h1", "main#main > .section :is(h1,h2)", ".article-header h1", ".article-body h2", ".cta-section h2"
   ].join(",");
-  const artSelector = "[data-framer-name='main_img'] img[data-osmu-original$='-phone'],.sd-hero .sd-art";
+  const artSelector = "[data-framer-name='main_img'] img[data-osmu-original$='-phone'],.sd-hero .sd-art,.stage-art";
   const heroArt = [...document.querySelectorAll(artSelector)].map(image => ({
-    image, hero: image.closest(".sd-hero,[data-framer-name='main_img']")
+    image, hero: image.closest(".service-stage,.sd-hero,[data-framer-name='main_img']")
   }));
   let frame = 0;
   function paintHero() {
