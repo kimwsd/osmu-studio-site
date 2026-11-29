@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
-from studio_insights import render_journal
+from studio_insights import render_home_insights, render_journal
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +66,8 @@ for s in policy["previous"]:
     if s.startswith("/insights/category/"):fallbacks[s]="/insights/"
 for slug in routes:
     path=page_path(slug);d=doc(path)
+    if slug == "/":
+        render_home_insights(d, articles, DEST)
     for a in d.xpath('//a[@href]'):
         u=urlsplit(urljoin(ORIGIN+slug,a.get("href")))
         if u.netloc!=urlsplit(ORIGIN).netloc:continue

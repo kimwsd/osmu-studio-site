@@ -10,6 +10,16 @@ def node(parent, tag, text=None, **attrs):
     el.text = text
     return el
 
+def render_cover(card, article, image_root, lead=False):
+    picture = node(card, "div", **{"class":"insight-cover"})
+    cover = article.get("cover") or "/assets/share/2.png"
+    img = node(picture, "img", src=cover, alt="", loading="eager" if lead else "lazy", width="680", height="390")
+    if cover.startswith("/images/editorial-") and cover.endswith(".jpg"):
+        variants = [(f"{cover[:-4]}-{w}.webp", w) for w in (640,1280)]
+        if all((image_root/u.lstrip("/")).is_file() for u,_ in variants):
+            img.set("srcset", ", ".join(f"{u} {w}w" for u,w in variants))
+            img.set("sizes","(max-width: 650px) 94vw, (max-width: 980px) 47vw, 600px" if lead else "(max-width: 650px) 94vw, (max-width: 980px) 47vw, 370px")
+
 def render_journal(document, articles, image_root):
     main = document.xpath("//main")[0]
     main.clear()
@@ -37,14 +47,7 @@ def render_journal(document, articles, image_root):
         card = node(grid, "a", href=url, **{"class":"insight-entry","data-category":article["category"]})
         if index == 0:
             card.set("data-lead", "")
-        picture = node(card, "div", **{"class":"insight-cover"})
-        cover = article.get("cover") or "/assets/share/2.png"
-        img = node(picture, "img", src=cover, alt="", loading="eager" if index==0 else "lazy", width="680", height="390")
-        if cover.startswith("/images/editorial-") and cover.endswith(".jpg"):
-            variants = [(f"{cover[:-4]}-{w}.webp", w) for w in (640,1280)]
-            if all((image_root/u.lstrip("/")).is_file() for u,_ in variants):
-                img.set("srcset", ", ".join(f"{u} {w}w" for u,w in variants))
-                img.set("sizes","(max-width: 650px) 94vw, (max-width: 980px) 47vw, 600px" if index==0 else "(max-width: 650px) 94vw, (max-width: 980px) 47vw, 370px")
+        render_cover(card, article, image_root, lead=index == 0)
         body = node(card, "div", **{"class":"insight-body"})
         node(body, "span", article["category"], **{"class":"insight-topic"})
         node(body, "h2", article["title"])
@@ -75,3 +78,30 @@ def render_journal(document, articles, image_root):
     for meta in head.xpath('meta[@property="og:title" or @name="twitter:title"]'):
         meta.set("content",head.find("title").text)
     return dict(entries)
+
+def render_home_insights(document, articles, image_root):
+    section, = document.xpath('//section[@data-framer-name="insight"]')
+    section.set("id", "insights")
+    rail, = section.xpath('.//*[@id="home-insight-cards" or @class="framer-1mt6ofl-container"]')
+    head = document.find("head")
+    css = ASSETS + "home-insights.css"
+    js = ASSETS + "home-insights.js"
+    if not head.xpath('./link[@href=$path]', path=css):
+        node(head, "link", href=css, rel="stylesheet")
+    if not head.xpath('./script[@src=$path]', path=js):
+        node(head, "script", src=js, defer="")
+    rail.clear()
+    rail.set("id", "home-insight-cards")
+    viewport = node(rail, "div", id="home-insight-track", tabindex="0", role="region",
+                    **{"aria-label":"인사이트 글 목록"})
+    for url, article in articles.items():
+        card = node(viewport, "a", href=url, **{"class":"home-insight-card"})
+        render_cover(card, article, image_root)
+        node(card, "h3", article["title"])
+        node(card, "span", article["category"], **{"class":"home-insight-topic"})
+    if not articles:
+        node(viewport, "p", "아직 발행된 글이 없습니다.")
+    if len(articles) > 1:
+        for step, label, arrow in [("-1","이전 인사이트","←"), ("1","다음 인사이트","→")]:
+            node(rail, "button", arrow, type="button", hidden="",
+                 **{"aria-controls":"home-insight-track","aria-label":label,"data-step":step})
