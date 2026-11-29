@@ -1,6 +1,7 @@
+import type {InquiryFile} from './inquiry-file';
 import {cmsClient} from './cms-client';
 
-export type Inquiry={id:string;created_at:string;name:string;company:string|null;email:string;phone:string|null;message:string;status:string;services:string[]|null;attribution?:Record<string,string>|null};
+export type Inquiry={id:string;created_at:string;name:string;company:string|null;email:string;phone:string|null;message:string;status:string;services:string[]|null;inquiry_files?:InquiryFile|null;attribution?:Record<string,string>|null};
 export type InquiryCustomer={id:string;inquiry_id:string;archived_at:string|null};
 export async function loadInquiryCustomers(ids:string[]):Promise<InquiryCustomer[]>{
  if(!ids.length)return [];

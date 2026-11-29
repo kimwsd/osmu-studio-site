@@ -8,7 +8,7 @@
 }
 .inquiry-intro { text-align:center; min-width:0; }
 .inquiry-intro h1 { color:#141522; font-size:clamp(32px,3vw,47px); line-height:1.15; letter-spacing:-.055em; font-weight:770; margin:0 0 28px; }
-.inquiry-intro img { display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border-radius:19px; }
+.inquiry-intro video { display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border-radius:19px; }
 .inquiry-intro p { margin:24px 0 10px; color:#48495b; line-height:1.7; font-size:clamp(15px,1.15vw,18px); }
 .inquiry-email { font-size:16px; font-weight:650; text-underline-offset:4px; }
 .inquiry-pricing { display:flex; align-items:center; justify-content:center; gap:6px; width:fit-content; margin:8px auto 0; padding:5px; color:#59516f; font-size:14px; }
@@ -43,7 +43,7 @@
 @media(max-width:780px){
   .studio-contact-layout { grid-template-columns:minmax(0,1fr); gap:24px; max-width:560px; }
   .inquiry-intro h1 { margin:0 0 14px; }
-  .inquiry-intro img { max-height:195px; }
+  .inquiry-intro video { max-height:195px; }
   .inquiry-intro p { margin:14px 0 5px; }
 }
 @media(max-width:460px){
@@ -51,3 +51,13 @@
   .inquiry-consents > div { grid-template-columns:1fr; }
   .inquiry-consents details { margin-left:23px; }
 }
+
+.inquiry-card .required-mark { color:#a13551; font-weight:750; }
+.inquiry-card .required-key { margin:0; color:#625e75; font-size:12px; }
+.inquiry-attachment input { display:block; box-sizing:border-box; width:100%; max-width:100%; margin:6px 0; padding:8px; border:1px dashed #aaa6bf; border-radius:8px; background:#f7f6fb; font:inherit; }
+.inquiry-attachment input::file-selector-button { border:0; border-radius:5px; background:#e8e5f4; color:#322b4d; padding:7px 10px; margin-right:8px; cursor:pointer; }
+.inquiry-attachment p { margin:4px 0 0; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.inquiry-attachment a,.inquiry-attachment .remove-file { text-decoration:underline; text-underline-offset:2px; }
+.inquiry-attachment .remove-file { background:transparent; border:0; padding:4px 0; color:#4e426b; font:inherit; cursor:pointer; }
+.inquiry-attachment #file-error { color:#a13551; }
+.inquiry-attachment #file-error:empty { display:none; }

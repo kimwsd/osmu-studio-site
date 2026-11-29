@@ -7,6 +7,7 @@ import {ServiceFAQ} from './service-faq';
 import {Company,Desk,ServiceScopes,ServiceCatalogue} from './desk-company';
 import {DeskTool} from './desk-interactive';
 import {Admin} from './admin';
+import {ContactFilm} from './contact-film';
 import {Privacy} from './privacy';
 import {AnalyticsDetail} from './analytics-detail';
 import {SolutionBody,SolutionOverview} from './solution-detail';
@@ -38,7 +39,7 @@ if(path==='/contact')return <section className="inquiry-page" aria-labelledby="i
   <div className="studio-contact-layout">
     <div className="inquiry-intro">
       <h1 id="inquiry-title">OSMU에 문의하세요</h1>
-      <img src="/assets/osmu-original/solutions/query-map-hero.webp" width="1200" height="800" alt=""/>
+      <ContactFilm/>
       <p>현재 운영 중인 사이트와 해결하고 싶은 문제를 알려주세요.<br/>내용을 확인한 뒤, 남겨주신 이메일로 연락드리겠습니다.</p>
       <a className="inquiry-email" href={'mailto:'+business.email}>{business.email}</a>
       <a className="inquiry-pricing" href="/pricing/">비용 산정 기준 보기 <ArrowRight size={14}/></a>
