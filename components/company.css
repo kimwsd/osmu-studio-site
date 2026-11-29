@@ -1,0 +1,30 @@
+.osmu-about {background:#f0f1f8;color:#171826;font-family:Pretendard,system-ui,sans-serif;overflow-wrap:break-word;word-break:keep-all}
+.osmu-about :is(h1,h2,h3,p,ol,dl,dd) {margin:0}
+.osmu-about p,.osmu-about dd {font-size:1rem;line-height:1.75;color:#4b5066}
+.osmu-about a:focus-visible {outline:3px solid #6257ab;outline-offset:3px}
+.about-intro {background:radial-gradient(ellipse at 75% 100%,#383653 0,transparent 58%),#15151f;color:#f6f5ff}
+.about-intro>div,.about-section {width:min(1120px,90%);margin-inline:auto}
+.about-intro>div {padding-block:clamp(54px,7vw,105px)}
+.osmu-about h1 {color:#c8c4ed;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:650}
+.osmu-about .about-lead {font-size:clamp(2rem,4.9vw,4.25rem);color:#fff;line-height:1.13;letter-spacing:-.052em;font-weight:770;margin:20px 0}
+.about-intro p:last-child {max-width:63ch;color:#dadbe8}
+.about-section {padding-block:clamp(36px,5vw,76px);border-bottom:1px solid #cdcfe1}
+.osmu-about h2 {font-size:clamp(1.65rem,3.2vw,2.65rem);line-height:1.22;letter-spacing:-.045em;margin-bottom:18px}
+.osmu-about h3 {font-size:1.2rem;margin-bottom:8px}
+.about-section>p {max-width:75ch}
+.about-services {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.about-services>a {background:#fbfbff;color:inherit;border:1px solid #d8d9e8;border-radius:16px;padding:clamp(18px,2.3vw,30px);text-decoration:none}
+.about-services>a:hover {border-color:#9388c3}
+.about-services h3 {display:flex;justify-content:space-between;gap:8px}
+.about-services svg {flex:none;color:#625995}
+.about-process {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:0;list-style:none;counter-reset:stage}
+.about-process li {border-top:1px solid #9699b0;padding-top:14px;counter-increment:stage}
+.about-process li::before {content:counter(stage,decimal-leading-zero);display:block;color:#60588e;font-weight:700;margin-bottom:16px}
+.about-measure,.about-profile {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px 8%}
+.about-measure dl dt,.about-profile dt {font-weight:700}
+.about-measure dd+dt {margin-top:1.15rem}
+.about-profile dl>div {display:grid;grid-template-columns:7em 1fr;gap:8px;border-top:1px solid #cccddc;padding:10px 0}
+.osmu-about a {color:inherit}
+.osmu-about .about-contact {display:inline-block;margin-top:15px;padding:12px 18px;border-radius:24px;background:#252536;color:white;text-decoration:none}
+@media(max-width:850px){.about-services,.about-process {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.about-services,.about-measure,.about-profile,.about-process {grid-template-columns:1fr}.about-process li::before {float:left;margin-right:14px}.about-process li p {clear:both}.about-profile dl>div {grid-template-columns:6em minmax(0,1fr)}}

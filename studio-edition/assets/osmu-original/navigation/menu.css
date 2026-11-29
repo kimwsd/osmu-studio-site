@@ -141,3 +141,36 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
   transform-origin:0 0;
   transform:translate(var(--art-x,0%),var(--art-y,0%)) scale(var(--art-sx,1),var(--art-sy,1));
 }
+/* The disclosure opens as a single, centered window below the fixed navigation. */
+#osmu-navigation {
+  --nav-ink:#191928; --nav-muted:#505366; --nav-accent:#6555a0;
+  width:min(1180px,calc(100% - 24px)); padding:0; background:#fcfcff;
+  border-color:#8e8ca4; border-radius:18px; box-shadow:0 18px 54px #0a091b35;
+}
+#osmu-navigation .osmu-nav-chrome {
+  display:flex; align-items:center; gap:14px; padding:8px 18px;
+  border-bottom:1px solid #bcbacd; background:#f0f0f7;
+}
+.osmu-window-dots {display:flex;gap:7px}
+.osmu-window-dots i {width:10px;height:10px;border-radius:50%;border:1px solid #767287}
+.osmu-window-dots i:first-child {background:#b6a7ef}
+.osmu-nav-address {flex:0 1 480px;padding:5px 14px;border:1px solid #aaa7bd;border-radius:20px;background:white;color:#302c43;font-size:13px;line-height:1.3}
+#osmu-navigation [data-nav-close] {margin-left:auto;border:0;background:none;padding:7px;color:#454157;cursor:pointer;font:inherit;white-space:nowrap}
+#osmu-navigation [data-nav-close]:focus-visible {outline:2px solid #6555a0}
+#osmu-navigation details {padding:20px 24px}
+#osmu-navigation details ul,#osmu-navigation details[data-navigation-group="solutions"][open] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px}
+#osmu-navigation .osmu-nav-copy strong {font-size:clamp(16px,1.5vw,21px)}
+#osmu-navigation .osmu-nav-copy strong span {color:#7865b1}
+#osmu-navigation .osmu-nav-copy small {font-size:14px}
+#osmu-navigation .osmu-nav-offer,#osmu-navigation .osmu-about-entry {padding:14px;min-height:72px}
+#osmu-navigation .osmu-nav-icon {background:#f1eff9;border-color:#d8d4e8;color:#64598d}
+#osmu-navigation a:is(:hover,:focus-visible,[aria-current="page"]),#osmu-navigation summary:is(:hover,:focus-visible) {color:#463970;background:#efedf8}
+#osmu-navigation .osmu-nav-offer:is(:hover,:focus-visible,[aria-current="page"]) {background:#efedf8}
+#osmu-navigation .osmu-nav-offer:is(:hover,:focus-visible,[aria-current="page"]) .osmu-nav-icon {background:#dfdaf1;color:#4b3f76}
+#osmu-navigation .osmu-map-entry,#osmu-navigation .osmu-sector-link {border:0;border-radius:10px}
+#osmu-navigation[data-view="mobile"] details {display:block;padding:5px 12px}
+#osmu-navigation[data-view="mobile"] details+details,#osmu-navigation[data-view="mobile"] .osmu-nav-quick {border-color:#d8d5e5}
+#osmu-navigation[data-view="mobile"] ul {grid-template-columns:1fr}
+#osmu-navigation[data-view="mobile"] summary {padding-block:15px}
+#osmu-navigation[data-view="mobile"] .osmu-nav-quick {display:flex;flex-wrap:wrap;padding:8px}
+@media(max-width:540px){#osmu-navigation .osmu-nav-chrome {gap:7px;padding:6px 10px}.osmu-nav-address {min-width:0}.osmu-window-dots {gap:3px}.osmu-window-dots i {width:7px;height:7px}}

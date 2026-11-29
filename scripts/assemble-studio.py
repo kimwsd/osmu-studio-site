@@ -40,8 +40,8 @@ articles={"/insights/"+a["slug"]+"/":a for a in cms["articles"]}
 for slug in articles:
     if not re.fullmatch(r"/insights/[a-z0-9-]+/",slug):raise ValueError(slug)
 utilities=set(policy["utilities"])
-current=screens | (set(articles)-set(policy["previous"]))
-helpers=utilities | set(articles)
+current=screens | {"/about/"} | (set(articles)-set(policy["previous"]))
+helpers=utilities | {"/about/"} | set(articles)
 routes=screens|helpers
 for folder in ["_next","images","admin","editor"]:
     copytree(OUT/folder,DEST/folder,dirs_exist_ok=True)
@@ -55,7 +55,10 @@ for slug in helpers:
     if not page_path(slug).exists():raise ValueError("Missing operational page: "+slug)
 
 # Use the same server-rendered footer as hydrated article and utility pages.
-footer, = doc(OUT/"contact/index.html").xpath('//footer[@id="studio-footer"]')
+shared_page = doc(OUT/"contact/index.html")
+public_nav = shared_page.xpath('//*[@id="osmu-sitebar" or @id="osmu-navigation"]')
+assert len(public_nav) == 2
+footer, = shared_page.xpath('//footer[@id="studio-footer"]')
 put("studio-footer.css")
 
 def attach_public_footer(page):
@@ -76,7 +79,7 @@ index_file=page_path("/insights/")
 journal=doc(index_file)
 articles=render_journal(journal, articles, DEST)
 save(index_file,journal)
-fallbacks={"/services/":"/#studio-method","/process/":"/#studio-method","/about/":"/#studio-method","/resources/":"/tools/","/faq/":"/contact/","/services/consulting/":"/services/journey/"}
+fallbacks={"/services/":"/#studio-method","/process/":"/#studio-method","/resources/":"/tools/","/faq/":"/contact/","/services/consulting/":"/services/journey/"}
 for s in legacy["aliases"]:
     if "admin" not in legacy["aliases"][s]:fallbacks[s]=legacy["aliases"][s]
 for s in policy["previous"]:
@@ -86,6 +89,13 @@ for slug in routes:
     path=page_path(slug);d=doc(path)
     if slug == "/":
         render_home_insights(d, articles, DEST)
+    if slug in screens:
+        for template in public_nav:
+            old, = d.xpath('//*[@id=$name]', name=template.get("id"))
+            nav = deepcopy(template)
+            for link in nav.xpath('.//a[@href=$url]', url=slug):
+                link.set("aria-current", "page")
+            old.getparent().replace(old, nav)
     for a in d.xpath('//a[@href]'):
         u=urlsplit(urljoin(ORIGIN+slug,a.get("href")))
         if u.netloc!=urlsplit(ORIGIN).netloc:continue

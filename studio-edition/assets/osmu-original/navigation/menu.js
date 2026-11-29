@@ -5,8 +5,6 @@
 
   const focusSelector = 'a[href],button:not(:disabled),summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]';
   let opener = null;
-  let hoverOnly = false;
-  let leaveTimer;
 
   function focusable(scope) {
     return Array.from(scope.querySelectorAll(focusSelector))
@@ -14,11 +12,9 @@
   }
 
   function close(restoreFocus = false) {
-    clearTimeout(leaveTimer);
     if (!opener) return;
     const trigger = opener;
     opener = null;
-    hoverOnly = false;
     trigger.setAttribute("aria-expanded", "false");
     menu.hidden = true;
     if (restoreFocus) trigger.focus({preventScroll: true});
@@ -34,26 +30,25 @@
     const bar = opener.closest(".osmu-bar-row");
     const top = Math.max(8, Math.ceil((bar?.getBoundingClientRect().bottom ?? rect.bottom) + 3));
     const width = document.documentElement.clientWidth;
-    const left = Math.min(width - menu.offsetWidth - 10,
-      menu.dataset.view === "mobile" ? width : rect.left - 10);
+    const left = (width - menu.offsetWidth) / 2;
     menu.style.top = top + "px";
     menu.style.left = Math.max(10, left) + "px";
     menu.style.maxHeight = Math.max(40, innerHeight - top - 10) + "px";
   }
 
-  function open(trigger, viaHover = false) {
-    clearTimeout(leaveTimer);
+  function open(trigger) {
     if (opener !== trigger) close();
     menu = document.getElementById("osmu-navigation");
     opener = trigger;
-    hoverOnly = viaHover;
     const view = trigger.dataset.serviceMenuTrigger;
     menu.dataset.view = view;
+    const paths = {about: "about/", services: "services/", solutions: "solutions/", mobile: ""};
+    menu.querySelector(".osmu-nav-address").textContent = "osmu-studio.com/" + paths[view];
     menu.querySelector(".osmu-nav-quick").hidden = view !== "mobile";
     for (const group of menu.querySelectorAll("[data-navigation-group]")) {
       const kind = group.dataset.navigationGroup;
       group.hidden = view !== "mobile" && view !== kind;
-      group.open = view === "mobile" ? kind === "services" : !group.hidden;
+      group.open = view === "mobile" ? kind === "about" : !group.hidden;
       group.querySelector("summary").hidden = view !== "mobile";
     }
     trigger.setAttribute("aria-expanded", "true");
@@ -62,19 +57,13 @@
     position();
   }
 
-  function deferClose() {
-    if (hoverOnly) leaveTimer = setTimeout(() => {
-      if (!menu.contains(document.activeElement)) close();
-    }, 200);
-  }
-
   // Delegation keeps the controls usable when a hydrated utility page replaces its header nodes.
   const triggerFor = event => event.target.closest?.("[data-service-menu-trigger]");
   document.addEventListener("click", event => {
       const trigger = triggerFor(event);
       if (!trigger) return;
       event.preventDefault();
-      if (opener === trigger && !hoverOnly) close();
+      if (opener === trigger) close();
       else {
         open(trigger);
         if (event.detail === 0) focusable(menu)[0]?.focus();
@@ -100,20 +89,9 @@
         }
       }
     });
-  document.addEventListener("pointerover", event => {
-    if(event.pointerType !== "mouse") return;
-    const trigger = triggerFor(event);
-    if(trigger && trigger.dataset.serviceMenuTrigger !== "mobile"){
-      if(opener !== trigger) open(trigger, true);
-      else clearTimeout(leaveTimer);
-    } else if(menu.contains(event.target)) clearTimeout(leaveTimer);
-  });
-  document.addEventListener("pointerout", event => {
-    if(!opener || (event.relatedTarget && (opener.contains(event.relatedTarget) || menu.contains(event.relatedTarget)))) return;
-    if(opener.contains(event.target) || menu.contains(event.target)) deferClose();
-  });
   document.addEventListener("click", event => {
-    if (menu.contains(event.target) && event.target.closest("a")) close();
+    if (menu.contains(event.target) && event.target.closest("[data-nav-close]")) close(true);
+    else if (menu.contains(event.target) && event.target.closest("a")) close();
   });
   document.addEventListener("keydown", event => {
     if (!menu.contains(event.target)) return;

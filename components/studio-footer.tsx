@@ -10,7 +10,7 @@ export function StudioFooter() {
         <div className="sf-row">
           <div className="sf-company">
             <div className="sf-links">
-              <a href="/#studio-method">OSMU STUDIO</a>
+              <a href="/about/">OSMU STUDIO</a>
               <a href="/tools/">실무 가이드</a>
             </div>
             <address>
@@ -19,7 +19,7 @@ export function StudioFooter() {
             </address>
           </div>
           <div className="sf-services">
-            <a href="/#studio-method">회사 소개</a>
+            <a href="/about/">회사 소개</a>
             <a href="/services/content/">콘텐츠 기획·발행</a>
             <a href="/services/analytics/">측정·분석 안내</a>
           </div>
