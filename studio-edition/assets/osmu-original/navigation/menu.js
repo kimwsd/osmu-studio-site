@@ -5,6 +5,8 @@
 
   const focusSelector = 'a[href],button:not(:disabled),summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]';
   let opener = null;
+  let hoverOnly = false;
+  let leaveTimer;
 
   function focusable(scope) {
     return Array.from(scope.querySelectorAll(focusSelector))
@@ -12,6 +14,8 @@
   }
 
   function close(restoreFocus = false) {
+    clearTimeout(leaveTimer);
+    hoverOnly = false;
     if (!opener) return;
     const trigger = opener;
     opener = null;
@@ -36,8 +40,10 @@
     menu.style.maxHeight = Math.max(40, innerHeight - top - 10) + "px";
   }
 
-  function open(trigger) {
+  function open(trigger, preview = false) {
     if (opener !== trigger) close();
+    clearTimeout(leaveTimer);
+    hoverOnly = preview;
     menu = document.getElementById("osmu-navigation");
     opener = trigger;
     const view = trigger.dataset.serviceMenuTrigger;
@@ -59,11 +65,32 @@
 
   // Delegation keeps the controls usable when a hydrated utility page replaces its header nodes.
   const triggerFor = event => event.target.closest?.("[data-service-menu-trigger]");
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType !== "mouse") return;
+    const trigger = triggerFor(event);
+    if (trigger && trigger.dataset.serviceMenuTrigger !== "mobile") {
+      clearTimeout(leaveTimer);
+      if (trigger !== opener) open(trigger, true);
+    } else if (menu.contains(event.target)) {
+      clearTimeout(leaveTimer);
+    }
+  });
+  document.addEventListener("pointerout", event => {
+    if (event.pointerType !== "mouse" || !opener || !hoverOnly) return;
+    if (!opener.contains(event.target) && !menu.contains(event.target)) return;
+    const next = event.relatedTarget;
+    if (next instanceof Node && (opener.contains(next) || menu.contains(next))) return;
+    // The panel is positioned below the bar. Allow the pointer to cross that gap.
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => {
+      if (hoverOnly && !menu.contains(document.activeElement)) close();
+    }, 300);
+  });
   document.addEventListener("click", event => {
       const trigger = triggerFor(event);
       if (!trigger) return;
       event.preventDefault();
-      if (opener === trigger) close();
+      if (opener === trigger && !hoverOnly) close();
       else {
         open(trigger);
         if (event.detail === 0) focusable(menu)[0]?.focus();
