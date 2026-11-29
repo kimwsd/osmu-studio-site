@@ -20,6 +20,14 @@
     mask-image:linear-gradient(to right,transparent,#000 31%);
   }
 }
+@media (max-width: 809.98px) {
+  #studio-outputs .framer-r3kl18 { width: 100%; max-width: 100vw; min-width: 0; }
+  /* The responsive ticker sets a gap directly on its list. */
+  #studio-outputs ul:has(> .ticker-item) { column-gap: 24px !important; }
+  #studio-outputs .ticker-item > div { width: clamp(144px, 38vw, 164px); gap: 16px; }
+  #studio-outputs .ticker-item [data-framer-name="Frame 29"] { gap: 8px; }
+  #studio-outputs .ticker-item [data-framer-name="Frame 29"] .framer-text { line-height: 1.45; word-break: keep-all; }
+}
 #studio-outputs, #studio-method {scroll-margin-top:72px}
 /* Center the moving columns within the full hero, including its poster frame. */
 [data-framer-name="hero"] > [data-osmu-film="columns"] {
