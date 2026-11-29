@@ -58,3 +58,14 @@
   .vj-details li b {grid-column:2;grid-row:1 / 4}
 }
 @media(prefers-reduced-motion:reduce){.vj-chart path {transition:none}}
+
+.vf-journey {background:radial-gradient(ellipse at 72% 48%,#1d2034 0%,#11131e 52%,#0c0e18 100%);border-color:#45475d}
+.vj-axis-bg {fill:#141621}
+.vj-chart g rect {fill:#191c2c;stroke:#727898}
+.vj-chart [data-node="meet"] rect {fill:#c7c1f2;stroke:#e4eaff}
+.vj-chart .vj-total {fill:#aee0fa;font-weight:750}
+.vj-chart [data-node="meet"] .vj-total {fill:#332952}
+.vj-chart [data-origin="a"] {stroke:#a392e8}
+.vj-chart [data-origin="b"] {stroke:#98d6f8}
+.vj-chart [data-origin="c"] {stroke:#d2bbf9}
+.vj-notes {background:#1c1f30}
