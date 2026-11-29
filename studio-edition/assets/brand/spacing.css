@@ -136,3 +136,12 @@ body:has(.service-stage) #service-data > p,#service-data > dl dd,#service-data #
   color:#313548 !important;
 }
 :has(> .service-stage) > [data-framer-name="레퍼런스"] {--osmu-muted-ink:#53596e}
+
+/* Keep floating controls legible when they straddle paper and illustrations. */
+body:has(.service-stage) [data-framer-name="btn"] a[style*="--osmu-action-ink"] {
+  background-color:#fafaff !important;
+  --osmu-action-ink:#4d476e !important;
+}
+body:has(.service-stage) [data-framer-name="btn"] a[style*="--osmu-action-ink"]:is(:hover,:focus-visible) {
+  background-color:#e6e4f5 !important;
+}
