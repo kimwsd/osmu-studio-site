@@ -21,10 +21,25 @@
   }
 }
 #studio-outputs, #studio-method {scroll-margin-top:72px}
-/* Frame the film to the hero itself so the three animated objects clear its live copy. */
-[data-framer-name="hero"] [data-osmu-journey] {
+/* The original square composition stays intact on both landscape and portrait screens. */
+[data-framer-name="hero"] > [data-osmu-film="columns"] {
+  position:absolute;
   inset:0!important;width:100%!important;height:100%!important;transform:none!important;
-  pointer-events:none;background:#101117;
+  pointer-events:none;overflow:hidden;background:#0d0e14;isolation:isolate;
 }
-[data-osmu-journey] > div {width:100%!important;height:100%!important;opacity:1!important}
-[data-osmu-journey] video {object-fit:contain!important}
+[data-osmu-film="columns"] > video {
+  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;
+  object-position:right center;mix-blend-mode:screen;
+}
+[data-osmu-film="columns"]::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 15%,rgba(13,14,20,.72) 50%,rgba(13,14,20,.66) 78%,transparent);
+}
+@media (max-width:809px) {
+  [data-osmu-film="columns"] > video {
+    height:clamp(184px,27%,270px);object-position:center;top:-2%;
+  }
+  [data-osmu-film="columns"]::after {
+    background:linear-gradient(to bottom,transparent 15%,rgba(13,14,20,.65) 22%,#0d0e14 30%);
+  }
+}
