@@ -36,11 +36,12 @@ for(const url of [...urls,origin+'/admin/']){
 for(const href of localLinks){
  const url=new URL(href,origin),route=url.pathname;
  const file=join('out',/\.[a-z0-9]+$/i.test(route)?route:route+'/index.html');
- // Next-only pages and the studio overlay are validated together before assembly.
+ // The public assembly also generates calculator pages and industry case anchors.
  const edition=file.replace(/^out[\\/]/,'studio-edition/');
  let found=false,anchorFound=false;
  const id=decodeURIComponent(url.hash.slice(1));
- for(const target of [file,edition]){
+ const published=join('pages-dist',route, /\.[a-z0-9]+$/i.test(route)?'':'index.html');
+ for(const target of [published,file,edition]){
    try{
      if(!(await stat(target)).isFile())continue;
      found=true;

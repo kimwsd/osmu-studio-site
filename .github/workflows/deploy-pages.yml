@@ -36,8 +36,6 @@ jobs:
         run: node --test tests/free-calculators.test.mjs
       - run: npm run build
       - run: npm run typecheck
-      - name: Validate public pages, metadata, links, and media
-        run: npm run validate:export
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -47,6 +45,8 @@ jobs:
           python scripts/assemble-studio.py
           node scripts/build-studio-consent.mjs
           test -s pages-dist/edition-consent.js
+      - name: Validate public pages, metadata, links, and media
+        run: npm run validate:export
       - uses: actions/upload-pages-artifact@v4
         with:
           path: pages-dist
