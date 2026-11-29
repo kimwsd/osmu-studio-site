@@ -31,7 +31,8 @@
       close();
       return;
     }
-    const top = Math.max(8, Math.ceil(rect.bottom + 3));
+    const bar = opener.closest(".osmu-bar-row");
+    const top = Math.max(8, Math.ceil((bar?.getBoundingClientRect().bottom ?? rect.bottom) + 3));
     const width = document.documentElement.clientWidth;
     const left = Math.min(width - menu.offsetWidth - 10,
       menu.dataset.view === "mobile" ? width : rect.left - 10);
