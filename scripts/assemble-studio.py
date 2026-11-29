@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
+from studio_insights import render_journal
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,23 +56,7 @@ for slug in helpers:
 # Only deploy published posts. A future unpublish also removes saved preview cards.
 index_file=page_path("/insights/")
 journal=doc(index_file)
-grid=journal.xpath('//*[contains(concat(" ",@class," ")," oc-articles ")]')[0]
-cards={a.get("href"):a for a in grid.xpath('./a')}
-for a in cards.values():grid.remove(a)
-for slug,article in articles.items():
-    a=cards.get(slug)
-    if a is None:
-        a=etree.Element("a",href=slug,**{"class":"oc-card"})
-        etree.SubElement(a,"img",src="/assets/share/2.png",alt="",width="680",height="380",loading="lazy")
-        box=etree.SubElement(a,"div",{"class":"oc-card-text"})
-        meta=etree.SubElement(box,"div",{"class":"oc-meta"})
-        etree.SubElement(meta,"span");etree.SubElement(meta,"time");etree.SubElement(box,"h2")
-    a.set("data-oc-category",article["category"])
-    a.xpath('.//span')[0].text=article["category"]
-    a.xpath('.//h2')[0].text=article["title"]
-    day=article["date"][:10]
-    a.xpath('.//time')[0].set("datetime",day);a.xpath('.//time')[0].text=day.replace("-",".")
-    grid.append(a)
+articles=render_journal(journal, articles, DEST)
 save(index_file,journal)
 fallbacks={"/services/":"/#studio-method","/process/":"/#studio-method","/about/":"/#studio-method","/resources/":"/tools/","/faq/":"/contact/","/services/consulting/":"/services/journey/"}
 for s in legacy["aliases"]:
@@ -94,6 +79,7 @@ for slug in routes:
         graph=json.loads(sc.text)
         li=graph["@graph"][0].get("mainEntity",{})
         if slug=="/insights/":
+            graph["@graph"][0]["description"]=d.xpath('string(//meta[@name="description"]/@content)')
             li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
         section_outline(d,slug)
         enrich_graph(d,graph,slug,ORIGIN)
