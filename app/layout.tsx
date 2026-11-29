@@ -6,6 +6,7 @@ import {Header} from '@/components/interactive';
 import {StudioFooter} from '@/components/studio-footer';
 import {baseUrl,JsonLd} from '@/lib/seo';
 import './globals.css';
+import './contact-page.css';
 import './admin.css';
 import './admin-operations.css';
 import './admin-expansion.css';
