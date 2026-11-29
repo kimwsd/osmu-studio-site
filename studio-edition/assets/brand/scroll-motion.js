@@ -3,9 +3,9 @@
   if (new URLSearchParams(location.search).has("edit")) return;
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const selectors = [
-    "#main-top > section:not([data-framer-name='hero']) :is(h2,h3)",
+    "#main-top > section:not([data-framer-name='hero']) :is(h2,h3,[data-heading-motion])",
     "#service-figure", "#service-data > h2", "#report-examples h3", "#report-examples figure",
-    "[data-framer-name='Body'] > div > [data-framer-name] :is(h2,h3)",
+    "[data-framer-name='Body'] > div > [data-framer-name] :is(h2,h3,[data-heading-motion])",
     ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
     ".oc-title", ".oc-intro", ".oc-card", ".oc-project", ".oc-tools > a", ".oc-industry", ".oc-feature",
     ".sm-head", "#solution-catalog > a", ".sm-map-heading", ".sm-spread", ".sm-audiences h2",

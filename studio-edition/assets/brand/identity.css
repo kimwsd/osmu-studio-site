@@ -6,7 +6,7 @@ img[data-osmu-wordmark="footer"]{filter:brightness(0);opacity:.22}
 .osmu-orbit-chip{font-size:clamp(9px,.95vw,15px)}
 
 /* Quiet labels still need a distinct foreground on both responsive surfaces. */
-section[data-framer-name="casestudy"] [data-framer-name="tit"] h3.framer-text,
+section[data-framer-name="casestudy"] [data-framer-name="tit"] :is(h3,[data-heading-motion="h3"]).framer-text,
 [data-framer-name="1st Page Wrapper"] [data-text-key="t8c6bc099534a02"] {
   color: #555a72 !important;
 }

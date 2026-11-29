@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
+from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
@@ -94,6 +95,8 @@ for slug in routes:
         li=graph["@graph"][0].get("mainEntity",{})
         if slug=="/insights/":
             li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
+        section_outline(d,slug)
+        enrich_graph(d,graph,slug,ORIGIN)
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
     else:
         etree.SubElement(d.find("head"),"script",src="/assets/brand/scroll-motion.js",defer="defer")
@@ -152,12 +155,12 @@ for css in ["/assets/brand/typography.css","/assets/osmu-original/navigation/men
 etree.SubElement(missing.find("head"),"script",src="/assets/osmu-original/navigation/menu.js",defer="defer")
 save(p404,missing)
 xml=etree.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-titles=[]
+records=[]
 for slug in sorted(current):
     etree.SubElement(etree.SubElement(xml,"url"),"loc").text=ORIGIN+slug
-    titles.append("- ["+doc(page_path(slug)).findtext(".//title")+"]("+ORIGIN+slug+")")
+    records.append(page_record(doc(page_path(slug)),ORIGIN+slug))
 (DEST/"sitemap.xml").write_bytes(etree.tostring(xml,encoding="utf-8",xml_declaration=True))
-(DEST/"llms.txt").write_text("# OSMU STUDIO\n\n"+"\n".join(titles)+"\n",encoding="utf8")
+publish_directory(DEST,records)
 
 allowed=routes|{"/admin/","/editor/"}
 for page in DEST.rglob("*.html"):
