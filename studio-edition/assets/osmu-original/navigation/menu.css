@@ -22,7 +22,6 @@
   word-break: keep-all;
 }
 #osmu-navigation[hidden], #osmu-navigation [hidden] { display: none !important; }
-#osmu-navigation[data-view="solutions"] { width: min(236px, calc(100% - 20px)); }
 #osmu-navigation, #osmu-navigation * { box-sizing: border-box; }
 #osmu-navigation details, #osmu-navigation ul, #osmu-navigation li { margin: 0; padding: 0; list-style: none; }
 #osmu-navigation details { display: block; }
