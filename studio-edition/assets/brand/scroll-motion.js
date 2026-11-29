@@ -6,7 +6,7 @@
     "#main-top > section:not([data-framer-name='hero']) :is(h2,h3,[data-heading-motion])",
     "#service-figure", "#service-data > h2", "#report-examples h3", "#report-examples figure",
     "[data-framer-name='Body'] > div > [data-framer-name] :is(h2,h3,[data-heading-motion])",
-    ".stage-copy", ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
+    ".stage-copy", ".stage-art", "#service-brief > h2", "#service-brief > h3", ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
     ".oc-title", ".oc-intro", ".oc-card", ".oc-project", ".oc-tools > a", ".oc-industry", ".oc-feature",
     ".sm-head", "#solution-catalog > a", ".sm-map-heading", ".sm-spread", ".sm-audiences h2",
     ".sp-intro", ".sp-use h2", ".sp-results h2", ".sp-results figure",
@@ -65,10 +65,15 @@
         observer.unobserve(element);
         element.dataset.osmuEntered = "";
         if (element.contains(document.activeElement) || element.matches(":target")) continue;
-        const motion = element.animate([
+        const artwork = element.matches(".stage-art");
+        const frames = artwork ? [
+          {opacity:.24, transform:"translateY(22px) scale(.94)"},
+          {opacity:1, transform:"translateY(0) scale(1)"}
+        ] : [
           {opacity:.38, translate:"0 14px"},
           {opacity:1, translate:"0 0"}
-        ], {duration:480, easing:"cubic-bezier(.2,.7,.25,1)"});
+        ];
+        const motion = element.animate(frames, {duration:artwork ? 760 : 480, easing:"cubic-bezier(.2,.7,.25,1)"});
         running.add(motion);
         motion.onfinish = motion.oncancel = () => running.delete(motion);
       }

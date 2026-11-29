@@ -12,7 +12,7 @@ figure.vf-home {
 .vf-home .hp-tabs label {display:flex; flex:1 1 auto; gap:7px; align-items:center; justify-content:center; cursor:pointer; min-height:44px; padding:8px 10px; border-radius:5px 5px 0 0; border:1px solid #51505c; color:#dbd9e7; font-size:14px; font-weight:620}
 .vf-home .hp-tabs label:has(input:checked) {color:#171622; background:#d5ccf5; border-color:#d5ccf5}
 .vf-home .hp-tabs label:has(input:focus-visible),.vf-home a:focus-visible {outline:2px solid #badffe; outline-offset:2px}
-.vf-home .hp-tabs svg {width:18px; height:18px; flex:none}
+.vf-home .hp-tabs img {width:32px; height:24px; object-fit:contain; flex:none}
 .vf-home .hp-pages {padding-top:4px}
 .vf-home .hp-spread {display:none; grid-template-columns:minmax(0,1.43fr) minmax(0,1fr); background:#eae8f4; color:#22212d}
 .vf-home:has(input[value="journey"]:checked) .hp-journey, .vf-home:has(input[value="website"]:checked) .hp-website,
@@ -40,7 +40,7 @@ figure.vf-home {
   .vf-home .hp-spread {grid-template-columns:minmax(0,1fr)}
   .vf-home .hp-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
   .vf-home .hp-tabs label {padding:6px 2px;gap:5px;border-radius:4px;font-size:13px}
-  .vf-home .hp-tabs svg {width:15px;height:15px}
+  .vf-home .hp-tabs img {width:24px;height:18px}
   .vf-home .hp-screen,.vf-home .hp-reading {padding:18px}
   .vf-home .hp-heading h2 {font-size:28px}
   .vf-home .hp-address {padding:6px 8px;gap:5px}
