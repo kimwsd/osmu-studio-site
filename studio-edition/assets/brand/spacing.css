@@ -105,3 +105,34 @@ body #service-data > h2,.oc-content > .oc-group-title,.sp-use h2,.sp-results h2 
 #main-top #studio-method h2,#main-top #marketing-questions h2,
 main#main .page-hero h1,main#main .article-body h2 {text-wrap:balance}
 main#main .article-body > section + section {border-top:1px solid #88809c4d;padding-top:clamp(20px,3vw,36px)}
+
+/* Shared service canvas sampled from the approved background swatch. */
+html:has(.service-stage) { --service-paper:#f0f2fa; background:var(--service-paper) }
+body:has(.service-stage),
+body:has(.service-stage) :is(#main,#main > div,#top,.sd-page),
+body :is(.sd-page,[data-framer-name]):has(> .service-stage),
+body :is(.sd-page,[data-framer-name]):has(> .service-stage) > :is(.service-stage,#service-brief,#service-data,#service-figure,[data-framer-name],.sd-scope,.sd-related) {
+  background:var(--service-paper);
+}
+.sd-page > :is(.sd-scope,.sd-related),.sd-footer {color:#292c40;--muted:#474d62;--lavender:#594a81;--stroke:#c5c9d8}
+.sd-related a {background:#fff;color:#36354e}
+.sd-page ~ .sd-footer :is(a:hover,a:focus-visible) {color:#504078}
+.sd-page ~ .sd-footer img {filter:brightness(0)}
+body:has(.service-stage) #service-data {color:#2c3044}
+body:has(.service-stage) #service-data > :is(h2,h3),#service-data > dl dt,
+#service-data #report-examples > h3 {color:#282b42}
+body:has(.service-stage) #service-data > p,#service-data > dl dd,#service-data #report-examples > p,
+#service-data #report-examples input:not(:checked) + label {color:#4c5065}
+#service-data #report-examples .report-panel {color:#f2f2fa}
+#service-data #report-examples {color:#303348}
+#service-data > dl > div,.sd-scope dl > div {border-color:#c5c9d8}
+
+/* Framer supplies inline light text tokens on the former dark chapter surfaces. */
+:has(> .service-stage) > [data-framer-name]
+  :is([data-framer-name$="_tit"],[data-framer-name="tit"],[data-framer-name="Frame 177"],
+      [data-framer-name="Frame 220"],[data-framer-name="Frame 157"],[data-framer-name="Frame 135"],
+      [data-framer-name="Frame 155"]) .framer-text:not([class$="-container"] *) {
+  --framer-text-color:#313548 !important;
+  color:#313548 !important;
+}
+:has(> .service-stage) > [data-framer-name="레퍼런스"] {--osmu-muted-ink:#53596e}
