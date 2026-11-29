@@ -58,6 +58,10 @@ def enrich_graph(document, graph, slug, origin):
         page["mainEntity"] = {"@id": org["@id"]}
     else:
         items = [("홈", origin + "/")]
+        if slug.startswith("/insights/") and slug != "/insights/":
+            items.append(("인사이트", origin + "/insights/"))
+            if slug.startswith("/insights/marketing/") and slug != "/insights/marketing/":
+                items.append(("마케팅 인사이트", origin + "/insights/marketing/"))
         if slug.startswith("/solutions/") and slug != "/solutions/":
             items.append(("솔루션", origin + "/solutions/"))
         if slug.startswith("/tools/") and slug != "/tools/":

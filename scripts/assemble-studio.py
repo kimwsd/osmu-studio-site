@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
+from studio_editorial import corner_links, publish_corners
 from studio_work import render_work
 from studio_calculators import publish_calculators
 from studio_insights import render_home_insights, render_journal
@@ -88,6 +89,12 @@ def attach_public_footer(page):
 index_file=page_path("/insights/")
 journal=doc(index_file)
 articles=render_journal(journal, articles, DEST)
+editorial = publish_corners(journal, articles, ORIGIN, page_path, save)
+intro, = journal.xpath('//header[@class="insight-intro"]')
+intro.addnext(corner_links(intro.getparent()))
+screens.update(editorial)
+current.update(editorial)
+routes.update(editorial)
 save(index_file,journal)
 fallbacks={"/services/":"/#studio-method","/process/":"/#studio-method","/resources/":"/tools/","/faq/":"/contact/","/services/consulting/":"/services/journey/"}
 for s in legacy["aliases"]:
