@@ -125,19 +125,29 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
 }
 
 /* Service symbols match their hero illustrations. */
-.osmu-nav-offer:is([href$="/services/journey/"],[href$="services/journey/index.html"]), .so-sector[for="so-select-journey"] { --service-symbol:url("../services/sculptures/journey-icon.webp"); }
-.osmu-nav-offer:is([href$="/services/website/"],[href$="services/web/index.html"]), .so-sector[for="so-select-website"] { --service-symbol:url("../services/sculptures/website-icon.webp"); }
-.osmu-nav-offer:is([href$="/services/content/"],[href$="services/content/index.html"]), .so-sector[for="so-select-content"] { --service-symbol:url("../services/sculptures/content-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/journey/"],[href$="services/journey/index.html"]), .so-sector[for="so-select-journey"], .hp-tabs label:has(input[value="journey"]) { --art-x:-4.7778%;--art-y:9.0747%;--art-sx:1.104762;--art-sy:0.870130; --service-symbol:url("../services/sculptures/journey-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/website/"],[href$="services/web/index.html"]), .so-sector[for="so-select-website"], .hp-tabs label:has(input[value="website"]) { --art-x:-6.7799%;--art-y:6.6610%;--art-sx:1.126214;--art-sy:0.917808; --service-symbol:url("../services/sculptures/website-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/content/"],[href$="services/content/index.html"]), .so-sector[for="so-select-content"], .hp-tabs label:has(input[value="content"]) { --art-x:-3.7539%;--art-y:9.0461%;--art-sx:1.084112;--art-sy:0.881579; --service-symbol:url("../services/sculptures/content-icon.webp"); }
 .osmu-nav-offer:is([href$="/services/3eo/"],[href$="services/demand/index.html"]), .so-sector[for="so-select-search"] { --service-symbol:url("../services/sculptures/search-icon.webp"); }
-.osmu-nav-offer:is([href$="/services/performance/"],[href$="services/media/index.html"]), .so-sector[for="so-select-performance"] { --service-symbol:url("../services/sculptures/performance-icon.webp"); }
-.osmu-nav-offer:is([href$="/services/ax/"],[href$="services/ax/index.html"]), .so-sector[for="so-select-ax"] { --service-symbol:url("../services/sculptures/ax-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/performance/"],[href$="services/media/index.html"]), .so-sector[for="so-select-performance"], .hp-tabs label:has(input[value="performance"]) { --art-x:-0.8772%;--art-y:7.9000%;--art-sx:1.017544;--art-sy:0.893333; --service-symbol:url("../services/sculptures/performance-icon.webp"); }
+.osmu-nav-offer:is([href$="/services/ax/"],[href$="services/ax/index.html"]), .so-sector[for="so-select-ax"], .hp-tabs label:has(input[value="ax"]) { --art-x:-2.7676%;--art-y:0.9423%;--art-sx:1.064220;--art-sy:1.030769; --service-symbol:url("../services/sculptures/ax-icon.webp"); }
 #osmu-navigation .osmu-nav-offer:is([href*="services/"]) .osmu-nav-icon,
 #osmu-navigation .osmu-nav-offer:is([href*="services/"]):hover .osmu-nav-icon {
-  background: #181925 var(--service-symbol) center / 94% auto no-repeat;
+  background: #181925; grid-template-columns:minmax(0,1fr);
 }
 #osmu-navigation .osmu-nav-offer[href*="services/"] .osmu-nav-icon svg,
 .so-sector .so-sector-label svg {display:none}
 .so-sector .so-sector-label::before {
   content:""; display:block; width:clamp(23px,6.2cqw,37px); aspect-ratio:1.5;
   background:var(--service-symbol) center / contain no-repeat;
+}
+
+#osmu-navigation .osmu-nav-offer[data-nav-service] .osmu-nav-icon::before {
+  content:""; display:block; width:94%; aspect-ratio:3/2;
+  background:var(--service-symbol) center / contain no-repeat;
+}
+#osmu-navigation [data-nav-service] .osmu-nav-icon::before,
+.so-sector .so-sector-label::before, .hp-tabs label img {
+  transform-origin:0 0;
+  transform:translate(var(--art-x,0%),var(--art-y,0%)) scale(var(--art-sx,1),var(--art-sy,1));
 }
