@@ -1,0 +1,161 @@
+"""Assemble the public artifact from an explicit page list and the current CMS export."""
+import json
+import re
+from pathlib import Path
+from shutil import copyfile, copytree
+from urllib.parse import urlsplit, urljoin, unquote
+from lxml import etree, html
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "out"
+DEST = ROOT / "pages-dist"
+EDITION = ROOT / "studio-edition"
+ORIGIN = "https://osmu-studio.com"
+policy = json.loads((ROOT/"lib/studio-release.json").read_text("utf8"))
+cms = json.loads((ROOT/"lib/cms-snapshot.json").read_text("utf8"))
+legacy = json.loads((ROOT/"lib/legacy-routes.json").read_text("utf8"))
+def doc(path):
+    return html.fromstring(path.read_bytes(),parser=html.HTMLParser(encoding="utf-8"))
+def save(path, root):
+    path.write_bytes(b"<!doctype html>\n"+etree.tostring(root,encoding="utf-8",method="html"))
+def put(relative):
+    path=DEST/relative
+    path.parent.mkdir(parents=True,exist_ok=True)
+    copyfile(OUT/relative,path)
+def route(p,base):
+    s=p.relative_to(base).parent.as_posix().strip(".")
+    return "/"+(s+"/" if s else "")
+def page_path(url):
+    return DEST/url.strip("/")/"index.html"
+
+# CI builds into an empty folder. Never retain a stale HTML file on a rerun.
+if DEST.exists():raise SystemExit("Use an empty pages-dist for each release.")
+copytree(EDITION,DEST)
+screens={route(p,EDITION) for p in EDITION.rglob("index.html")}
+assert len(screens)==17 and "/" in screens
+articles={"/insights/"+a["slug"]+"/":a for a in cms["articles"]}
+for slug in articles:
+    if not re.fullmatch(r"/insights/[a-z0-9-]+/",slug):raise ValueError(slug)
+utilities=set(policy["utilities"])
+current=screens | (set(articles)-set(policy["previous"]))
+helpers=utilities | set(articles)
+routes=screens|helpers
+for folder in ["_next","images","admin","editor"]:
+    copytree(OUT/folder,DEST/folder,dirs_exist_ok=True)
+for item in OUT.iterdir():
+    if item.is_file() and (item.name in {".nojekyll","admin.html","CNAME","cms-release.json","robots.txt"} or item.suffix in {".png",".ico",".svg"} or re.fullmatch(r"osmu-[a-f0-9]+\.txt",item.name)):
+        put(item.name)
+for p in (OUT/"resources").glob("*.json"):put(p.relative_to(OUT))
+for slug in helpers:
+    for f in (OUT/slug.strip("/")).iterdir():
+        if f.is_file():put(f.relative_to(OUT))
+    if not page_path(slug).exists():raise ValueError("Missing operational page: "+slug)
+
+# Only deploy published posts. A future unpublish also removes saved preview cards.
+index_file=page_path("/insights/")
+journal=doc(index_file)
+grid=journal.xpath('//*[contains(concat(" ",@class," ")," oc-articles ")]')[0]
+cards={a.get("href"):a for a in grid.xpath('./a')}
+for a in cards.values():grid.remove(a)
+for slug,article in articles.items():
+    a=cards.get(slug)
+    if a is None:
+        a=etree.Element("a",href=slug,**{"class":"oc-card"})
+        etree.SubElement(a,"img",src="/assets/share/2.png",alt="",width="680",height="380",loading="lazy")
+        box=etree.SubElement(a,"div",{"class":"oc-card-text"})
+        meta=etree.SubElement(box,"div",{"class":"oc-meta"})
+        etree.SubElement(meta,"span");etree.SubElement(meta,"time");etree.SubElement(box,"h2")
+    a.set("data-oc-category",article["category"])
+    a.xpath('.//span')[0].text=article["category"]
+    a.xpath('.//h2')[0].text=article["title"]
+    day=article["date"][:10]
+    a.xpath('.//time')[0].set("datetime",day);a.xpath('.//time')[0].text=day.replace("-",".")
+    grid.append(a)
+save(index_file,journal)
+fallbacks={"/services/":"/#studio-method","/process/":"/#studio-method","/about/":"/#studio-method","/resources/":"/tools/","/faq/":"/contact/","/services/consulting/":"/services/journey/"}
+for s in legacy["aliases"]:
+    if "admin" not in legacy["aliases"][s]:fallbacks[s]=legacy["aliases"][s]
+for s in policy["previous"]:
+    if s not in routes and s.startswith("/solutions/"):fallbacks[s]="/solutions/"
+    if s.startswith("/insights/category/"):fallbacks[s]="/insights/"
+for slug in routes:
+    path=page_path(slug);d=doc(path)
+    for a in d.xpath('//a[@href]'):
+        u=urlsplit(urljoin(ORIGIN+slug,a.get("href")))
+        if u.netloc!=urlsplit(ORIGIN).netloc:continue
+        if u.path in fallbacks:a.set("href",fallbacks[u.path])
+        if u.path.startswith("/insights/") and u.path.endswith("/") and u.path not in routes and u.path not in fallbacks:
+            a.drop_tree()
+        elif slug in screens and u.path=="/contact/" and slug.startswith("/services/"):
+            a.set("href","/contact/?service="+slug.split("/")[2])
+    if slug in screens:
+        sc=d.xpath('//script[@type="application/ld+json"]')[0]
+        graph=json.loads(sc.text)
+        li=graph["@graph"][0].get("mainEntity",{})
+        if slug=="/insights/":
+            li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
+        sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
+    else:
+        # Next Link should leave its router when opening one of the static screens.
+        etree.SubElement(d.find("head"),"script",src="/edition-links.js",defer="defer")
+    save(path,d)
+
+(DEST/"edition-links.js").write_text("""const studioRoutes = """+json.dumps(fallbacks)+""";
+function normalizeStudioLink(link){
+  const u=new URL(link.href,location.href);
+  if(u.origin!==location.origin)return;
+  const mapped=studioRoutes[u.pathname];
+  if(mapped)link.href=mapped+u.search;
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest?.('a[href]');
+ if(!link)return;
+ normalizeStudioLink(link);
+ const u=new URL(link.href);
+ if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download')||u.origin!==location.origin||u.pathname===location.pathname)return;
+ event.preventDefault();location.assign(u.href);
+},true);
+""",encoding="utf8")
+(DEST/"404.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>페이지를 찾을 수 없습니다 | OSMU STUDIO</title><main><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 공개가 종료된 페이지입니다.</p><a href="/">OSMU STUDIO 홈</a> · <a href="/solutions/">솔루션 보기</a></main></html>',encoding="utf8")
+# Saved campaign links on known retired paths can still carry visitors to their successor.
+# A direct request always gets the host's real HTTP 404, including for search crawlers.
+campaigns={old:new for old,new in fallbacks.items() if old not in routes}
+campaigns.update({"/home.html":"/","/contact.html":"/contact/","/service.html":"/#studio-method","/project.html":"/cases/"})
+campaign_js = """const routes="""+json.dumps(campaigns)+""";
+const to=routes[location.pathname] || routes[location.pathname+"/"];
+if(to){
+ const src=new URLSearchParams(location.search),dest=new URL(to,location.origin);
+ for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+   const v=src.get(key);
+   if(v && /^[a-z0-9_-]{1,100}$/i.test(v))dest.searchParams.set(key,v);
+ }
+ if(dest.searchParams.has('utm_source')&&dest.searchParams.has('utm_campaign'))location.replace(dest.href);
+}
+"""
+(DEST/"campaign-migration.js").write_text(campaign_js,encoding="utf8")
+p404=DEST/"404.html"
+p404.write_text(p404.read_text("utf8").replace("<main>",'<script defer src="/campaign-migration.js"></script><main>'),encoding="utf8")
+xml=etree.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+titles=[]
+for slug in sorted(current):
+    etree.SubElement(etree.SubElement(xml,"url"),"loc").text=ORIGIN+slug
+    titles.append("- ["+doc(page_path(slug)).findtext(".//title")+"]("+ORIGIN+slug+")")
+(DEST/"sitemap.xml").write_bytes(etree.tostring(xml,encoding="utf-8",xml_declaration=True))
+(DEST/"llms.txt").write_text("# OSMU STUDIO\n\n"+"\n".join(titles)+"\n",encoding="utf8")
+
+allowed=routes|{"/admin/","/editor/"}
+for page in DEST.rglob("*.html"):
+    if page.name in {"404.html","admin.html"}:continue
+    if page.name!="index.html" or route(page,DEST) not in allowed: raise ValueError(f"Unexpected HTML {page}")
+for slug in routes:
+    d=doc(page_path(slug)); robots=d.xpath('string(//meta[@name="robots"]/@content)')
+    if ("noindex" not in robots)!=(slug in current):raise ValueError((slug,robots))
+    if not d.xpath('//link[@rel="canonical" and @href=$u]',u=ORIGIN+slug):raise ValueError(("canonical",slug))
+    for raw in d.xpath('//a/@href|//img/@src|//script/@src|//link/@href|//source/@src|//video/@poster'):
+        u=urlsplit(urljoin(ORIGIN+slug,raw))
+        if u.netloc!=urlsplit(ORIGIN).netloc or u.scheme not in ("http","https"):continue
+        target=DEST/unquote(u.path).lstrip("/")
+        if u.path=="/edition-consent.js":continue  # built in the following CI step
+        if not target.is_file() and not (target/"index.html").is_file():raise ValueError((slug,raw,u.path))
+if (DEST/"admin/index.html").read_bytes()!=(OUT/"admin/index.html").read_bytes():raise ValueError("Admin changed")
+print(f"Verified {len(current)} indexable pages, {len(routes-current)} operational noindex pages, and unchanged admin export")

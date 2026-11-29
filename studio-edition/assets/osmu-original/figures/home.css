@@ -1,0 +1,49 @@
+figure.vf-home {
+  container: home-proof / inline-size; width:100%; max-width:1120px; margin:0 auto;
+  box-sizing:border-box; padding:clamp(20px,4vw,52px); border:1px solid #414050;
+  border-radius:22px; background:#191920; color:#f4f3fc; text-align:left;
+  font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; word-break:keep-all;
+}
+.vf-home *, .vf-home *::before, .vf-home *::after {box-sizing:border-box}
+.vf-home .hp-heading h2 {margin:0; color:#f4f3fc; font-size:clamp(28px,4vw,52px); line-height:1.12; letter-spacing:-.065em}
+.vf-home .hp-heading p {margin:10px 0 0; color:#c6c5d6; font-size:clamp(14px,1.5vw,17px); line-height:1.65}
+.vf-home .hp-tabs {display:flex; flex-wrap:wrap; margin:25px 0 0; padding:0; border:0; gap:5px; min-width:0}
+.vf-home .hp-tabs legend,.vf-home .hp-tabs input {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap}
+.vf-home .hp-tabs label {display:flex; flex:1 1 auto; gap:7px; align-items:center; justify-content:center; cursor:pointer; min-height:44px; padding:8px 10px; border-radius:5px 5px 0 0; border:1px solid #51505c; color:#dbd9e7; font-size:14px; font-weight:620}
+.vf-home .hp-tabs label:has(input:checked) {color:#171622; background:#d5ccf5; border-color:#d5ccf5}
+.vf-home .hp-tabs label:has(input:focus-visible),.vf-home a:focus-visible {outline:2px solid #badffe; outline-offset:2px}
+.vf-home .hp-tabs svg {width:18px; height:18px; flex:none}
+.vf-home .hp-pages {padding-top:4px}
+.vf-home .hp-spread {display:none; grid-template-columns:minmax(0,1.43fr) minmax(0,1fr); background:#eae8f4; color:#22212d}
+.vf-home:has(input[value="journey"]:checked) .hp-journey, .vf-home:has(input[value="website"]:checked) .hp-website,
+.vf-home:has(input[value="content"]:checked) .hp-content, .vf-home:has(input[value="search"]:checked) .hp-search,
+.vf-home:has(input[value="performance"]:checked) .hp-performance,.vf-home:has(input[value="ax"]:checked) .hp-ax {display:grid}
+.vf-home .hp-screen {display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(18px,3vw,42px);background:linear-gradient(142deg,#8885ac 0%,#bcb8d4 48%,#c8dfef 100%);color:#262537}
+.vf-home .hp-address {display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;padding:9px 12px;background:#242432;color:#e9e8f3;border-radius:6px 6px 0 0;font-size:12px}
+.vf-home .hp-address b::before {content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#c4e4ff;vertical-align:middle}
+.vf-home .hp-address code {font:11px/1.4 Consolas,monospace;color:#cdcbe0}
+.vf-home .hp-screen a {display:block;line-height:0;border:1px solid #535164;border-top:0;background:#16161e;box-shadow:0 10px 20px #26263a29}
+.vf-home .hp-screen img {width:100%;height:auto;display:block}
+.vf-home .hp-screen small {font-size:12px;margin-top:12px;line-height:1.4}
+.vf-home .hp-reading {padding:clamp(20px,3vw,38px);align-self:center}
+.vf-home .hp-kicker {font-size:12px;font-weight:700;color:#584881}
+.vf-home .hp-reading h3 {margin:9px 0 22px;font-size:clamp(22px,2.5vw,34px);line-height:1.23;letter-spacing:-.055em;color:#22212d}
+.vf-home .hp-reading dl {display:grid;margin:0;border-top:1px solid #aaa7ba}
+.vf-home .hp-reading dl>div {padding:10px 0;border-bottom:1px solid #c5c3d1}
+.vf-home .hp-reading dt {font-size:12px;font-weight:700;color:#55486e}
+.vf-home .hp-reading dd {margin:3px 0 0;font-size:15px;line-height:1.55;color:#282637}
+.vf-home .hp-reading a,.vf-home .hp-footer a {display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.vf-home .hp-reading a {color:#44316d;margin-top:7px}
+.vf-home .hp-footer {display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding-top:12px;font-size:13px;color:#c4c2d0}
+.vf-home .hp-footer a {color:#d0e3fb}
+@container home-proof (max-width:660px) {
+  .vf-home .hp-spread {grid-template-columns:minmax(0,1fr)}
+  .vf-home .hp-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+  .vf-home .hp-tabs label {padding:6px 2px;gap:5px;border-radius:4px;font-size:13px}
+  .vf-home .hp-tabs svg {width:15px;height:15px}
+  .vf-home .hp-screen,.vf-home .hp-reading {padding:18px}
+  .vf-home .hp-heading h2 {font-size:28px}
+  .vf-home .hp-address {padding:6px 8px;gap:5px}
+  .vf-home .hp-reading h3 {margin-bottom:12px}
+  .vf-home .hp-footer {justify-content:flex-start;gap:0 8px}
+}

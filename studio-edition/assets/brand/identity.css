@@ -1,0 +1,17 @@
+img[data-osmu-wordmark]{object-fit:contain!important}
+img[data-osmu-wordmark="header"],img[data-osmu-wordmark="center"]{filter:brightness(0) invert(1)}
+img[data-osmu-wordmark="footer"]{filter:brightness(0);opacity:.22}
+.osmu-product-mark,.osmu-orbit-chip{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#f1f1f9;font-family:Pretendard,Arial,sans-serif;font-weight:700;white-space:nowrap;line-height:1}
+.osmu-product-mark{font-size:clamp(13px,1.2vw,20px);font-weight:800;letter-spacing:-.045em}
+.osmu-orbit-chip{font-size:clamp(9px,.95vw,15px)}
+
+/* Quiet labels still need a distinct foreground on both responsive surfaces. */
+section[data-framer-name="casestudy"] [data-framer-name="tit"] h3.framer-text,
+[data-framer-name="1st Page Wrapper"] [data-text-key="t8c6bc099534a02"] {
+  color: #555a72 !important;
+}
+[data-framer-name="Frame 170"] :is([data-text-key="t4a18fd7918146c"],[data-text-key="tcf5400bc4088bd"],[data-text-key="t852fe0366a7760"]) {
+  color: var(--osmu-muted-ink) !important;
+}
+[data-framer-root] > div > p[data-text-key="t3a7d298b13fa4e"] { color: #c4c9da; }
+

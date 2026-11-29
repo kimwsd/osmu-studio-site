@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --page: #101117;
+  --ink: #f5f5ff;
+  --muted: #b7b8ca;
+  --stroke: #39394b;
+  --lavender: #c2b4ff;
+  --ice: #c5e5fc;
+  --layout: 1120px;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box }
+html { background: var(--page); scroll-behavior: smooth }
+body { margin: 0; background: var(--page); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere }
+a, button { color: inherit; font: inherit }
+a { text-decoration: none }
+button { cursor: pointer }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px }
+.sd-header { border-bottom: 1px solid var(--stroke); background: #101117 }
+.sd-header nav, .sd-page, .sd-footer { margin-inline: auto; width: min(calc(100% - 64px), var(--layout)) }
+.sd-header nav, .sd-elsewhere, .sd-footer, .sd-footer nav { display: flex; align-items: center }
+.sd-header nav { gap: clamp(18px, 3vw, 46px); min-height: 66px }
+.sd-header button { border: 0; background: transparent; padding: 12px 0; font-weight: 650 }
+.sd-header button::after { content: ""; display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); margin-left: 8px }
+.sd-elsewhere, .sd-footer nav { gap: clamp(14px, 2.5vw, 34px) }
+.sd-header nav, .sd-footer { font-size: .92rem }
+.sd-brand { display: inline-flex; align-items: center }
+.sd-brand img { width: 105px; height: 29px; object-fit: contain; filter: brightness(0) invert(1) }
+.sd-contact { margin-left: auto; border: 1px solid #535364; border-radius: 9px; padding: 9px 14px; color: var(--ice) }
+.sd-header a:hover, .sd-header button:hover, .sd-footer a:hover { color: var(--lavender) }
+.sd-hero { padding: clamp(44px, 5vw, 74px) 0 clamp(28px, 4vw, 54px) }
+.sd-intro { min-width: 0 }
+.sd-symbol { display: grid; place-items: center; width: 57px; height: 57px; margin-bottom: 25px; border: 1px solid #57536e; border-radius: 17px; background: linear-gradient(145deg,#373347,#22232f); color: var(--ice) }
+.sd-symbol svg { width: 30px; height: 30px }
+.sd-intro h1 { margin: 0; max-width: 9em; font-size: clamp(2.55rem, 4.8vw, 4.45rem); line-height: 1.15; letter-spacing: -.065em }
+.sd-intro p { max-width: 23em; margin: 23px 0 0; color: #d9d9e6; line-height: 1.6; font-size: clamp(1.05rem, 1.7vw, 1.28rem); letter-spacing: -.025em }
+.sd-jump { display: inline-flex; gap: 16px; align-items: center; margin-top: 28px; padding: 8px 0; border-bottom: 1px solid #6d697b; font-weight: 700 }
+.sd-jump span { color: var(--lavender) }
+.sd-editorial { min-width: 0; scroll-margin-top: 75px; margin-bottom: clamp(36px,6vw,72px) }
+.sd-scope, .sd-related { border-top: 1px solid var(--stroke); padding: clamp(35px, 5vw, 64px) 0 }
+.sd-scope h2, .sd-related h2 { font-size: clamp(1.45rem, 3vw, 2.15rem); margin: 0 0 26px; letter-spacing: -.055em }
+.sd-scope dl { display: grid; gap: 0; margin: 0 }
+.sd-scope dl>div { display: grid; grid-template-columns: 1fr 2.3fr 1.15fr; gap: 24px; align-items: baseline; border-top: 1px solid #2e2e3b; padding: 24px 0 }
+.sd-scope dt { font-weight: 700; font-size: 1.14rem; letter-spacing: -.04em }
+.sd-scope dd { margin: 0; color: var(--muted); line-height: 1.65 }
+.sd-output span { display: block; color: var(--lavender); font-size: .77rem; margin-bottom: 2px; font-weight: 700 }
+.sd-related>div { display: flex; flex-wrap: wrap; gap: 13px }
+.sd-related a { display: inline-flex; gap: 12px; align-items: center; border: 1px solid var(--stroke); padding: 12px 18px; border-radius: 9px; background: #1a1a23 }
+.sd-related a:hover { border-color: var(--lavender) }
+.sd-related svg { color: var(--lavender); flex-shrink: 0 }
+.sd-footer { margin-top: 24px; min-height: 120px; border-top: 1px solid var(--stroke); gap: 30px; flex-wrap: wrap }
+.sd-footer>a:last-child { margin-left: auto }
+@media(max-width:750px) {
+  .sd-header nav, .sd-page, .sd-footer { width: calc(100% - 36px) }
+  .sd-elsewhere { display: none }
+  .sd-header nav { gap: 20px; min-height: 58px }
+  .sd-hero { padding: 40px 0 28px }
+  .sd-intro h1 { max-width: none }
+  .sd-symbol { margin-bottom: 18px; width: 44px; height: 44px; border-radius: 13px }
+  .sd-symbol svg { width: 25px; height: 25px }
+  .sd-intro p { margin-top: 14px }
+  .sd-jump { margin-top: 14px }
+  .sd-scope dl>div { grid-template-columns: 1fr; gap: 9px; padding: 20px 0 }
+  .sd-output { font-size: .92rem }
+  .sd-output span { display: inline; margin-right: 8px }
+  .sd-footer { padding: 23px 0; gap: 17px }
+  .sd-footer nav { order: 3; width: 100% }
+  .sd-scope, .sd-related { padding: 31px 0 }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto } }

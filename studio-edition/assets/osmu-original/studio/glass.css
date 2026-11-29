@@ -1,0 +1,30 @@
+[data-osmu-glass="tile"] {
+  background: radial-gradient(ellipse at 63% 62%, #343447 0, #242436 70%);
+}
+[data-osmu-glass="tile"] > img {
+  object-fit:contain!important;
+}
+[data-osmu-glass="method"] {
+  overflow:hidden;
+  background:radial-gradient(ellipse at 80% 42%,#292b43 0%,#1b1c2d 39%,#151621 74%)!important;
+}
+[data-osmu-glass="method"] > img {
+  position:absolute; right:-7%; top:18%;
+  width:82%!important; height:55%!important;
+  object-fit:contain!important; opacity:1!important;
+  mask-image:linear-gradient(to bottom,#000 73%,transparent 100%);
+}
+@media (max-width: 809px) {
+  [data-osmu-glass="method"] > img {
+    width:55%!important; height:77%!important; top:15%; right:-7%;
+    mask-image:linear-gradient(to right,transparent,#000 31%);
+  }
+}
+#studio-outputs, #studio-method {scroll-margin-top:72px}
+/* Frame the film to the hero itself so the three animated objects clear its live copy. */
+[data-framer-name="hero"] [data-osmu-journey] {
+  inset:0!important;width:100%!important;height:100%!important;transform:none!important;
+  pointer-events:none;background:#101117;
+}
+[data-osmu-journey] > div {width:100%!important;height:100%!important;opacity:1!important}
+[data-osmu-journey] video {object-fit:contain!important}

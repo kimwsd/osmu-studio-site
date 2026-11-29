@@ -1,0 +1,16 @@
+/* The original illustration sits below the last copy line at every phone width. */
+[data-framer-name="main_img"]:has(img:is([data-osmu-original="web-phone"],[data-osmu-original="search-phone"])) {
+  --osmu-phone-plate: clamp(130px, 35vw, 175px);
+  aspect-ratio: auto !important;
+  background: linear-gradient(#101116 0%, #171822 60%, #393951 100%);
+  padding-top: 90px !important;
+  padding-bottom: calc(var(--osmu-phone-plate) + 22px) !important;
+}
+[data-framer-background-image-wrapper]:has(> img:is([data-osmu-original="web-phone"],[data-osmu-original="search-phone"])) {
+  inset: auto 14px 8px auto !important;
+  width: calc(var(--osmu-phone-plate) * 1.303);
+  height: var(--osmu-phone-plate);
+}
+img:is([data-osmu-original="web-phone"],[data-osmu-original="search-phone"]) {
+  object-fit: contain !important;
+}

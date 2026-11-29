@@ -1,0 +1,66 @@
+[data-osmu-collection] {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: #101116;
+  color: #f1f2fa;
+  font: 400 16px/1.6 Pretendard, "Malgun Gothic", sans-serif;
+  text-align: left;
+  --oc-border: #464555;
+  --oc-muted: #babacb;
+}
+[data-osmu-collection] * { box-sizing: border-box }
+[data-osmu-collection] [hidden] { display: none !important }
+[data-osmu-collection] :is(h1,h2,h3,p) { margin: 0; font-family: inherit; word-break: keep-all; overflow-wrap: anywhere }
+[data-osmu-collection] .oc-content { width: min(1200px,calc(100% - 64px)); margin: 0 auto; padding: clamp(104px,8vw,158px) 0 clamp(110px,13vw,230px) }
+[data-osmu-collection] .oc-title { font-size: clamp(34px,3.3vw,52px); line-height: 1.16; letter-spacing: -.055em; margin-bottom: 46px }
+[data-osmu-collection] a { text-decoration: none !important; color: inherit }
+[data-osmu-collection] :is(a,button):focus-visible { outline: 3px solid #bfb6ff; outline-offset: 4px }
+[data-osmu-collection] button { cursor: pointer; font: inherit }
+[data-osmu-collection] img { display: block; width: 100%; height: auto; object-fit: cover; max-width: none }
+[data-osmu-collection] .oc-feature { width: min(100%,1100px); margin: 0 auto }
+[data-osmu-collection] :is(.oc-feature-link,.oc-card,.oc-industry) { overflow: hidden; border: 1px solid var(--oc-border); border-radius: 16px }
+[data-osmu-collection] .oc-feature-link { display: grid; grid-template-columns: minmax(0,1.54fr) minmax(0,1fr); background: #edf0f7; color: #191a25 }
+[data-osmu-collection] .oc-feature-link > img { align-self: stretch; height: 100%; aspect-ratio: 680/380 }
+[data-osmu-collection] .oc-feature-text { padding: clamp(22px,3.1vw,46px); align-self: start }
+[data-osmu-collection] .oc-kicker { font-size: 14px; line-height: 1.4; color: #56586c; font-weight: 600; margin-bottom: 13px }
+[data-osmu-collection] .oc-feature-title { font-size: clamp(24px,2.15vw,34px); font-weight: 750; line-height: 1.34; letter-spacing: -.055em }
+[data-osmu-collection] .oc-summary { color: #4f5161; font-size: 16px; line-height: 1.65; margin-top: 24px }
+[data-osmu-collection] :is(.oc-feature-link,.oc-card,.oc-industry):hover :is(h2,h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em }
+[data-osmu-collection] .oc-slide-ctrl { display: flex; align-items: center; justify-content: center; gap: 1px; margin-top: 14px }
+[data-osmu-collection] .oc-slide-ctrl button { display: grid; place-items: center; width: 36px; height: 40px; line-height: 1; padding: 0; border: 0; background: none; color: #e0e3f1; border-radius: 4px }
+[data-osmu-collection] .oc-slide-ctrl [data-oc-step] { font-size: 0; width: 44px }
+[data-osmu-collection] [data-oc-step]::before { content: ""; display: block; width: 20px; height: 20px; background: url("../icons/back.svg") center/contain no-repeat }
+[data-osmu-collection] [data-oc-step="1"]::before { background-image: url("../icons/next.svg") }
+[data-osmu-collection] [data-oc-pick]::after { content: ""; width: 7px; height: 7px; background: #747688; transform: rotate(45deg) }
+[data-osmu-collection] [data-oc-pick][aria-pressed="true"]::after { background: #cad2ff; box-shadow: 0 0 0 2px #101116,0 0 0 3px #8b91ac }
+[data-osmu-collection] .oc-filters { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: clamp(55px,7vw,110px) 0 23px }
+[data-osmu-collection] .oc-filters button { color: #b6b7c8; padding: 5px 0; border: none; border-bottom: 2px solid transparent; background: transparent; font-weight: 650; font-size: clamp(15px,1.35vw,21px) }
+[data-osmu-collection] .oc-filters [aria-pressed="true"] { color: #f2f4ff; border-color: #b2b3ed }
+[data-osmu-collection] .oc-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px,2.3vw,38px) }
+[data-osmu-collection] :is(.oc-card,.oc-industry) { display: block; background: #e9ebf2; color: #1c1d29 }
+[data-osmu-collection] .oc-card-text { padding: 15px 18px 20px; min-height: 95px }
+[data-osmu-collection] .oc-meta { display: flex; gap: 12px; justify-content: space-between; margin-bottom: 6px; color: #585a70; font-size: 13px }
+[data-osmu-collection] .oc-card-text h2 { font-size: 17px; letter-spacing: -.035em; line-height: 1.5 }
+[data-osmu-collection] .oc-project { margin-bottom: clamp(55px,6vw,95px) }
+[data-osmu-collection] .oc-group-title { font-size: clamp(25px,2.4vw,35px); letter-spacing: -.05em; line-height: 1.3 }
+[data-osmu-collection] .oc-intro { color: var(--oc-muted); font-size: 16px; margin: 10px 0 28px }
+[data-osmu-collection] .oc-industry-text { padding: 17px 20px 20px }
+[data-osmu-collection] .oc-industry-text h3 { font-size: 20px; letter-spacing: -.045em }
+[data-osmu-collection] .oc-industry-text p { font-size: 15px; line-height: 1.5; color: #4c4e60; margin-top: 5px }
+[data-osmu-collection] .oc-tools { display: grid; gap: clamp(27px,4.5vw,60px); max-width: 1160px; margin: 0 auto }
+@media(max-width:870px) {
+  [data-osmu-collection] .oc-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  [data-osmu-collection] .oc-summary { font-size: 15px; margin-top: 13px }
+}
+@media(max-width:600px) {
+  [data-osmu-collection] .oc-content { width: calc(100% - 36px); padding-top: 92px }
+  [data-osmu-collection] .oc-title { margin-bottom: 26px }
+  [data-osmu-collection] .oc-feature-link,[data-osmu-collection] .oc-grid { grid-template-columns: minmax(0,1fr) }
+  [data-osmu-collection] .oc-feature-text { padding: 19px 20px 22px }
+  [data-osmu-collection] .oc-filters { gap: 4px 16px; margin-top: 41px }
+  [data-osmu-collection] .oc-kicker { margin-bottom: 6px }
+  [data-osmu-collection] .oc-card-text { min-height: 0 }
+}

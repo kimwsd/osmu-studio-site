@@ -1,0 +1,36 @@
+.vf-journey {
+  container-type:inline-size; isolation:isolate; overflow:hidden; width:100%; margin:0;
+  border:1px solid #414152; border-radius:24px; color:#f5f3ff; background:#171722;
+  font-family:Pretendard,"Malgun Gothic",sans-serif; word-break:keep-all; text-align:left;
+}
+.vf-journey * {box-sizing:border-box}
+.vj-caption {padding:clamp(25px,4.8cqw,58px) clamp(20px,5cqw,66px) clamp(14px,2.4cqw,28px)}
+.vj-caption p,.vj-caption h2,.vj-sheet h3,.vj-sheet p {margin:0}
+.vj-caption p {font-size:clamp(13px,1.35cqw,15px);font-weight:650;color:#c6b7f4}
+.vj-caption h2 {margin-top:12px;font-size:clamp(29px,5cqw,57px);font-weight:730;letter-spacing:-.065em;line-height:1.14;color:#f5f3ff}
+.vj-field {min-inline-size:0;position:relative;padding:0;margin:0;border:0}
+.vj-field legend {padding:0 clamp(20px,5cqw,66px) 14px;font:500 14px/1.5 Pretendard,"Malgun Gothic",sans-serif;color:#c6c7d8}
+.vj-terrain {position:relative;isolation:isolate;height:clamp(185px,26cqw,295px);background:radial-gradient(ellipse at 48% 69%,#2c2a40 0%,#20202f 52%,#1a1a27 90%);border-block:1px solid #3a394d}
+.vj-tracks {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vj-stop {position:absolute;width:90px;height:80px;display:block;transform:translate(-50%,-50%);color:#e6e0fc;cursor:pointer}
+.vj-stop-a {left:16%;top:65.385%}.vj-stop-b {left:47%;top:35%}.vj-stop-c {left:82%;top:55.385%}
+.vj-stop input {opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.vj-stop i {position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;border:3px solid #d0c5f5;background:#282634;transform:translate(-50%,-50%);pointer-events:none}
+.vj-stop b {position:absolute;bottom:calc(50% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(15px,2.1cqw,23px);line-height:1.25;letter-spacing:-.055em;pointer-events:none}
+.vj-stop small {position:absolute;top:calc(50% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#c7c4dc;font-size:clamp(11px,1.35cqw,15px);line-height:1.35;pointer-events:none}
+.vj-stop:has(:checked) i {background:#deedff;border-color:#bcdcff;box-shadow:0 0 0 7px #afcfff29,0 0 0 14px #afcfff10}
+.vj-stop:has(:checked) b {color:#d6eaff}.vj-stop:hover b {text-decoration:underline;text-underline-offset:4px}
+.vj-stop:has(:focus-visible){outline:2px solid #cee6ff;outline-offset:5px;border-radius:5px}
+.vj-sheet {display:none;grid-template-columns:1fr 1fr;gap:clamp(18px,4cqw,55px);padding:clamp(24px,3.5cqw,44px) clamp(20px,5cqw,66px);background:#dedcf0;color:#1b1c30}
+.vj-field:has([value="discover"]:checked) .vj-sheet-a,.vj-field:has([value="compare"]:checked) .vj-sheet-b,.vj-field:has([value="consult"]:checked) .vj-sheet-c {display:grid}
+.vj-sheet>div+div {border-inline-start:1px solid #aaa7c2;padding-inline-start:clamp(20px,3.3cqw,42px)}
+.vj-sheet small {display:block;margin-bottom:.65em;color:#54506c;font-size:12px;font-weight:700}
+.vj-sheet h3 {font-size:clamp(20px,2.65cqw,31px);color:#18192a;font-weight:720;letter-spacing:-.06em;line-height:1.35}
+.vj-sheet strong {font-size:clamp(17px,1.9cqw,22px);color:#232438;letter-spacing:-.045em;line-height:1.4}
+.vj-sheet p {margin-top:7px;color:#454459;font-size:clamp(14px,1.5cqw,16px);letter-spacing:-.025em;line-height:1.6}
+@container (max-width:550px) {
+  .vj-sheet {grid-template-columns:1fr;gap:18px}
+  .vj-sheet>div+div {border:0;border-top:1px solid #b4b1c8;padding:14px 0 0}
+  .vj-stop {width:68px}
+  .vj-caption h2 {font-size:clamp(27px,7.6cqw,39px)}
+}

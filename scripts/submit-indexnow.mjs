@@ -2,12 +2,14 @@ import {readFile} from 'node:fs/promises';
 const host = 'osmu-studio.com';
 const key = 'osmu-a1e343ced69d4ac3b2c1a413ff09aa28';
 const origin = `https://${host}`;
-const sitemap = await fetch(`${origin}/sitemap.xml`, { signal: AbortSignal.timeout(20000) });
+const sitemap = await fetch(`${origin}/sitemap.xml?release=${process.env.GITHUB_SHA || Date.now()}`, { signal: AbortSignal.timeout(20000) });
 if (!sitemap.ok) throw new Error(`Sitemap request failed: ${sitemap.status}`);
 const xml = await sitemap.text();
 const sitemapUrls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const {retired}=JSON.parse(await readFile(new URL('../lib/legacy-routes.json',import.meta.url),'utf8'));
-const urlList = [...new Set([...sitemapUrls,...retired.map(route=>origin+route)])];
+const {previous}=JSON.parse(await readFile(new URL('../lib/studio-release.json',import.meta.url),'utf8'));
+if (!sitemapUrls.includes(origin+'/solutions/query-map/')) throw new Error('The new sitemap is not visible yet');
+const urlList = [...new Set([...sitemapUrls,...[...retired,...previous].map(route=>origin+route)])];
 if (!urlList.length) throw new Error('No URLs found in sitemap');
 const response = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

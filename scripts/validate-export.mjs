@@ -8,6 +8,8 @@ const snapshot=JSON.parse(await readFile('lib/cms-snapshot.json','utf8'));
 const expected=snapshot.initialized?39+snapshot.articles.length:47;
 if(urls.length!==expected||new Set(urls).size!==urls.length)errors.push(`Expected ${expected} unique public pages; got ${urls.length}`);
 const meta=(html,name)=>html.match(new RegExp('<meta (?:name|property)="'+name+'" content="([^"]*)"'))?.[1];
+const release=JSON.parse(await readFile('lib/studio-release.json','utf8'));
+const hidden=new Set([...release.utilities,...release.previous.filter(p=>/^\/insights\/[^/]+\/$/.test(p)),'/admin/']);
 for(const url of [...urls,origin+'/admin/']){
  const route=new URL(url).pathname;
  const html=await readFile(join('out',route,'index.html'),'utf8');pages.set(route,html);
@@ -20,7 +22,7 @@ for(const url of [...urls,origin+'/admin/']){
  if((html.match(/<h1(?:\s|>)/g)||[]).length!==1)errors.push(route+': expected one H1');
  if(/127\.0\.0\.1|localhost/.test(html))errors.push(route+': local URL leaked');
  const robots=[...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map(m=>m[1]);
- if(robots.length!==1||(route==='/admin/'?!robots[0].includes('noindex'):robots[0].includes('noindex')||!robots[0].includes('index')))errors.push(route+': robots mismatch');
+ if(robots.length!==1||(hidden.has(route)?!robots[0].includes('noindex'):robots[0].includes('noindex')||!robots[0].includes('index')))errors.push(route+': robots mismatch');
  const schemaMatches=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
  if(!schemaMatches.length)errors.push(route+': missing JSON-LD');
  for(const match of schemaMatches){try{const data=JSON.parse(match[1]);if(data['@type']==='BlogPosting')for(const image of [data.image].flat()){const src=typeof image==='string'?image:image?.url;if(src?.startsWith(origin+'/'))assets.add(src.slice(origin.length));else if(src?.startsWith('/'))assets.add(src)}}catch{errors.push(route+': invalid JSON-LD')}}

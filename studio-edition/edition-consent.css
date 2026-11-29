@@ -1,0 +1,6 @@
+#osmu-measurement{font:14px/1.55 Pretendard,system-ui,sans-serif;color:#eeeef8}
+#osmu-measurement .attribution-consent,#osmu-measurement .attribution-settings{position:fixed;z-index:100000;bottom:12px;left:12px;padding:14px;border:1px solid #5c5870;border-radius:12px;background:#20202d;color:inherit}
+#osmu-measurement .attribution-consent{width:min(440px,calc(100vw - 24px));max-height:70dvh;overflow:auto;box-sizing:border-box}
+#osmu-measurement p{margin:7px 0}#osmu-measurement button{font:inherit;background:#383748;color:inherit;border:1px solid #767389;border-radius:6px;padding:5px 9px;cursor:pointer}
+#osmu-measurement .attribution-settings{padding:5px 10px;font-size:12px}
+#osmu-measurement aside>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#osmu-measurement a{color:#d6d1ff}#osmu-measurement label{display:block;padding:3px}

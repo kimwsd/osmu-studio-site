@@ -1,0 +1,39 @@
+/* The link itself owns feedback so its hit area and label always agree. */
+a[data-osmu-keyword] {
+  transition: background-color 180ms ease, box-shadow 180ms ease, translate 200ms cubic-bezier(.2,.75,.24,1);
+  -webkit-tap-highlight-color: rgba(198,194,255,.24);
+}
+a[data-osmu-keyword] .framer-text { transition: color 150ms ease; }
+@media (hover:hover) and (pointer:fine) {
+  a[data-osmu-keyword]:hover {
+    background-color:#cbc8fa !important;
+    box-shadow:inset 0 0 0 1px #d6e6fa,0 3px 12px rgba(150,144,218,.22);
+    translate:0 -2px;
+  }
+  a[data-osmu-keyword]:hover .framer-text { color:#19182a !important; }
+}
+a[data-osmu-keyword]:focus-visible {
+  outline:2px solid #cae5fa !important; outline-offset:3px;
+  background-color:#cbc8fa !important;
+}
+a[data-osmu-keyword]:focus-visible .framer-text {color:#19182a !important;}
+a[data-osmu-keyword]:active {background-color:#a8a5df !important;translate:0 0;}
+a[data-osmu-keyword]:active .framer-text {color:#19182a !important;}
+.osmu-answer {box-sizing:border-box;width:min(100%,920px);margin:0 auto;padding:clamp(24px,5vw,54px) clamp(20px,4vw,48px);background:#1b1b29;color:#f3f2fa;line-height:1.7;text-align:left;word-break:keep-all}
+.osmu-answer h2 {font:inherit;font-size:clamp(19px,2.2vw,28px);font-weight:700;letter-spacing:-.04em;margin:0 0 .45em;color:#e2e0ff}
+.osmu-answer p {font:inherit;max-width:64ch;margin:0;color:#e0dfe9}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important}
+  *,*::before,*::after {animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  a[data-osmu-keyword] {translate:none!important}
+}
+
+.osmu-reference-heading {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;}
+@media (prefers-reduced-motion:no-preference) {
+  #osmu-navigation :is(a,summary,.osmu-nav-icon), .sd-related a, .sd-header a, .sm-contact, #audience-links a {
+    transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+  }
+  #osmu-navigation:not([hidden]) {animation:osmu-menu-in 145ms ease-out both}
+  @keyframes osmu-menu-in {from {opacity:0;translate:0 -3px} to {opacity:1;translate:0 0}}
+}
+.ref-marquee[data-motion-paused] {animation-play-state:paused!important}

@@ -1,0 +1,68 @@
+#osmu-navigation {
+  --nav-ink: #f1f0fa;
+  --nav-muted: #bdc0d2;
+  --nav-accent: #c2bcff;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483000;
+  margin: 0;
+  padding: 7px;
+  width: min(385px, calc(100% - 20px));
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid #49495e;
+  border-radius: 16px;
+  background: #1a1b24;
+  color: var(--nav-ink);
+  box-shadow: 0 16px 44px #0b0b1752;
+  font: 550 14px/1.4 Pretendard, "Malgun Gothic", sans-serif;
+  text-align: left;
+  word-break: keep-all;
+}
+#osmu-navigation[hidden], #osmu-navigation [hidden] { display: none !important; }
+#osmu-navigation[data-view="solutions"] { width: min(236px, calc(100% - 20px)); }
+#osmu-navigation, #osmu-navigation * { box-sizing: border-box; }
+#osmu-navigation details, #osmu-navigation ul, #osmu-navigation li { margin: 0; padding: 0; list-style: none; }
+#osmu-navigation details { display: block; }
+#osmu-navigation a, #osmu-navigation summary {
+  display: block; position: relative; margin: 0; padding: 10px 13px; border: 0; border-radius: 10px;
+  color: var(--nav-ink); text-decoration: none; cursor: pointer; font: inherit;
+}
+#osmu-navigation summary { padding: 10px 38px 10px 13px; list-style: none; font-weight: 700; }
+#osmu-navigation summary::-webkit-details-marker { display: none; }
+#osmu-navigation summary::after {
+  content: ""; position: absolute; top: 50%; right: 15px; width: 7px; height: 7px;
+  border: solid var(--nav-accent); border-width: 0 1.5px 1.5px 0; margin: -5px 0 0;
+  background: none; transform: rotate(45deg);
+}
+#osmu-navigation details[open] > summary::after { margin-top: -1px; transform: rotate(225deg); }
+#osmu-navigation .osmu-nav-offer {
+  display: grid; grid-template-columns: 37px minmax(0, 1fr); gap: 11px;
+  align-items: center; min-height: 56px; padding: 8px 10px;
+}
+#osmu-navigation .osmu-nav-icon {
+  display: grid; place-items: center; width: 37px; height: 37px; border-radius: 10px;
+  border: 1px solid #48485f; background: #262734; color: #cdc7fa;
+}
+#osmu-navigation .osmu-nav-icon svg { display: block; width: 23px; height: 23px; }
+#osmu-navigation .osmu-nav-copy { display: grid; gap: 3px; }
+#osmu-navigation .osmu-map-entry {color: var(--nav-accent); font-weight: 700; border-bottom:1px solid #41414e; border-radius: 8px 8px 0}
+#osmu-navigation .osmu-sector-link {color: var(--nav-muted); border-top:1px solid #41414e; border-radius: 0 0 8px 8px}
+#osmu-navigation .osmu-nav-copy strong {
+  color: var(--nav-ink); font-size: 15px; font-weight: 680; line-height: 1.3; letter-spacing: -.025em;
+}
+#osmu-navigation .osmu-nav-copy small {
+  color: var(--nav-muted); font-size: 12px; font-weight: 430; line-height: 1.45; letter-spacing: -.01em;
+}
+#osmu-navigation a:hover, #osmu-navigation summary:hover,
+#osmu-navigation a:focus-visible, #osmu-navigation summary:focus-visible,
+#osmu-navigation .osmu-nav-offer[aria-current="page"] { background: #2a2b3c; color: var(--nav-accent); }
+#osmu-navigation .osmu-nav-offer:is(:hover,:focus-visible,[aria-current="page"]) .osmu-nav-icon {
+  border-color: #9189ba; background: #373647; color: #e1dcff;
+}
+#osmu-navigation a:focus-visible, #osmu-navigation summary:focus-visible,
+[data-service-menu-trigger]:focus-visible { outline: 2px solid #bfb7ff; outline-offset: -2px; }
+#osmu-navigation[data-view="mobile"] details + details,
+#osmu-navigation[data-view="mobile"] .osmu-nav-quick { border-top: 1px solid #373748; margin-top: 4px; padding-top: 4px; }

@@ -36,9 +36,15 @@ jobs:
       - run: npm run typecheck
       - name: Validate public pages, metadata, links, and media
         run: npm run validate:export
+      - name: Assemble and verify the OSMU public edition
+        run: |
+          python -m pip install lxml==5.4.0
+          python scripts/assemble-studio.py
+          node scripts/build-studio-consent.mjs
+          test -s pages-dist/edition-consent.js
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: out
+          path: pages-dist
   deploy:
     environment:
       name: github-pages

@@ -1,0 +1,50 @@
+.vf-content {
+  container-type:inline-size; width:100%; margin:0; overflow:hidden; isolation:isolate;
+  border-radius:24px; border:1px solid #c3bfd2; color:#252331; background:#e9e6ef;
+  font-family:Pretendard,"Malgun Gothic",sans-serif; text-align:left; word-break:keep-all;
+}
+.vf-content * {box-sizing:border-box}
+.vc-caption {padding:clamp(25px,4.5cqw,58px) clamp(20px,4.7cqw,65px) clamp(20px,3.1cqw,35px)}
+.vc-caption p,.vc-caption h2,.vc-screen h3,.vc-screen h4,.vc-screen p,.vc-screen blockquote,.vc-page h3,.vc-page p {margin:0}
+.vc-caption p {color:#595272;font-size:clamp(13px,1.35cqw,15px);font-weight:650;line-height:1.5}
+.vc-caption h2 {max-width:17em;margin-top:12px;color:#201e2d;font-size:clamp(29px,4.8cqw,55px);font-weight:730;letter-spacing:-.065em;line-height:1.15}
+.vc-spread {display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);padding:0 clamp(16px,4.7cqw,65px) clamp(23px,4.5cqw,56px);gap:clamp(20px,4.6cqw,55px);align-items:start}
+.vc-source-label {display:flex;align-items:center;gap:.55em;min-height:39px;color:#504b65;font-size:14px}
+.vc-source-label i {width:8px;height:8px;border:1.5px solid #6d6688;border-radius:50%}
+.vc-window {margin-top:14px;overflow:hidden;border:1px solid #444153;border-radius:9px;background:#181822;box-shadow:0 9px 18px -12px #322e4a99}
+.vc-windowbar {display:flex;align-items:center;gap:14px;padding:9px 15px;background:#2d2c38;color:#d4d1df}
+.vc-windowbar i {position:relative;display:block;width:5px;height:5px;margin-right:9px;border-radius:50%;background:#9f9aa9;box-shadow:8px 0 #9f9aa9,16px 0 #9f9aa9}
+.vc-windowbar small {margin-left:8px;font-size:11px}
+.vc-screen {padding:clamp(17px,2.7cqw,34px)}
+.vc-screen small,.vc-screen h4 {color:#c9bafa;font-size:12px;font-weight:650}
+.vc-screen h3 {margin-top:7px;color:#f4f2ff;font-size:clamp(23px,3.3cqw,38px);letter-spacing:-.06em}
+.vc-screen blockquote {margin-top:18px;color:#e5eafb;font-size:clamp(17px,2cqw,23px);letter-spacing:-.04em;line-height:1.52}
+.vc-screen hr {height:0;margin:20px 0 17px;border:0;border-top:1px solid #484653}
+.vc-screen p {margin-top:6px;color:#d3d0e2;font-size:clamp(14px,1.55cqw,16px);line-height:1.55}
+.vc-screen mark {background:transparent;color:#e0d5ff;text-decoration:underline;text-decoration-color:#ab94d6;text-underline-offset:.19em;text-decoration-thickness:1.5px}
+.vc-desk {position:relative;min-inline-size:0;margin:0;padding:0;border:0}
+.vc-desk legend {float:left;margin-right:10px;padding:0;display:flex;align-items:center;min-height:39px;color:#504b65;font-size:14px;font-weight:650}
+.vc-tabs {display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+.vc-tabs label {display:block;position:relative;cursor:pointer}
+.vc-tabs input {position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.vc-tabs span {display:flex;align-items:center;min-height:39px;padding:4px clamp(7px,1.1cqw,15px);border:1px solid transparent;border-radius:5px;color:#534d67;font-size:13px;font-weight:650;line-height:1.2}
+.vc-tabs label:has(:checked) span {background:#3f375a;color:#f4efff}
+.vc-tabs label:hover span {border-color:#777087}
+.vc-tabs label:has(:focus-visible) span {outline:2px solid #493e79;outline-offset:2px}
+.vc-page {clear:both;display:none;position:relative;margin-top:14px;padding:clamp(20px,3.5cqw,43px);border:1px solid #c9c6d4;background:#fcfaff;color:#292733;box-shadow:3px 4px #d4cfdf,7px 8px 0 -1px #e1dcea,7px 8px 0 #c5c0ce}
+.vc-desk:has([value="web"]:checked) .vc-page-web,.vc-desk:has([value="blog"]:checked) .vc-page-blog,.vc-desk:has([value="faq"]:checked) .vc-page-faq {display:block}
+.vc-page::before {content:"";display:block;height:3px;margin-bottom:13px;background:#393346}
+.vc-page small {font-size:12px;font-weight:700;line-height:1.4;color:#665a7c}
+.vc-page h3 {margin:22px 0 14px;color:#201d2a;font-family:Georgia,"Batang","AppleMyungjo",serif;font-size:clamp(24px,3.1cqw,36px);font-weight:700;letter-spacing:-.065em;line-height:1.3}
+.vc-page p {font-size:clamp(14px,1.65cqw,17px);line-height:1.7;color:#38333e}
+.vc-page mark {background:#e1daf2;color:inherit}
+.vc-page footer {display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;margin-top:22px;padding:13px 0 0;border-top:1px solid #c9c4d3;color:#574f66;font-size:13px;line-height:1.55}
+.vc-page footer b {color:#42394e}
+@container (max-width:660px) {
+  .vc-spread {grid-template-columns:minmax(0,1fr);gap:20px}
+  .vc-source-label {min-height:0;margin-bottom:8px}
+  .vc-window {margin:0}.vc-screen {padding:18px}
+  .vc-screen h3 {font-size:23px}.vc-screen blockquote {margin-top:10px}.vc-screen hr {margin:13px 0 10px}
+  .vc-tabs {justify-content:flex-start}.vc-desk legend {float:none}
+  .vc-page {margin-top:8px}.vc-page h3 {margin:15px 0 12px}
+}

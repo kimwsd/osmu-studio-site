@@ -1,0 +1,18 @@
+.osmu-figure-section {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding: clamp(32px,5vw,76px) clamp(24px,6vw,90px);
+  scroll-margin-top: 64px;
+  font-family: Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  background: #efeff5;
+}
+.osmu-figure-section[data-osmu-figure="home"], .osmu-figure-section[data-osmu-figure="search"],
+.osmu-figure-section[data-osmu-figure="website"] {background: #101117}
+.osmu-figure-section > figure {width:100%; max-width:1120px; min-width:0; margin:0 auto; box-sizing:border-box}
+@media(max-width:650px) {
+  .osmu-figure-section {padding:24px 12px;scroll-margin-top:60px}
+}
