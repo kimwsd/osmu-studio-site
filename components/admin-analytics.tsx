@@ -15,7 +15,7 @@ import {cmsClient} from '@/lib/cms-client';
 
 const colors=['#087e55','#afd54d','#69aa8a','#81abd7','#d5a269','#b78fc1'];
 const n=(value:number|null)=>value===null?'—':amount(value);
-export function Trend({title,data,color='#087e55'}:{title:string;data:{date:string;value:number|null}[];color?:string}){
+export function Trend({title,data,color='#7563b6'}:{title:string;data:{date:string;value:number|null}[];color?:string}){
  const id=useId().replaceAll(':',''),[focus,setFocus]=useState<number|null>(null),max=Math.max(2,...data.map(x=>x.value||0)),hasData=data.some(x=>x.value!==null);
  const coords=data.map((d,i)=>({x:36+(data.length===1?.5:i/(data.length-1))*580,y:160-((d.value||0)/max)*130}));
  const segments:{x:number;y:number}[][]=[];data.forEach((d,i)=>{if(d.value===null)return;if(i===0||data[i-1].value===null)segments.push([]);segments[segments.length-1].push(coords[i])});

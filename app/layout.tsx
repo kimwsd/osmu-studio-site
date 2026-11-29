@@ -9,6 +9,7 @@ import './globals.css';
 import './admin.css';
 import './admin-operations.css';
 import './admin-expansion.css';
+import './admin-studio.css';
 import {SiteShell} from '@/components/site-shell';
 export const metadata:Metadata={metadataBase:new URL(baseUrl),verification:{google:"VEpDz2ie4fMpY75s5TFRZHtoYPJySlKi-06ns_2dhik",other:{"naver-site-verification":"7a90952de38b230228d16d2761baf5529ba2ec5d","msvalidate.01":"82D0FACC8FE30E8C6014BBB0ABB91F36"}},title:{default:"오스무 스튜디오 | SEO·AEO·GEO 마케팅 · 3EO",template:'%s | 오스무 스튜디오'},description:"검색과 AI 답변에서 발견되는 브랜드를 설계하는 오스무 스튜디오(OSMU STUDIO). SEO·AEO·GEO 통합 최적화부터 마케팅 컨설팅, 웹사이트 구축, 콘텐츠 제작·발행, 퍼포먼스 마케팅, 데이터 측정·분석까지 함께합니다.",icons:{icon:[{url:'/favicon-logo.svg',type:'image/svg+xml'},{url:'/favicon-logo-48.png',type:'image/png',sizes:'48x48'},{url:'/favicon-logo-192.png',type:'image/png',sizes:'192x192'}],apple:'/apple-touch-icon.png'}};
 // The utility pages share the exact approved header and disclosure panel with the studio pages.
