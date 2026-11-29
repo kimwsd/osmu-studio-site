@@ -15,3 +15,10 @@ section[data-framer-name="casestudy"] [data-framer-name="tit"] h3.framer-text,
 }
 [data-framer-root] > div > p[data-text-key="t3a7d298b13fa4e"] { color: #c4c9da; }
 
+@media (max-width: 410px) {
+  [data-framer-name="hero"] :is([data-text-key="tfb09ba111b1bf1"], [data-text-key="t684a7ea36963c2"]),
+  [data-framer-name="hero"] :is([data-text-key="tfb09ba111b1bf1"], [data-text-key="t684a7ea36963c2"]) span {
+    font-size: clamp(24px, 7.6vw, 32px);
+  }
+}
+
