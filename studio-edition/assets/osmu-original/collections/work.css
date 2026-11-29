@@ -40,10 +40,24 @@
 .work-bars i {height:9px;background:#9899af;border-radius:0 5px 5px 0}
 .work-bars>div+div i {background:#8270bf}
 .work-bars b {text-align:right}
-.work-impact {display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:16px}
-.work-impact div {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.work-offerings {margin:clamp(32px,4vw,52px) 0}
+.work-offerings h2 {font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}
+.work-offerings>p {margin:8px 0 18px;color:#c3c5d5;font-size:15px}
+#work-services {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}
+#work-services a {display:grid;gap:6px;padding:16px 18px;border:1px solid #454456;border-radius:9px;background:#1c1d28;color:#f4f2ff}
+#work-services a:is(:hover,:focus-visible) {border-color:#b1a2ee;background:#292739}
+#work-services span {font-size:14px;color:#cac6de}
+.work-deliverables {padding:0;list-style:none;margin:0 0 24px}
+.work-deliverables li {display:grid;grid-template-columns:minmax(160px,.4fr) 1fr;gap:12px;padding:13px 0;border-top:1px solid #d1cfdf;line-height:1.55}
+.work-deliverables a {color:#50418a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.work-outcome {margin-bottom:12px}
+.work-economics {margin-top:24px}
+.work-impact {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.work-impact>div {display:grid;gap:6px;background:#e6e2f5;border-radius:9px;padding:14px}
 .work-impact span,.work-related {font-size:14px}
-.work-impact strong {font-size:20px;color:#51428c}
+.work-impact strong {font-size:clamp(22px,3vw,32px);line-height:1.2;color:#51428c}
+.work-impact small {color:#4c4a60}
+@media(max-width:580px){.work-deliverables li,.work-impact {grid-template-columns:1fr}.work-deliverables li {gap:4px}}
 .work-content .work-basis {margin-top:4px;color:#57596e;font-size:13px}
 .work-related {border-top:1px solid #cac9dc;margin-top:16px;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:650}
 .work-related a:hover {text-decoration:underline!important}

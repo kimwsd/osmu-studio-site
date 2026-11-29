@@ -17,8 +17,8 @@
       requestAnimationFrame(() => selected.scrollIntoView({block: "start"}));
     }
   }
-  index.addEventListener("click", event => {
-    const link = event.target.closest("a");
+  document.querySelector(".work-content").addEventListener("click", event => {
+    const link = event.target.closest('#work-selection a, #work-services a');
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       const selected = document.getElementById(link.hash.slice(1));
       if (selected) selected.open = true;
