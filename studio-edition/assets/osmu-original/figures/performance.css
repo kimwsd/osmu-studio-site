@@ -74,16 +74,19 @@ figure.vf-performance {
 }
 
 #campaign-scope .campaign-card-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.8vw,24px);
-  width:min(100%,1180px); margin:0 auto; padding:0; list-style:none; text-align:left;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 15px;
+  width:min(80%,960px); margin:0 auto; padding:0; list-style:none; text-align:left;
 }
 .campaign-card-grid li {
-  overflow:hidden; min-width:0; border:1px solid #d1d0e1;
-  border-radius:16px; background:#fafaff; color:#252238;
+  min-width:0; padding:30px 25px; min-height:380px;
+  border:1px solid #d0d5e4; border-radius:16px; background:#fafbff; color:#191a28;
 }
-.campaign-card-grid li img { width:100%; height:auto; aspect-ratio:400/248; display:block; }
-.campaign-card-grid li > div { padding:clamp(16px,1.8vw,26px); }
-.campaign-card-grid h3 { margin:0 0 9px; color:#201d31; font-size:clamp(18px,1.45vw,23px); line-height:1.35; letter-spacing:-.045em; }
-.campaign-card-grid p { margin:0; font-size:clamp(14px,1vw,16px); line-height:1.65; color:#55536b; word-break:keep-all; overflow-wrap:anywhere; }
-@media(max-width:920px){#campaign-scope .campaign-card-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:590px){#campaign-scope .campaign-card-grid {grid-template-columns:minmax(0,1fr);max-width:440px;}}
+.campaign-card-grid li img {
+  display:block; width:100%; aspect-ratio:1.7; height:auto; object-fit:contain;
+}
+.campaign-card-grid li > div { margin-top:30px; border-top:2px solid #d0d5e4; padding-top:26px; }
+.campaign-card-grid h3 { margin:0 0 14px; color:#171824; font-size:clamp(18px,1.5vw,23px); line-height:1.35; letter-spacing:-.045em; word-break:keep-all; }
+.campaign-card-grid p { margin:0; font-size:15px; line-height:1.55; color:#555a72; word-break:keep-all; overflow-wrap:anywhere; }
+@media(max-width:1000px){#campaign-scope .campaign-card-grid {width:90%;} .campaign-card-grid li {min-height:0; padding:22px 18px;}}
+@media(max-width:800px){#campaign-scope .campaign-card-grid {width:100%;grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){#campaign-scope .campaign-card-grid {max-width:410px;grid-template-columns:minmax(0,1fr);} .campaign-card-grid li > div {margin-top:20px;padding-top:18px;}}
