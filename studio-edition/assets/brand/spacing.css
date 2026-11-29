@@ -60,3 +60,27 @@ body div:has(> [data-framer-name="Frame 102"]) { row-gap: var(--osmu-section-gap
   :root { --osmu-section-edge: 32px; --osmu-section-gap: 22px }
   #main-top > #marketing-questions { padding-bottom: 12px }
 }
+
+/* Separate service chapters without adding space between the rows inside them. */
+:where(.sd-page, [data-framer-name]):has(> .service-stage) {
+  --service-chapter-gap: clamp(24px, 3vw, 44px);
+}
+
+.service-stage ~ :is(#service-brief, #service-figure, #service-data, .sd-scope, .sd-related),
+:where(:has(> .service-stage)) > :is(#service-brief, #service-data) + [data-framer-name] {
+  margin-block-start: var(--service-chapter-gap);
+}
+
+/* Extend the dark diagram canvas across its upper spacing. */
+body :has(> .service-stage) > #service-figure.osmu-figure-section {
+  margin-block-start: 0;
+  padding-block-start: calc(var(--osmu-section-gap) + var(--service-chapter-gap));
+}
+
+/* The next section supplies the gap after the diagram in the compact template. */
+.sd-page > #service-figure.sd-editorial { margin-block-end: 0 }
+
+/* Full-width illustrated sections keep a continuous background at their joins. */
+body [data-framer-name]:has(> .service-stage) > div[data-framer-name] + div[data-framer-name] {
+  padding-block-start: calc(var(--osmu-section-edge) + clamp(8px, 1vw, 16px));
+}
