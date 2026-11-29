@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
+from studio_work import render_work
 from studio_insights import render_home_insights, render_journal
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
@@ -108,6 +109,8 @@ for slug in routes:
         attach_public_footer(d)
         sc=d.xpath('//script[@type="application/ld+json"]')[0]
         graph=json.loads(sc.text)
+        if slug == "/cases/":
+            render_work(d, graph, ORIGIN)
         li=graph["@graph"][0].get("mainEntity",{})
         if slug=="/insights/":
             graph["@graph"][0]["description"]=d.xpath('string(//meta[@name="description"]/@content)')
