@@ -49,3 +49,50 @@ a[data-osmu-keyword]:active .framer-text {color:#19182a !important;}
 @media (max-width:620px) {
   #service-data dl > div {grid-template-columns:minmax(0,1fr);gap:.2rem}
 }
+
+#report-examples {
+  scroll-margin-top: 76px;
+  margin-top: clamp(24px, 4vw, 44px);
+  border-top: 1px solid #56566b;
+  padding-top: clamp(20px, 3vw, 32px);
+  color: #f1efff;
+}
+#report-examples h3 {margin:0 0 .3em;font-size:clamp(20px,2vw,27px);font-weight:700}
+#report-examples > p {color:#cac9dc;font-size:15px}
+#report-examples fieldset {
+  position:relative;display:flex;flex-flow:row wrap;gap:8px;align-items:center;
+  border:0;padding:0;margin:16px 0 0;min-width:0;
+}
+#report-examples legend,#report-examples input {
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0;border:0;
+}
+#report-examples label {
+  cursor:pointer;border:1px solid #62627c;border-radius:24px;padding:6px 14px;
+  color:#e2e0ef;font-size:14px;line-height:1.45;font-weight:550;
+}
+#report-examples label:hover {border-color:#c4c5ee}
+#report-examples input:checked + label {background:#d2ccff;border-color:#d2ccff;color:#202135}
+#report-examples input:focus-visible + label {outline:2px solid #a5dcff;outline-offset:2px}
+#report-examples .report-panel {
+  display:none;order:2;width:100%;min-width:0;margin-top:5px;
+  background:#202235;border:1px solid #494a63;border-radius:15px;overflow:hidden;
+}
+#report-examples input:checked + label + .report-panel {display:block}
+#report-examples figure {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;margin:0}
+#report-examples img {display:block;width:100%;height:auto}
+#report-examples figcaption {padding:18px clamp(18px,3vw,34px)}
+#report-examples h4 {font-size:clamp(19px,1.7vw,24px);font-weight:700;line-height:1.4;letter-spacing:-.04em;margin:0 0 .55em}
+#report-examples figcaption p {font-size:15px;color:#d5d5e5;line-height:1.65}
+#report-examples details {border-top:1px solid #494a63;padding:0 18px}
+#report-examples summary {display:list-item;cursor:pointer;padding:9px 2px;color:#cfddff;font-size:14px}
+#report-examples .report-table {overflow-x:auto;margin:0 0 12px}
+#report-examples table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;color:#ececf8}
+#report-examples th,#report-examples td {padding:.45em .6em;text-align:left;border-bottom:1px solid #41435a;white-space:nowrap}
+#report-examples thead th {color:#c3c2e6}
+@media (max-width:700px) {
+  #report-examples figure {grid-template-columns:minmax(0,1fr)}
+  #report-examples figcaption {padding:4px 16px 16px}
+}
+#report-examples .report-zoom {position:relative;display:block;color:#d6daf6;font-size:12px}
+#report-examples .report-zoom span {position:absolute;top:5px;right:9px;border-radius:8px;padding:2px 6px;background:#282b40}
+#report-examples .report-zoom:focus-visible {outline:2px solid #c7dcfc;outline-offset:-2px}
