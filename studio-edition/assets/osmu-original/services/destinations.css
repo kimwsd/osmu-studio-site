@@ -28,13 +28,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-o
 .sd-brand img { width: 105px; height: 29px; object-fit: contain; filter: brightness(0) invert(1) }
 .sd-contact { margin-left: auto; border: 1px solid #535364; border-radius: 9px; padding: 9px 14px; color: var(--ice) }
 .sd-header a:hover, .sd-header button:hover, .sd-footer a:hover { color: var(--lavender) }
-.sd-hero { padding: clamp(44px, 5vw, 74px) 0 clamp(28px, 4vw, 54px) }
+.sd-page { width: 100%; }
+.sd-page > :not(.sd-hero) { width: min(calc(100% - 64px), var(--layout)); margin-inline: auto }
+.sd-hero { background: #eff0f8; padding: clamp(20px,2.3vw,42px) 4vw; margin-bottom: clamp(36px,5vw,70px) }
+.sd-banner { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center;
+  gap: clamp(16px,3vw,64px); margin-inline: auto; max-width: 1700px; min-height: clamp(390px,34vw,635px);
+  padding: clamp(40px,4.5vw,78px) 5% clamp(40px,4.5vw,78px) clamp(54px,10.5vw,210px);
+  border-radius: clamp(26px,3vw,56px); background: linear-gradient(#101116, #171822 60%, #393951); color: #fff }
 .sd-intro { min-width: 0 }
-.sd-symbol { display: grid; place-items: center; width: 57px; height: 57px; margin-bottom: 25px; border: 1px solid #57536e; border-radius: 17px; background: linear-gradient(145deg,#373347,#22232f); color: var(--ice) }
-.sd-symbol svg { width: 30px; height: 30px }
-.sd-intro h1 { margin: 0; max-width: 9em; font-size: clamp(2.55rem, 4.8vw, 4.45rem); line-height: 1.15; letter-spacing: -.065em }
-.sd-intro p { max-width: 23em; margin: 23px 0 0; color: #d9d9e6; line-height: 1.6; font-size: clamp(1.05rem, 1.7vw, 1.28rem); letter-spacing: -.025em }
-.sd-jump { display: inline-flex; gap: 16px; align-items: center; margin-top: 28px; padding: 8px 0; border-bottom: 1px solid #6d697b; font-weight: 700 }
+.sd-english { display: block; color: #d0e4fc; font-size: clamp(2.8rem,4.9vw,5.8rem);
+  font-weight: 800; line-height: 1.03; letter-spacing: -.045em }
+.sd-intro h1 { margin: clamp(26px,3vw,54px) 0 0; font-size: clamp(1.5rem,2vw,2.4rem); line-height: 1.2; letter-spacing: -.04em }
+.sd-intro p { max-width: 29em; margin: 12px 0 0; color: #edf0f9; line-height: 1.5; font-size: clamp(.99rem,1.12vw,1.22rem); letter-spacing: -.018em }
+.sd-art { display:block; width:100%; height:auto; }
+.sd-jump { display: inline-flex; gap: 12px; align-items: center; margin-top: 12px; padding: 8px 0; border-bottom: 1px solid #77758e; font-size: .87rem; font-weight: 600 }
 .sd-jump span { color: var(--lavender) }
 .sd-editorial { min-width: 0; scroll-margin-top: 75px; margin-bottom: clamp(36px,6vw,72px) }
 .sd-scope, .sd-related { border-top: 1px solid var(--stroke); padding: clamp(35px, 5vw, 64px) 0 }
@@ -51,15 +58,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-o
 .sd-footer { margin-top: 24px; min-height: 120px; border-top: 1px solid var(--stroke); gap: 30px; flex-wrap: wrap }
 .sd-footer>a:last-child { margin-left: auto }
 @media(max-width:750px) {
-  .sd-header nav, .sd-page, .sd-footer { width: calc(100% - 36px) }
+  .sd-header nav, .sd-page > :not(.sd-hero), .sd-footer { width: calc(100% - 36px) }
   .sd-elsewhere { display: none }
   .sd-header nav { gap: 20px; min-height: 58px }
-  .sd-hero { padding: 40px 0 28px }
-  .sd-intro h1 { max-width: none }
-  .sd-symbol { margin-bottom: 18px; width: 44px; height: 44px; border-radius: 13px }
-  .sd-symbol svg { width: 25px; height: 25px }
-  .sd-intro p { margin-top: 14px }
-  .sd-jump { margin-top: 14px }
+  .sd-hero { padding: 16px 4vw 22px }
+  .sd-banner { grid-template-columns: 1fr; padding: 34px clamp(20px,5vw,38px) 16px; min-height: 0; gap: 8px; border-radius: 26px }
+  .sd-english { font-size: clamp(2.3rem,8.6vw,3.8rem) }
+  .sd-intro h1 { margin-top: 20px }
+  .sd-art { width: min(76%,320px); justify-self: end }
   .sd-scope dl>div { grid-template-columns: 1fr; gap: 9px; padding: 20px 0 }
   .sd-output { font-size: .92rem }
   .sd-output span { display: inline; margin-right: 8px }
