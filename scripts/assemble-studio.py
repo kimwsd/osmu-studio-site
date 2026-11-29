@@ -1,4 +1,5 @@
 """Assemble the public artifact from an explicit page list and the current CMS export."""
+from copy import deepcopy
 import json
 import re
 from pathlib import Path
@@ -53,6 +54,23 @@ for slug in helpers:
         if f.is_file():put(f.relative_to(OUT))
     if not page_path(slug).exists():raise ValueError("Missing operational page: "+slug)
 
+# Use the same server-rendered footer as hydrated article and utility pages.
+footer, = doc(OUT/"contact/index.html").xpath('//footer[@id="studio-footer"]')
+put("studio-footer.css")
+
+def attach_public_footer(page):
+    for old in page.xpath('//footer[@data-framer-name="footer" or @class="sd-footer" or @class="sm-foot"]'):
+        old.drop_tree()
+    # Some imported screens wrapped the three responsive footer variants in divs.
+    for old in page.xpath('//*[contains(concat(" ",@class," "), " framer-7eBGQ ")]'):
+        parent = old.getparent()
+        old.drop_tree()
+        while parent.tag == "div" and len(parent) == 0 and "data-framer-root" not in parent.attrib:
+            wrapper, parent = parent, parent.getparent()
+            parent.remove(wrapper)
+    page.find("body").append(deepcopy(footer))
+    etree.SubElement(page.find("head"),"link",rel="stylesheet",href="/studio-footer.css")
+
 # Only deploy published posts. A future unpublish also removes saved preview cards.
 index_file=page_path("/insights/")
 journal=doc(index_file)
@@ -77,6 +95,7 @@ for slug in routes:
         elif slug in screens and u.path=="/contact/" and slug.startswith("/services/"):
             a.set("href","/contact/?service="+slug.split("/")[2])
     if slug in screens:
+        attach_public_footer(d)
         sc=d.xpath('//script[@type="application/ld+json"]')[0]
         graph=json.loads(sc.text)
         li=graph["@graph"][0].get("mainEntity",{})
@@ -141,6 +160,7 @@ for node in home.xpath('//*[@id="osmu-sitebar" or @id="osmu-navigation"]'):
 for css in ["/assets/brand/typography.css","/assets/osmu-original/navigation/menu.css"]:
     etree.SubElement(missing.find("head"),"link",rel="stylesheet",href=css)
 etree.SubElement(missing.find("head"),"script",src="/assets/osmu-original/navigation/menu.js",defer="defer")
+attach_public_footer(missing)
 save(p404,missing)
 xml=etree.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
 records=[]
@@ -156,6 +176,8 @@ for page in DEST.rglob("*.html"):
     if page.name!="index.html" or route(page,DEST) not in allowed: raise ValueError(f"Unexpected HTML {page}")
 for slug in routes:
     d=doc(page_path(slug)); robots=d.xpath('string(//meta[@name="robots"]/@content)')
+    if len(d.xpath('//footer[@id="studio-footer"]')) != 1 or d.xpath('//*[contains(concat(" ",@class," ")," cta-section ")]'):
+        raise ValueError(("public footer",slug))
     if ("noindex" not in robots)!=(slug in current):raise ValueError((slug,robots))
     if not d.xpath('//link[@rel="canonical" and @href=$u]',u=ORIGIN+slug):raise ValueError(("canonical",slug))
     for raw in d.xpath('//a/@href|//img/@src|//script/@src|//link/@href|//source/@src|//video/@poster'):

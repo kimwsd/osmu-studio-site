@@ -1,0 +1,40 @@
+#studio-footer {
+  position:relative; width:100%; min-width:0; box-sizing:border-box;
+  margin:0; padding:36px clamp(20px,4.2vw,80px) 38px; border:0;
+  background:#eff1f9; color:#111217; font:400 16px/1.5 Pretendard,"Malgun Gothic",sans-serif;
+  text-align:left; word-break:keep-all;
+}
+#studio-footer *, #studio-footer *::after { box-sizing:border-box; }
+#studio-footer .sf-inner { width:100%; max-width:1600px; margin:0 auto; }
+#studio-footer a { color:inherit; font:inherit; text-decoration:none; }
+#studio-footer a:hover { text-decoration:underline; text-underline-offset:.2em; }
+#studio-footer a:focus-visible { outline:2px solid #665f9f; outline-offset:3px; }
+#studio-footer .sf-brand { display:block; width:min(56%,734px); }
+#studio-footer .sf-brand img { display:block; width:100%; height:auto; filter:brightness(0); opacity:.18; }
+#studio-footer .sf-row { display:flex; align-items:flex-start; gap:clamp(28px,7vw,120px); margin-top:82px; }
+#studio-footer .sf-links { display:flex; gap:clamp(20px,4vw,60px); font-weight:700; }
+#studio-footer address { display:block; margin:14px 0 0; color:#555a72; font:400 12px/1.55 Pretendard,"Malgun Gothic",sans-serif; }
+#studio-footer address span { display:block; }
+#studio-footer .sf-services { display:flex; flex-wrap:wrap; gap:12px; }
+#studio-footer .sf-services a {
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  min-width:154px; min-height:40px; padding:8px 12px; border:1px solid #77798a;
+  border-radius:5px; background:#fbfbff; font-size:14px;
+}
+#studio-footer .sf-services a::after { content:"↗"; color:#666a80; }
+#studio-footer .sf-bottom { display:flex; flex-wrap:wrap; align-items:center; gap:16px 30px; margin-top:52px; color:#555a72; font-size:12px; }
+#studio-footer small { font:inherit; color:#171823; }
+#studio-footer .sf-bottom div { display:flex; gap:16px; }
+@media(max-width:780px) {
+  #studio-footer { padding:48px 20px 32px; }
+  #studio-footer .sf-brand { width:min(65%,300px); }
+  #studio-footer .sf-row { flex-direction:column-reverse; margin-top:40px; gap:30px; }
+  #studio-footer .sf-services { gap:7px 12px; }
+  #studio-footer .sf-services a { min-width:min(152px,100%); min-height:36px; }
+  #studio-footer .sf-links { font-size:14px; }
+  #studio-footer .sf-bottom { margin-top:40px; }
+}
+body:has(> #studio-footer), body:has(> main#main):has(#studio-footer) {
+  margin:0; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+}
+body > #studio-footer { margin-top:auto; flex-shrink:0; }
