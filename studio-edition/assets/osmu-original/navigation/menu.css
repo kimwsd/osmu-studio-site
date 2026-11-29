@@ -133,7 +133,7 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
 .so-sector[for="so-select-ax"], .hp-tabs label:has(input[value="ax"]) { --art-x:-2.7676%;--art-y:0.9423%;--art-sx:1.064220;--art-sy:1.030769; --service-symbol:url("../services/sculptures/ax-icon.webp"); }
 .so-sector .so-sector-label svg {display:none}
 .so-sector .so-sector-label::before {
-  content:""; display:block; width:clamp(23px,6.2cqw,37px); aspect-ratio:1.5;
+  content:""; display:block; width:clamp(27px,7cqw,49px); aspect-ratio:1.5;
   background:var(--service-symbol) center / contain no-repeat;
 }
 
