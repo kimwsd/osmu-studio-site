@@ -14,3 +14,18 @@
 img[data-osmu-original$="-phone"] {
   object-fit: contain !important;
 }
+
+img[data-osmu-original="campaign-wide"],
+img[data-osmu-original="measure-wide"] {
+  object-fit: fill !important;
+}
+@media (min-width:810px) and (max-width:1199px) {
+  [data-framer-name="main_img"]:has(img:is([data-osmu-original="measure-wide"],[data-osmu-original="campaign-wide"])) {
+    div:has(> img:is([data-osmu-original="measure-wide"],[data-osmu-original="campaign-wide"])) {
+      left:50% !important; right:auto !important; translate:-50% 0; width:calc(100vw - 40px) !important;
+    }
+    [data-framer-name="GROWTH"] p,
+    p[style*="--framer-font-size:100px"] {font-size:6.2vw !important}
+    h2.framer-text {font-size:clamp(15px,1.8vw,20px) !important}
+  }
+}
