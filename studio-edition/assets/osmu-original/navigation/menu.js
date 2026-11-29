@@ -48,7 +48,7 @@
     opener = trigger;
     const view = trigger.dataset.serviceMenuTrigger;
     menu.dataset.view = view;
-    const paths = {about: "about/", services: "services/", solutions: "solutions/", mobile: ""};
+    const paths = {about: "about/", services: "services/", solutions: "solutions/", work: "cases/", insights: "insights/", tools: "tools/", mobile: ""};
     menu.querySelector(".osmu-nav-address").textContent = "osmu-studio.com/" + paths[view];
     menu.querySelector(".osmu-nav-quick").hidden = view !== "mobile";
     for (const group of menu.querySelectorAll("[data-navigation-group]")) {

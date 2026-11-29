@@ -102,6 +102,11 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
 }
 #osmu-sitebar .osmu-bar-row .osmu-bar-contact:active {background-color:#b1bde8; color:#171623}
 #osmu-sitebar .osmu-bar-row .osmu-bar-mobile { display:none; }
+@media (min-width:881px) and (max-width:1120px) {
+  #osmu-sitebar .osmu-bar-row { padding-inline: 20px; gap: 18px; font-size: 16px; }
+  #osmu-sitebar .osmu-bar-items { gap: 14px; }
+  #osmu-sitebar .osmu-bar-brand img { width: 138px; }
+}
 @media(max-width:880px) {
   html:has(#osmu-sitebar) { --osmu-bar-height:64px; }
   #osmu-sitebar .osmu-bar-row { padding:0 16px; gap:12px; }
