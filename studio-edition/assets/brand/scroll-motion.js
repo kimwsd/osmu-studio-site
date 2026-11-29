@@ -10,6 +10,7 @@
     ".oc-title", ".oc-intro", ".oc-card", ".oc-project", ".oc-tools > a", ".oc-industry", ".oc-feature",
     ".sm-head", "#solution-catalog > a", ".sm-map-heading", ".sm-spread", ".sm-audiences h2",
     ".sp-intro", ".sp-use h2", ".sp-results h2", ".sp-results figure",
+    ".rs-art", ".rs-report header", ".rs-board", ".rs-report aside", ".rs-process li", ".rs-case-head", ".rs-case dl > div",
     "main#main > .page-hero h1", "main#main > .section :is(h1,h2)", ".article-header h1", ".article-body h2", ".cta-section h2"
   ].join(",");
   const stage = document.querySelector(".service-stage");
