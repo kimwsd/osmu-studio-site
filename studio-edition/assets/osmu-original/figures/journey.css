@@ -1,36 +1,47 @@
 .vf-journey {
-  container-type:inline-size; isolation:isolate; overflow:hidden; width:100%; margin:0;
-  border:1px solid #414152; border-radius:24px; color:#f5f3ff; background:#171722;
+  container-type:inline-size; isolation:isolate; width:100%; margin:0; overflow:hidden;
+  border:1px solid #414152; border-radius:24px; background:#171722; color:#f5f3ff;
   font-family:Pretendard,"Malgun Gothic",sans-serif; word-break:keep-all; text-align:left;
 }
 .vf-journey * {box-sizing:border-box}
-.vj-caption {padding:clamp(25px,4.8cqw,58px) clamp(20px,5cqw,66px) clamp(14px,2.4cqw,28px)}
-.vj-caption p,.vj-caption h2,.vj-sheet h3,.vj-sheet p {margin:0}
-.vj-caption p {font-size:clamp(13px,1.35cqw,15px);font-weight:650;color:#c6b7f4}
-.vj-caption h2 {margin-top:12px;font-size:clamp(29px,5cqw,57px);font-weight:730;letter-spacing:-.065em;line-height:1.14;color:#f5f3ff}
-.vj-field {min-inline-size:0;position:relative;padding:0;margin:0;border:0}
-.vj-field legend {padding:0 clamp(20px,5cqw,66px) 14px;font:500 14px/1.5 Pretendard,"Malgun Gothic",sans-serif;color:#c6c7d8}
-.vj-terrain {position:relative;isolation:isolate;height:clamp(185px,26cqw,295px);background:radial-gradient(ellipse at 48% 69%,#2c2a40 0%,#20202f 52%,#1a1a27 90%);border-block:1px solid #3a394d}
-.vj-tracks {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.vj-stop {position:absolute;width:90px;height:80px;display:block;transform:translate(-50%,-50%);color:#e6e0fc;cursor:pointer}
-.vj-stop-a {left:16%;top:65.385%}.vj-stop-b {left:47%;top:35%}.vj-stop-c {left:82%;top:55.385%}
-.vj-stop input {opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.vj-stop i {position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;border:3px solid #d0c5f5;background:#282634;transform:translate(-50%,-50%);pointer-events:none}
-.vj-stop b {position:absolute;bottom:calc(50% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(15px,2.1cqw,23px);line-height:1.25;letter-spacing:-.055em;pointer-events:none}
-.vj-stop small {position:absolute;top:calc(50% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#c7c4dc;font-size:clamp(11px,1.35cqw,15px);line-height:1.35;pointer-events:none}
-.vj-stop:has(:checked) i {background:#deedff;border-color:#bcdcff;box-shadow:0 0 0 7px #afcfff29,0 0 0 14px #afcfff10}
-.vj-stop:has(:checked) b {color:#d6eaff}.vj-stop:hover b {text-decoration:underline;text-underline-offset:4px}
-.vj-stop:has(:focus-visible){outline:2px solid #cee6ff;outline-offset:5px;border-radius:5px}
-.vj-sheet {display:none;grid-template-columns:1fr 1fr;gap:clamp(18px,4cqw,55px);padding:clamp(24px,3.5cqw,44px) clamp(20px,5cqw,66px);background:#dedcf0;color:#1b1c30}
-.vj-field:has([value="discover"]:checked) .vj-sheet-a,.vj-field:has([value="compare"]:checked) .vj-sheet-b,.vj-field:has([value="consult"]:checked) .vj-sheet-c {display:grid}
-.vj-sheet>div+div {border-inline-start:1px solid #aaa7c2;padding-inline-start:clamp(20px,3.3cqw,42px)}
-.vj-sheet small {display:block;margin-bottom:.65em;color:#54506c;font-size:12px;font-weight:700}
-.vj-sheet h3 {font-size:clamp(20px,2.65cqw,31px);color:#18192a;font-weight:720;letter-spacing:-.06em;line-height:1.35}
-.vj-sheet strong {font-size:clamp(17px,1.9cqw,22px);color:#232438;letter-spacing:-.045em;line-height:1.4}
-.vj-sheet p {margin-top:7px;color:#454459;font-size:clamp(14px,1.5cqw,16px);letter-spacing:-.025em;line-height:1.6}
-@container (max-width:550px) {
-  .vj-sheet {grid-template-columns:1fr;gap:18px}
-  .vj-sheet>div+div {border:0;border-top:1px solid #b4b1c8;padding:14px 0 0}
-  .vj-stop {width:68px}
-  .vj-caption h2 {font-size:clamp(27px,7.6cqw,39px)}
+.vj-caption {padding:clamp(24px,4cqw,48px) clamp(20px,4cqw,48px) 0}
+.vj-caption p,.vj-caption h2,.vj-story h3,.vj-story p {margin:0}
+.vj-caption p {color:#c6b7f4; font-size:14px; font-weight:650}
+.vj-caption h2 {margin-top:10px; color:#f5f3ff; font-size:clamp(29px,4.6cqw,53px); line-height:1.15; letter-spacing:-.055em}
+.vj-story {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:clamp(16px,2cqw,26px); row-gap:14px;
+  margin:0; padding:clamp(27px,3.8cqw,45px) clamp(20px,4cqw,48px) clamp(27px,3.8cqw,45px); list-style:none;
+}
+.vj-story li {position:relative; display:grid; grid-row:span 4; grid-template-rows:subgrid; min-width:0; align-items:start}
+.vj-story h3 {position:relative; color:#f5f3ff; font-size:clamp(19px,2.2cqw,25px); line-height:1.3; letter-spacing:-.045em}
+.vj-story h3 span {
+  position:relative; z-index:1; display:grid; place-items:center; width:2.1rem; height:2.1rem; margin-bottom:13px;
+  background:#242338; border:1px solid #a99cd8; border-radius:50%; color:#dfd9ff; font-size:14px; letter-spacing:.02em; font-variant-numeric:tabular-nums;
+}
+.vj-story li:last-child h3 span {color:#171722; background:#cee2fa; border-color:#cee2fa}
+.vj-story li:not(:last-child) h3::before {
+  content:""; position:absolute; top:1.05rem; left:1.1rem; width:calc(100% + clamp(16px,2cqw,26px)); height:1px; background:#706a8c;
+}
+.vj-story .vj-situation,.vj-story .vj-action {font-size:clamp(14px,1.45cqw,16px); line-height:1.62; letter-spacing:-.022em; color:#e5e1f1}
+.vj-story .vj-action {color:#c4c2d4}
+.vj-query {
+  align-self:stretch; padding:14px; border-radius:12px; color:#201e36;
+  background:linear-gradient(115deg,#e1ddf3,#d6dff3); overflow-wrap:anywhere;
+}
+.vj-query small {display:flex; align-items:center; gap:6px; font-size:12px; font-weight:650; line-height:1.3; color:#494660}
+.vj-query small::before {
+  content:""; width:14px; height:14px;
+  background:radial-gradient(circle at 40% 41%,transparent 3px,currentColor 3.4px 4.4px,transparent 4.8px),linear-gradient(45deg,transparent 37%,currentColor 41% 58%,transparent 62%) 8px 8px/5px 5px no-repeat;
+}
+.vj-query strong {display:block; margin-top:6px; color:#201e36; font-size:clamp(15px,1.65cqw,19px); font-weight:690; line-height:1.45; letter-spacing:-.035em}
+@container (max-width:759px) {
+  .vj-story {display:block}
+  .vj-story li {display:block; padding:0 0 27px 45px}
+  .vj-story li:last-child {padding-bottom:0}
+  .vj-story li:not(:last-child)::before {content:""; position:absolute; top:16px; bottom:-16px; left:16px; width:1px; background:#706a8c}
+  .vj-story h3 {min-height:33px; display:flex; align-items:center}
+  .vj-story h3 span {position:absolute; top:0; left:-45px; margin:0}
+  .vj-story li:not(:last-child) h3::before {display:none}
+  .vj-story .vj-situation {margin:6px 0 12px}
+  .vj-story .vj-action {margin-top:10px}
 }
