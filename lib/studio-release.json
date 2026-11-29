@@ -57,5 +57,18 @@
     "/tools/share-preview/",
     "/tools/plan-finder/",
     "/tools/checklist/"
+  ],
+  "reusedPaths": [
+    "/tools/",
+    "/",
+    "/about/",
+    "/solutions/",
+    "/insights/",
+    "/cases/",
+    "/services/3eo/",
+    "/services/website/",
+    "/services/content/",
+    "/services/performance/",
+    "/services/analytics/"
   ]
 }

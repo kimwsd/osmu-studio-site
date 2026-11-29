@@ -46,6 +46,13 @@ utilities=set(policy["utilities"])
 current=screens | {"/about/"} | (set(articles)-set(policy["previous"]))
 helpers=utilities | {"/about/"} | set(articles)
 routes=screens|helpers
+# A route from a previous release can only be published if explicitly retained.
+retained_articles = {u for u in policy["previous"] if re.fullmatch(r"/insights/[a-z0-9-]+/", u)}
+withdrawn = set(policy["previous"]) - utilities - set(policy["reusedPaths"]) - retained_articles
+withdrawn.update(legacy["retired"])
+withdrawn.update(url for url, target in legacy["aliases"].items() if target != "/admin/")
+if routes & withdrawn:
+    raise ValueError(f"Retired public routes reintroduced: {sorted(routes & withdrawn)}")
 for folder in ["_next","images","admin","editor"]:
     copytree(OUT/folder,DEST/folder,dirs_exist_ok=True)
 for item in OUT.iterdir():
@@ -147,24 +154,7 @@ document.addEventListener('click',event=>{
 },true);
 """,encoding="utf8")
 (DEST/"404.html").write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>페이지를 찾을 수 없습니다 | OSMU STUDIO</title></head><body><main><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 공개가 종료된 페이지입니다.</p><a href="/">OSMU STUDIO 홈</a> · <a href="/solutions/">솔루션 보기</a></main></body></html>',encoding="utf8")
-# Saved campaign links on known retired paths can still carry visitors to their successor.
-# A direct request always gets the host's real HTTP 404, including for search crawlers.
-campaigns={old:new for old,new in fallbacks.items() if old not in routes}
-campaigns.update({"/home.html":"/","/contact.html":"/contact/","/service.html":"/#studio-method","/project.html":"/cases/"})
-campaign_js = """const routes="""+json.dumps(campaigns)+""";
-const to=routes[location.pathname] || routes[location.pathname+"/"];
-if(to){
- const src=new URLSearchParams(location.search),dest=new URL(to,location.origin);
- for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
-   const v=src.get(key);
-   if(v && /^[a-z0-9_-]{1,100}$/i.test(v))dest.searchParams.set(key,v);
- }
- if(dest.searchParams.has('utm_source')&&dest.searchParams.has('utm_campaign'))location.replace(dest.href);
-}
-"""
-(DEST/"campaign-migration.js").write_text(campaign_js,encoding="utf8")
 p404=DEST/"404.html"
-p404.write_text(p404.read_text("utf8").replace("<main>",'<script defer src="/campaign-migration.js"></script><main>'),encoding="utf8")
 # The real HTTP 404 also offers the public navigation.
 missing=doc(p404)
 home=doc(page_path("/"))
@@ -184,6 +174,13 @@ for slug in sorted(current):
     records.append(page_record(doc(page_path(slug)),ORIGIN+slug))
 (DEST/"sitemap.xml").write_bytes(etree.tostring(xml,encoding="utf-8",xml_declaration=True))
 publish_directory(DEST,records)
+
+for slug in withdrawn:
+    target = DEST / slug.lstrip("/")
+    if target.exists():
+        # A retired section can still contain current child pages or data files.
+        if target.is_file() or (target / "index.html").exists():
+            raise ValueError(f"Retired URL still exists: {slug}")
 
 allowed=routes|{"/admin/","/editor/"}
 for page in DEST.rglob("*.html"):

@@ -6,10 +6,11 @@ const sitemap = await fetch(`${origin}/sitemap.xml?release=${process.env.GITHUB_
 if (!sitemap.ok) throw new Error(`Sitemap request failed: ${sitemap.status}`);
 const xml = await sitemap.text();
 const sitemapUrls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-const {retired}=JSON.parse(await readFile(new URL('../lib/legacy-routes.json',import.meta.url),'utf8'));
+const {retired,aliases}=JSON.parse(await readFile(new URL('../lib/legacy-routes.json',import.meta.url),'utf8'));
 const {previous}=JSON.parse(await readFile(new URL('../lib/studio-release.json',import.meta.url),'utf8'));
 if (!sitemapUrls.includes(origin+'/solutions/query-map/')) throw new Error('The new sitemap is not visible yet');
-const urlList = [...new Set([...sitemapUrls,...[...retired,...previous].map(route=>origin+route)])];
+const oldPublicAliases = Object.keys(aliases).filter(url => aliases[url] !== '/admin/');
+const urlList = [...new Set([...sitemapUrls,...[...retired,...previous,...oldPublicAliases].map(route=>origin+route)])];
 if (!urlList.length) throw new Error('No URLs found in sitemap');
 const response = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
