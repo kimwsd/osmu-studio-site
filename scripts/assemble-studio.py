@@ -96,6 +96,7 @@ for slug in routes:
             li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
     else:
+        etree.SubElement(d.find("head"),"script",src="/assets/brand/scroll-motion.js",defer="defer")
         nav_base="/assets/osmu-original/navigation/"
         for css in ["/assets/brand/typography.css",nav_base+"menu.css","/assets/brand/spacing.css"]:
             etree.SubElement(d.find("head"),"link",rel="stylesheet",href=css)

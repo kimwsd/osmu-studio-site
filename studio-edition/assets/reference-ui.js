@@ -37,11 +37,27 @@ function observeEntries(scope){
 }
 observeEntries(main);
 // The four service heroes open their image mask as its midpoint passes the viewport.
-const heroMasks=all('[data-framer-name="main_img"] img').map(img=>img.parentElement).filter(el=>el.style.width.includes('800px'));
+const heroMasks=all('[data-framer-name="main_img"] img').filter(img=>
+ img.matches('[data-osmu-original$="-wide"]') || img.parentElement.style.width.includes('800px')
+).map(img=>img.parentElement);
 function sizeHero(){
  for(const mask of heroMasks){
   const bounds=mask.parentElement.getBoundingClientRect();
   if(!bounds.height)continue;
+  if(mask.firstElementChild?.matches('img[data-osmu-original$="-wide"]')){
+   // Open the branded banner while its illustration is still in view.
+   const distance=Math.max(1,Math.min(bounds.height*.52,innerHeight*.48));
+   const remaining=reduced.matches?0:1-Math.max(0,Math.min(1,(60-bounds.top)/distance));
+   const visibleWidth=Math.min(bounds.width,document.documentElement.clientWidth);
+   const overflowInset=(bounds.width-visibleWidth)/2;
+   const side=overflowInset+Math.min(145,visibleWidth*.04)*remaining;
+   const top=Math.min(78,bounds.height*.095)*remaining;
+   const radius=Math.min(56,bounds.width*.04)*remaining;
+   mask.style.inset=top+'px '+side+'px '+(top*.55)+'px';
+   mask.style.width='auto';mask.style.height='auto';mask.style.borderRadius=radius+'px';
+   mask.parentElement.parentElement.style.borderRadius=radius+'px';
+   continue;
+  }
   const viewport=parent===window?innerHeight:innerWidth>1800?916:900;
   const ratio=Math.max(0,Math.min(1,(bounds.top+bounds.height/2+50)/viewport));
   const inset=reduced.matches?0:ratio;
@@ -49,7 +65,7 @@ function sizeHero(){
   mask.style.width='auto';mask.style.height='auto';mask.parentElement.parentElement.style.borderRadius=(120*inset)+'px';
  }
 }
-if(heroMasks.length){let pending=false;const refresh=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;sizeHero()})};window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh);reduced.addEventListener('change',refresh);sizeHero()}
+if(heroMasks.length){let pending=false;const refresh=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;sizeHero()})};window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh);window.addEventListener('load',refresh,{once:true});window.addEventListener('pageshow',refresh);reduced.addEventListener('change',refresh);sizeHero()}
 const videos=new Set();
 const inFrame=new WeakSet();
 const videoObserver=new IntersectionObserver(entries=>{
