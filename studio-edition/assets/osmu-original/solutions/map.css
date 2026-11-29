@@ -98,3 +98,13 @@ a:focus-visible, button:focus-visible {outline: 2px solid var(--ice); outline-of
 .brief-links {display:flex;flex-wrap:wrap;gap:20px}
 .brief-links a:hover,.brief-back:hover {text-decoration:underline}
 @media(max-width:660px){.brief-intro {grid-template-columns:1fr}.brief-example th,.brief-example td{padding:10px 6px;font-size:14px}.brief-example h2{font-size:21px}}
+
+/* A light record next to a dark map keeps the selected solution readable. */
+.sm-spread .sm-card {background:#eeeaf5;border-color:#c7c1d3;color:#272334}
+.sm-spread .sm-card h2 {color:#4a3c62}
+.sm-spread .sm-card :is(.sm-method,dt) {color:#625b70}
+.sm-spread .sm-card dd,.sm-spread .sm-card>a {color:#382d4b}
+.sm-spread .sm-card dl {border-color:#c3bdce}
+.sm-field {background-color:#1d1c2a;background-image:radial-gradient(ellipse at 16% 109%,#68577c88,transparent 62%),linear-gradient(#aaa0ca14 1px,transparent 1px),linear-gradient(90deg,#aaa0ca14 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
+.sm-pin[aria-current] .sm-symbol {background:#d7c8ed;color:#342d43;border-color:#e8daf8}
+.sm-pin[aria-current] .sm-tag {background:#e7dff1;color:#302b3d}

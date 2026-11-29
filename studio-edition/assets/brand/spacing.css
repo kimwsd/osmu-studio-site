@@ -84,3 +84,24 @@ body :has(> .service-stage) > #service-figure.osmu-figure-section {
 body [data-framer-name]:has(> .service-stage) > div[data-framer-name] + div[data-framer-name] {
   padding-block-start: calc(var(--osmu-section-edge) + clamp(8px, 1vw, 16px));
 }
+/* Make the lead, worked example and supporting material distinct across page types. */
+body #service-brief.osmu-answer {
+  border-radius:0; border-block:1px solid #ccc8db;
+  background:linear-gradient(180deg,#ece9f6 0,#f7f6fb 170px);
+}
+body #service-brief > h2 {max-width:19em;letter-spacing:-.045em;text-wrap:balance}
+body #service-brief > h2 + p {font-weight:540;color:#353144}
+body #service-brief > h3 {color:#4e425f}
+body #service-data .report-gallery > h3,
+.oc-content > .oc-group-title,.oc-content > #insight-topic-index,
+.sm-main > .sm-map-heading,.sm-main > .sm-audiences,
+.sp-page > .sp-results {border-top:1px solid #75708770;padding-top:clamp(22px,3vw,42px)}
+body #service-data > h2,.oc-content > .oc-group-title,.sp-use h2,.sp-results h2 {
+  max-width:27em;letter-spacing:-.045em;text-wrap:balance;
+}
+.sp-page .sp-use {border-bottom:0}
+.sp-page .sp-results thead {background:#dcd5ed;color:#2c2539}
+.sp-page .sp-results tbody tr:nth-child(even) {background:#aca0c50b}
+#main-top #studio-method h2,#main-top #marketing-questions h2,
+main#main .page-hero h1,main#main .article-body h2 {text-wrap:balance}
+main#main .article-body > section + section {border-top:1px solid #88809c4d;padding-top:clamp(20px,3vw,36px)}
