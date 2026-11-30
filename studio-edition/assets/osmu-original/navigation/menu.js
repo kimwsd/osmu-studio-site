@@ -54,7 +54,7 @@
     for (const group of menu.querySelectorAll("[data-navigation-group]")) {
       const kind = group.dataset.navigationGroup;
       group.hidden = view !== "mobile" && view !== kind;
-      group.open = view === "mobile" ? kind === "about" : !group.hidden;
+      group.open = view !== "mobile" && !group.hidden;
       group.querySelector("summary").hidden = view !== "mobile";
     }
     trigger.setAttribute("aria-expanded", "true");
@@ -66,7 +66,7 @@
   // Delegation keeps the controls usable when a hydrated utility page replaces its header nodes.
   const triggerFor = event => event.target.closest?.("[data-service-menu-trigger]");
   document.addEventListener("pointerover", event => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || !matchMedia("(any-hover: hover)").matches) return;
     const trigger = triggerFor(event);
     if (trigger && trigger.dataset.serviceMenuTrigger !== "mobile") {
       clearTimeout(leaveTimer);
@@ -157,6 +157,8 @@
   document.addEventListener("pointerdown", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
   document.documentElement.dataset.osmuNavReady = "true";
+  // A page restored by back navigation should not inherit an open overlay.
+  window.addEventListener("pagehide", () => close());
   window.addEventListener("resize", position);
   window.addEventListener("scroll", position, {passive: true});
 })();
