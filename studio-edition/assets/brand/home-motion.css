@@ -12,26 +12,10 @@
   }
 }
 
-/* The arcs follow the wheel's passage through the viewport. Only the rim moves. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Keep the layout clipped while letting view timelines use the scrolling viewport. */
     main#main-top { overflow: clip; }
-    #services .so-wheel {
-      view-timeline-name: --service-wheel;
-    }
-    #services .so-wheel::before {
-      content: "";
-      position: absolute;
-      inset: 2.5%;
-      border-radius: 50%;
-      pointer-events: none;
-      background: conic-gradient(from -35deg, transparent 0deg, #b6b3fa 42deg,
-        transparent 82deg 183deg, #a0c2ea 222deg, transparent 260deg);
-      mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px));
-      animation: osmu-wheel-rim linear both;
-      animation-timeline: --service-wheel;
-    }
     #studio-method .mw-steps {
       position: relative;
       view-timeline-name: --method-steps;
@@ -51,5 +35,4 @@
     }
   }
 }
-@keyframes osmu-wheel-rim { from {transform: rotate(-50deg)} to {transform: rotate(65deg)} }
 @keyframes osmu-method-line { from {transform: scaleY(0)} to {transform: scaleY(1)} }
