@@ -1,3 +1,5 @@
+from collections import Counter
+
 from lxml import etree as E
 
 TITLE = "OSMU의 INSIGHT"
@@ -31,9 +33,10 @@ def render_journal(document, articles, image_root):
     controls = node(main, "div", id="insight-topic-index", **{"class":"insight-controls", "aria-label":"인사이트 탐색", "role":"region", "hidden":""})
     topics = node(controls, "div", role="group", **{"aria-label":"주제별 글"})
     entries = sorted(articles.items(), key=lambda pair: pair[1]["date"], reverse=True)
-    categories = dict.fromkeys(article["category"] for _, article in entries)
-    for topic in ["전체", *categories]:
-        node(topics, "button", topic, type="button", **{"data-topic":topic, "aria-pressed":str(topic=="전체").lower()})
+    categories = Counter(article["category"] for _, article in entries)
+    for topic, count in [("전체", len(entries)), *categories.items()]:
+        button = node(topics, "button", topic + " ", type="button", **{"data-topic":topic, "aria-pressed":str(topic=="전체").lower()})
+        node(button, "span", f"{count}편", **{"class":"insight-count"})
     search = node(controls, "label", **{"class":"insight-search"})
     node(search, "input", type="search", placeholder="제목·내용 검색", **{"aria-label":"인사이트 제목·내용 검색"})
     status = node(main, "p", **{"class":"insight-status","role":"status","aria-live":"polite"})

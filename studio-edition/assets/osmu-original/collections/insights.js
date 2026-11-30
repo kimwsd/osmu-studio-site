@@ -18,12 +18,25 @@
     const filtered = topic !== "전체" || Boolean(query);
     library.classList.toggle("is-filtered", filtered);
     let count = 0;
+    const topicCounts = new Map();
+    let total = 0;
     results.forEach((entry, i) => {
-      const match = (topic === "전체" || entry.dataset.category === topic) && searchable[i].includes(query);
+      const category = entry.dataset.category;
+      const matchesSearch = searchable[i].includes(query);
+      if (matchesSearch) {
+        total++;
+        topicCounts.set(category, (topicCounts.get(category) || 0) + 1);
+      }
+      const match = (topic === "전체" || category === topic) && matchesSearch;
       entry.hidden = !match;
       if (match) count++;
     });
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.topic === topic)));
+    buttons.forEach(button => {
+      const category = button.dataset.topic;
+      button.setAttribute("aria-pressed", String(category === topic));
+      const badge = button.querySelector(".insight-count");
+      if (badge) badge.textContent = (category === "전체" ? total : topicCounts.get(category) || 0) + "편";
+    });
     status.textContent = filtered ? `검색 결과 ${count}편` : "";
     empty.hidden = count !== 0;
   }
