@@ -14,3 +14,11 @@
 .studio-decision p, .work-evidence p {max-width: 48rem; margin: 0 0 1rem;}
 .studio-decision a, .work-evidence a {color: #443878; text-decoration: underline; text-underline-offset: .2em;}
 .work-evidence h3 {font-size: 1.15rem; margin: 1.3rem 0 .4rem;}
+.three-eo-guide table {width:100%; table-layout:fixed; border-collapse:collapse; margin:1.6rem 0; font-size:clamp(.88rem,1.6vw,1rem);}
+.three-eo-guide caption {text-align:left; font-weight:700; padding-bottom:.6rem;}
+.three-eo-guide th, .three-eo-guide td {padding:.7em; border-bottom:1px solid #c8cbdc; vertical-align:top; overflow-wrap:anywhere;}
+.three-eo-guide thead th {background:#e6e6f2;}
+.three-eo-guide th:first-child {width:21%;}
+.three-eo-guide h3 {font-size:1.2rem;}
+.three-eo-guide ol {list-style:decimal; padding-inline-start:1.5rem; margin-top:.8rem;}
+.three-eo-guide li + li {margin-top:.6rem;}

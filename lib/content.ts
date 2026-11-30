@@ -39,7 +39,23 @@ export const categories=['전체','SEO','AEO · GEO','웹사이트','콘텐츠',
 export const sourceLinks={google:'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',ai:'https://developers.google.com/search/docs/appearance/ai-features',schema:'https://developers.google.com/search/docs/appearance/structured-data/sd-policies',canonical:'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls',ga:'https://support.google.com/analytics/answer/9322688',utm:'https://support.google.com/analytics/answer/10917952'};
 export type Article={blocks?:ContentBlock[];cover?:string;coverAlt?:string;author?:string;seoTitle?:string;seoDescription?:string;ogImage?:string;modified?:string;cmsId?:string;related?:string[];slug:string;title:string;category:string;summary:string;date:string;service:string;read:string;sections:{title:string;body:string;list?:string[];note?:string;table?:{caption:string;headers:string[];rows:string[][]};links?:{name:string;url:string}[]}[];sources:{name:string;url:string}[]};
 export const seedArticles:Article[]=insightArticles;
-export const articles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles;
+const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles;
+export const articles=publishedArticles.map(article=>{
+ if(article.slug!=='seo-aeo-geo-difference')return article;
+ const title='답변 12건에 출처가 많으면 우리 브랜드도 자주 인용됐을까요?';
+ const body='오스무스튜디오가 2026년 11월 29일 한국어 질문 3개를 ChatGPT·Gemini·Perplexity·Claude의 웹 검색 지원 API에 각각 한 번씩 보내 총 12건을 관측했습니다. 출처 주석이 붙은 응답은 11건이었고, 오스무스튜디오 공식 URL을 출처로 제시한 응답은 0건이었습니다. 이 수치는 해당 질문과 API 설정에서 얻은 기록입니다. 소비자 앱에서의 인용률이나 추천 빈도는 이 표로 계산할 수 없습니다.';
+ const links=[{name:'질문 원문과 응답별 인용 판정 12건 (CSV)',url:'/images/research/osmu-ai-observations-2026-11-29.csv'}];
+ const modified=article.modified && Date.parse(article.modified)>Date.parse('2026-11-30')?article.modified:'2026-11-30';
+ if(article.blocks){
+   const evidence:ContentBlock[]=[
+     {id:'osmu-study-heading',type:'heading',text:title},
+     {id:'osmu-study-body',type:'paragraph',text:body},
+     {id:'osmu-study-source',type:'links',text:links[0].name+' | '+links[0].url}
+   ];
+   return {...article,modified,blocks:[...article.blocks,...evidence]};
+ }
+ return {...article,modified,sections:[...article.sections,{title,body,links}]};
+});
 export const nav=[{name:'Desk',href:'/tools',children:[['3EO Desk 전체 보기','/tools'],['웹사이트 자가 점검','/tools/checklist'],['서비스 시작점 찾기','/tools/plan-finder'],['UTM 링크 만들기','/tools/utm-builder'],['검색·공유 미리보기','/tools/share-preview']]},{name:'About',href:'/about',children:[['회사소개','/about'],['일하는 방식','/process']]},{name:'Services',href:'/services',children:services.map(s=>[s.name,'/services/'+s.slug])},{name:'Solutions',href:'/solutions',children:solutions.map(s=>[s.name,'/solutions/'+s.slug])},{name:'Insights',href:'/insights',children:[['전체 인사이트','/insights'],['실무 가이드','/resources'],['프로젝트 기록','/cases']]},{name:'Resources',href:'/resources',children:[['자료실','/resources'],['서비스 찾아보기','/tools/plan-finder'],['웹사이트 자가 점검','/tools/checklist'],['비용·일정 안내','/pricing']]}];
 const deskNav=nav.shift()!;nav.push(deskNav);
 export const routes=['/tools','/tools/utm-builder','/tools/share-preview','/','/about','/process','/services','/solutions','/insights','/resources','/cases','/contact','/pricing','/faq','/privacy','/terms','/admin','/tools/plan-finder','/tools/checklist',...services.map(s=>'/services/'+s.slug),...solutions.map(s=>'/solutions/'+s.slug),...articles.map(a=>'/insights/'+a.slug),...categories.slice(1).map((_,i)=>'/insights/category/'+['seo','aeo-geo','website','content','performance','analytics'][i])];

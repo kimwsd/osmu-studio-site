@@ -7,5 +7,11 @@ export const dynamic='force-static';
 export default function robots():MetadataRoute.Robots{
  if(!isPublic)return {rules:{userAgent:'*',disallow:'/'}};
  const policy={allow:'/',disallow:['/admin','/editor']};
- return {rules:[{userAgent:'*',...policy},{userAgent:['Googlebot','Googlebot-Image','bingbot','Yeti','OAI-SearchBot','ChatGPT-User','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Google-Extended'],...policy}],sitemap:baseUrl+'/sitemap.xml'};
+ const search = ['Googlebot','Googlebot-Image','bingbot','Yeti','OAI-SearchBot','Claude-SearchBot','PerplexityBot'];
+ const userRequests = ['ChatGPT-User','Claude-User','Perplexity-User'];
+ const modelTraining = ['GPTBot','ClaudeBot'];
+ return {
+   rules: ['*', search, userRequests, modelTraining, 'Google-Extended'].map(userAgent => ({userAgent, ...policy})),
+   sitemap: baseUrl + '/sitemap.xml'
+ };
 }

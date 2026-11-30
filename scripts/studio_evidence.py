@@ -1,5 +1,6 @@
 """Prepare interactive home panels and service decision notes for the public export."""
 from hashlib import sha256
+from pathlib import Path
 from lxml import etree, html
 
 
@@ -51,6 +52,9 @@ def add_service_decision(document, slug, published_routes):
     if not main:
         main = document.xpath('//*[@id="top" and @data-framer-name="Body"]')
         main[0].tag = "main"
+    if key == "3eo":
+        guide = Path(__file__).with_name("three-eo-service.html").read_text("utf8")
+        main[0].append(html.fragment_fromstring(guide))
     section = etree.SubElement(main[0], "section", {"class": "studio-decision", "aria-labelledby": "decision-heading"})
     etree.SubElement(section, "h2", id="decision-heading").text = question
     etree.SubElement(section, "p").text = answer

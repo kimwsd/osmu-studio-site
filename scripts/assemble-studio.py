@@ -32,6 +32,7 @@ for name in ("menu.css", "menu.js"):
 ui_url = "/assets/reference-ui.js"
 navigation_urls[ui_url] = ui_url + "?v=" + sha256((EDITION / ui_url[1:]).read_bytes()).hexdigest()[:16]
 brand = json.loads((ROOT / "lib/brand-identity.json").read_text("utf8"))
+official_channels = json.loads((ROOT / "lib/official-channels.json").read_text("utf8"))
 
 def doc(path):
     return html.fromstring(path.read_bytes(),parser=html.HTMLParser(encoding="utf-8"))
@@ -158,6 +159,8 @@ for slug in routes:
         for entity in graph["@graph"]:
             if entity.get("@type") in ("Organization", "WebSite"):
                 entity.update(brand)
+            if entity.get("@type") == "Organization":
+                entity["sameAs"] = list(official_channels.values())
         section_outline(d,slug)
         enrich_graph(d,graph,slug,ORIGIN)
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")

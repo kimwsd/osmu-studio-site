@@ -1,5 +1,6 @@
 """Normalize the public edition's responsive headings and publish its discovery files."""
 import json
+from urllib.parse import urlsplit
 from lxml import etree
 
 
@@ -73,12 +74,29 @@ def enrich_graph(document, graph, slug, origin):
         if slug == "/services/journey/":
             part["description"] = text(figure.xpath("./figcaption/p[last()]")[0])
         page["hasPart"] = part
+    questions = []
+    for section in document.xpath('//main/section[@aria-labelledby="decision-heading" or @id="three-eo-guide"]'):
+        heading = section.find("h2")
+        questions.append({"@type": "Question", "@id": canonical + "#" + heading.get("id"),
+                          "name": text(heading),
+                          "acceptedAnswer": {"@type": "Answer", "text": text(section.find("p"))}})
+    if questions:
+        figures = [page["hasPart"]] if "hasPart" in page else []
+        page["hasPart"] = figures + questions
 
 
 def publish_directory(dest, pages):
-    lines = ["# OSMU STUDIO", "", "[공개 페이지 목록 (JSON · Markdown)](json.md)", ""]
+    lines = ["# 오스무스튜디오 (OSMU STUDIO)", "",
+             "> 고객 검색 여정, 홈페이지·콘텐츠 제작, SEO·AEO·GEO, 퍼포먼스 마케팅, 업무 자동화와 데이터 측정을 다루는 스튜디오입니다.", ""]
+    groups = {"회사와 작업 사례": [], "서비스": [], "솔루션": [], "인사이트와 자체 관측": [], "무료 도구": []}
+    labels = {"services": "서비스", "solutions": "솔루션", "insights": "인사이트와 자체 관측", "tools": "무료 도구"}
     for page in pages:
-        lines.append(f"- [{page['title']}]({page['url']})")
+        prefix = urlsplit(page["url"]).path.strip("/").split("/")[0]
+        group = groups[labels.get(prefix, "회사와 작업 사례")]
+        group.append(f"- [{page['h1']}]({page['url']}): {page['description']}")
+    for label, entries in groups.items():
+        lines.extend(["## " + label, "", *entries, ""])
+    lines.append("[공개 페이지 목록 (JSON · Markdown)](/json.md)")
     (dest/"llms.txt").write_text("\n".join(lines)+"\n", "utf8")
     catalog = {"name":"OSMU STUDIO", "language":"ko-KR", "pages":pages}
     (dest/"json.md").write_text("# OSMU STUDIO 공개 페이지 목록\n\n```json\n"
