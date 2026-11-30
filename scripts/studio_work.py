@@ -36,7 +36,7 @@ def money(won):
     return f"{won / 10000:,.2f}".rstrip("0").rstrip(".") + "만 원"
 
 
-def render_work(document, graph, origin):
+def render_work(document, graph, origin, published_routes):
     items = json.loads(SCENARIOS.read_text("utf8"))
     shelf, = document.xpath('//*[@id="project-sector-index"]')
     index, = document.xpath('//*[@id="work-selection"]')
@@ -109,5 +109,24 @@ def render_work(document, graph, origin):
                 SERVICES[key][0] + " · " + value for key, value in item["services"].items()),
             "inLanguage": "ko-KR"}})
     page = graph["@graph"][0]
+    section = html.fromstring("""
+<section class="work-evidence" id="site-review" aria-labelledby="site-review-title">
+  <h2 id="site-review-title">자사 사이트를 어떻게 고쳤고, 무엇을 확인했나요?</h2>
+  <p>오스무스튜디오 운영 사이트 · 2026년 11월 30일 점검</p>
+  <h3>홈에서 처음 받는 HTML을 61.9% 줄였습니다</h3>
+  <p>메뉴를 선택하기 전에도 PC·모바일용 마케팅 고민 탭 10개의 본문이 첫 응답에 들어 있었습니다. 첫 화면을 유지하고, 선택한 탭의 나머지 화면은 별도 파일에서 불러오도록 바꿨습니다. 홈 HTML은 576,146바이트에서 219,594바이트가 됐습니다.</p>
+  <h3>서비스 4곳의 본문 시작점을 표시했습니다</h3>
+  <p>홈페이지 제작·3EO·퍼포먼스 마케팅·데이터 분석 페이지는 제목이 있었지만 내비게이션과 본문을 구분할 영역 표시가 없었습니다. 각 페이지에서 제목과 서비스 설명을 담은 요소 하나를 HTML의 main으로 지정했습니다.</p>
+  <h3>같은 조건에서 확인하는 방법</h3>
+  <p>수정 전 운영 응답과 같은 날의 배포용 HTML을 주소별로 비교했습니다. 바이트 수는 HTTP 압축 해제 후의 문서 크기이며, 이미지와 탭을 열 때 받는 파일은 집계에서 제외했습니다. 본문 영역은 main 요소와 role="main"의 개수를 셌습니다. 검색 순위와 방문자의 로딩 시간은 이 검사의 측정 범위 밖입니다.</p>
+  <a href="/assets/brand/site-check-2026-11-30.csv" download>주소 5개의 수정 전후 측정값 내려받기 (CSV)</a>
+</section>""")
+    study = "/insights/korean-ai-citation-field-study/"
+    if study in published_routes:
+        section.append(html.fromstring(f"""<div><h3>AI 답변 12건에서는 무엇을 확인했나요?</h3>
+<p>11월 29일 한국어 질문 3개를 ChatGPT·Gemini·Perplexity·Claude의 검색 지원 API에 한 번씩 입력했습니다. 12건 중 11건에 출처 URL이 붙었고 오스무 공식 URL을 근거로 든 응답은 0건이었습니다. 세 질문의 기준 관측값으로 보관합니다.</p>
+<a href="{study}">질문 원문·모델별 관측표·판정 기준 읽기 ↗</a></div>"""))
+    document.xpath('//main/header')[0].addnext(section)
+    document.find("head").append(html.fragment_fromstring('<link rel="stylesheet" href="/assets/brand/decision.css">'))
     page["mainEntity"] = {"@type": "ItemList", "name": "서비스별 산출물과 업종별 가상 프로젝트",
                           "numberOfItems": len(entries), "itemListElement": entries}

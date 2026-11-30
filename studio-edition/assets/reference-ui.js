@@ -102,9 +102,35 @@ function applyEdits(scope){
  }
 }
 remember(main);applyEdits(main);
-function showState(old,index,focus){
+const panelLoads=new WeakMap();
+const requestedPanel=new WeakMap();
+function loadPanel(template){
+ if(!panelLoads.has(template)){
+  const task=fetch(template.dataset.panelUrl).then(async response=>{
+   if(!response.ok)throw new Error('Panel unavailable');
+   template.innerHTML=await response.text();
+   if(!template.content.firstElementChild)throw new Error('Empty panel');
+  }).finally(()=>panelLoads.delete(template));
+  panelLoads.set(template,task);
+ }
+ return panelLoads.get(template);
+}
+async function showState(old,index,focus){
  const kind=old.dataset.refPart;const template=document.querySelector('template[data-part-template="'+kind+'-'+index+'"]');
+ requestedPanel.set(old,index);
  if(!template||String(index)===old.dataset.state)return;
+ if(!template.content.firstElementChild && template.dataset.panelUrl){
+  old.setAttribute('aria-busy','true');
+  try{await loadPanel(template)}catch{
+   if(requestedPanel.get(old)===index){
+    let status=old.querySelector('[data-load-status]');
+    if(!status){status=document.createElement('p');status.dataset.loadStatus='';status.setAttribute('role','status');old.append(status)}
+    status.textContent='화면을 불러오지 못했습니다. 항목을 다시 선택해 주세요.';
+   }
+   return;
+  }finally{old.removeAttribute('aria-busy')}
+  if(!old.isConnected||requestedPanel.get(old)!==index)return;
+ }
  const next=template.content.firstElementChild.cloneNode(true);next.dataset.refPart=kind;next.dataset.state=index;
  old.replaceWith(next);remember(next);applyEdits(next);observeEntries(next);bindPart(next);
  if(!reduced.matches)next.classList.add('ref-change');

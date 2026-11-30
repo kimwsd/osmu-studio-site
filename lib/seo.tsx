@@ -1,3 +1,4 @@
+import brand from "@/lib/brand-identity.json";
 import studioRelease from './studio-release.json';
 import {pageLastModified} from './page-updates';
 import {solutionDetails} from './solution-details';
@@ -25,5 +26,5 @@ export function metaFor(path:string):Metadata{
 export function pageSchema(path:string){
  const meta=metaFor(path);
  const title=typeof meta.title==='object'&&meta.title&&'absolute' in meta.title?meta.title.absolute:'3EO';
- return {'@context':'https://schema.org','@type':path==='/about'?'AboutPage':['/insights','/services','/solutions','/resources','/cases'].includes(path)||path.includes('/category/')?'CollectionPage':'WebPage','@id':baseUrl+(path==='/'?'/':path+'/')+'#webpage',url:baseUrl+(path==='/'?'/':path+'/'),name:title,description:meta.description,...(pageLastModified(path)?{dateModified:pageLastModified(path)}:{}),...(path.startsWith('/insights/')?{}:{image:baseUrl+'/osmu-logo-square-20261109.png',primaryImageOfPage:{'@type':'ImageObject',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512}}),inLanguage:'ko-KR',...(path==='/about'?{about:{'@id':baseUrl+'/#organization'},mainEntity:{'@id':baseUrl+'/#organization'}}:{}),isPartOf:{'@type':'WebSite','@id':baseUrl+'/#website',name:'오스무 스튜디오',alternateName:['OSMU STUDIO','OSMUstudio'],url:baseUrl+'/',publisher:{'@id':baseUrl+'/#organization'}}};
+ return {'@context':'https://schema.org','@type':path==='/about'?'AboutPage':['/insights','/services','/solutions','/resources','/cases'].includes(path)||path.includes('/category/')?'CollectionPage':'WebPage','@id':baseUrl+(path==='/'?'/':path+'/')+'#webpage',url:baseUrl+(path==='/'?'/':path+'/'),name:title,description:meta.description,...(pageLastModified(path)?{dateModified:pageLastModified(path)}:{}),...(path.startsWith('/insights/')?{}:{image:baseUrl+'/osmu-logo-square-20261109.png',primaryImageOfPage:{'@type':'ImageObject',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512}}),inLanguage:'ko-KR',...(path==='/about'?{about:{'@id':baseUrl+'/#organization'},mainEntity:{'@id':baseUrl+'/#organization'}}:{}),isPartOf:{'@type':'WebSite','@id':baseUrl+'/#website',...brand,url:baseUrl+'/',publisher:{'@id':baseUrl+'/#organization'}}};
 }

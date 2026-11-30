@@ -1,0 +1,16 @@
+.studio-decision, .work-evidence {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 66rem);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  border: 1px solid #d0d3e4;
+  border-radius: 1.25rem;
+  background: #f8f8fc;
+  color: #1b1b2e;
+  text-align: left;
+  line-height: 1.65;
+}
+.studio-decision h2, .work-evidence h2 {font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.35; margin: 0 0 .8rem;}
+.studio-decision p, .work-evidence p {max-width: 48rem; margin: 0 0 1rem;}
+.studio-decision a, .work-evidence a {color: #443878; text-decoration: underline; text-underline-offset: .2em;}
+.work-evidence h3 {font-size: 1.15rem; margin: 1.3rem 0 .4rem;}

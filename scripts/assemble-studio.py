@@ -8,6 +8,7 @@ from shutil import copyfile, copytree
 from urllib.parse import urlsplit, urljoin, unquote
 from lxml import etree, html
 from studio_work import render_work
+from studio_evidence import publish_home_panels, add_service_decision
 from studio_calculators import publish_calculators
 from studio_insights import render_home_insights, render_journal
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
@@ -28,10 +29,14 @@ for name in ("menu.css", "menu.js"):
     digest = sha256(asset.read_bytes()).hexdigest()[:16]
     navigation_urls[url] = f"{url}?v={digest}"
 
+ui_url = "/assets/reference-ui.js"
+navigation_urls[ui_url] = ui_url + "?v=" + sha256((EDITION / ui_url[1:]).read_bytes()).hexdigest()[:16]
+brand = json.loads((ROOT / "lib/brand-identity.json").read_text("utf8"))
+
 def doc(path):
     return html.fromstring(path.read_bytes(),parser=html.HTMLParser(encoding="utf-8"))
 def save(path, root):
-    for element in root.xpath('//link[contains(@href,"/navigation/menu.")] | //script[contains(@src,"/navigation/menu.")]'):
+    for element in root.xpath('//link[contains(@href,"/navigation/menu.")] | //script[contains(@src,"/navigation/menu.") or @src="/assets/reference-ui.js"]'):
         attr = "href" if element.tag == "link" else "src"
         url = urlsplit(element.get(attr)).path
         if url in navigation_urls:
@@ -133,11 +138,18 @@ for slug in routes:
         sc=d.xpath('//script[@type="application/ld+json"]')[0]
         graph=json.loads(sc.text)
         if slug == "/cases/":
-            render_work(d, graph, ORIGIN)
+            render_work(d, graph, ORIGIN, current)
         li=graph["@graph"][0].get("mainEntity",{})
         if slug=="/insights/":
             graph["@graph"][0]["description"]=d.xpath('string(//meta[@name="description"]/@content)')
             li["itemListElement"]=[{"@type":"ListItem","position":i,"name":a["title"],"url":ORIGIN+k} for i,(k,a) in enumerate(articles.items(),1)]
+        if slug == "/":
+            publish_home_panels(d, DEST)
+        if slug.startswith("/services/"):
+            add_service_decision(d, slug, current)
+        for entity in graph["@graph"]:
+            if entity.get("@type") in ("Organization", "WebSite"):
+                entity.update(brand)
         section_outline(d,slug)
         enrich_graph(d,graph,slug,ORIGIN)
         sc.text=json.dumps(graph,ensure_ascii=False).replace("<","\\u003c")
