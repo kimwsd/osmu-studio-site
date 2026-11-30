@@ -1,6 +1,8 @@
 """Publish self-contained calculator pages using the public Tool header and footer."""
 from copy import deepcopy
 import json
+from pathlib import Path
+from subprocess import run
 
 from lxml import etree, html
 
@@ -69,14 +71,25 @@ def cards(skip=None):
     ) + '</div>'
 
 
-def calculator_body(slug, tool):
+def calculator_body(slug, tool, preview, scenarios):
     fields = []
     for name,label,unit,value,minimum,maximum,step in tool["fields"]:
         maximum_attr = f' max="{maximum}"' if maximum is not None else ''
         fields.append(f'<label>{label}<span class="calc-input"><input required type="number" name="{name}" '
                       f'value="{value}" min="{minimum}"{maximum_attr} step="{step}" '
                       f'aria-label="{label} ({unit})"><span>{unit}</span></span></label>')
-    results = ''.join(f'<div><dt>{label}</dt><dd>—</dd></div>' for label in tool["results"])
+    results = ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>'
+                      for label, value in zip(tool["results"], preview, strict=True))
+    comparison = ""
+    if slug == "break-even-roas":
+        rows = "".join(f'<tr><th scope="row">{v["cost"]:,}원</th><td>{v["shipping"]:,}원</td>'
+                       f'<td>{result[1]}</td><td>{result[0]}</td></tr>' for v, result in scenarios)
+        comparison = f"""<section class="calc-guide" id="shipping-cost">
+        <h2>ROAS가 300%여도 손실이 날 수 있나요?</h2>
+        <p>판매가 5만원, 결제 수수료 3%인 주문에서 원가가 3만원이고 판매자가 배송비 3,500원을 부담하면 광고비로 쓸 수 있는 금액은 15,000원입니다. ROAS 300%로 주문을 얻으면 광고비가 약 16,667원이어서 주문당 약 1,667원이 부족합니다.</p>
+        <table><caption>오스무스튜디오 계산 예시 · 판매가와 수수료를 고정한 여섯 조합</caption>
+        <thead><tr><th scope="col">상품 원가</th><th scope="col">배송 부담</th><th scope="col">광고비 한도</th><th scope="col">손익분기 ROAS</th></tr></thead>
+        <tbody>{rows}</tbody></table><p>광고비 한도는 판매가에서 원가·배송비·결제 수수료를 뺀 금액입니다. 위 계산기에 표의 원가와 배송비를 입력하면 같은 결과를 확인할 수 있습니다. 고정비·반품·세금은 제외한 가정입니다.</p></section>"""
     source = ''
     if "source" in tool:
         label, doc = tool["source"]
@@ -91,7 +104,7 @@ def calculator_body(slug, tool):
       </section><noscript>숫자를 바꿔 계산하려면 자바스크립트를 켜 주세요. 아래에서 공식과 예시를 읽을 수 있습니다.</noscript>
       <section class="calc-guide"><h2>계산 방법</h2><p class="equation">{tool["formula"]}</p><p>{tool["example"]}</p>
         <h3>{tool["question"]}</h3><p>{tool["answer"]}</p>{source}</section>
-      <section class="calc-other"><h2>함께 쓰는 무료 도구</h2>{cards(slug)}</section></main>'''
+      {comparison}<section class="calc-other"><h2>함께 쓰는 무료 도구</h2>{cards(slug)}</section></main>'''
 
 
 def set_metadata(page, title, description, url, kind, main_entity):
@@ -117,12 +130,24 @@ def publish_calculators(dest, origin, doc, save):
     hub_path = dest/'tools/index.html'
     hub = doc(hub_path)
     etree.SubElement(hub.find('head'),'link',rel='stylesheet',href=ASSETS+'calculators.css')
+    examples = [(slug, {field[0]: field[3] for field in tool["fields"]}) for slug, tool in CALCULATORS.items()]
+    scenarios = [{"price": 50000, "fee": 3, "cost": cost, "shipping": shipping}
+                 for cost in (20000, 25000, 30000) for shipping in (0, 3500)]
+    # Render examples with exactly the same formulas and rounding as the interactive tools.
+    jobs = examples + [("break-even-roas", values) for values in scenarios]
+    output = run(["node", "--input-type=module", "-e",
+                  "import {calculate} from './studio-edition/assets/osmu-original/calculators/calculators.mjs';"
+                  "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([tool, input])=>calculate(tool,input))))",
+                  json.dumps(jobs)], cwd=Path(__file__).resolve().parents[1], capture_output=True, check=True)
+    answers = json.loads(output.stdout)
+    previews = dict(zip(CALCULATORS, answers[:len(examples)], strict=True))
+    comparisons = list(zip(scenarios, answers[len(examples):], strict=True))
     for slug, tool in CALCULATORS.items():
         page = deepcopy(hub)
         url = origin+tool_url(slug)
         main = page.xpath('//main')[0]
         main.getparent().set('data-calculator-page','')
-        main.getparent().replace(main,html.fromstring(calculator_body(slug,tool)))
+        main.getparent().replace(main,html.fromstring(calculator_body(slug,tool,previews[slug],comparisons)))
         set_metadata(page, tool['title']+' · 무료 마케팅 도구 | OSMU STUDIO', tool['description'], url,'WebPage',
                      {'@type':'WebApplication','@id':url+'#calculator','name':tool['title'],'url':url,
                       'description':tool['description'],'applicationCategory':'BusinessApplication','operatingSystem':'Web',

@@ -36,3 +36,8 @@
 @media(max-width:650px){.calc-board,.calc-links {grid-template-columns:minmax(0,1fr)}}
 [data-osmu-collection][data-calculator-page] {background:#eff1f8}
 [data-osmu-collection] .calc-directory>h2 {color:#f1f2fa}
+
+.calc-guide table {width:100%;border-collapse:collapse;font-size:clamp(.78rem,2vw,1rem);font-variant-numeric:tabular-nums}
+.calc-guide caption {text-align:left;padding:.8rem 0}
+.calc-guide th,.calc-guide td {text-align:right;padding:.5rem .2rem;border-bottom:1px solid #c8cada}
+.calc-guide th:first-child {text-align:left}
