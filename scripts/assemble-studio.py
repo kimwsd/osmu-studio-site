@@ -138,7 +138,7 @@ for slug in routes:
         sc=d.xpath('//script[@type="application/ld+json"]')[0]
         graph=json.loads(sc.text)
         if slug == "/cases/":
-            render_work(d, graph, ORIGIN, current)
+            render_work(d, graph, ORIGIN)
         li=graph["@graph"][0].get("mainEntity",{})
         if slug=="/insights/":
             graph["@graph"][0]["description"]=d.xpath('string(//meta[@name="description"]/@content)')
