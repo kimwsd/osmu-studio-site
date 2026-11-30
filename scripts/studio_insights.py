@@ -12,15 +12,15 @@ def node(parent, tag, text=None, **attrs):
     el.text = text
     return el
 
-def render_cover(card, article, image_root, lead=False):
+def render_cover(card, article, image_root, eager=False):
     picture = node(card, "div", **{"class":"insight-cover"})
     cover = article.get("cover") or "/assets/share/2.png"
-    img = node(picture, "img", src=cover, alt="", loading="eager" if lead else "lazy", width="680", height="390")
+    img = node(picture, "img", src=cover, alt="", loading="eager" if eager else "lazy", width="680", height="390")
     if cover.startswith("/images/editorial-") and cover.endswith(".jpg"):
         variants = [(f"{cover[:-4]}-{w}.webp", w) for w in (640,1280)]
         if all((image_root/u.lstrip("/")).is_file() for u,_ in variants):
             img.set("srcset", ", ".join(f"{u} {w}w" for u,w in variants))
-            img.set("sizes","(max-width: 650px) 94vw, (max-width: 980px) 47vw, 600px" if lead else "(max-width: 650px) 94vw, (max-width: 980px) 47vw, 370px")
+            img.set("sizes","(max-width: 650px) 94vw, (max-width: 980px) 47vw, 370px")
 
 def render_journal(document, articles, image_root):
     main = document.xpath("//main")[0]
@@ -48,9 +48,7 @@ def render_journal(document, articles, image_root):
         entries.insert(0, lead)
     for index, (url, article) in enumerate(entries):
         card = node(grid, "a", href=url, **{"class":"insight-entry","data-category":article["category"]})
-        if index == 0:
-            card.set("data-lead", "")
-        render_cover(card, article, image_root, lead=index == 0)
+        render_cover(card, article, image_root, eager=index == 0)
         body = node(card, "div", **{"class":"insight-body"})
         node(body, "span", article["category"], **{"class":"insight-topic"})
         node(body, "h2", article["title"])
