@@ -48,14 +48,16 @@ DECISIONS = {
 def add_service_decision(document, slug, published_routes):
     key = slug.split("/")[2]
     question, answer, url, link_text = DECISIONS[key]
-    main = document.xpath('//main')
-    if not main:
-        main = document.xpath('//*[@id="top" and @data-framer-name="Body"]')
-        main[0].tag = "main"
+    main = document.find(".//main")
+    if main is None:
+        # The outer Body is a horizontal row. The service sections belong
+        # in its existing vertical column, alongside the service brief.
+        main, = document.xpath('//*[@id="top" and @data-framer-name="Body"]/*[section[@id="service-brief"]]')
+        main.tag = "main"
     if key == "3eo":
         guide = Path(__file__).with_name("three-eo-service.html").read_text("utf8")
-        main[0].append(html.fragment_fromstring(guide))
-    section = etree.SubElement(main[0], "section", {"class": "studio-decision", "aria-labelledby": "decision-heading"})
+        main.append(html.fragment_fromstring(guide))
+    section = etree.SubElement(main, "section", {"class": "studio-decision", "aria-labelledby": "decision-heading"})
     etree.SubElement(section, "h2", id="decision-heading").text = question
     etree.SubElement(section, "p").text = answer
     if url in published_routes:
