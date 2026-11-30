@@ -1,5 +1,6 @@
 """Assemble the public artifact from an explicit page list and the current CMS export."""
 from copy import deepcopy
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -19,9 +20,22 @@ ORIGIN = "https://osmu-studio.com"
 policy = json.loads((ROOT/"lib/studio-release.json").read_text("utf8"))
 cms = json.loads((ROOT/"lib/cms-snapshot.json").read_text("utf8"))
 legacy = json.loads((ROOT/"lib/legacy-routes.json").read_text("utf8"))
+# Pages are served with browser caching. Give every navigation revision its own URL.
+navigation_urls = {}
+for name in ("menu.css", "menu.js"):
+    asset = EDITION / "assets/osmu-original/navigation" / name
+    url = "/" + asset.relative_to(EDITION).as_posix()
+    digest = sha256(asset.read_bytes()).hexdigest()[:16]
+    navigation_urls[url] = f"{url}?v={digest}"
+
 def doc(path):
     return html.fromstring(path.read_bytes(),parser=html.HTMLParser(encoding="utf-8"))
 def save(path, root):
+    for element in root.xpath('//link[contains(@href,"/navigation/menu.")] | //script[contains(@src,"/navigation/menu.")]'):
+        attr = "href" if element.tag == "link" else "src"
+        url = urlsplit(element.get(attr)).path
+        if url in navigation_urls:
+            element.set(attr, navigation_urls[url])
     path.write_bytes(b"<!doctype html>\n"+etree.tostring(root,encoding="utf-8",method="html"))
 def put(relative):
     path=DEST/relative

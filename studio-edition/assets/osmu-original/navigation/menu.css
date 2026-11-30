@@ -156,7 +156,7 @@ html:has(#osmu-sitebar) { --osmu-bar-height: 70px; scroll-padding-top: calc(var(
 #osmu-navigation [data-nav-close] {margin-left:auto;border:0;background:none;padding:7px;color:#454157;cursor:pointer;font:inherit;white-space:nowrap}
 #osmu-navigation [data-nav-close]:focus-visible {outline:2px solid #6555a0}
 #osmu-navigation details {padding:20px 24px}
-#osmu-navigation details ul,#osmu-navigation[data-view="solutions"] details[data-navigation-group="solutions"][open] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px}
+#osmu-navigation details ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px}
 #osmu-navigation .osmu-nav-copy strong {font-size:clamp(16px,1.5vw,21px)}
 #osmu-navigation .osmu-nav-copy strong span {color:#7865b1}
 #osmu-navigation .osmu-nav-copy small {font-size:14px}
