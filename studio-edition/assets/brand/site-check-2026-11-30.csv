@@ -1,6 +1,6 @@
-path,before_response_bytes,release_response_bytes,before_main_landmarks,release_main_landmarks,before_inline_panel_bodies,release_inline_panel_bodies
-/,576146,219594,1,1,10,0
-/services/website/,125753,126596,0,1,0,0
-/services/3eo/,153010,153864,0,1,0,0
-/services/performance/,133401,134247,0,1,0,0
-/services/analytics/,272442,273222,0,1,4,4
+path,before_response_bytes,production_after_bytes,before_main_landmarks,release_main_landmarks,before_inline_panel_bodies,release_inline_panel_bodies
+/,576146,219521,1,1,10,0
+/services/website/,125753,126552,0,1,0,0
+/services/3eo/,153010,153724,0,1,0,0
+/services/performance/,133401,134169,0,1,0,0
+/services/analytics/,272442,273131,0,1,4,4
