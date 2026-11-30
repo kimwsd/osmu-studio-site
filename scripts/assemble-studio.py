@@ -118,6 +118,14 @@ for slug in routes:
     path=page_path(slug);d=doc(path)
     if slug == "/":
         render_home_insights(d, articles, DEST)
+        motion_css = "/assets/brand/home-motion.css"
+        motion_js = "/assets/brand/scroll-motion.js"
+        for asset, element, attr in [
+            (motion_css, etree.SubElement(d.find("head"), "link", rel="stylesheet"), "href"),
+            (motion_js, d.xpath('//script[@src=$src]', src=motion_js)[0], "src"),
+        ]:
+            digest = sha256((EDITION / asset[1:]).read_bytes()).hexdigest()[:12]
+            element.set(attr, f"{asset}?v={digest}")
     if slug in screens:
         for template in public_nav:
             old, = d.xpath('//*[@id=$name]', name=template.get("id"))

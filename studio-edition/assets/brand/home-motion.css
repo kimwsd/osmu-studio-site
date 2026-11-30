@@ -1,0 +1,55 @@
+@media (prefers-reduced-motion: no-preference) {
+  #home-insight-track .insight-cover img {
+    transition: transform 320ms cubic-bezier(.2,.7,.25,1);
+  }
+  #home-insight-track a:focus-visible .insight-cover img {
+    transform: scale(1.035);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #home-insight-track a:hover .insight-cover img {
+      transform: scale(1.035);
+    }
+  }
+}
+
+/* The arcs follow the wheel's passage through the viewport. Only the rim moves. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Keep the layout clipped while letting view timelines use the scrolling viewport. */
+    main#main-top { overflow: clip; }
+    #services .so-wheel {
+      view-timeline-name: --service-wheel;
+    }
+    #services .so-wheel::before {
+      content: "";
+      position: absolute;
+      inset: 2.5%;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(from -35deg, transparent 0deg, #b6b3fa 42deg,
+        transparent 82deg 183deg, #a0c2ea 222deg, transparent 260deg);
+      mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px));
+      animation: osmu-wheel-rim linear both;
+      animation-timeline: --service-wheel;
+    }
+    #studio-method .mw-steps {
+      position: relative;
+      view-timeline-name: --method-steps;
+      view-timeline-inset: 45% 45%;
+    }
+    #studio-method .mw-steps::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0 auto 0 -10px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(#8b86ce, #c7c8ff 70%, #b6dcf6);
+      transform-origin: top;
+      animation: osmu-method-line linear both;
+      animation-timeline: --method-steps;
+    }
+  }
+}
+@keyframes osmu-wheel-rim { from {transform: rotate(-50deg)} to {transform: rotate(65deg)} }
+@keyframes osmu-method-line { from {transform: scaleY(0)} to {transform: scaleY(1)} }

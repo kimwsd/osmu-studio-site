@@ -4,6 +4,7 @@
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const selectors = [
     "#main-top > section:not([data-framer-name='hero']) :is(h2,h3,[data-heading-motion])",
+    "#studio-method .mw-steps > li, #home-insight-track .insight-cover",
     "body:not(:has(.service-stage)) #service-figure", "#service-data > h2", "#report-examples h3", "#report-examples figure",
     "[data-framer-name='Body'] > div > [data-framer-name] :is(h2,h3,[data-heading-motion])",
     ".stage-copy", ".stage-art", "#service-brief > h2", "#service-brief > h3", ".sd-intro", ".sd-scope h2", ".sd-scope dl > div", ".sd-related h2",
@@ -85,9 +86,11 @@
           {opacity:stage ? .12 : .38, translate:stage ? "0 32px" : "0 14px"},
           {opacity:1, translate:"0 0"}
         ];
-        const siblings = element.parentElement.children;
-        const stagger = stage && element.matches("#service-data dl > div,.sd-scope dl > div,.sd-related a")
-          ? Math.min(3, Array.prototype.indexOf.call(siblings, element)) * 55 : 0;
+        const card = element.closest(".home-insight-card") || element;
+        const sequence = element.matches("#studio-method .mw-steps > li,.home-insight-card .insight-cover") ||
+          (stage && element.matches("#service-data dl > div,.sd-scope dl > div,.sd-related a"));
+        const stagger = sequence
+          ? Math.min(3, Array.prototype.indexOf.call(card.parentElement.children, card)) * 55 : 0;
         const motion = element.animate(frames, {duration:artwork ? 760 : stage ? 600 : 480, delay:stagger, fill:"backwards", easing:"cubic-bezier(.2,.7,.25,1)"});
         running.add(motion);
         motion.onfinish = motion.oncancel = () => running.delete(motion);
