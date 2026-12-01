@@ -38,6 +38,8 @@ def money(won):
 
 def render_work(document, graph, origin):
     items = json.loads(SCENARIOS.read_text("utf8"))
+    intro, = document.xpath('//header[@class="work-hero"]/p')
+    intro.text = "우리와 비슷한 업종을 골라 보세요. 각 사례는 가상 예시입니다. 처음에 어떤 문제가 있었는지, 어떤 작업물을 받는지, 개선 여부를 무엇으로 확인할지 순서대로 살펴볼 수 있습니다."
     shelf, = document.xpath('//*[@id="project-sector-index"]')
     index, = document.xpath('//*[@id="work-selection"]')
     catalog, = document.xpath('//*[@id="work-services"]')

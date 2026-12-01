@@ -61,3 +61,7 @@
 .inquiry-attachment .remove-file { background:transparent; border:0; padding:4px 0; color:#4e426b; font:inherit; cursor:pointer; }
 .inquiry-attachment #file-error { color:#a13551; }
 .inquiry-attachment #file-error:empty { display:none; }
+
+.inquiry-brief {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inquiry-brief select {box-sizing:border-box;width:100%;min-height:44px;font:inherit;color:inherit;border:1px solid #d0d3e4;border-radius:7px;background:#f6f6fa;padding:9px}
+@media(max-width:650px){.inquiry-brief {grid-template-columns:1fr}}

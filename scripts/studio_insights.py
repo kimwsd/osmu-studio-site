@@ -2,9 +2,9 @@ from collections import Counter
 
 from lxml import etree as E
 
-TITLE = "OSMU의 INSIGHT"
+TITLE = "사업의 성장을 위한 실전 인사이트"
 INTRO = "실전 데이터 마케팅 노하우와 인사이트를 무료로 제공합니다."
-DETAIL = "GA4에서 실제 문의를 세는 법, 캠페인별 UTM을 정하는 법, AI 답변에서 우리 사이트가 출처로 쓰였는지 확인하는 법을 담았습니다."
+DETAIL = "사업을 운영한다면 업종별 사례와 고객 질문부터, 마케팅을 담당한다면 검색 노출·광고 유입·실제 접수를 확인하는 실무 가이드부터 읽어보세요."
 ASSETS = "/assets/osmu-original/collections/"
 
 def node(parent, tag, text=None, **attrs):
@@ -66,6 +66,27 @@ def render_journal(document, articles, image_root):
         node(empty,"button","전체 글 보기",type="button")
     else:
         node(empty,"p","아직 발행된 글이 없습니다.")
+    if entries:
+        guide = node(main, "section", **{"class":"insight-reader-guide", "aria-labelledby":"reader-guide-title"})
+        node(guide, "h2", "내 업무에 맞는 인사이트 찾기", id="reader-guide-title")
+        for audience, picks in [
+            ("사업을 운영한다면", [
+                ("홈페이지를 열었는데 왜 문의가 적을까요?", "고객이 가격 조건과 의뢰 범위를 찾을 수 있는지 살피고, 신청 화면까지 직접 따라가 보세요.", "service-page-answers"),
+                ("고객에게 다음에 어떤 콘텐츠를 보여줄까요?", "필터 교체, 청소 예약, 첫 회차 선택처럼 고객이 결정을 내리는 장면에서 다음 발행 주제를 찾습니다.", "search-to-content-casebook"),
+                ("제조업 고객은 견적 전에 무엇을 확인할까요?", "구매 담당자가 도면·소재·납기를 묻는 순서로 제품 안내와 견적 양식을 점검합니다.", "manufacturing-rfq-search-questions")]),
+            ("마케팅과 운영을 담당한다면", [
+                ("AI가 브랜드를 소개할 때 어떤 URL을 쓰나요?", "브랜드 언급, 답변의 추천 문구, 공식 페이지 인용을 나눠 기록하는 방법을 읽어보세요.", "ai-citation-measurement"),
+                ("문의 버튼 클릭과 실제 접수는 얼마나 다를까요?", "접수 성공 시점과 중복 판정 기준을 정한 뒤 GA4 이벤트를 영업팀의 기록과 대조합니다.", "ga4-lead-not-click"),
+                ("광고 채널별 문의를 어떻게 비교할까요?", "채널·매체·캠페인 이름을 정하는 규칙부터 합의하고 같은 기간의 유입을 비교합니다.", "utm-campaign-naming")]),
+        ]:
+            items = [(q, body, "/insights/"+key+"/") for q,body,key in picks if "/insights/"+key+"/" in articles]
+            if items:
+                details = node(guide,"details")
+                node(details,"summary",audience)
+                for q,body,url in items:
+                    link = node(details,"a",href=url)
+                    node(link,"strong",q)
+                    node(link,"span",body)
     head = document.find("head")
     for old in head.xpath('./script[contains(@src,"collections/collections.js")]'):
         head.remove(old)

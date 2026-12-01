@@ -11,6 +11,7 @@ from studio_work import render_work
 from studio_evidence import publish_home_panels, add_service_decision
 from studio_calculators import publish_calculators
 from studio_insights import render_home_insights, render_journal
+from studio_renewal import home as render_home_renewal, service_detail, solution_directory, solution_detail, publish_industries, clarify_service_menu
 from studio_discovery import section_outline, enrich_graph, page_record, publish_directory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,7 @@ copytree(EDITION,DEST)
 screens={route(p,EDITION) for p in EDITION.rglob("index.html")}
 assert len(screens)==17 and "/" in screens
 screens.update(publish_calculators(DEST, ORIGIN, doc, save))
+screens.update(publish_industries(DEST, ORIGIN, doc, save))
 articles={"/insights/"+a["slug"]+"/":a for a in cms["articles"]}
 for slug in articles:
     if not re.fullmatch(r"/insights/[a-z0-9-]+/",slug):raise ValueError(slug)
@@ -119,6 +121,7 @@ for slug in routes:
     path=page_path(slug);d=doc(path)
     if slug == "/":
         render_home_insights(d, articles, DEST)
+        render_home_renewal(d)
         motion_css = "/assets/brand/home-motion.css"
         motion_js = "/assets/brand/scroll-motion.js"
         for asset, element, attr in [
@@ -131,6 +134,8 @@ for slug in routes:
         for template in public_nav:
             old, = d.xpath('//*[@id=$name]', name=template.get("id"))
             nav = deepcopy(template)
+            if slug == "/" or slug.startswith("/services/"):
+                clarify_service_menu(nav)
             for link in nav.xpath('.//a[@href=$url]', url=slug):
                 link.set("aria-current", "page")
             old.getparent().replace(old, nav)
@@ -156,6 +161,13 @@ for slug in routes:
             publish_home_panels(d, DEST)
         if slug.startswith("/services/"):
             add_service_decision(d, slug, current)
+            service_detail(d, slug.split("/")[2])
+        if slug == "/solutions/":
+            solution_directory(d)
+        elif slug.startswith("/solutions/") and not slug.startswith("/solutions/industries/"):
+            solution_detail(d, slug.split("/")[2])
+        if slug == "/" or slug.startswith(("/services/","/solutions/")):
+            graph["@graph"][0].update(name=d.find(".//title").text, description=d.xpath('string(//meta[@name="description"]/@content)'))
         for entity in graph["@graph"]:
             if entity.get("@type") in ("Organization", "WebSite"):
                 entity.update(brand)

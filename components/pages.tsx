@@ -39,9 +39,9 @@ if(bits[0]==='solutions')return bits[1]?<SolutionDetail slug={bits[1]}/>:<><Page
 if(path==='/contact')return <section className="inquiry-page" aria-labelledby="inquiry-title">
   <div className="studio-contact-layout">
     <div className="inquiry-intro">
-      <h1 id="inquiry-title">OSMU에 문의하세요</h1>
+      <h1 id="inquiry-title">지금 가장 막히는 일은 무엇인가요?</h1>
       <ContactFilm/>
-      <p>현재 운영 중인 사이트와 해결하고 싶은 문제를 알려주세요.<br/>내용을 확인한 뒤, 남겨주신 이메일로 연락드리겠습니다.</p>
+      <p>고객에게 자주 받는 질문이나 해결하고 싶은 일 한 가지를 적어주세요.<br/>메일로 먼저 확인할 자료를 안내하고, 상담에서 작업 범위와 견적을 함께 정합니다.</p>
       <a className="inquiry-email" href={'mailto:'+business.email}>{business.email}</a>
       <a className="inquiry-pricing" href="/pricing/">비용 산정 기준 보기 <ArrowRight size={14}/></a>
     </div>
@@ -55,7 +55,7 @@ if(path==='/tools/share-preview')return <DeskTool kind="preview"/>;
 if(path==='/process')return <><PageHero label="OUR PROCESS" title="좋은 실행에는, 명확한 순서가 있습니다." desc="검색 수요와 고객 질문을 분석해 페이지·콘텐츠·측정으로 연결합니다. SEO·AEO·GEO를 함께 고려하고, 각 단계의 결과물과 확인 기준을 남깁니다."/><SearchJourney/><ResearchAtlas/><SearchDemandSample/><EngagementOptions/><section className="section container"><ProcessRows/><div className="two-col spaced"><div><h2>함께 준비할 것</h2><p>목표와 우선 서비스, 도메인과 기존 자료, 공개 가능한 사례, 콘텐츠 검수 담당자를 확인합니다.</p></div><div><h2>검증할 것</h2><p>구현 완료와 실제 검색·AI 노출을 구분합니다. 연결 이후 접수·계측 결과는 별도 시나리오로 확인합니다.</p></div></div></section></>;
 if(path==='/resources')return <><PageHero label="RESOURCES" title="시작을 돕는 실무 도구와 가이드." desc="우리에게 필요한 서비스를 찾고, 웹사이트의 기본 조건을 직접 살펴보세요."/><section className="section container"><div className="resource-grid"><Link href="/tools/plan-finder"><Compass size={38}/><span className="eyebrow">SERVICE FINDER</span><h2>우리 회사에 맞는 서비스 찾기</h2><p>현재 고민을 선택하고 시작점을 확인하세요.</p><ArrowUpRight/></Link><Link href="/tools/checklist"><Check size={38}/><span className="eyebrow">SELF CHECK</span><h2>웹사이트 기본 점검</h2><p>내용과 구조, 문의 경로의 8가지 질문.</p><ArrowUpRight/></Link></div><SectionHead label="READ THE GUIDE" title="판단에 도움이 되는 글"/><div className="article-grid">{articles.slice(0,3).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section></>;
 if(path==='/tools/plan-finder'||path==='/tools/checklist')return <><Crumbs label={path.endsWith('checklist')?'웹사이트 기본 점검':'서비스 찾기'} parent={{name:'Resources',href:'/resources'}}/><section className="section container tool-page"><h1>{path.endsWith('checklist')?'웹사이트 자가 점검':'나에게 맞는 서비스 찾기'}</h1>{path.endsWith('checklist')?<Checklist/>:<PlanFinder/>}</section></>;
-if(path==='/pricing')return <><PageHero label="SCOPE & ESTIMATE" title="견적은 필요한 실행의 범위에서 시작합니다." desc="정해지지 않은 가격을 약속하기보다, 비용과 일정을 결정하는 기준을 먼저 안내합니다."/><section className="section container"><div className="info-rows">{services.map(s=><div key={s.slug}><h2>{s.name}</h2><p>{s.cost}</p></div>)}</div><div className="two-col spaced"><div><h2>견적에 포함되는 내용</h2><p>작업 범위, 결과물, 검수·수정 기준, 진행 일정과 비용을 확인합니다. 자료 준비 상태와 연결할 시스템에 따라 범위가 달라집니다.</p></div><div><h2>별도로 확인하는 비용</h2><p>광고 매체비, 호스팅·도메인·유료 도구, 별도 촬영·제작은 계약에서 구분합니다. 세금과 결제 조건은 최종 견적에서 안내합니다.</p></div></div></section></>;
+if(path==='/pricing')return <><PageHero label="SCOPE & ESTIMATE" title="같은 서비스도 견적이 달라지는 이유는 무엇인가요?" desc="홈페이지는 만들어야 할 화면 수와 예약 기능에 따라, 광고는 운영할 매체와 제작할 소재 수에 따라 비용이 달라집니다. 의뢰할 일에 해당하는 기준을 살펴보세요."/><section className="section container"><div className="info-rows">{services.map(s=><div key={s.slug}><h2>{s.name}</h2><p>{s.cost}</p></div>)}</div><div className="two-col spaced"><div><h2>견적에 포함되는 내용</h2><p>계약을 결정하기 전에 무엇을 언제 받는지, 어느 단계에서 시안을 보고 수정을 요청할 수 있는지 견적서에서 확인하세요. 업무 자동화(AX)라면 연결할 프로그램과 직원 승인이 필요한 단계, 운영 지원 범위를 함께 정합니다.</p></div><div><h2>별도로 확인하는 비용</h2><p>광고를 게재하는 비용, 사이트 주소와 서버 이용료, 유료 도구나 추가 촬영비가 필요한지 확인하세요. 프로젝트에 포함되는 항목과 별도 비용, 세금과 결제 조건은 최종 견적에서 안내합니다.</p></div></div></section></>;
 if(path==='/faq')return <><PageHero label="FAQ" title="시작 전에 궁금한 것들." desc="서비스 범위, 일정, 준비 자료와 측정에 관한 안내입니다."/><section className="section container"><FAQ/></section></>;
 if(path==='/cases')return <><PageHero label="PROJECT JOURNAL" title="무엇을 만들고, 어떻게 연결했는지." desc="OSMU STUDIO가 직접 구축한 웹사이트의 과제, 작업 범위와 완성한 결과물을 소개합니다."/><SiteVerification/></>;
 if(path==='/admin')return <Admin/>;

@@ -51,13 +51,19 @@ def enrich_graph(document, graph, slug, origin):
     page["headline"] = h1
     if slug == "/":
         org = next(n for n in nodes if n["@type"] == "Organization")
-        urls = {text(p.find("h3")): p.find("a").get("href") for p in document.xpath('//*[@class="so-panel"]')}
-        for offer in org["hasOfferCatalog"]["itemListElement"]:
-            service = offer["itemOffered"]
-            url = origin + urls[service["name"]]
-            service.update({"@id": url+"#service", "url": url})
+        offers = []
+        for panel in document.xpath('//*[@class="so-panel"]'):
+            url = origin + panel.find("a").get("href")
+            offers.append({"@type": "Offer", "itemOffered": {"@type": "Service",
+                           "@id": url+"#service", "url": url, "name": text(panel.find("h3")),
+                           "description": text(panel.find("p")), "provider": {"@id": org["@id"]}}})
+        org["hasOfferCatalog"]["itemListElement"] = offers
         page["mainEntity"] = {"@id": org["@id"]}
     else:
+        if slug.startswith("/services/"):
+            for node in nodes:
+                if node["@type"] == "Service":
+                    node.update(name=h1, description=page["description"])
         items = [("홈", origin + "/")]
         if slug.startswith("/solutions/") and slug != "/solutions/":
             items.append(("솔루션", origin + "/solutions/"))

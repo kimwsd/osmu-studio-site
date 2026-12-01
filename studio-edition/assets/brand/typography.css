@@ -1,13 +1,13 @@
-@font-face {font-family:Pretendard;src:url("../reference/79aec2bd4b276140d5.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/2a58ae976e250f4b43.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/04e2339b197e138af4.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/9fa745bb2c36e6bd9f.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/8a33703438cbbc199c.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/b42f1777f88ef4f385.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-@font-face {font-family:Pretendard;src:url("../reference/de777a7b5192c7b5a3.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-3Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-4Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-5Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-8ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face {font-family:Paperlogy;src:url("./paperlogy/Paperlogy-9Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 
 /* Preserve each component's scale, weight and tracking, including the Framer text runs. */
 html[lang] body, html[lang] body :where(*) {
-  font-family: Pretendard, -apple-system, sans-serif !important;
+  font-family: Paperlogy, -apple-system, sans-serif !important;
 }
 html[lang] body ::placeholder {font-family:inherit}
