@@ -1,3 +1,5 @@
+import {BuyerJourney} from './customer-journey';
+import {serviceExamples} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
 import {DirectoryPage,WorkPage} from './published-pages';
 import {insightCategories,publishedMeta} from '@/lib/published-pages';
@@ -21,20 +23,15 @@ export function HomeFunnel(){return <div className="fn-page">
      <p className="fn-badge">네이버 · 구글 · AI 검색</p>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
      <p>오스무스튜디오가 고객의 질문을 분석하고,<br/>답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.</p>
-     <Actions/><small>사이트를 살펴보고 이메일로 먼저 답드립니다.</small>
+     <Actions/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
    </div>
  </section>
  <section className="fn-section fn-concerns"><h2>홈페이지도 있고 광고도 돌리는데,<br/>왜 유효 문의는 쌓이지 않을까요?</h2><SpeechBubbles>{[
- ['보기 좋게만 만든 홈페이지, 고객의 검색 의도가 빠져 있습니다','상품명은 적혀 있어도 가격 기준과 사용 조건이 빠지면 비교 중인 고객이 답을 찾기 어렵습니다.'],
- ['클릭당 단가(CPC)만 오르는 광고, 랜딩 후 이탈을 막지 못합니다','광고에서 본 혜택이 도착 페이지에 있는지, 모바일에서 상담까지 이어지는지 살펴봅니다.'],
- ['수작업으로 흩어진 문의와 데이터, 성장을 복제할 수 없습니다','광고 보고서의 클릭과 영업팀의 접수 건수가 다르면 다음 달에 늘릴 광고를 고르기 어렵습니다.']
+ ['“견적을 받으려면 무엇을 준비해야 하죠?”','상품명은 적혀 있어도 가격 기준과 사용 조건이 빠지면 비교 중인 고객이 답을 찾기 어렵습니다.'],
+ ['“광고에서 본 상품이 어디 있는지 못 찾겠어요.”','광고에서 본 혜택이 도착 페이지에 있는지, 모바일에서 상담까지 이어지는지 살펴봅니다.'],
+ ['“광고에는 문의 열 건이라는데, 영업팀에는 세 건만 왔어요.”','광고 보고서의 클릭과 영업팀의 접수 건수가 다르면 다음 달에 늘릴 광고를 고르기 어렵습니다.']
  ].map(([t,d])=><li className="fn-bubble" key={t}><h3>{t}</h3><p>{d}</p></li>)}</SpeechBubbles></section>
- <section className="fn-stage" id="approach"><div className="fn-section"><h2>오스무스튜디오는 고객의 검색 여정 전체를 하나의 전환 시스템으로 연결합니다</h2><ol>{[
- ['발견 및 유입 확보','3EO 최적화와 네이버·카카오·구글·메타·유튜브 광고로 구매 질문에 답할 접점을 마련합니다.'],
- ['비교 및 신뢰 설득','멀티포맷 콘텐츠로 가격·사용 조건·선택 기준을 설명합니다.'],
- ['행동 유도 및 DB 확보','온페이지와 검색여정을 정리하고 전환형 홈페이지에서 필요한 자료와 문의 양식을 연결합니다.'],
- ['측정 및 운영 자동화','AX로 접수·담당자 배정·반복 보고를 연결하고 누락을 확인합니다.']
- ].map(([t,d],i)=><li key={t}><span>STAGE 0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol></div></section>
+ <section className="fn-stage" id="approach"><div className="fn-section"><h2>고객이 처음 검색하고 문의를 마칠 때까지</h2><p>지금 막힌 단계부터 살펴보세요. 단계마다 고객이 찾는 답과 오스무가 맡을 수 있는 일이 다릅니다.</p><BuyerJourney/></div></section>
  <PlatformMarquee/>
  <section className="fn-section"><h2>지금 우리 사업에는 어디부터 손대야 할까요?</h2><SituationTabs/></section>
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
@@ -51,15 +48,15 @@ export function FunnelPage({path}:{path:string}){
    return <section className="fn-section"><h1>{category[1]} 인사이트</h1><InsightCards items={cards} filter={category[1]}/></section>;
  }
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
- if(offer)return <OfferGuide offer={offer}/>;
+ if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 가상 사례 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><p>발견, 비교, 문의, 접수 이후까지 필요한 범위를 골라 진행합니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p><a className="fn-intake-switch" href={servicePaths[key]+'/'}>{t} 자세히 보기 →</a></div></section>)}{[['analytics','데이터 분석·측정','방문부터 실제 문의 접수까지 기록을 대조합니다.'],['consulting','마케팅 컨설팅','검색·콘텐츠·채널의 우선순위를 정합니다.']].map(([id,title,intro])=><section key={id} className="fn-row"><h2>{title}</h2><div><p>{intro}</p><a href={'/services/'+id+'/'}>{title} 자세히 보기 →</a></div></section>)}<Bottom/></div>;
- if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>대표 페이지 한 곳의 기본 점검과 개선 의견은 무료입니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p>{[
+ if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><p>상담에서 같은 질문을 계속 받으면 콘텐츠 제작을, 답을 읽은 고객이 신청을 마치지 못하면 홈페이지 제작을 살펴보세요. 문의가 접수된 뒤 담당자 배정에서 자주 멈춘다면 업무 자동화부터 검토할 수 있습니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p><a className="fn-intake-switch" href={servicePaths[key]+'/'}>{t} 자세히 보기 →</a></div></section>)}{[['analytics','데이터 분석·측정','방문부터 실제 문의 접수까지 기록을 대조합니다.'],['consulting','마케팅 컨설팅','검색·콘텐츠·채널의 우선순위를 정합니다.']].map(([id,title,intro])=><section key={id} className="fn-row"><h2>{title}</h2><div><p>{intro}</p><a href={'/services/'+id+'/'}>{title} 자세히 보기 →</a></div></section>)}<Bottom/></div>;
+ if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>어디가 문제인지 확인하고 싶다면 대표 페이지 한 곳부터 무료로 점검받으세요. 견적이 필요하다면 페이지 수, 제작할 자료, 연결할 업무와 운영 기간을 알려주세요. 같은 홈페이지 제작이라도 이 범위에 따라 금액이 달라집니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p>{[
  ['유료 정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
  ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
  ['성장 운영','5대 매체 퍼포먼스 + 멀티포맷 콘텐츠 + AX 자동화 리테이너','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
- ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<Bottom/></div>;
- if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>프로젝트 문의</h1><p>맡기고 싶은 작업과 희망 일정을 알려주세요. 남겨주신 내용을 바탕으로 진행 범위와 견적에 필요한 사항을 답드립니다.</p><a className="fn-intake-switch" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a></div><LeadForm kind="project_inquiry"/></div>;
+ ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
+ if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>프로젝트 문의</h1><p>“제품을 본 구매 담당자가 도면을 첨부해 견적을 요청하면 좋겠어요”처럼 고객에게 기대하는 행동을 적어주세요. 현재 사이트와 희망 일정을 함께 알려주시면, 필요한 화면·자료·연동 범위를 확인해 견적에 필요한 사항을 답드립니다.</p><a className="fn-intake-switch" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a></div><LeadForm kind="project_inquiry"/></div>;
  if(path==='/free-audit')return <div className="fn-section fn-contact"><div>
    <h1>무료 1차 진단 신청</h1>
    <p>고객에게 가장 먼저 보여주는 페이지 한 곳을 보내주세요. 담당자가 아래 세 가지를 직접 살펴보고, 확인한 내용과 먼저 고치면 좋을 한 가지를 알려드립니다.</p>
@@ -71,8 +68,8 @@ export function FunnelPage({path}:{path:string}){
    <p>영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 결과 안내까지 무료이며 관리자 계정이나 결제 정보는 필요하지 않습니다. 브랜드명만으로 공식 사이트를 찾기 어려우면 주소를 먼저 여쭙습니다.</p>
    <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
   </div><LeadForm kind="contact"/></div>;
- if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>고객이 검색하고 비교하고 문의하는 과정에서 직접 확인할 기준을 모았습니다.</p><InsightCards items={cards}/></div>;
- if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>검색 페이지를 확인하고 광고 성과와 캠페인 링크를 직접 정리하세요.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
+ if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>브랜드가 검색 결과에서 보이지 않으면 SEO부터, AI 답변의 설명이 부정확하면 AEO · GEO부터 읽어보세요. 광고 클릭과 실제 문의 건수가 다를 때 확인할 내용은 데이터 분석에 모았습니다.</p><InsightCards items={cards}/></div>;
+ if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>노출이 고민이면 웹사이트 자가진단기로 대표 페이지를 확인하세요. 예산을 정하는 중이라면 손익분기 ROAS와 광고 예산 계산기를, 광고를 막 집행한다면 캠페인 링크를 구분하는 UTM 빌더를 사용할 수 있습니다.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
  if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
  return <div className="fn-section"><h1>{toolsList.find(t=>t[0]===slug)?.[1]}</h1>{slug==='audit'?<AuditTool/>:<><Roas/><a className="fn-button" href={auditLink}>광고 랜딩 전환 진단 신청 →</a></>}</div>

@@ -9,7 +9,7 @@ export const corePaths=[...new Set(['/',...nav.map(([url])=>String(url)),'/conta
 export const appPaths=[...new Set([...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)])];
 const desc:Record<string,string>={
  '/':'네이버·구글 검색에서 발견되고 AI 답변에 인용될 수 있도록, 오스무스튜디오가 고객의 질문을 분석하고 답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.',
- '/services':'일곱 가지 서비스의 의뢰 범위와 납품물을 확인하세요.',
+ '/services':'검색·홈페이지·콘텐츠·광고·측정·업무 자동화 중 우리 고객이 멈추는 단계에 맞춰 의뢰할 일과 받을 결과물을 확인하세요.',
  '/pricing':'5영업일 정액 진단, 전환형 홈페이지 구축, 광고·콘텐츠·AX 월 운영의 산출물과 비용 안내입니다.',
  '/cases':'자사 사이트 실측 기록과 B2B SaaS·전문 서비스·커머스의 고객검색여정별 표준 설계를 살펴보세요.',
  '/tools':'공개 웹페이지의 온페이지 구조를 점검하고 광고 수익률과 캠페인 링크를 확인하세요.',

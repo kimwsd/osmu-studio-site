@@ -7,8 +7,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
     <header>
       <a className="fn-intake-switch" href={offer.overview}>← {offer.backLabel}</a>
       {!hasHero&&<h1>{offer.title}</h1>}
-      <h2>{guide.question}</h2>
-      <p>{guide.answer}</p>
+      {hasHero?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
     </header>
     <section className="fn-row"><h2>상담 전에 무엇을 준비하나요?</h2><p>{guide.prepare}</p></section>
     <section className="fn-row"><h2>어떤 순서로 진행하나요?</h2>
@@ -17,7 +16,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       )}</ol>
     </section>
     <section className="fn-row"><h2>무엇을 받고 어떻게 쓰나요?</h2><p>{guide.takeaway}</p></section>
-    <section className="fn-row"><h2>가상 적용 예시</h2><p>{guide.example}</p></section>
+    {!hasHero&&<section className="fn-row"><h2>가상 적용 예시</h2><p>{guide.example}</p></section>}
     {offer.related.length > 0 && <section className="fn-row"><h2>어떤 서비스를 함께 쓰나요?</h2>
       <ul>{offer.related.map(id => {
         const service = services.find(([key]) => key === id)!;

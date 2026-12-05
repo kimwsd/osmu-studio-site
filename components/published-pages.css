@@ -17,3 +17,22 @@
 .restored-page ol,.restored-page ul { padding-inline-start:1.3rem; }
 .restored-page :is(.rs-board,.sp-plate) ol { padding-inline-start:0; }
 .fn-card h2 { font-size:clamp(1.25rem,2vw,1.65rem); }
+
+.customer-about header { max-width:54rem; margin-bottom:clamp(2rem,5vw,5rem); }
+.customer-about header > p:first-child { font-weight:700; margin:0 0 1rem; }
+.customer-about header h1 { text-wrap:balance; }
+.customer-shortcuts { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin-top:1.25rem; }
+.customer-about header > p, .customer-about .fn-row p, .buyer-context p { line-height:1.8; max-width:48rem; }
+.customer-about .fn-row h3 { margin:.4rem 0; }
+.customer-about .fn-row a + h3 { margin-top:2rem; }
+.customer-about a,.buyer-journey a,.buyer-context a,.buyer-example a { text-decoration:underline; text-underline-offset:.2em; }
+.buyer-journey { padding-left:1.5rem; margin:0; }
+.buyer-journey li { padding:.3rem 0 1rem .2rem; }
+.buyer-journey strong { font-size:.875rem; }
+.buyer-journey h3,.buyer-journey p { margin:.35rem 0 .65rem; }
+.customer-profile { margin:0; }
+.customer-profile > div { display:grid; grid-template-columns:minmax(6rem,auto) 1fr; gap:1rem; padding:.65rem 0; border-bottom:1px solid var(--fn-line); }
+.customer-profile dt {font-weight:700}
+.customer-profile dd { margin:0; overflow-wrap:anywhere; }
+.fn-stage .buyer-journey a { color:#e3dfff; }
+.restored-page .rev-rows > div {padding:.75rem 0;}

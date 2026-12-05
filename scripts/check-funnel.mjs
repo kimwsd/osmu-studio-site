@@ -35,6 +35,10 @@ for(const path of paths){
  const doc=parse(await response.text());
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
+ if(path==='/about/'||path==='/')assert.equal(doc.querySelectorAll('main .buyer-journey li').length,5,path);
+ if(path==='/about/')for(const target of ['/process/','/pricing/','/free-audit/','/contact/'])assert.ok(doc.querySelector('main a[href="'+target+'"]'),target);
+ if(path.startsWith('/solutions/industries/'))assert.equal(doc.querySelectorAll('.buyer-context li').length,3,path);
+ if(path.startsWith('/work/')&&path!=='/work/')assert.ok(doc.querySelectorAll('.buyer-journey li').length>=3,path);
  if(guides.includes(path)){
   assert.ok(doc.querySelectorAll('.fn-offer-steps li').length>=4,path);
   assert.ok(doc.querySelectorAll('.fn-offer-guide details').length>=2,path);
