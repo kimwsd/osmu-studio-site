@@ -6,7 +6,7 @@ export const dynamic='force-static';
 // control token (Gemini grounding/training), not an HTTP crawler user-agent.
 export default function robots():MetadataRoute.Robots{
  if(!isPublic)return {rules:{userAgent:'*',disallow:'/'}};
- const policy={allow:'/',disallow:['/admin','/editor']};
+ const policy={allow:'/',disallow:['/admin/','/api/']};
  const search = ['Googlebot','Googlebot-Image','bingbot','Yeti','OAI-SearchBot','Claude-SearchBot','PerplexityBot'];
  const userRequests = ['ChatGPT-User','Claude-User','Perplexity-User'];
  const modelTraining = ['GPTBot','ClaudeBot'];

@@ -1,8 +1,11 @@
 import {notFound} from 'next/navigation';
-import {routes} from '@/lib/content';
 import {PageContent} from '@/components/pages';
-import {metaFor,JsonLd,pageSchema} from '@/lib/seo';
+import {FunnelPage} from '@/components/funnel-pages';
+import {appPaths,funnelMeta} from '@/lib/funnel-meta';
 export const dynamicParams=false;
-export function generateStaticParams(){return routes.filter(x=>x!=='/').map(x=>({slug:x.slice(1).split('/')}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string[]}>}){return metaFor('/'+(await params).slug.join('/'))}
-export default async function Page({params}:{params:Promise<{slug:string[]}>}){const path='/'+(await params).slug.join('/');if(!routes.includes(path))notFound();return <><PageContent path={path}/><JsonLd data={pageSchema(path)}/></>}
+export function generateStaticParams(){return appPaths.filter(p=>p!=='/').map(p=>({slug:p.slice(1).split('/')}))}
+type Props={params:Promise<{slug:string[]}>};
+export async function generateMetadata({params}:Props){return funnelMeta('/'+(await params).slug.join('/'))}
+export default async function Page({params}:Props){const path='/'+(await params).slug.join('/');if(!appPaths.includes(path))notFound();
+ if(path.startsWith('/insights/')||['/privacy','/terms','/admin'].includes(path))return <PageContent path={path}/>;
+ return <FunnelPage path={path}/>}

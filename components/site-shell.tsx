@@ -1,5 +1,10 @@
 'use client';
-import {AttributionConsent} from './attribution-consent';
-import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-export function SiteShell({header,footer,children,publicNavigation}:{publicNavigation:string;header:React.ReactNode;footer:React.ReactNode;children:React.ReactNode}){const path=usePathname();const admin=path.startsWith('/admin');const support=/^\/(?:about|contact|privacy|terms|pricing|tools\/[^/]+|insights\/[^/]+)\/?$/.test(path);useEffect(()=>{if(admin&&(document.getElementById('osmu-gtm')||document.getElementById('osmu-ga4')||document.getElementById('osmu-meta-pixel')))location.reload()},[admin]);return <>{!admin&&(support?<div dangerouslySetInnerHTML={{__html:publicNavigation}} />:header)}<main id="main" className={admin?'admin-main':undefined}>{children}</main>{!admin&&footer}{!admin&&<AttributionConsent/>}</>}
+import {AttributionConsent} from './attribution-consent';
+import {FunnelHeader} from './funnel-controls';
+import {business} from '@/lib/business';
+export function SiteShell({children}:{children:React.ReactNode}){
+ const path=usePathname();
+ if(/^\/admin\/?$/.test(path))return <main id="main" className="admin-main">{children}</main>;
+ return <><FunnelHeader/><main id="main">{children}</main><footer className="fn-footer"><img src="/logo.svg" alt="오스무스튜디오" width="180" height="30"/><div><a href="/services/">서비스</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div><small>{business.name} · 대표 {business.representative} · 사업자등록번호 {business.registration}<br/>{business.address} · {business.email}</small></footer><AttributionConsent/></>
+}

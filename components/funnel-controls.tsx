@@ -1,0 +1,66 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import type {FormEvent} from 'react';
+import {readAttribution} from '@/lib/attribution';
+import {trackLead} from '@/lib/tracking';
+import {usePathname} from 'next/navigation';
+import {auditLink,cases,nav,resources,topics} from '@/lib/funnel-catalog';
+
+type Magnet=keyof typeof resources;
+export type AuditContext={url:string;checks:{name:string;state:'확인'|'주의'|'누락';detail:string}[]};
+export function DeckButton({children='소개서 받기'}:{children?:React.ReactNode}){
+ return <button type="button" className="fn-button alt" onClick={()=>window.dispatchEvent(new Event('osmu-deck'))}>{children}</button>;
+}
+export function FunnelHeader(){
+ const path=usePathname();
+ const [menu,setMenu]=useState(false),[magnet,setMagnet]=useState<Magnet|null>(null);
+ const dialog=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{const open=()=>setMagnet('deck');window.addEventListener('osmu-deck',open);return()=>window.removeEventListener('osmu-deck',open)},[]);
+ useEffect(()=>{if(magnet)dialog.current?.showModal()},[magnet]);
+ useEffect(()=>{setMenu(false);setMagnet(null)},[path]);
+ return <><header className="fn-head">{!/^\/contact\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
+ <div className="fn-nav"><a className="fn-word" href="/"><img src="/logo.svg" width="138" height="24" alt="오스무스튜디오 홈"/></a>
+ <button className="fn-toggle" aria-expanded={menu} aria-controls="fn-links" onClick={()=>setMenu(!menu)}>{menu?'닫기 ×':'메뉴 ☰'}</button>
+ <nav id="fn-links" data-open={menu} aria-label="주 메뉴">{nav.map(([url,title])=><a href={url+'/'} key={url}>{title}</a>)}
+ <DeckButton/><a className="fn-button" href={auditLink}>무료 1차 진단 신청</a></nav></div></header>
+ {magnet&&<dialog ref={dialog} className="fn-dialog" onCancel={()=>setMagnet(null)} onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
+}
+export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';context?:AuditContext}){
+ const [busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
+ const requestId=useRef(''),inFlight=useRef(false);
+ const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
+ async function send(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();if(inFlight.current)return;
+  const form=new FormData(e.currentTarget);
+  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,contact_value:form.get('contact'),website_url:form.get('site')||'',memo:form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
+  requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact')trackLead(values.request_id);setDone(true)}
+  catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
+  finally{inFlight.current=false;setBusy(false)}
+ }
+ if(done)return <section className="fn-success" role="status"><h3>접수 완료!</h3>{material?<><p>아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.</p><a className="fn-button" href={'/guides/'+kind+'/'}>자료 열람하기 →</a></>:<p>{kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'웹사이트의 메타데이터·온페이지·전환 동선을 점검하고 영업일 기준 24시간 이내에 1차 진단 요약본을 회신드리겠습니다.'}</p>}</section>;
+ return <form className="fn-form" onSubmit={send} onChange={()=>{requestId.current=''}}>
+ {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
+ {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
+ <label>{kind==='contact'?'1차 진단 소견서를 받으실 이메일 또는 연락처':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
+ {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
+ {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><details><summary>추가 전달 메모 (선택)</summary><textarea name="memo" maxLength={2000} aria-label="추가 전달 메모"/></details></>}
+ <label className="fn-consent"><input type="checkbox" required name="consent"/><span>요청 처리와 회신을 위한 개인정보 수집·이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noreferrer">처리방침</a></span></label>
+ <label className="fn-consent"><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다. <a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목·처리 안내</a></span></label>
+ <button className="fn-button" disabled={busy}>{busy?'접수 중…':material?'무료 자료 받기':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>{error&&<p role="alert">{error}</p>}</form>
+}
+export function SituationTabs(){
+ const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
+}
+export function AuditTool(){
+ const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ async function check(e:FormEvent<HTMLFormElement>){e.preventDefault();const url=new FormData(e.currentTarget).get('url');setResult(null);setError('');setBusy(true);
+ try{const r=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});const v=await r.json();if(!r.ok)throw Error(v.error);setResult(v)}catch(err){setError(err instanceof Error?err.message:'점검할 수 없습니다.')}finally{setBusy(false)}}
+ const count=result?.checks.filter(c=>c.state!=='확인').length||0;
+ return <><form className="fn-form" onSubmit={check}><label>점검할 공개 웹페이지 URL<input type="url" name="url" required placeholder="https://example.com" maxLength={500}/></label><button className="fn-button" disabled={busy}>{busy?'페이지를 읽는 중…':'점검 시작'}</button></form>{error&&<p role="alert">{error}</p>}{result&&<section aria-live="polite"><h2>온페이지 점검 결과</h2><dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} · {c.state}</dt><dd>{c.detail}</dd></div>)}</dl>{count>0&&<div className="fn-situation"><h3>먼저 수정할 항목을 받아보세요</h3><p>점검 결과, 검색·AI 인용에 영향을 줄 수 있는 항목 {count}건을 발견했습니다. 방금 점검한 URL에서 먼저 살펴볼 우선순위 세 가지를 이메일로 짚어드립니다.</p><LeadForm key={result.url} kind="tool_audit" context={result}/></div>}</section>}</>;
+}
+export function Roas(){
+ const [rows,setRows]=useState(()=>['네이버','카카오','구글','메타','유튜브'].map(name=>({name,cost:'',sales:''})));
+ const cost=rows.reduce((v,r)=>v+Number(r.cost),0),sales=rows.reduce((v,r)=>v+Number(r.sales),0);
+ return <div className="fn-roas"><p>같은 기간의 광고비와 광고 기여 매출을 원 단위로 입력하세요. ROAS = 매출 ÷ 광고비 × 100.</p>{rows.map((r,i)=><fieldset key={r.name}><legend>{r.name}</legend>{(['cost','sales'] as const).map(k=><label key={k}>{k==='cost'?'광고비 (원)':'매출 (원)'}<input type="number" min="0" value={r[k]} onChange={e=>setRows(rows.map((row,n)=>i===n?{...row,[k]:Number(e.target.value)<0?'':e.target.value}:row))}/></label>)}<output>{Number(r.cost)>0&&r.sales!==''?(100*Number(r.sales)/Number(r.cost)).toFixed(1)+'%':'—'}</output></fieldset>)}<p><strong>합산 ROAS　{cost>0?(100*sales/cost).toFixed(1)+'%':'—'}</strong></p></div>
+}
