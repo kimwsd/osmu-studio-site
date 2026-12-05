@@ -4,12 +4,12 @@ import {articles} from '@/lib/content';
 import {DeskTool} from './desk-interactive';
 import {InsightCards} from './insight-cards';
 const cards=articles.map(({slug,category,title,cover,summary,date})=>({slug,category,title,cover,summary,date}));
-export const hero='광고비만 태우는 홈페이지에서, 검색과 AI가 먼저 추천하고 실제 문의가 쌓이는 구조로 바꿉니다.';
+export const hero='검색에서 발견되고, 문의로 이어지도록.';
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 3EO·전환 진단 신청하기 →</a><DeckButton>서비스 소개서 받아보기</DeckButton></div>}
 function Bottom(){return <section className="fn-bottom"><h2>우리 홈페이지의 검색·AI 노출 상태와 전환 병목, 지금 무료로 확인해 보세요</h2><div className="fn-actions"><a className="fn-button" href={auditLink}>무료 1차 진단 신청하기 →</a><DeckButton>서비스 소개서 다운로드</DeckButton></div></section>}
 function ToolLinks(){return <div className="fn-grid">{toolsList.map(([id,t,d])=><a className="fn-card" href={'/tools/'+id+'/'} key={id}><h3>{t} ↗</h3><p>{d}</p></a>)}</div>}
 export function HomeFunnel(){return <div className="fn-page">
- <section className="fn-hero"><video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-cover.webp" src="/funnel-media/columns-1080.mp4"/><div><p className="fn-badge">3EO(AEO·GEO·SEO) · 고객검색여정 최적화 · 전환형 웹 · 퍼포먼스 · AX</p><h1>{hero}</h1><p>고객이 문제를 검색하는 순간부터 3EO와 5대 매체 광고로 만나고, 글·이미지·영상으로 선택을 돕습니다. 필요한 답을 읽은 자리에서 문의할 수 있도록 홈페이지를 개선하고, AX로 접수와 담당자 배정까지 연결합니다.</p><Actions/><small>전화 영업 없이 입력하신 웹사이트 URL을 먼저 분석한 뒤, 1차 진단 소견서와 함께 이메일로 회신합니다.</small></div></section>
+ <section className="fn-hero"><video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-cover.webp" src="/funnel-media/columns-1080.mp4"/><div><p className="fn-badge">검색 · AI · 마케팅</p><h1>{hero}</h1><p>고객이 찾는 답을 홈페이지에 담고, 상담이 끊기는 지점을 고칩니다.</p><Actions/><small>사이트를 살펴보고 이메일로 먼저 답드립니다.</small></div></section>
  <section className="fn-section"><h2>홈페이지도 있고 광고도 돌리는데,<br/>왜 유효 문의는 쌓이지 않을까요?</h2><div className="fn-grid">{[
  ['보기 좋게만 만든 홈페이지, 고객의 검색 의도가 빠져 있습니다','상품명은 적혀 있어도 가격 기준과 사용 조건이 빠지면 비교 중인 고객이 답을 찾기 어렵습니다.'],
  ['클릭당 단가(CPC)만 오르는 광고, 랜딩 후 이탈을 막지 못합니다','광고에서 본 혜택이 도착 페이지에 있는지, 모바일에서 상담까지 이어지는지 살펴봅니다.'],

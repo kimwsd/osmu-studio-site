@@ -1,7 +1,8 @@
+import {sameSite} from '@/lib/lead-transport';
 import {auditPage} from '@/lib/public-page-audit';
 let concurrent=0;
 export async function POST(req:Request){
- if(req.headers.get('origin')!==new URL(process.env.LEAD_PUBLIC_ORIGIN||req.url).origin)return new Response(null,{status:403});
+ if(!sameSite(req))return new Response(null,{status:403});
  if(!req.headers.get('content-type')?.startsWith('application/json')||Number(req.headers.get('content-length')||0)>2400)return new Response(null,{status:415});
  if(concurrent>=4)return Response.json({error:'점검이 진행 중입니다. 잠시 뒤 시도해 주세요.'},{status:429});
  concurrent++;
