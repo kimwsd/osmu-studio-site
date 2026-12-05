@@ -7,7 +7,7 @@ import {SpeechBubbles} from './speech-bubbles';
 import {PlatformMarquee} from './platform-marquee';
 const cards=articles.map(({slug,category,title,cover,summary,date})=>({slug,category,title,cover,summary,date}));
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
-function Bottom(){return <section className="fn-bottom"><h2>우리 홈페이지의 검색·AI 노출 상태와 전환 병목, 지금 무료로 확인해 보세요</h2><div className="fn-actions"><a className="fn-button" href={auditLink}>무료 1차 진단 신청하기 →</a><DeckButton>서비스 소개서 다운로드</DeckButton></div></section>}
+function Bottom(){return <section className="fn-bottom"><h2>우리 홈페이지에서 고객이 답을 찾고 문의할 수 있는지 무료로 확인해 보세요</h2><div className="fn-actions"><a className="fn-button" href={auditLink}>무료 1차 진단 신청하기 →</a><DeckButton>서비스 소개서 다운로드</DeckButton></div></section>}
 function ToolLinks(){return <div className="fn-grid">{toolsList.map(([id,t,d])=><a className="fn-card" href={'/tools/'+id+'/'} key={id}><h3>{t} ↗</h3><p>{d}</p></a>)}</div>}
 export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-hero">
@@ -41,13 +41,23 @@ export function FunnelPage({path}:{path:string}){
  const slug=path.split('/').pop()!;
  if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 일곱 가지 서비스</h1><p>발견, 비교, 문의, 접수 이후까지 필요한 범위를 골라 진행합니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></section>)}<Bottom/></div>;
  if(path==='/cases')return <div className="fn-section fn-page"><h1>설계 블루프린트</h1><section id="measured"><p className="fn-badge">Case 01 · 실측 기록</p><h2>오스무스튜디오 자체 3EO·전환 아키텍처 실측 기록</h2><p>2026년 12월 5일 osmu-studio.com 운영 페이지의 첫 HTML 응답을 확인했습니다. 아래 값은 개편 전 구조를 다시 비교할 수 있는 기준입니다.</p><div className="fn-scroll"><table><caption>운영 페이지 직접 요청 결과</caption><thead><tr>{['주소','HTTP','H1','문의 폼','JSON-LD 블록'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{[['/',0,1],['/contact/',1,3],['/insights/',0,1]].map(([url,forms,schemas])=><tr key={url}><th>{url}</th><td>200</td><td>1</td><td>{forms}</td><td>{schemas}</td></tr>)}</tbody></table></div><p>세 주소의 대표 URL이 모두 요청한 주소와 일치했습니다. 홈에서 문의로 이동한 뒤에야 폼이 나타났습니다. 이번 개편에서는 자료를 읽는 자리에서도 이메일 한 칸으로 신청할 수 있게 설계했습니다.</p></section><section id="blueprints"><h2>업종별 표준 설계 3종</h2>{blueprints.map(([t,p,s,o],i)=><div className="fn-row" id={['b2b-saas','professional','commerce'][i]} key={t}><h3>{t}</h3><dl><dt>핵심 전환 병목</dt><dd>{p}</dd><dt>3EO·검색여정 해결 구조</dt><dd>{s}</dd><dt>납품 산출물</dt><dd>{o}</dd></dl></div>)}</section><Bottom/></div>;
- if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>진단만 의뢰하거나, 확인한 우선순위에 따라 구축·운영을 이어갈 수 있습니다.</p>{[
- ['정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
+ if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>대표 페이지 한 곳의 기본 점검과 개선 의견은 무료입니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p>{[
+ ['유료 정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
  ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
  ['성장 운영','5대 매체 퍼포먼스 + 멀티포맷 콘텐츠 + AX 자동화 리테이너','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
  ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<Bottom/></div>;
  if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>프로젝트 문의</h1><p>맡기고 싶은 작업과 희망 일정을 알려주세요. 남겨주신 내용을 바탕으로 진행 범위와 견적에 필요한 사항을 답드립니다.</p><a className="fn-intake-switch" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a></div><LeadForm kind="project_inquiry"/></div>;
- if(path==='/free-audit')return <div className="fn-section fn-contact"><div><h1>무료 1차 진단 신청</h1><p>사이트 주소와 가장 시급한 고민을 남겨주세요. 영업일 기준 24시간 안에 먼저 살펴볼 항목을 회신합니다.</p><a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a></div><LeadForm kind="contact"/></div>;
+ if(path==='/free-audit')return <div className="fn-section fn-contact"><div>
+   <h1>무료 1차 진단 신청</h1>
+   <p>고객에게 가장 먼저 보여주는 페이지 한 곳을 보내주세요. 담당자가 아래 세 가지를 직접 살펴보고, 확인한 내용과 먼저 고치면 좋을 한 가지를 알려드립니다.</p>
+   <ul className="fn-audit-scope">
+    <li><strong>검색에 쓰이는 제목과 설명</strong>페이지 제목과 소개 문구에 브랜드명과 주력 상품·서비스가 드러나는지 확인합니다.</li>
+    <li><strong>고객이 찾는 답</strong>첫 화면과 본문에서 누구를 위한 서비스인지, 무엇을 받을 수 있는지 찾을 수 있는지 살펴봅니다.</li>
+    <li><strong>모바일 문의 경로</strong>휴대전화 화면에서 문의 버튼을 찾고 연락처나 신청 양식까지 이동해 봅니다.</li>
+   </ul>
+   <p>영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 결과 안내까지 무료이며 관리자 계정이나 결제 정보는 필요하지 않습니다. 브랜드명만으로 공식 사이트를 찾기 어려우면 주소를 먼저 여쭙습니다.</p>
+   <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
+  </div><LeadForm kind="contact"/></div>;
  if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>고객이 검색하고 비교하고 문의하는 과정에서 직접 확인할 기준을 모았습니다.</p><InsightCards items={cards}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>검색 페이지를 확인하고 광고 성과와 캠페인 링크를 직접 정리하세요.</p><ToolLinks/></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}

@@ -13,7 +13,7 @@ const desc:Record<string,string>={
  '/tools':'공개 웹페이지의 온페이지 구조를 점검하고 광고 수익률과 캠페인 링크를 확인하세요.',
  '/insights':'검색·AI 노출, 콘텐츠, 광고와 실제 문의 측정을 다룬 오스무스튜디오의 실무 인사이트입니다.',
  '/contact':'프로젝트 내용과 희망 일정을 보내주시면 진행 범위와 견적에 필요한 사항을 안내합니다.',
- '/free-audit':'사이트 주소와 해결하고 싶은 과제를 남겨 무료 1차 진단을 신청하세요.'};
+ '/free-audit':'대표 페이지 한 곳의 제목·설명, 고객이 찾는 답, 모바일 문의 경로를 점검하고 먼저 개선할 한 가지를 무료로 안내합니다.'};
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
  const name=nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';

@@ -68,14 +68,14 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.</p><a className="fn-button" href={'/guides/'+kind+'/'}>자료 열람하기 →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'웹사이트의 메타데이터·온페이지·전환 동선을 점검하고 영업일 기준 24시간 이내에 1차 진단 요약본을 회신드리겠습니다.'}</p>}</section>;
+ if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.</p><a className="fn-button" href={'/guides/'+kind+'/'}>자료 열람하기 →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
  return <form ref={formRef} className="fn-form" onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
  {project&&<div className="fn-project-pair"><label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50}/></label><label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label></div>}
  {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
  {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
- <label>{kind==='contact'?'진단 결과를 받을 이메일 또는 연락처':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
+ <label>{kind==='contact'?'진단 결과를 받을 이메일 또는 전화번호':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
  {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
  {project&&<>
   <label>운영 사이트·채널 (선택)<input name="channel" maxLength={400} placeholder="홈페이지 주소 또는 운영 중인 채널 계정"/></label>
@@ -86,7 +86,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   </div>
   <label>문의 내용 *<textarea required name="memo" maxLength={1350} placeholder="현재 어떤 어려움이 있고 무엇을 바꾸고 싶으신가요? 예: 제품 페이지 방문은 많지만 견적 문의가 적습니다."/></label>
  </>}
- {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><label>추가 메모 (선택)<textarea name="memo" maxLength={2000} placeholder="방문은 늘었는데 문의가 줄었다면, 언제부터 달라졌는지 알려주세요."/></label></>}
+ {audit&&<label>특히 궁금한 점 (선택)<textarea name="memo" maxLength={2000} placeholder="예: 휴대전화로 들어온 고객이 견적 문의 버튼을 쉽게 찾을 수 있을까요?"/></label>}
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
