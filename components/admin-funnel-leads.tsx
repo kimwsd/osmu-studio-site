@@ -41,7 +41,7 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
    return <details key={row.id}><summary><strong>{labels[row.lead_type]}</strong> · {row.website_url||row.contact_value} <small>{new Date(row.created_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · {statuses[row.status]}</small></summary>
     <dl className="inquiry-details"><dt>회신 연락처</dt><dd>{row.contact_value}</dd>
      {row.website_url&&<><dt>{row.lead_type==='project_inquiry'?'회사·브랜드':'웹사이트·브랜드'}</dt><dd>{row.website_url}</dd></>}
-     {row.selected_topics.length>0&&<><dt>진단 과제</dt><dd>{row.selected_topics.join(' · ')}</dd></>}
+     {row.selected_topics.length>0&&<><dt>{row.lead_type==='project_inquiry'?'의뢰 희망 작업':'진단 과제'}</dt><dd>{row.selected_topics.join(' · ')}</dd></>}
      {row.memo&&<><dt>{row.lead_type==='project_inquiry'?'문의 내용':'추가 메모'}</dt><dd className="inquiry-message">{row.memo}</dd></>}
      <dt>접수번호</dt><dd>{row.id.slice(-8)}</dd><dt>관리자 알림</dt><dd>{receipt}</dd></dl>
     {row.audit_context?.checks?.map(c=><p key={c.name}>{c.name} · {c.state}</p>)}

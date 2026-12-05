@@ -126,3 +126,9 @@ a.fn-card:hover{border-color:#73649e}
  .fn-agreements > div {justify-content:flex-start}
  .fn-contact input:not([type=checkbox]),.fn-contact textarea {font-size:16px}
 }
+
+.fn-project-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fn-form select{width:100%;min-width:0;padding:12px;border:1px solid #c9c7d8;border-radius:8px;background:white;color:var(--fn-ink);font:inherit}
+.fn-form .fn-button:disabled{background:#dbdae4;color:#565466;border-color:#dbdae4;cursor:not-allowed;transform:none}
+.fn-material-action small{font-size:14px;line-height:1.55}
+@media(max-width:620px){.fn-project-pair{grid-template-columns:1fr}.fn-contact select{font-size:16px}}

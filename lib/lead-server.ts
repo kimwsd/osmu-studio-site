@@ -2,12 +2,13 @@ import 'server-only';
 import {safeLabel,safeSitePath} from './attribution';
 import {createClient} from '@supabase/supabase-js';
 import {resources,topics} from './funnel-catalog';
+import {validReplyContact} from './lead-contact';
 export function validateLead(p:Record<string,unknown>){
  const kind=p.lead_type;
  if(!['checklist','deck','contact','project_inquiry','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
  if(typeof p.request_id!=='string'||!/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id)||!/^[a-f\d-]+$/i.test(p.request_id))throw Error('요청 번호가 올바르지 않습니다.');
  const contact=String(p.contact_value||'').trim(),site=String(p.website_url||'').trim();
- if(contact.length>254||(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)&&!(kind==='contact'&&/^\+?[\d ()-]{8,20}$/.test(contact)&&contact.replace(/\D/g,'').length>=8)))throw Error('회신받을 이메일 또는 연락처를 확인해 주세요.');
+ if(!validReplyContact(contact,kind==='contact'))throw Error('회신받을 이메일 또는 연락처를 확인해 주세요.');
  const needsBrand=kind==='contact'||kind==='project_inquiry';
  if(kind==='project_inquiry' && (typeof p.memo!=='string'||!p.memo.trim()))throw Error('문의 내용을 적어주세요.');
  if(site.length>500||(needsBrand&&!site)||(!needsBrand&&site&&!/^https?:\/\//i.test(site)))throw Error('웹사이트 주소 또는 브랜드명을 확인해 주세요.');

@@ -35,13 +35,21 @@ var resources = {
   deck: { title: "\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624 \uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C & \uAC80\uC0C9\uC5EC\uC815 \uAD6C\uCD95 \uAC00\uC774\uB4DC", rows: services.map((s) => [s[1], s[2] + " \uB0A9\uD488\uBB3C\uC740 " + s[3] + "\uC785\uB2C8\uB2E4."]) }
 };
 
+// lib/lead-contact.ts
+function validReplyContact(value, allowPhone) {
+  const contact = value.trim();
+  if (!contact || contact.length > 254) return false;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return true;
+  return allowPhone && /^\+?[\d ()-]{8,20}$/.test(contact) && contact.replace(/\D/g, "").length >= 8;
+}
+
 // lib/lead-server.ts
 function validateLead(p) {
   const kind = p.lead_type;
   if (!["checklist", "deck", "contact", "project_inquiry", "tool_audit"].includes(String(kind)) || (p.consent !== true || p.transfer_consent !== true)) throw Error("\uC811\uC218 \uC720\uD615\uACFC \uD544\uC218 \uB3D9\uC758\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.request_id !== "string" || !/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id) || !/^[a-f\d-]+$/i.test(p.request_id)) throw Error("\uC694\uCCAD \uBC88\uD638\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
   const contact = String(p.contact_value || "").trim(), site = String(p.website_url || "").trim();
-  if (contact.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && !(kind === "contact" && /^\+?[\d ()-]{8,20}$/.test(contact) && contact.replace(/\D/g, "").length >= 8)) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C \uB610\uB294 \uC5F0\uB77D\uCC98\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  if (!validReplyContact(contact, kind === "contact")) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C \uB610\uB294 \uC5F0\uB77D\uCC98\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   const needsBrand = kind === "contact" || kind === "project_inquiry";
   if (kind === "project_inquiry" && (typeof p.memo !== "string" || !p.memo.trim())) throw Error("\uBB38\uC758 \uB0B4\uC6A9\uC744 \uC801\uC5B4\uC8FC\uC138\uC694.");
   if (site.length > 500 || needsBrand && !site || !needsBrand && site && !/^https?:\/\//i.test(site)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
