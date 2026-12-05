@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {readAttribution} from '@/lib/attribution';
 import {trackLead} from '@/lib/tracking';
@@ -41,6 +41,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  const requestId=useRef(''),inFlight=useRef(false);
  const project=kind==='project_inquiry';
  const audit=kind==='contact';
+ const noticeId=useId();
  const formRef=useRef<HTMLFormElement>(null);
  const [ready,setReady]=useState(false);
  useEffect(()=>{
@@ -88,13 +89,12 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><label>추가 메모 (선택)<textarea name="memo" maxLength={2000} placeholder="방문은 늘었는데 문의가 줄었다면, 언제부터 달라졌는지 알려주세요."/></label></>}
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
-   <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
-   <div><label><input type="checkbox" required name="consent"/><span>동의합니다.</span></label><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집 항목·거부 안내 ↗</a></div>
+   <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
+   <div><label><input type="checkbox" required name="consent"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
  </fieldset>
  <div className="fn-material-action">
-   <a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>
-   {audit&&!ready&&<small id="audit-required-help">사이트 주소 또는 브랜드명, 회신받을 이메일 또는 전화번호를 입력하고 개인정보 수집·이용에 동의해 주세요.</small>}
-   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit&&!ready?'audit-required-help':undefined}>{busy?'접수 중…':'국외 이전에 동의하고 '+action}</button>
+   {!audit&&<a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
+   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
  </div>{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
