@@ -3,7 +3,7 @@ import {PageContent} from '@/components/pages';
 import {FunnelPage} from '@/components/funnel-pages';
 import {appPaths,funnelMeta} from '@/lib/funnel-meta';
 export const dynamicParams=false;
-export function generateStaticParams(){return appPaths.filter(p=>p!=='/').map(p=>({slug:p.slice(1).split('/')}))}
+export function generateStaticParams(){return appPaths.filter(p=>p!=='/' && p!=='/work' && !p.startsWith('/work/')).map(p=>({slug:p.slice(1).split('/')}))}
 type Props={params:Promise<{slug:string[]}>};
 export async function generateMetadata({params}:Props){return funnelMeta('/'+(await params).slug.join('/'))}
 export default async function Page({params}:Props){const path='/'+(await params).slug.join('/');if(!appPaths.includes(path))notFound();

@@ -125,3 +125,13 @@
 .admin-main .meta-workspace :is(.meta-connection,.meta-card,.meta-review) {border-color:var(--studio-line);border-radius:16px}
 .admin-main .meta-workspace .meta-tabs button[aria-selected=true] {background:var(--studio-violet);border-color:var(--studio-violet);color:white}
 .admin-main .meta-workspace .meta-table th {background:#edeef7;color:#4a485e}
+.case-form { min-width:0; margin:0; }
+.case-form label { display:grid; gap:.4rem; margin-bottom:1rem; }
+.case-form input:not([type=checkbox]),.case-form textarea,.case-form select { width:100%; min-width:0; padding:.65rem; border:1px solid #aba7b8; border-radius:.45rem; font:inherit; }
+.case-form input[type=checkbox] { justify-self:start; }
+.case-image-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:1rem; }
+.case-image-grid img { max-width:100%; max-height:14rem; object-fit:contain; }
+.case-list-row { width:100%; display:flex; gap:1rem; justify-content:space-between; text-align:left; padding:1rem; border:0; border-bottom:1px solid #d3d1df; color:inherit; background:transparent; cursor:pointer; }
+.case-list-row span { flex-shrink:0; }
+.case-controls { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1rem; }
+@media(max-width:600px){.case-list-row {display:grid;gap:.25rem;}}

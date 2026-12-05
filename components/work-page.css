@@ -39,3 +39,7 @@
   .work-article :is(td,th) { padding: .6rem; }
   .work-cover > strong { font-size: 1.5rem; }
 }
+.work-photo { margin: 1rem 0; }
+.work-photo img { display: block; max-width: 100%; height: auto; border-radius: .75rem; }
+.work-article > section p { white-space: pre-line; }
+.work-index .work-card .work-thumbnail { display:block; width:100%; margin-bottom:1.2rem; border-radius:0; }

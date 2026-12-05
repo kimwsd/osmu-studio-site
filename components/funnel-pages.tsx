@@ -2,7 +2,7 @@ import {BuyerJourney} from './customer-journey';
 import {serviceExamples} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
 import {DirectoryPage} from './published-pages';
-import {WorkPage} from './work-page';
+
 import {insightCategories,publishedMeta} from '@/lib/published-pages';
 import {offerGuides} from '@/lib/offer-guides';
 import {OfferGuide} from './offer-guide';
@@ -43,7 +43,7 @@ export function HomeFunnel(){return <div className="fn-page">
 export function FunnelPage({path}:{path:string}){
  const offer=offerGuides.find(item=>item.path===path);
  if(['/tools/checklist','/tools/plan-finder','/tools/share-preview'].includes(path))return <PageContent path={path}/>;
- if(path==='/work'||path.startsWith('/work/'))return <WorkPage path={path}/>;
+
  if(path.startsWith('/insights/category/')){
    const category=insightCategories.find(([slug])=>path.endsWith('/'+slug))!;
    return <section className="fn-section"><h1>{category[1]} 인사이트</h1><InsightCards items={cards} filter={category[1]}/></section>;
