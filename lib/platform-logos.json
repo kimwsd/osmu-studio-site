@@ -1,0 +1,18 @@
+[
+  [
+    ["NAVER", "marks/naver.png"],
+    ["Google", "marks/google.png"],
+    ["Google Analytics", "analytics.png"],
+    ["Google Tag Manager", "tag-manager.svg"],
+    ["Meta", "meta.svg"],
+    ["BigQuery", "marks/bigquery.svg"]
+  ],
+  [
+    ["YouTube", "youtube.png"],
+    ["Kakao", "marks/kakao.svg"],
+    ["ChatGPT", "marks/chatgpt.png"],
+    ["Gemini", "marks/gemini.svg"],
+    ["Perplexity", "marks/perplexity.svg"],
+    ["Claude", "marks/claude.svg"]
+  ]
+]

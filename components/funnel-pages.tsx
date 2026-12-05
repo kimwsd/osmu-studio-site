@@ -4,6 +4,7 @@ import {articles} from '@/lib/content';
 import {DeskTool} from './desk-interactive';
 import {InsightCards} from './insight-cards';
 import {SpeechBubbles} from './speech-bubbles';
+import {PlatformMarquee} from './platform-marquee';
 const cards=articles.map(({slug,category,title,cover,summary,date})=>({slug,category,title,cover,summary,date}));
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
 function Bottom(){return <section className="fn-bottom"><h2>우리 홈페이지의 검색·AI 노출 상태와 전환 병목, 지금 무료로 확인해 보세요</h2><div className="fn-actions"><a className="fn-button" href={auditLink}>무료 1차 진단 신청하기 →</a><DeckButton>서비스 소개서 다운로드</DeckButton></div></section>}
@@ -29,6 +30,7 @@ export function HomeFunnel(){return <div className="fn-page">
  ['행동 유도 및 DB 확보','온페이지와 검색여정을 정리하고 전환형 홈페이지에서 필요한 자료와 문의 양식을 연결합니다.'],
  ['측정 및 운영 자동화','AX로 접수·담당자 배정·반복 보고를 연결하고 누락을 확인합니다.']
  ].map(([t,d],i)=><li key={t}><span>STAGE 0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol></div></section>
+ <PlatformMarquee/>
  <section className="fn-section"><h2>지금 우리 사업에는 어디부터 손대야 할까요?</h2><SituationTabs/></section>
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
  <section className="fn-section"><h2>검색에서 문의까지, 어떻게 설계할까요?</h2><div className="fn-grid two"><a href="/cases/#measured" className="fn-card"><small>실측 리포트</small><h3>오스무스튜디오 자체 3EO·전환 아키텍처 실측 기록 ↗</h3><p>운영 URL 세 곳에서 대표 주소, 본문 제목, 문의 폼을 확인했습니다.</p></a><a href="/cases/#blueprints" className="fn-card"><small>설계 블루프린트</small><h3>업종별 고객검색여정·3EO 표준 블루프린트 3종 ↗</h3><p>B2B SaaS, 전문 서비스, 자사몰의 전환 병목과 납품물을 확인하세요.</p></a></div></section>
