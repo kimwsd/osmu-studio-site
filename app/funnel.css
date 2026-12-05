@@ -144,3 +144,5 @@ a.fn-card:hover{border-color:#73649e}
 .fn-section .fn-offer-steps h3 { font-size: 1.14rem; margin: 0; }
 .fn-offer-steps p { margin: .35rem 0 0; }
 .fn-offer-guide .fn-row li a { text-decoration: underline; text-underline-offset: .18em; }
+
+.fn-offer-guide footer > p { color:inherit; }

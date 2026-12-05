@@ -36,3 +36,18 @@
 .customer-profile dd { margin:0; overflow-wrap:anywhere; }
 .fn-stage .buyer-journey a { color:#e3dfff; }
 .restored-page .rev-rows > div {padding:.75rem 0;}
+
+/* Match table text to its local surface, including light examples inside dark reports. */
+.sp-page .sp-results > table tbody :is(th,td),
+.sp-page .rs-board tbody :is(th,td) { color:inherit; }
+.sp-page .rev-rows p { color:#d3d0df; }
+.sp-page .sp-plate :is(caption,.sp-verdict) { color:#4a455c; }
+.sp-page .sp-metrics tbody td { color:#353246; }
+
+.solution-route li > span,
+.solution-route-foot,
+.solution-jumps span,
+.solution-issues article > span,
+.solution-steps article > span,
+.solution-steps small,
+#main:has(.solution-editorial-hero) :is(.crumb-separator,.desk-section-heading p) { color:#585664; }
