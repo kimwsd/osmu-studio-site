@@ -15,6 +15,7 @@ export const submitLead=(input:unknown)=>process.env.LEAD_EDGE_TOKEN?relay('subm
 export const retryLeads=()=>process.env.LEAD_EDGE_TOKEN?relay('retry',{}):deliver(null).then(v=>Response.json(v));
 export function sameSite(req:Request){
  const origin=req.headers.get('origin');
- return origin===new URL(process.env.LEAD_PUBLIC_ORIGIN||req.url).origin||
- (process.env.VERCEL_PROJECT_PRODUCTION_URL==='osmu-studio-site.vercel.app'&&origin==='https://osmu-studio-site.vercel.app');
+ const primary=new URL(process.env.LEAD_PUBLIC_ORIGIN||req.url).origin;
+ if(origin===primary)return true;
+ return primary==='https://osmu-studio.com'&&origin==='https://osmu-studio-site.vercel.app';
 }
