@@ -34,7 +34,10 @@ for(const path of paths){
  if(path==='/contact/'||path==='/free-audit/'){
   const form=doc.querySelector('form.fn-form');
   assert.ok(form,path);
-  assert.equal(form.querySelectorAll('.fn-agreements input[required]').length,2,path);
+  assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,1,path);
+  assert.ok(form.querySelector('input[name=consent][required]'),path);
+  assert.ok(form.querySelector('button[type=submit][name=transfer][value=agree]'),path);
+  assert.ok(form.querySelector('a[href="/privacy/#transfer"]'),path);
   assert.equal(form.querySelector('textarea[name=memo]').hasAttribute('required'),path==='/contact/',path);
  }
  if(path==='/'){

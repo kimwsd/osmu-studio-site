@@ -29,12 +29,14 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  const requestId=useRef(''),inFlight=useRef(false);
  const project=kind==='project_inquiry';
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
+ const purpose=material?'신청하신 자료의 열람 링크를 이메일로 보내는 데 사용합니다.':project?'문의하신 프로젝트를 검토하고 이메일로 답변하는 데 사용합니다.':'사이트를 점검하고 신청하신 진단 결과를 보내는 데 사용합니다.';
+ const action=material?'무료 자료 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   const submitter=(e.nativeEvent as SubmitEvent).submitter;
   const form=new FormData(e.currentTarget,submitter);
-  if(material && form.get('transfer')!=='agree'){
-    setError('국외 이전 안내를 확인한 뒤 자료 받기 버튼을 눌러주세요.');
+  if(form.get('transfer')!=='agree'){
+    setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
     return;
   }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,contact_value:form.get('contact'),website_url:form.get('site')||'',memo:form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
@@ -53,16 +55,14 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  {project&&<label>문의 내용 *<textarea required name="memo" maxLength={2000} placeholder="필요한 작업, 희망 일정, 예산 등 정해진 내용을 적어주세요."/></label>}
  {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><label>추가 메모 (선택)<textarea name="memo" maxLength={2000} placeholder="방문은 늘었는데 문의가 줄었다면, 언제부터 달라졌는지 알려주세요."/></label></>}
  <fieldset className="fn-agreements">
-   <legend>개인정보 동의</legend>
-   <div><label><input type="checkbox" required name="consent"/><span>개인정보 수집·이용에 동의합니다 (필수)</span></label><a href="/privacy/" target="_blank" rel="noreferrer">처리방침 보기 ↗</a></div>
-   {!material&&<div><label><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다 (필수)</span></label><a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목 보기 ↗</a></div>}
+   <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
+   <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
+   <div><label><input type="checkbox" required name="consent"/><span>동의합니다.</span></label><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집 항목·거부 안내 ↗</a></div>
  </fieldset>
- {material ? <div className="fn-material-action">
-   <a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간 확인 ↗</a>
-   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy}>{busy?'접수 중…':'국외 이전에 동의하고 무료 자료 받기'}</button>
- </div> : <>
-   <button className="fn-button" type="submit" disabled={busy}>{busy?'접수 중…':project?'프로젝트 문의 보내기':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>
- </>}{error&&<p role="alert">{error}</p>}</form>
+ <div className="fn-material-action">
+   <a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>
+   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy}>{busy?'접수 중…':'국외 이전에 동의하고 '+action}</button>
+ </div>{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
