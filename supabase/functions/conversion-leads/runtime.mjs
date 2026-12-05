@@ -86,7 +86,7 @@ async function deliver(target) {
         from: process.env.LEAD_EMAIL_FROM || "OSMU STUDIO <notifications@notify.osmu-studio.com>",
         to: [resource ? lead.contact_value : admin],
         subject: resource ? resources[lead.lead_type].title : "[OSMU] " + lead.lead_type + " \uC811\uC218",
-        text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://osmu-studio.com").href : text
+        text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://www.osmu-studio.com").href : text
       };
       const headers = { "Content-Type": "application/json", "Idempotency-Key": key };
       if (!isHook) headers.Authorization = "Bearer " + process.env.RESEND_API_KEY;

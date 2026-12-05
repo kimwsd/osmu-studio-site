@@ -17,5 +17,6 @@ export function sameSite(req:Request){
  const origin=req.headers.get('origin');
  const primary=new URL(process.env.LEAD_PUBLIC_ORIGIN||req.url).origin;
  if(origin===primary)return true;
- return primary==='https://osmu-studio.com'&&origin==='https://osmu-studio-site.vercel.app';
+ const liveOrigins=['https://www.osmu-studio.com','https://osmu-studio.com'];
+ return liveOrigins.includes(primary) && (liveOrigins.includes(origin || '') || origin==='https://osmu-studio-site.vercel.app');
 }

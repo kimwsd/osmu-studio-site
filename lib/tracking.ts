@@ -1,6 +1,7 @@
 import snapshot from './cms-snapshot.json';
 import {safeLabel,safeSitePath} from './attribution';
 import type {TrackingConfig} from './cms-types';
+const studioOrigins=['https://www.osmu-studio.com','https://osmu-studio.com'];
 export const tracking=snapshot.tracking as TrackingConfig;
 export const measurementConsentKey='osmu-measurement-consent-v1';
 export type MeasurementConsent={analytics:boolean;marketing:boolean;attribution:boolean;updatedAt:number};
@@ -10,7 +11,7 @@ export function readMeasurementConsent():MeasurementConsent|null{try{const c=JSO
 export function publicPage(path:string){return safeSitePath(path)||(/^\/(?:resources|faq|privacy|terms|insights\/category\/[a-z0-9-]+)\/?$/.test(path)?path:'')}
 export function pageGroup(path:string){return path.split('/').filter(Boolean)[0]||'home'}
 export function campaignParameters(search:string){const q=new URLSearchParams(search),result:Record<string,string>={};for(const [source,target] of [['utm_source','campaign_source'],['utm_medium','campaign_medium'],['utm_campaign','campaign_name'],['utm_content','campaign_content'],['utm_term','campaign_term']]){const value=safeLabel(q.get(source));if(value)result[target]=value}return result}
-export function measurementAllowed(kind:'analytics'|'marketing'){return typeof window!=='undefined'&&location.hostname==='osmu-studio.com'&&!!publicPage(location.pathname)&&tracking.mode!=='off'&&(kind==='analytics'?tracking.analyticsEnabled:tracking.marketingEnabled)&&readMeasurementConsent()?.[kind]===true}
+export function measurementAllowed(kind:'analytics'|'marketing'){return typeof window!=='undefined'&&studioOrigins.includes(location.origin)&&!!publicPage(location.pathname)&&tracking.mode!=='off'&&(kind==='analytics'?tracking.analyticsEnabled:tracking.marketingEnabled)&&readMeasurementConsent()?.[kind]===true}
 function appendScript(id:string,src:string){if(document.getElementById(id))return;const s=document.createElement('script');s.id=id;s.async=true;s.src=src;document.head.appendChild(s)}
 export function initializeMeasurement(){
  if(measurementAllowed('analytics')){
@@ -26,11 +27,11 @@ const areas=new Set(['header','menu','search','main','footer']);
 export function safeClickId(value:string){return /^(header|menu|search|main|footer)(?:_(?:link|button)_\d{1,4})?$/.test(value)?value:''}
 export function clickLabel(value:string,fallback:string){const short=value.replace(/\s+/g,' ').trim().slice(0,80);return safeLabel(short)||fallback}
 export function scrollMilestones(scrollTop:number,height:number,viewport:number,seen:Set<number>){if(!Number.isFinite(scrollTop+height+viewport)||height<=viewport||viewport<=0)return [];const depth=Math.min(100,Math.max(0,(scrollTop+viewport)/height*100));return [25,50,75,90].filter(n=>depth>=n&&!seen.has(n))}
-export function safeTrackedDestination(value:string){try{const u=new URL(value);if(u.origin==='https://osmu-studio.com'&&publicPage(u.pathname))return u.origin+u.pathname;if(['https://pf.kakao.com','https://www.instagram.com','https://instagram.com'].includes(u.origin))return u.origin+'/';if(value==='mailto:')return value;return ''}catch{return value==='mailto:'?value:''}}
+export function safeTrackedDestination(value:string){try{const u=new URL(value);if(studioOrigins.includes(u.origin)&&publicPage(u.pathname))return u.origin+u.pathname;if(['https://pf.kakao.com','https://www.instagram.com','https://instagram.com'].includes(u.origin))return u.origin+'/';if(value==='mailto:')return value;return ''}catch{return value==='mailto:'?value:''}}
 export function navigationEvent(href:string,path:string,area:string){
  if(!publicPage(path)||!areas.has(area))return null;
- try{const u=new URL(href,'https://osmu-studio.com'+path);let name='navigation_click',label='',destination='',method='';
- if(u.origin==='https://osmu-studio.com'){if(!publicPage(u.pathname)||u.pathname.replace(/\/$/,'')===path.replace(/\/$/,''))return null;destination=u.origin+u.pathname;label=u.pathname.replace(/\/$/,'')==='/contact'?'상담하기':pageGroup(u.pathname)==='services'?'서비스 보기':pageGroup(u.pathname)==='insights'?'인사이트 보기':pageGroup(u.pathname)==='solutions'?'솔루션 보기':'페이지 이동';if(label==='상담하기')name='consultation_click'}
+ try{const u=new URL(href,(typeof location==='undefined' ? studioOrigins[0] : location.origin)+path);let name='navigation_click',label='',destination='',method='';
+ if(studioOrigins.includes(u.origin)){if(!publicPage(u.pathname)||u.pathname.replace(/\/$/,'')===path.replace(/\/$/,''))return null;destination=u.origin+u.pathname;label=u.pathname.replace(/\/$/,'')==='/contact'?'상담하기':pageGroup(u.pathname)==='services'?'서비스 보기':pageGroup(u.pathname)==='insights'?'인사이트 보기':pageGroup(u.pathname)==='solutions'?'솔루션 보기':'페이지 이동';if(label==='상담하기')name='consultation_click'}
  else{method=u.protocol==='mailto:'?'email':u.hostname==='pf.kakao.com'?'kakao':['instagram.com','www.instagram.com'].includes(u.hostname)?'instagram':'';if(!method)return null;name='contact_click';label=method==='email'?'이메일 연락':method==='kakao'?'카카오톡 연락':'인스타그램 방문';destination=method==='email'?'mailto:':u.origin+'/'}
  return {name,parameters:{page_path:path,link_url:destination,link_text:label,link_id:area,...(method?{contact_method:method}:{})}};
  }catch{return null}

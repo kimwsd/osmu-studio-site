@@ -3,21 +3,21 @@
 > 3EO(AEO·GEO·SEO), 온페이지 및 고객검색여정 최적화, 전환형 홈페이지, 글·이미지·영상, 5대 매체 퍼포먼스 마케팅, AX 업무 자동화로 검색부터 문의 접수까지 연결합니다.
 
 ## 핵심 서비스
-- [3EO 최적화](https://osmu-studio.com/services/#3eo) — 질문별 검색 노출과 AI 답변의 출처를 비교합니다.
-- [온페이지 최적화](https://osmu-studio.com/services/#onpage) — 제목·대표 주소·본문·구조화 데이터를 정비합니다.
-- [고객검색여정 최적화](https://osmu-studio.com/services/#journey) — 첫 검색부터 문의까지 질문 지도를 만듭니다.
-- [전환형 홈페이지 제작](https://osmu-studio.com/services/#website) — 문의 폼과 접수 검수를 포함한 반응형 웹사이트를 구축합니다.
-- [멀티포맷 콘텐츠 제작](https://osmu-studio.com/services/#content) — 같은 구매 질문에 글·이미지·영상으로 답합니다.
-- [퍼포먼스 마케팅](https://osmu-studio.com/services/#performance) — 네이버·카카오·구글·메타·유튜브 광고를 문의와 구매에 연결합니다.
-- [AX](https://osmu-studio.com/services/#ax) — 문의 분류, 담당자 배정, 반복 보고를 자동화합니다.
+- [3EO 최적화](https://www.osmu-studio.com/services/#3eo) — 질문별 검색 노출과 AI 답변의 출처를 비교합니다.
+- [온페이지 최적화](https://www.osmu-studio.com/services/#onpage) — 제목·대표 주소·본문·구조화 데이터를 정비합니다.
+- [고객검색여정 최적화](https://www.osmu-studio.com/services/#journey) — 첫 검색부터 문의까지 질문 지도를 만듭니다.
+- [전환형 홈페이지 제작](https://www.osmu-studio.com/services/#website) — 문의 폼과 접수 검수를 포함한 반응형 웹사이트를 구축합니다.
+- [멀티포맷 콘텐츠 제작](https://www.osmu-studio.com/services/#content) — 같은 구매 질문에 글·이미지·영상으로 답합니다.
+- [퍼포먼스 마케팅](https://www.osmu-studio.com/services/#performance) — 네이버·카카오·구글·메타·유튜브 광고를 문의와 구매에 연결합니다.
+- [AX](https://www.osmu-studio.com/services/#ax) — 문의 분류, 담당자 배정, 반복 보고를 자동화합니다.
 
 ## 입구 상품과 무료 도구
-- [비용 안내](https://osmu-studio.com/pricing/) — 5영업일 정밀 진단 스프린트, 통합 구축과 월 운영. 정액은 상담 전 개별 안내합니다.
-- [온페이지 자가진단기](https://osmu-studio.com/tools/audit/) — 공개 URL의 초기 HTML을 점검합니다.
-- [매체별 ROAS 계산기](https://osmu-studio.com/tools/roas/) — 매체별 광고비와 매출을 비교합니다.
-- [UTM 빌더](https://osmu-studio.com/tools/utm-builder/) — 광고의 유입 경로를 구분합니다.
+- [비용 안내](https://www.osmu-studio.com/pricing/) — 5영업일 정밀 진단 스프린트, 통합 구축과 월 운영. 정액은 상담 전 개별 안내합니다.
+- [온페이지 자가진단기](https://www.osmu-studio.com/tools/audit/) — 공개 URL의 초기 HTML을 점검합니다.
+- [매체별 ROAS 계산기](https://www.osmu-studio.com/tools/roas/) — 매체별 광고비와 매출을 비교합니다.
+- [UTM 빌더](https://www.osmu-studio.com/tools/utm-builder/) — 광고의 유입 경로를 구분합니다.
 
 ## 블루프린트와 상담
-- [설계 블루프린트](https://osmu-studio.com/cases/) — 자사 실측 기록과 B2B SaaS·전문 서비스·커머스 표준 설계.
-- [무료 1차 진단](https://osmu-studio.com/contact/) — 사이트와 과제를 남기면 영업일 기준 24시간 이내에 회신합니다.
-- [인사이트](https://osmu-studio.com/insights/) — 검색 노출, 콘텐츠, 광고, 접수 측정을 다루는 실무 글.
+- [설계 블루프린트](https://www.osmu-studio.com/cases/) — 자사 실측 기록과 B2B SaaS·전문 서비스·커머스 표준 설계.
+- [무료 1차 진단](https://www.osmu-studio.com/contact/) — 사이트와 과제를 남기면 영업일 기준 24시간 이내에 회신합니다.
+- [인사이트](https://www.osmu-studio.com/insights/) — 검색 노출, 콘텐츠, 광고, 접수 측정을 다루는 실무 글.

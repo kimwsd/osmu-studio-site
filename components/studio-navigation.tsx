@@ -78,7 +78,7 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>
     <nav id="osmu-navigation" hidden={!shown} data-view={mobile?'mobile':'desktop'} aria-label="하위 메뉴">
-      <div className="osmu-nav-chrome"><span className="osmu-window-dots" aria-hidden="true"><i/><i/><i/></span><span className="osmu-nav-address">osmu-studio.com{selected?.href.split('#')[0]||'/'}</span>
+      <div className="osmu-nav-chrome"><span className="osmu-window-dots" aria-hidden="true"><i/><i/><i/></span><span className="osmu-nav-address">www.osmu-studio.com{selected?.href.split('#')[0]||'/'}</span>
         <button type="button" data-nav-close="" onClick={()=>close(true)}>Esc 닫기</button></div>
       {mobile?groups.map(g=><details key={g.label} open={g.label===panel}>
         <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{g.label} · {g.title}</summary>{links(g)}
