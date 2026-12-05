@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {cmsClient} from '@/lib/cms-client';
 
 type Entry={id:string;lead_type:string;contact_value:string;website_url:string;source_path:string;created_at:string;selected_topics:string[];memo:string;status:string;audit_context?:{checks?:{name:string;state:string}[]}};
-const labels:Record<string,string>={contact:'상담',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
+const labels:Record<string,string>={contact:'무료 1차 진단',project_inquiry:'프로젝트 문의',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
 export function AdminFunnelLeads({readonly}:{readonly:boolean}){
  const [rows,setRows]=useState<Entry[]>([]),[message,setMessage]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0);
  useEffect(()=>{if(readonly)return;let active=true;setMessage('조회 중…');setRows([]);

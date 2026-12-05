@@ -19,5 +19,6 @@
 
 ## 블루프린트와 상담
 - [설계 블루프린트](https://www.osmu-studio.com/cases/) — 자사 실측 기록과 B2B SaaS·전문 서비스·커머스 표준 설계.
-- [무료 1차 진단](https://www.osmu-studio.com/contact/) — 사이트와 과제를 남기면 영업일 기준 24시간 이내에 회신합니다.
+- [프로젝트 문의](https://www.osmu-studio.com/contact/) — 의뢰 범위와 일정 상담.
+- [무료 1차 진단](https://www.osmu-studio.com/free-audit/) — 사이트와 과제를 남기면 영업일 기준 24시간 이내에 회신합니다.
 - [인사이트](https://www.osmu-studio.com/insights/) — 검색 노출, 콘텐츠, 광고, 접수 측정을 다루는 실무 글.

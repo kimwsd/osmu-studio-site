@@ -44,4 +44,4 @@ export const resources = {
  ['개선 순서','검색이 막힌 주소, 결정을 방해하는 정보 공백, 접수 누락 순으로 담당자와 수정 기한을 정하세요.']]},
  deck:{title:'오스무스튜디오 서비스 소개서 & 검색여정 구축 가이드',rows:services.map(s=>[s[1],s[2]+' 납품물은 '+s[3]+'입니다.'])}
 };
-export const auditLink='/contact/?type=audit';
+export const auditLink='/free-audit/';

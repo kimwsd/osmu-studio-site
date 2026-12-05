@@ -110,3 +110,18 @@ a.fn-card:hover{border-color:#73649e}
   .fn-bubble:nth-child(even) { transform-origin: bottom right; }
   @keyframes fn-bubble-arrive { from { opacity: 0; transform: translateY(9px) scale(.97); } to { opacity: 1; transform: none; } }
 }
+
+.fn-intake-switch {display:inline-block; margin-top:12px; text-decoration:underline; text-underline-offset:4px}
+.fn-form textarea {resize:vertical; line-height:1.6}
+.fn-form .fn-agreements {min-width:0; margin:6px 0 0; padding:12px 16px; border:1px solid var(--fn-line); background:#f6f5fb; border-radius:12px}
+.fn-agreements legend {padding:0 5px; font-size:15px; font-weight:700}
+.fn-agreements > div {display:flex; align-items:center; justify-content:space-between; gap:2px 14px; flex-wrap:wrap; padding-block:5px}
+.fn-agreements > div + div {border-top:1px solid var(--fn-line)}
+.fn-form .fn-agreements label {display:flex; align-items:center; gap:10px; min-height:44px; margin:0; font-weight:500; line-height:1.55; cursor:pointer}
+.fn-form .fn-agreements input[type=checkbox] {width:19px; height:19px; margin:0; accent-color:#50477e}
+.fn-agreements a {display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:#4e436f; text-decoration:underline; text-underline-offset:3px}
+@media(max-width:620px){
+ .fn-agreements > div {display:block}
+ .fn-agreements a {margin-left:29px}
+ .fn-contact input:not([type=checkbox]),.fn-contact textarea {font-size:16px}
+}

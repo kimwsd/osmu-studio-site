@@ -18,13 +18,25 @@ for(const path of inventory.gone){
 }
 const sitemap=parse(await (await request('/sitemap.xml')).text());
 const paths=sitemap.querySelectorAll('loc').map(x=>new URL(x.text).pathname);
-assert.equal(paths.length,7+cms.articles.length);
+const oldAudit=await request('/contact/?type=audit&utm_source=qa');
+assert.equal(oldAudit.status,301);
+const auditTarget=new URL(oldAudit.headers.get('location'),origin);
+assert.equal(auditTarget.pathname,'/free-audit/');
+assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
+assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
+assert.equal(paths.length,8+cms.articles.length);
 for(const path of paths){
  const response=await request(path);
  assert.equal(response.status,200,path);
  const doc=parse(await response.text());
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
+ if(path==='/contact/'||path==='/free-audit/'){
+  const form=doc.querySelector('form.fn-form');
+  assert.ok(form,path);
+  assert.equal(form.querySelectorAll('.fn-agreements input[required]').length,2,path);
+  assert.equal(form.querySelector('textarea[name=memo]').hasAttribute('required'),path==='/contact/',path);
+ }
  if(path==='/'){
   const graph=JSON.parse(doc.querySelector('head script[type="application/ld+json"]').innerHTML)['@graph'];
   assert.equal(graph.find(x=>x['@type']==='ProfessionalService').hasOfferCatalog.itemListElement.length,7);

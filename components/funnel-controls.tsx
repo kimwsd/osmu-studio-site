@@ -20,13 +20,14 @@ export function FunnelHeader(){
  useEffect(()=>{const open=()=>setMagnet('deck');window.addEventListener('osmu-deck',open);return()=>window.removeEventListener('osmu-deck',open)},[]);
  useEffect(()=>{if(magnet)dialog.current?.showModal()},[magnet]);
  useEffect(()=>{setMagnet(null)},[path]);
- return <><header className="fn-head">{!/^\/contact\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
+ return <><header className="fn-head">{!/^\/(contact|free-audit)\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
  <StudioNavigation key={path} onDeck={()=>setMagnet('deck')}/></header>
  {magnet&&<dialog ref={dialog} className="fn-dialog" onCancel={()=>setMagnet(null)} onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
 }
-export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';context?:AuditContext}){
+export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet|'tool_audit';context?:AuditContext}){
  const [busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
  const requestId=useRef(''),inFlight=useRef(false);
+ const project=kind==='project_inquiry';
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
@@ -38,24 +39,29 @@ export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';cont
   }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,contact_value:form.get('contact'),website_url:form.get('site')||'',memo:form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
-  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact')trackLead(values.request_id);setDone(true)}
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>접수 완료!</h3>{material?<><p>아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.</p><a className="fn-button" href={'/guides/'+kind+'/'}>자료 열람하기 →</a></>:<p>{kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'웹사이트의 메타데이터·온페이지·전환 동선을 점검하고 영업일 기준 24시간 이내에 1차 진단 요약본을 회신드리겠습니다.'}</p>}</section>;
+ if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.</p><a className="fn-button" href={'/guides/'+kind+'/'}>자료 열람하기 →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'웹사이트의 메타데이터·온페이지·전환 동선을 점검하고 영업일 기준 24시간 이내에 1차 진단 요약본을 회신드리겠습니다.'}</p>}</section>;
  return <form className="fn-form" onSubmit={send} onChange={()=>{requestId.current=''}}>
+ {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
  {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
  {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
- <label>{kind==='contact'?'1차 진단 소견서를 받으실 이메일 또는 연락처':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
+ <label>{kind==='contact'?'진단 결과를 받을 이메일 또는 연락처':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
  {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
- {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><details><summary>추가 전달 메모 (선택)</summary><textarea name="memo" maxLength={2000} aria-label="추가 전달 메모"/></details></>}
- <label className="fn-consent"><input type="checkbox" required name="consent"/><span>요청 처리와 회신을 위한 개인정보 수집·이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noreferrer">처리방침</a></span></label>
+ {project&&<label>문의 내용 *<textarea required name="memo" maxLength={2000} placeholder="필요한 작업, 희망 일정, 예산 등 정해진 내용을 적어주세요."/></label>}
+ {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><label>추가 메모 (선택)<textarea name="memo" maxLength={2000} placeholder="방문은 늘었는데 문의가 줄었다면, 언제부터 달라졌는지 알려주세요."/></label></>}
+ <fieldset className="fn-agreements">
+   <legend>개인정보 동의</legend>
+   <div><label><input type="checkbox" required name="consent"/><span>개인정보 수집·이용에 동의합니다 (필수)</span></label><a href="/privacy/" target="_blank" rel="noreferrer">처리방침 보기 ↗</a></div>
+   {!material&&<div><label><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다 (필수)</span></label><a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목 보기 ↗</a></div>}
+ </fieldset>
  {material ? <div className="fn-material-action">
    <a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간 확인 ↗</a>
    <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy}>{busy?'접수 중…':'국외 이전에 동의하고 무료 자료 받기'}</button>
  </div> : <>
-   <label className="fn-consent"><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다. <a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목·처리 안내</a></span></label>
-   <button className="fn-button" type="submit" disabled={busy}>{busy?'접수 중…':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>
+   <button className="fn-button" type="submit" disabled={busy}>{busy?'접수 중…':project?'프로젝트 문의 보내기':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>
  </>}{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){

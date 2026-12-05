@@ -6,7 +6,7 @@ function safeLabel(value) {
 }
 function safeSitePath(value) {
   if (typeof value !== "string" || value.length > 200) return "";
-  return /^\/(?:|services(?:\/[a-z0-9-]+)?|insights(?:\/[a-z0-9-]+)?|solutions(?:\/[a-z0-9-]+|\/industries\/(?:fitness|beauty|fashion|wedding|dining|hospitality|professional-care|industrial|ecommerce))?|contact|about|pricing|process|cases|tools(?:\/[a-z0-9-]+)?)\/?$/.test(value) ? value : "";
+  return /^\/(?:|services(?:\/[a-z0-9-]+)?|insights(?:\/[a-z0-9-]+)?|solutions(?:\/[a-z0-9-]+|\/industries\/(?:fitness|beauty|fashion|wedding|dining|hospitality|professional-care|industrial|ecommerce))?|contact|free-audit|about|pricing|process|cases|tools(?:\/[a-z0-9-]+)?)\/?$/.test(value) ? value : "";
 }
 
 // lib/lead-server.ts
@@ -38,11 +38,13 @@ var resources = {
 // lib/lead-server.ts
 function validateLead(p) {
   const kind = p.lead_type;
-  if (!["checklist", "deck", "contact", "tool_audit"].includes(String(kind)) || (p.consent !== true || p.transfer_consent !== true)) throw Error("\uC811\uC218 \uC720\uD615\uACFC \uD544\uC218 \uB3D9\uC758\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  if (!["checklist", "deck", "contact", "project_inquiry", "tool_audit"].includes(String(kind)) || (p.consent !== true || p.transfer_consent !== true)) throw Error("\uC811\uC218 \uC720\uD615\uACFC \uD544\uC218 \uB3D9\uC758\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.request_id !== "string" || !/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id) || !/^[a-f\d-]+$/i.test(p.request_id)) throw Error("\uC694\uCCAD \uBC88\uD638\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
   const contact = String(p.contact_value || "").trim(), site = String(p.website_url || "").trim();
   if (contact.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && !(kind === "contact" && /^\+?[\d ()-]{8,20}$/.test(contact) && contact.replace(/\D/g, "").length >= 8)) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C \uB610\uB294 \uC5F0\uB77D\uCC98\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
-  if (site.length > 500 || kind === "contact" && !site || kind !== "contact" && site && !/^https?:\/\//i.test(site)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  const needsBrand = kind === "contact" || kind === "project_inquiry";
+  if (kind === "project_inquiry" && (typeof p.memo !== "string" || !p.memo.trim())) throw Error("\uBB38\uC758 \uB0B4\uC6A9\uC744 \uC801\uC5B4\uC8FC\uC138\uC694.");
+  if (site.length > 500 || needsBrand && !site || !needsBrand && site && !/^https?:\/\//i.test(site)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   const tags = p.selected_topics || [];
   if (!Array.isArray(tags) || tags.length > 7 || tags.some((v) => !topics.includes(v))) throw Error("\uC120\uD0DD\uD55C \uACFC\uC81C\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.source_path !== "string" || !/^\/(?!\/)[\w/-]{0,200}$/.test(p.source_path) || String(p.memo || "").length > 2e3) throw Error("\uC785\uB825 \uB0B4\uC6A9\uC774 \uB108\uBB34 \uAE38\uAC70\uB098 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
@@ -85,7 +87,7 @@ async function deliver(target) {
       const body = isHook ? { event: "lead.created", id: lead.id, text } : {
         from: process.env.LEAD_EMAIL_FROM || "OSMU STUDIO <notifications@notify.osmu-studio.com>",
         to: [resource ? lead.contact_value : admin],
-        subject: resource ? resources[lead.lead_type].title : "[OSMU] " + lead.lead_type + " \uC811\uC218",
+        subject: resource ? resources[lead.lead_type].title : "[OSMU] " + (lead.lead_type === "project_inquiry" ? "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758" : lead.lead_type === "contact" ? "\uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8" : lead.lead_type) + " \uC811\uC218",
         text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://www.osmu-studio.com").href : text
       };
       const headers = { "Content-Type": "application/json", "Idempotency-Key": key };

@@ -46,7 +46,8 @@ export function FunnelPage({path}:{path:string}){
  ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
  ['성장 운영','5대 매체 퍼포먼스 + 멀티포맷 콘텐츠 + AX 자동화 리테이너','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
  ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<Bottom/></div>;
- if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>우리 사이트는 어디에서 문의를 놓치고 있을까요?</h1><p>사이트 주소와 가장 시급한 고민을 남겨주세요. 영업일 기준 24시간 안에 먼저 살펴볼 항목을 회신합니다.</p><a href="mailto:osmu_studio@naver.com">osmu_studio@naver.com</a></div><LeadForm kind="contact"/></div>;
+ if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>프로젝트 문의</h1><p>맡기고 싶은 작업과 희망 일정을 알려주세요. 남겨주신 내용을 바탕으로 진행 범위와 견적에 필요한 사항을 답드립니다.</p><a className="fn-intake-switch" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a></div><LeadForm kind="project_inquiry"/></div>;
+ if(path==='/free-audit')return <div className="fn-section fn-contact"><div><h1>무료 1차 진단 신청</h1><p>사이트 주소와 가장 시급한 고민을 남겨주세요. 영업일 기준 24시간 안에 먼저 살펴볼 항목을 회신합니다.</p><a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a></div><LeadForm kind="contact"/></div>;
  if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>고객이 검색하고 비교하고 문의하는 과정에서 직접 확인할 기준을 모았습니다.</p><InsightCards items={cards}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>검색 페이지를 확인하고 광고 성과와 캠페인 링크를 직접 정리하세요.</p><ToolLinks/></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}

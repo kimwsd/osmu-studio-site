@@ -4,11 +4,13 @@ import {createClient} from '@supabase/supabase-js';
 import {resources,topics} from './funnel-catalog';
 export function validateLead(p:Record<string,unknown>){
  const kind=p.lead_type;
- if(!['checklist','deck','contact','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
+ if(!['checklist','deck','contact','project_inquiry','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
  if(typeof p.request_id!=='string'||!/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id)||!/^[a-f\d-]+$/i.test(p.request_id))throw Error('요청 번호가 올바르지 않습니다.');
  const contact=String(p.contact_value||'').trim(),site=String(p.website_url||'').trim();
  if(contact.length>254||(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)&&!(kind==='contact'&&/^\+?[\d ()-]{8,20}$/.test(contact)&&contact.replace(/\D/g,'').length>=8)))throw Error('회신받을 이메일 또는 연락처를 확인해 주세요.');
- if(site.length>500||(kind==='contact'&&!site)||(kind!=='contact'&&site&&!/^https?:\/\//i.test(site)))throw Error('웹사이트 주소 또는 브랜드명을 확인해 주세요.');
+ const needsBrand=kind==='contact'||kind==='project_inquiry';
+ if(kind==='project_inquiry' && (typeof p.memo!=='string'||!p.memo.trim()))throw Error('문의 내용을 적어주세요.');
+ if(site.length>500||(needsBrand&&!site)||(!needsBrand&&site&&!/^https?:\/\//i.test(site)))throw Error('웹사이트 주소 또는 브랜드명을 확인해 주세요.');
  const tags=p.selected_topics||[];
  if(!Array.isArray(tags)||tags.length>7||tags.some(v=>!topics.includes(v)))throw Error('선택한 과제를 확인해 주세요.');
  if(typeof p.source_path!=='string'||!/^\/(?!\/)[\w/-]{0,200}$/.test(p.source_path)||String(p.memo||'').length>2000)throw Error('입력 내용이 너무 길거나 올바르지 않습니다.');
@@ -44,7 +46,7 @@ export async function deliver(target:string|null){
    const isHook=kind==='webhook',resource=kind==='resource';
    const body=isHook?{event:'lead.created',id:lead.id,text}:{
     from:process.env.LEAD_EMAIL_FROM||'OSMU STUDIO <notifications@notify.osmu-studio.com>',to:[resource?lead.contact_value:admin],
-    subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[OSMU] '+lead.lead_type+' 접수',
+    subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[OSMU] '+(lead.lead_type==='project_inquiry'?'프로젝트 문의':lead.lead_type==='contact'?'무료 1차 진단':lead.lead_type)+' 접수',
     text:resource?'신청하신 자료입니다.\n'+new URL('/guides/'+lead.lead_type+'/',process.env.LEAD_PUBLIC_ORIGIN).href:text};
    const headers:Record<string,string>={'Content-Type':'application/json','Idempotency-Key':key};
    if(!isHook)headers.Authorization='Bearer '+process.env.RESEND_API_KEY;

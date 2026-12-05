@@ -13,7 +13,7 @@ const groups: Group[] = [
   {label:'About', title:'회사 소개', href:'/', entries:[
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/#approach',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
-    ['프로젝트 문의','사이트와 해결하고 싶은 고민 남기기',auditLink,FileText]]},
+    ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
   {label:'Service', title:'서비스', href:'/services/', entries:services.map(([id,name,,output],i)=>[name,output,'/services/#'+id,serviceIcons[i]] as const)},
   {label:'Solution', title:'솔루션', href:'/cases/#blueprints', entries:[
     ['B2B SaaS','요금 비교에서 도입 문의까지','/cases/#b2b-saas',Layers],
@@ -74,7 +74,7 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
         onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setPanel(g.label);setPinned(true);requestAnimationFrame(()=>shell.current?.querySelector<HTMLAnchorElement>('#osmu-navigation .osmu-nav-offer')?.focus())}}}>
         {g.label}<ChevronDown aria-hidden="true"/></button>)}</div>
-      <a className="osmu-bar-contact" href={auditLink}>CONTACT US</a>
+      <a className="osmu-bar-contact" href="/contact/">CONTACT US</a>
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>
     <nav id="osmu-navigation" hidden={!shown} data-view={mobile?'mobile':'desktop'} aria-label="하위 메뉴">
