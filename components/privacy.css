@@ -21,6 +21,13 @@
 .policy-body dd { margin: .3rem 0 0; padding-bottom: 1rem; }
 .policy-body dd + dt { border-top: 1px solid var(--fn-line); }
 .policy-body ul { padding-left: 1.3rem; }
+.policy-body ol { padding-left: 1.5rem; }
+.policy-requests { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; font-size: clamp(.875rem, 2vw, 1rem); line-height: 1.65; }
+.policy-requests caption { text-align: left; padding: .5rem 0; font-weight: 700; }
+.policy-requests th, .policy-requests td { text-align: left; vertical-align: top; padding: .8rem clamp(.45rem, 1.4vw, 1rem); border-bottom: 1px solid var(--fn-line); }
+.policy-requests thead th { background: #e9e8f5; }
+.policy-requests tbody th { min-width: 0; color: inherit; }
+.policy-requests tbody th span { display: block; font-weight: 400; margin-top: .3rem; }
 .policy-body li + li { margin-top: .7rem; }
 .casebook-widget { position: fixed; z-index: 42; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column-reverse; align-items: end; gap: .55rem; }
 .casebook-widget button, .casebook-widget a { font: inherit; cursor: pointer; }
