@@ -6,7 +6,7 @@ import {business,officialChannels} from './business';
 export const corePaths=['/',...nav.map(([url])=>String(url)),'/contact'];
 export const appPaths=[...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)];
 const desc:Record<string,string>={
- '/':'검색과 AI 답변에서 발견되는 정보부터 광고, 콘텐츠, 문의 접수와 업무 자동화까지 고객의 결정 과정을 연결합니다.',
+ '/':'네이버·구글 검색에서 발견되고 AI 답변에 인용될 수 있도록, 오스무스튜디오가 고객의 질문을 분석하고 답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.',
  '/services':'일곱 가지 서비스의 의뢰 범위와 납품물을 확인하세요.',
  '/pricing':'5영업일 정액 진단, 전환형 홈페이지 구축, 광고·콘텐츠·AX 월 운영의 산출물과 비용 안내입니다.',
  '/cases':'자사 사이트 실측 기록과 B2B SaaS·전문 서비스·커머스의 고객검색여정별 표준 설계를 살펴보세요.',
@@ -15,8 +15,9 @@ const desc:Record<string,string>={
  '/contact':'사이트 주소와 해결하고 싶은 과제를 남겨 무료 1차 진단을 신청하세요.'};
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
- const name=path==='/'?'검색에서 문의까지, 3EO·전환 최적화':nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
- const title=name+' | 오스무스튜디오',description=desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
+ const name=nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const title=path==='/'?'오스무스튜디오 | 검색 노출과 AI 인용을 위한 콘텐츠 마케팅':name+' | 오스무스튜디오';
+ const description=desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }

@@ -1,0 +1,46 @@
+.policy-page {
+  max-width: 1140px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 70px) 7rem;
+  color: var(--fn-ink); word-break: keep-all; overflow-wrap: anywhere;
+}
+.policy-intro { border-bottom: 1px solid var(--fn-line); padding-bottom: 2rem; }
+.policy-intro h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.15; margin: 0; }
+.policy-intro p { font-size: 1.05rem; max-width: 40rem; line-height: 1.75; margin: 1rem 0; }
+.policy-intro small { color: #535269; }
+.policy-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-top: 2rem; }
+.policy-layout nav { align-self: start; position: sticky; top: 9rem; }
+.policy-layout nav ol { padding-left: 1.3rem; margin: .75rem 0 0; }
+.policy-layout nav li { margin: .5rem 0; }
+.policy-layout nav a { display: inline-block; padding: .2rem 0; }
+.policy-layout a { color: #4c417c; text-decoration: underline; text-underline-offset: .2em; }
+.policy-body section { padding: 1.75rem 0; border-bottom: 1px solid var(--fn-line); scroll-margin-top: 9rem; }
+.policy-body section:first-child { padding-top: 0; }
+.policy-body h2 { margin: 0 0 1rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.4; }
+.policy-body p, .policy-body li, .policy-body dd { line-height: 1.8; }
+.policy-body dl { background: #fbfbff; padding: .25rem 1.2rem; border-radius: 14px; }
+.policy-body dt { font-weight: 700; margin: 0; padding-top: 1rem; }
+.policy-body dd { margin: .3rem 0 0; padding-bottom: 1rem; }
+.policy-body dd + dt { border-top: 1px solid var(--fn-line); }
+.policy-body ul { padding-left: 1.3rem; }
+.policy-body li + li { margin-top: .7rem; }
+.casebook-widget { position: fixed; z-index: 42; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column-reverse; align-items: end; gap: .55rem; }
+.casebook-widget button, .casebook-widget a { font: inherit; cursor: pointer; }
+.casebook-widget .casebook-launcher, .casebook-widget .casebook-close { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #6c6384; background: #201d31; color: white; }
+.casebook-launcher { min-height: 44px; gap: .5rem; padding: .6rem 1rem; border-radius: 2rem; }
+.casebook-panel { position: relative; width: min(300px, calc(100vw - 32px)); max-height: calc(100dvh - 110px); overflow-y: auto; border-radius: 18px; background: #211f32; color: white; box-shadow: 0 10px 36px #18162938; }
+.casebook-panel[hidden] { display: none; }
+.casebook-panel img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.casebook-close { position: absolute; right: .5rem; top: .5rem; width: 36px; height: 36px; border-radius: 50%; }
+.casebook-copy { padding: 1rem; }
+.casebook-copy h2 { font-size: 1.1rem; color: white; margin: 0; }
+.casebook-copy p { font-size: .9rem; line-height: 1.6; margin: .6rem 0 1rem; }
+.casebook-copy a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: .6rem .85rem; background: var(--fn-lav); color: #201b35; border-radius: 8px; text-decoration: none; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .casebook-panel:not([hidden]) { animation: casebook-enter .22s ease-out; }
+  @keyframes casebook-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 760px) {
+  .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .policy-layout nav { position: static; padding-bottom: 1rem; border-bottom: 1px solid var(--fn-line); }
+  .casebook-panel { width: min(270px, calc(100vw - 32px)); }
+  body:has(.measurement-consent) .casebook-widget { display: none; }
+}

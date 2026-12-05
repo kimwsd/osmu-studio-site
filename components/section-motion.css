@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion-played] { animation-duration: .46s; animation-delay:var(--section-delay, 0ms); animation-fill-mode:backwards; animation-timing-function:cubic-bezier(.22,.75,.24,1); }
+  [data-motion-played][data-section-motion="hero"] { animation-name: studio-hero; animation-duration:.65s; }
+  [data-motion-played][data-section-motion="heading"] { animation-name:studio-heading; }
+  [data-motion-played][data-section-motion="step"] { animation-name:studio-step; }
+  [data-motion-played][data-section-motion="row"] { animation-name:studio-row; }
+  [data-motion-played][data-section-motion="card"] { animation-name:studio-card; }
+  .fn-situation:not([hidden]) { animation:studio-step .3s ease-out; }
+  #faq details[open] > p { animation:studio-heading .22s ease-out; }
+  .fn-story img { transition:filter .2s ease; }
+  .fn-story:is(:hover,:focus-visible) img { filter:brightness(1.07); }
+  @keyframes studio-hero {from {opacity:.35; transform:translateY(16px)}}
+  @keyframes studio-heading {from {opacity:.45; transform:translateY(7px)}}
+  @keyframes studio-step {from {opacity:.45; transform:translateX(-10px)}}
+  @keyframes studio-row {from {opacity:.5; clip-path:inset(0 0 12% 0)} to {clip-path:inset(0)}}
+  @keyframes studio-card {from {opacity:.5; transform:translateY(10px) scale(.985)}}
+}
+@media print { #main *, #main *::before, #main *::after {animation:none!important;transition:none!important} }

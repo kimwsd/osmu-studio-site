@@ -4,7 +4,9 @@ import type {FormEvent} from 'react';
 import {readAttribution} from '@/lib/attribution';
 import {trackLead} from '@/lib/tracking';
 import {usePathname} from 'next/navigation';
-import {auditLink,cases,nav,resources,topics} from '@/lib/funnel-catalog';
+import {cases,resources,topics} from '@/lib/funnel-catalog';
+
+import {StudioNavigation} from './studio-navigation';
 
 type Magnet=keyof typeof resources;
 export type AuditContext={url:string;checks:{name:string;state:'확인'|'주의'|'누락';detail:string}[]};
@@ -13,16 +15,13 @@ export function DeckButton({children='소개서 받기'}:{children?:React.ReactN
 }
 export function FunnelHeader(){
  const path=usePathname();
- const [menu,setMenu]=useState(false),[magnet,setMagnet]=useState<Magnet|null>(null);
+ const [magnet,setMagnet]=useState<Magnet|null>(null);
  const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const open=()=>setMagnet('deck');window.addEventListener('osmu-deck',open);return()=>window.removeEventListener('osmu-deck',open)},[]);
  useEffect(()=>{if(magnet)dialog.current?.showModal()},[magnet]);
- useEffect(()=>{setMenu(false);setMagnet(null)},[path]);
+ useEffect(()=>{setMagnet(null)},[path]);
  return <><header className="fn-head">{!/^\/contact\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
- <div className="fn-nav"><a className="fn-word" href="/"><img src="/logo.svg" width="138" height="24" alt="오스무스튜디오 홈"/></a>
- <button className="fn-toggle" aria-expanded={menu} aria-controls="fn-links" onClick={()=>setMenu(!menu)}>{menu?'닫기 ×':'메뉴 ☰'}</button>
- <nav id="fn-links" data-open={menu} aria-label="주 메뉴">{nav.map(([url,title])=><a href={url+'/'} key={url}>{title}</a>)}
- <DeckButton/><a className="fn-button" href={auditLink}>무료 1차 진단 신청</a></nav></div></header>
+ <StudioNavigation key={path} onDeck={()=>setMagnet('deck')}/></header>
  {magnet&&<dialog ref={dialog} className="fn-dialog" onCancel={()=>setMagnet(null)} onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
 }
 export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';context?:AuditContext}){
@@ -31,7 +30,12 @@ export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';cont
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
-  const form=new FormData(e.currentTarget);
+  const submitter=(e.nativeEvent as SubmitEvent).submitter;
+  const form=new FormData(e.currentTarget,submitter);
+  if(material && form.get('transfer')!=='agree'){
+    setError('국외 이전 안내를 확인한 뒤 자료 받기 버튼을 눌러주세요.');
+    return;
+  }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,contact_value:form.get('contact'),website_url:form.get('site')||'',memo:form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact')trackLead(values.request_id);setDone(true)}
@@ -46,8 +50,13 @@ export function LeadForm({kind,context}:{kind:'contact'|Magnet|'tool_audit';cont
  {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
  {kind==='contact'&&<><fieldset><legend>가장 먼저 해결하고 싶은 과제 · 복수 선택</legend><div className="fn-chips">{topics.map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset><details><summary>추가 전달 메모 (선택)</summary><textarea name="memo" maxLength={2000} aria-label="추가 전달 메모"/></details></>}
  <label className="fn-consent"><input type="checkbox" required name="consent"/><span>요청 처리와 회신을 위한 개인정보 수집·이용에 동의합니다. <a href="/privacy/" target="_blank" rel="noreferrer">처리방침</a></span></label>
- <label className="fn-consent"><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다. <a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목·처리 안내</a></span></label>
- <button className="fn-button" disabled={busy}>{busy?'접수 중…':material?'무료 자료 받기':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>{error&&<p role="alert">{error}</p>}</form>
+ {material ? <div className="fn-material-action">
+   <a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간 확인 ↗</a>
+   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy}>{busy?'접수 중…':'국외 이전에 동의하고 무료 자료 받기'}</button>
+ </div> : <>
+   <label className="fn-consent"><input type="checkbox" required name="transfer"/><span>문의 정보의 국외 이전·보관에 동의합니다. <a href="/privacy/#transfer" target="_blank" rel="noreferrer">이전 항목·처리 안내</a></span></label>
+   <button className="fn-button" type="submit" disabled={busy}>{busy?'접수 중…':context?'무료 우선순위 리포트 받기':'무료 1차 진단 신청하기'}</button>
+ </>}{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
