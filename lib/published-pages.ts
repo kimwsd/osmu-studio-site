@@ -13,5 +13,5 @@ export const publishedMeta:Record<string,{title:string;description:string}>={
   '/services/consulting':{title:'마케팅 컨설팅',description:'고객 질문과 현재 운영 자료를 바탕으로 우선순위와 실행 범위를 정합니다.'},
   '/process':{title:'일하는 방식',description:'상담부터 설계·실행·검수까지 오스무스튜디오의 작업 과정을 확인하세요.'},
   ...Object.fromEntries(solutions.map(s=>['/solutions/'+s.slug,{title:s.name+' 솔루션',description:s.desc}])),
-  ...Object.fromEntries(scenarios.map(s=>['/work/'+s.slug,{title:s.sector+' 작업 사례',description:s.title+' · 업종별 가상 설계 사례'}])),
+  ...Object.fromEntries(scenarios.map(s=>['/work/'+s.slug,{title:s.title+' | '+s.sector+' 작업 사례',description:'가상 설계 사례. '+s.after}])),
 };

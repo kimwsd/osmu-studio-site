@@ -1,6 +1,5 @@
 import {AboutStudio} from './customer-journey';
 import {industryDecisions,solutionDecisions,serviceExamples} from '@/lib/buyer-decisions';
-import {solutionDetails} from '@/lib/solution-details';
 import {ArchiveCalculator} from './archive-calculator';
 import edition from '@/lib/edition-bodies.json';
 import {publishedMeta,workCases} from '@/lib/published-pages';
@@ -40,26 +39,4 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   }
   return <>{path==='/services/consulting'&&offer?<><PageContent path={path}/><OfferGuide offer={offer} hasHero/></>:offer?<OfferGuide offer={offer}/>:<PageContent path={path}/>}
     {sector&&<aside className="fn-section buyer-example"><h2>이 과정을 우리 팀에 적용하면 무엇이 달라질까요?</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>{sector.title} · 가상 사례 읽기 →</a></aside>}{reference}</>;
-}
-
-const serviceNames:Record<string,string>={'3eo':'검색·AI 브랜드 점검',journey:'고객 검색 여정',website:'홈페이지 제작',performance:'퍼포먼스 마케팅',analytics:'데이터 분석·측정',ax:'AX 업무 자동화',content:'콘텐츠 제작'};
-export function WorkPage({path}:{path:string}){
-  if(path==='/work')return <article className="fn-section"><h1>업종별 작업 사례</h1><p>우리 업종과 비슷한 상황에서 어떤 서비스를 함께 쓰고 무엇을 받는지 살펴보세요. 아래 사례와 수치는 가상 예시입니다. 비슷한 사례에서 고객이 처음 묻는 질문, 선택을 망설이는 이유, 프로젝트를 마친 담당자에게 어떤 자료가 남는지 차례로 확인하세요.</p>
-    <div className="fn-grid" id="blueprints">{workCases.map(s=><a className="fn-card" key={s.slug} href={'/work/'+s.slug+'/'}>
-      <small>{s.sector}</small><h2>{s.title}</h2><p>{s.before}</p></a>)}</div></article>;
-  const item=workCases.find(s=>path==='/work/'+s.slug)!;
-  const minutes=item.volume*(item.minutes_before-item.minutes_after);
-  const operatingCost=item.tooling_manwon*10000;
-  const value=(minutes/60)*30000-operatingCost;
-  return <article className="fn-section fn-page fn-offer-guide"><a href="/work/">← 작업 사례 전체 보기</a><header><p>{item.sector} · 가상 사례</p>
-    <h1>{item.title}</h1><p>{item.outcome}</p></header>
-    <section className="fn-grid two"><div className="fn-card"><h2>개선 전</h2><p>{item.before}</p></div><div className="fn-card"><h2>개선 후 설계</h2><p>{item.after}</p></div></section>
-    <section className="fn-row"><h2>문의 전 고객은 무엇을 확인하나요?</h2><ol className="buyer-journey">{solutionDetails[item.slug].journey.map(([stage,question,answer])=><li key={stage}><div><strong>{stage}</strong><h3>{question}</h3><p>{answer}</p></div></li>)}</ol></section>
-    <section className="fn-row"><h2>적용 서비스와 결과물</h2><dl>{Object.entries(item.services).map(([key,output])=><div key={key}><dt><a href={'/services/'+key+'/'}>{serviceNames[key]}</a></dt><dd>{output}</dd></div>)}</dl></section>
-    <section className="fn-row"><h2>담당자는 어디에서 확인하나요?</h2><div><p>{item.workflow}</p><a href={'/solutions/'+item.solution+'/'}>{publishedMeta['/solutions/'+item.solution].title} 보기 →</a></div></section>
-    <section className="fn-row"><h2>무엇으로 개선을 판단하나요?</h2><div><strong>{item.kpi}</strong><p>{item.definition}. 가정한 비교 기준은 {item.baseline}건이고 설계 목표는 {item.target}건입니다.</p>
-      <p>월 {item.volume}건을 처리하고 건당 작업 시간이 {item.minutes_before}분에서 {item.minutes_after}분으로 줄어든다고 가정하면 월 {Number((minutes/60).toFixed(1))}시간을 확보합니다.</p>
-      <p>시간당 3만 원을 적용하고 월 도구비 {operatingCost.toLocaleString('ko-KR')}원을 뺀 시간의 환산 가치는 약 {Math.round(value).toLocaleString('ko-KR')}원입니다. 도입 비용은 별도이며 예시 수치는 실제 고객 실적이 아닙니다.</p></div></section>
-    <div className="fn-actions"><a className="fn-button" href="/contact/">유사 프로젝트 문의</a><a href="/work/">다른 업종 사례 보기 →</a></div>
-  </article>;
 }
