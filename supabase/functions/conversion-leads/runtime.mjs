@@ -81,14 +81,17 @@ async function deliver(target) {
   let failed = 0;
   await Promise.all((data || []).map(async ({ lead, kind, attempt }) => {
     try {
-      const key = lead.id + "/" + kind, admin = "osmu_studio@naver.com";
+      const key = lead.id + "/" + kind, admin = process.env.LEAD_OPERATOR_EMAIL || "osmu_studio@naver.com";
+      const labels = { project_inquiry: "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758", contact: "\uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8", deck: "\uC18C\uAC1C\uC11C", checklist: "\uCCB4\uD06C\uB9AC\uC2A4\uD2B8", tool_audit: "\uC9C4\uB2E8 \uB9AC\uD3EC\uD2B8" };
+      const label = labels[String(lead.lead_type)] || "\uD648\uD398\uC774\uC9C0 \uC2E0\uCCAD";
+      const receipt = lead.id.slice(-8);
       const text = [lead.lead_type, lead.website_url, lead.contact_value, lead.selected_topics.join(", "), lead.source_path, lead.memo, lead.audit_context && JSON.stringify(lead.audit_context)].filter(Boolean).join("\n");
       const isHook = kind === "webhook", resource = kind === "resource";
       const body = isHook ? { event: "lead.created", id: lead.id, text } : {
         from: process.env.LEAD_EMAIL_FROM || "OSMU STUDIO <notifications@notify.osmu-studio.com>",
         to: [resource ? lead.contact_value : admin],
-        subject: resource ? resources[lead.lead_type].title : "[OSMU] " + (lead.lead_type === "project_inquiry" ? "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758" : lead.lead_type === "contact" ? "\uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8" : lead.lead_type) + " \uC811\uC218",
-        text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://www.osmu-studio.com").href : text
+        subject: resource ? resources[lead.lead_type].title : "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] " + label + " \uC811\uC218 \xB7 " + receipt,
+        text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://www.osmu-studio.com").href : label + " 1\uAC74\uC774 \uC811\uC218\uB410\uC2B5\uB2C8\uB2E4.\n\uC811\uC218\uBC88\uD638 " + receipt + "\n\uC5F0\uB77D\uCC98\uC640 \uC694\uCCAD \uB0B4\uC6A9\uC740 \uAD00\uB9AC\uC790 \uC811\uC218\uD568\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694.\n" + new URL("/admin/#inquiries", "https://www.osmu-studio.com").href
       };
       const headers = { "Content-Type": "application/json", "Idempotency-Key": key };
       if (!isHook) headers.Authorization = "Bearer " + process.env.RESEND_API_KEY;

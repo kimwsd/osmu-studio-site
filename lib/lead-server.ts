@@ -41,13 +41,17 @@ export async function deliver(target:string|null){
  let failed=0;
  await Promise.all(((data||[]) as Delivery[]).map(async({lead,kind,attempt})=>{
   try{
-   const key=lead.id+'/'+kind, admin='osmu_studio@naver.com';
+   const key=lead.id+'/'+kind, admin=process.env.LEAD_OPERATOR_EMAIL||'osmu_studio@naver.com';
+   const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
+   const label=labels[String(lead.lead_type)]||'홈페이지 신청';
+   const receipt=lead.id.slice(-8);
    const text=[lead.lead_type,lead.website_url,lead.contact_value,lead.selected_topics.join(', '),lead.source_path,lead.memo,lead.audit_context&&JSON.stringify(lead.audit_context)].filter(Boolean).join('\n');
    const isHook=kind==='webhook',resource=kind==='resource';
    const body=isHook?{event:'lead.created',id:lead.id,text}:{
     from:process.env.LEAD_EMAIL_FROM||'OSMU STUDIO <notifications@notify.osmu-studio.com>',to:[resource?lead.contact_value:admin],
-    subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[OSMU] '+(lead.lead_type==='project_inquiry'?'프로젝트 문의':lead.lead_type==='contact'?'무료 1차 진단':lead.lead_type)+' 접수',
-    text:resource?'신청하신 자료입니다.\n'+new URL('/guides/'+lead.lead_type+'/',process.env.LEAD_PUBLIC_ORIGIN).href:text};
+    subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[오스무스튜디오] '+label+' 접수 · '+receipt,
+    text:resource?'신청하신 자료입니다.\n'+new URL('/guides/'+lead.lead_type+'/',process.env.LEAD_PUBLIC_ORIGIN).href:
+     label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL('/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
    const headers:Record<string,string>={'Content-Type':'application/json','Idempotency-Key':key};
    if(!isHook)headers.Authorization='Bearer '+process.env.RESEND_API_KEY;
    const response=await fetch(isHook?process.env.ADMIN_WEBHOOK_URL!:'https://api.resend.com/emails',{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(7000)});
