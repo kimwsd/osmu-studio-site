@@ -46,7 +46,7 @@ for(const path of paths){
    assert.equal(action.text.trim(),'무료 진단 신청하기',path);
    assert.equal(action.querySelectorAll('a,small').length,0,path);
    assert.ok(form.querySelector('.fn-agreements a[href="/privacy/"]'),path);
-  }else assert.ok(form.querySelector('a[href="/privacy/#transfer"]'),path);
+  }else assert.ok(form.querySelector('a[href="/privacy/transfer/"]'),path);
   assert.equal(form.querySelector('textarea[name=memo]').hasAttribute('required'),path==='/contact/',path);
  }
  if(path==='/'){

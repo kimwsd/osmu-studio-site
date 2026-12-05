@@ -93,7 +93,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
    <div><label><input type="checkbox" required name="consent"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
  </fieldset>
  <div className="fn-material-action">
-   {!audit&&<a href="/privacy/#transfer" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
+   {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
    <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
  </div>{error&&<p role="alert">{error}</p>}</form>
 }

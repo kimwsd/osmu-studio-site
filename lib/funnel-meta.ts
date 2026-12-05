@@ -16,7 +16,7 @@ const desc:Record<string,string>={
  '/free-audit':'사이트 주소와 해결하고 싶은 과제를 남겨 무료 1차 진단을 신청하세요.'};
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
- const name=nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const name=nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무스튜디오 | 검색 노출과 AI 인용을 위한 콘텐츠 마케팅':name+' | 오스무스튜디오';
  const description=desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
