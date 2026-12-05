@@ -24,13 +24,22 @@ const auditTarget=new URL(oldAudit.headers.get('location'),origin);
 assert.equal(auditTarget.pathname,'/free-audit/');
 assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
 assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
-assert.equal(paths.length,8+cms.articles.length);
+const guides=paths.filter(path=>path.startsWith('/services/')&&path!=='/services/'||path.startsWith('/solutions/'));
+assert.equal(guides.filter(path=>path.startsWith('/services/')).length,7);
+assert.equal(guides.filter(path=>path.startsWith('/solutions/')).length,3);
+assert.equal(paths.length,8+guides.length+cms.articles.length);
 for(const path of paths){
  const response=await request(path);
  assert.equal(response.status,200,path);
  const doc=parse(await response.text());
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
+ if(guides.includes(path)){
+  assert.ok(doc.querySelectorAll('.fn-offer-steps li').length>=4,path);
+  assert.ok(doc.querySelectorAll('.fn-offer-guide details').length>=2,path);
+  assert.ok(doc.querySelector('.fn-offer-guide a[href="/contact/"]'),path);
+  assert.equal(new URL(doc.querySelector('link[rel=canonical]').getAttribute('href')).pathname,path);
+ }
  if(path==='/contact/'||path==='/free-audit/'){
   const form=doc.querySelector('form.fn-form');
   assert.ok(form,path);

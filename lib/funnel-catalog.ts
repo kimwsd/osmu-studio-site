@@ -45,3 +45,14 @@ export const resources = {
  deck:{title:'오스무스튜디오 서비스 소개서 & 검색여정 구축 가이드',rows:services.map(s=>[s[1],s[2]+' 납품물은 '+s[3]+'입니다.'])}
 };
 export const auditLink='/free-audit/';
+
+export const servicePaths: Record<typeof services[number][0], string> = {
+  '3eo': '/services/ai-search-visibility', onpage: '/services/page-optimization',
+  journey: '/services/search-journey', website: '/services/website-conversion',
+  content: '/services/content-production', performance: '/services/campaign-performance', ax: '/services/workflow-automation',
+};
+export const solutionLinks = [
+  ['b2b-saas', '/solutions/saas-demo', '요금 비교에서 도입 문의까지'],
+  ['professional', '/solutions/consultation-fit', '업무 범위를 확인하고 상담 신청하기'],
+  ['commerce', '/solutions/product-purchase', '광고에서 상품 선택과 구매까지'],
+] as const;

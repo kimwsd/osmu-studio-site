@@ -1,9 +1,10 @@
 import type {Metadata} from 'next';
 import {articles} from './content';
-import {faqs,nav,resources,services,toolsList} from './funnel-catalog';
+import {offerGuides} from './offer-guides';
+import {faqs,nav,resources,servicePaths,services,toolsList} from './funnel-catalog';
 import {baseUrl,isPublic,metaFor} from './seo';
 import {business,officialChannels} from './business';
-export const corePaths=['/',...nav.map(([url])=>String(url)),'/contact','/free-audit'];
+export const corePaths=['/',...nav.map(([url])=>String(url)),'/contact','/free-audit',...offerGuides.map(item=>item.path)];
 export const appPaths=[...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)];
 const desc:Record<string,string>={
  '/':'네이버·구글 검색에서 발견되고 AI 답변에 인용될 수 있도록, 오스무스튜디오가 고객의 질문을 분석하고 답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.',
@@ -16,9 +17,10 @@ const desc:Record<string,string>={
  '/free-audit':'대표 페이지 한 곳의 제목·설명, 고객이 찾는 답, 모바일 문의 경로를 점검하고 먼저 개선할 한 가지를 무료로 안내합니다.'};
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
- const name=nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const offer=offerGuides.find(item=>item.path===path);
+ const name=offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무스튜디오 | 검색 노출과 AI 인용을 위한 콘텐츠 마케팅':name+' | 오스무스튜디오';
- const description=desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
+ const description=offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }
@@ -27,7 +29,7 @@ export function graph(isHome:boolean){
  return {'@context':'https://schema.org','@graph':[
  {'@type':'ProfessionalService','@id':id,name:'오스무스튜디오',alternateName:'OSMU STUDIO',url:baseUrl+'/',email:business.email,logo:baseUrl+'/logo.svg',sameAs:[officialChannels.kakao],
  knowsAbout:['AEO','GEO','SEO','On-page Optimization','Customer Search Journey Optimization','Conversion-Focused Web Development','Performance Marketing','Content Production','AX Automation'],
- hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:services.map(([key,name,description])=>({'@type':'Offer',itemOffered:{'@type':'Service',name,description,url:baseUrl+'/services/#'+key}}))}},
+ hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:services.map(([key,name,description])=>({'@type':'Offer',itemOffered:{'@type':'Service',name,description,url:baseUrl+servicePaths[key]+'/'}}))}},
  {'@type':'WebSite','@id':baseUrl+'/#website',name:'오스무스튜디오',url:baseUrl+'/',publisher:{'@id':id}},
  ...(isHome?[{'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
 }

@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronDown, FileText, Layers, Menu, Route, Search, SlidersHorizontal, Workflow, X, type LucideIcon} from 'lucide-react';
-import {auditLink, services, toolsList} from '@/lib/funnel-catalog';
+import {auditLink, blueprints, servicePaths, services, solutionLinks, toolsList} from '@/lib/funnel-catalog';
 import '../studio-edition/assets/osmu-original/navigation/menu.css';
 import './studio-navigation.css';
 
@@ -14,11 +14,8 @@ const groups: Group[] = [
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/#approach',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
     ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
-  {label:'Service', title:'서비스', href:'/services/', entries:services.map(([id,name,,output],i)=>[name,output,'/services/#'+id,serviceIcons[i]] as const)},
-  {label:'Solution', title:'솔루션', href:'/cases/#blueprints', entries:[
-    ['B2B SaaS','요금 비교에서 도입 문의까지','/cases/#b2b-saas',Layers],
-    ['전문 서비스','업무 범위를 확인하고 상담 신청하기','/cases/#professional',BriefcaseBusiness],
-    ['커머스·자사몰','광고에서 상품 선택과 구매까지','/cases/#commerce',ChartNoAxesCombined]]},
+  {label:'Service', title:'서비스', href:'/services/', entries:services.map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const)},
+  {label:'Solution', title:'솔루션', href:'/cases/#blueprints', entries:solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)},
   {label:'Work', title:'작업 사례', href:'/cases/', entries:[
     ['실측 기록','홈·문의·인사이트 화면 점검 결과','/cases/#measured',ChartNoAxesCombined],
     ['업종별 설계 예시','상황별 개선 과정과 납품물','/cases/#blueprints',Workflow]]},
