@@ -47,8 +47,15 @@ export async function deliver(target:string|null){
    const receipt=lead.id.slice(-8);
    const text=[lead.lead_type,lead.website_url,lead.contact_value,lead.selected_topics.join(', '),lead.source_path,lead.memo,lead.audit_context&&JSON.stringify(lead.audit_context)].filter(Boolean).join('\n');
    const isHook=kind==='webhook',resource=kind==='resource';
+   let bcc:string[]=[];
+   if(kind==='operator'){
+    const copies=await db.from('lead_alert_mailboxes').select('email');
+    if(copies.error)throw Error('operator mailboxes unavailable');
+    bcc=(copies.data||[]).map(row=>String(row.email)).filter(email=>email!==admin);
+   }
    const body=isHook?{event:'lead.created',id:lead.id,text}:{
     from:process.env.LEAD_EMAIL_FROM||'OSMU STUDIO <notifications@notify.osmu-studio.com>',to:[resource?lead.contact_value:admin],
+    ...(bcc.length?{bcc}:{}),
     subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[오스무스튜디오] '+label+' 접수 · '+receipt,
     text:resource?'신청하신 자료입니다.\n'+new URL('/guides/'+lead.lead_type+'/',process.env.LEAD_PUBLIC_ORIGIN).href:
      label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL('/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
