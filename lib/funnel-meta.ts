@@ -1,11 +1,12 @@
 import type {Metadata} from 'next';
 import {articles} from './content';
+import {publishedMeta} from './published-pages';
 import {offerGuides} from './offer-guides';
 import {faqs,nav,resources,servicePaths,services,toolsList} from './funnel-catalog';
 import {baseUrl,isPublic,metaFor} from './seo';
 import {business,officialChannels} from './business';
-export const corePaths=['/',...nav.map(([url])=>String(url)),'/contact','/free-audit',...offerGuides.map(item=>item.path)];
-export const appPaths=[...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)];
+export const corePaths=[...new Set(['/',...nav.map(([url])=>String(url)),'/contact','/free-audit',...offerGuides.map(item=>item.path),...Object.keys(publishedMeta)])];
+export const appPaths=[...new Set([...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)])];
 const desc:Record<string,string>={
  '/':'네이버·구글 검색에서 발견되고 AI 답변에 인용될 수 있도록, 오스무스튜디오가 고객의 질문을 분석하고 답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.',
  '/services':'일곱 가지 서비스의 의뢰 범위와 납품물을 확인하세요.',
@@ -18,9 +19,9 @@ const desc:Record<string,string>={
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
  const offer=offerGuides.find(item=>item.path===path);
- const name=offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const name=publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무스튜디오 | 검색 노출과 AI 인용을 위한 콘텐츠 마케팅':name+' | 오스무스튜디오';
- const description=offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
+ const description=publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }

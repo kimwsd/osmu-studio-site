@@ -1,5 +1,5 @@
 export const nav = [
-  ['/services', '서비스'], ['/cases', '설계 블루프린트'], ['/tools', '무료 진단 도구'],
+  ['/services', '서비스'], ['/solutions', '솔루션'], ['/work', '작업 사례'], ['/tools', '무료 진단 도구'],
   ['/pricing', '비용 안내'], ['/insights', '인사이트']
 ] as const;
 export const services = [
@@ -32,7 +32,13 @@ export const blueprints = [
 export const toolsList = [
   ['audit','웹사이트 3EO·온페이지 자가진단기','공개 페이지의 제목·설명·대표 주소와 본문 구조를 확인하세요.'],
   ['roas','매체별 ROAS 계산기','광고비와 매출로 매체별 광고 수익률을 비교하세요.'],
-  ['utm-builder','퍼포먼스 캠페인 UTM 빌더','광고 유입 경로를 구분할 캠페인 링크를 만드세요.']
+  ['utm-builder','퍼포먼스 캠페인 UTM 빌더','광고 유입 경로를 구분할 캠페인 링크를 만드세요.'],
+  ['checklist','웹사이트 자가 점검','질문 8개로 사이트의 내용과 문의 경로를 확인하세요.'],
+  ['plan-finder','나에게 맞는 서비스 찾기','현재 고민을 선택하고 필요한 서비스를 확인하세요.'],
+  ['share-preview','검색·공유 미리보기','제목과 설명이 검색·공유 화면에서 어떻게 읽히는지 살펴보세요.'],
+  ['ad-budget','광고 예산 계산기','전환 목표를 기준으로 클릭 수와 예산을 추산하세요.'],
+  ['ad-metrics','광고 성과 지표 계산기','광고비와 반응 수로 클릭률과 전환 비용을 확인하세요.'],
+  ['break-even-roas','손익분기 ROAS 계산기','상품 원가와 수수료를 반영해 광고비 한도를 구하세요.']
 ] as const;
 export const resources = {
  checklist: {title:'2026 3EO·고객검색여정 병목 자가진단 체크리스트',rows:[
@@ -47,12 +53,12 @@ export const resources = {
 export const auditLink='/free-audit/';
 
 export const servicePaths: Record<typeof services[number][0], string> = {
-  '3eo': '/services/ai-search-visibility', onpage: '/services/page-optimization',
-  journey: '/services/search-journey', website: '/services/website-conversion',
-  content: '/services/content-production', performance: '/services/campaign-performance', ax: '/services/workflow-automation',
+  '3eo': '/services/3eo', onpage: '/services/onpage',
+  journey: '/services/journey', website: '/services/website',
+  content: '/services/content', performance: '/services/performance', ax: '/services/ax',
 };
 export const solutionLinks = [
-  ['b2b-saas', '/solutions/saas-demo', '요금 비교에서 도입 문의까지'],
-  ['professional', '/solutions/consultation-fit', '업무 범위를 확인하고 상담 신청하기'],
-  ['commerce', '/solutions/product-purchase', '광고에서 상품 선택과 구매까지'],
+  ['b2b-saas', '/solutions/b2b-saas', '요금 비교에서 도입 문의까지'],
+  ['professional', '/solutions/professional', '업무 범위를 확인하고 상담 신청하기'],
+  ['commerce', '/solutions/commerce', '광고에서 상품 선택과 구매까지'],
 ] as const;

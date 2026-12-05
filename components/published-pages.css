@@ -1,0 +1,19 @@
+@import '../studio-edition/assets/osmu-original/services/stage.css';
+@import '../studio-edition/assets/osmu-original/solutions/detail.css';
+@import '../studio-edition/assets/osmu-original/solutions/report-studio.css';
+
+@import '../studio-edition/assets/osmu-original/calculators/calculators.css';
+
+.restored-page { width:min(1200px,calc(100% - 36px)); margin:auto; padding-block:2rem; overflow-wrap:anywhere; word-break:keep-all; }
+.restored-page:has(.service-stage) { width:100%; }
+.restored-page :is(.service-brief,.rev-section,.rs-case,.sm-head,.osmu-about) { width:min(1000px,calc(100% - 36px)); margin:2rem auto; }
+.restored-page :is(.rev-section,.service-brief,.osmu-about section) { padding-block:1.25rem; border-bottom:1px solid var(--fn-line); }
+.restored-page .service-brief h3,.restored-page .rev-section dt { margin-top:1.4rem; }
+.restored-page p,.restored-page dd { line-height:1.75; }
+.restored-page .rev-section a,.restored-page .osmu-about a { display:inline-block; margin:.4rem .8rem .4rem 0; text-decoration:underline; }
+.restored-page.sp-page { background:#181822; color:#f5f4ff; padding:clamp(1rem,4vw,3.5rem); border-radius:1rem; margin:1.5rem auto; }
+.restored-page table,.restored-page tbody th { min-width:0; }
+.restored-page table { width:100%; }
+.restored-page ol,.restored-page ul { padding-inline-start:1.3rem; }
+.restored-page :is(.rs-board,.sp-plate) ol { padding-inline-start:0; }
+.fn-card h2 { font-size:clamp(1.25rem,2vw,1.65rem); }

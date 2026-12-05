@@ -1,3 +1,6 @@
+import {PageContent} from './pages';
+import {DirectoryPage,WorkPage} from './published-pages';
+import {insightCategories,publishedMeta} from '@/lib/published-pages';
 import {offerGuides} from '@/lib/offer-guides';
 import {OfferGuide} from './offer-guide';
 import {auditLink,blueprints,faqs,resources,servicePaths,services,solutionLinks,toolsList} from '@/lib/funnel-catalog';
@@ -35,16 +38,22 @@ export function HomeFunnel(){return <div className="fn-page">
  <PlatformMarquee/>
  <section className="fn-section"><h2>지금 우리 사업에는 어디부터 손대야 할까요?</h2><SituationTabs/></section>
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
- <section className="fn-section"><h2>검색에서 문의까지, 어떻게 설계할까요?</h2><div className="fn-grid two"><a href="/cases/#measured" className="fn-card"><small>실측 리포트</small><h3>오스무스튜디오 자체 3EO·전환 아키텍처 실측 기록 ↗</h3><p>운영 URL 세 곳에서 대표 주소, 본문 제목, 문의 폼을 확인했습니다.</p></a><a href="/cases/#blueprints" className="fn-card"><small>설계 블루프린트</small><h3>업종별 고객검색여정·3EO 표준 블루프린트 3종 ↗</h3><p>B2B SaaS, 전문 서비스, 자사몰의 전환 병목과 납품물을 확인하세요.</p></a></div></section>
+ <section className="fn-section"><h2>우리 업종에서는 어떻게 적용할까요?</h2><div className="fn-grid two"><a href="/work/manufacturing/" className="fn-card"><small>제조 · 가상 사례</small><h3>제품 사양 검색에서 견적 접수까지 ↗</h3><p>도면·수량·납기 정보를 기술 담당자에게 전달하는 과정을 살펴보세요.</p></a><a href="/work/" className="fn-card"><small>Work</small><h3>업종별 작업 사례 전체 보기 ↗</h3><p>적용 서비스와 결과물, 개선 전후를 판단할 기준을 확인하세요.</p></a></div></section>
  <section className="fn-section" id="faq"><h2>상담 전에 많이 묻는 질문</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  <section className="fn-section"><h2>실무에서 확인한 인사이트</h2><InsightCards items={cards.slice(0,3)} compact/><a href="/insights/">인사이트 전체 보기 →</a></section>
  <Bottom/></div>}
 export function FunnelPage({path}:{path:string}){
  const offer=offerGuides.find(item=>item.path===path);
+ if(['/tools/checklist','/tools/plan-finder','/tools/share-preview'].includes(path))return <PageContent path={path}/>;
+ if(path==='/work'||path.startsWith('/work/'))return <WorkPage path={path}/>;
+ if(path.startsWith('/insights/category/')){
+   const category=insightCategories.find(([slug])=>path.endsWith('/'+slug))!;
+   return <section className="fn-section"><h1>{category[1]} 인사이트</h1><InsightCards items={cards} filter={category[1]}/></section>;
+ }
+ if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer)return <OfferGuide offer={offer}/>;
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 일곱 가지 서비스</h1><p>발견, 비교, 문의, 접수 이후까지 필요한 범위를 골라 진행합니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p><a className="fn-intake-switch" href={servicePaths[key]+'/'}>{t} 자세히 보기 →</a></div></section>)}<Bottom/></div>;
- if(path==='/cases')return <div className="fn-section fn-page"><h1>설계 블루프린트</h1><section id="measured"><p className="fn-badge">Case 01 · 실측 기록</p><h2>오스무스튜디오 자체 3EO·전환 아키텍처 실측 기록</h2><p>2026년 12월 5일 osmu-studio.com 운영 페이지의 첫 HTML 응답을 확인했습니다. 아래 값은 개편 전 구조를 다시 비교할 수 있는 기준입니다.</p><div className="fn-scroll"><table><caption>운영 페이지 직접 요청 결과</caption><thead><tr>{['주소','HTTP','H1','문의 폼','JSON-LD 블록'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{[['/',0,1],['/contact/',1,3],['/insights/',0,1]].map(([url,forms,schemas])=><tr key={url}><th>{url}</th><td>200</td><td>1</td><td>{forms}</td><td>{schemas}</td></tr>)}</tbody></table></div><p>세 주소의 대표 URL이 모두 요청한 주소와 일치했습니다. 홈에서 문의로 이동한 뒤에야 폼이 나타났습니다. 이번 개편에서는 자료를 읽는 자리에서도 이메일 한 칸으로 신청할 수 있게 설계했습니다.</p></section><section id="blueprints"><h2>업종별 표준 설계 3종</h2>{blueprints.map(([t,p,s,o],i)=><div className="fn-row" id={solutionLinks[i][0]} key={t}><h3>{t}</h3><dl><dt>핵심 전환 병목</dt><dd>{p}</dd><dt>3EO·검색여정 해결 구조</dt><dd>{s}</dd><dt>납품 산출물</dt><dd>{o}</dd><dt>진행 단계와 준비 자료</dt><dd><a href={solutionLinks[i][1]+'/'}>{t} 솔루션 자세히 보기 →</a></dd></dl></div>)}</section><Bottom/></div>;
+ if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><p>발견, 비교, 문의, 접수 이후까지 필요한 범위를 골라 진행합니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p><a className="fn-intake-switch" href={servicePaths[key]+'/'}>{t} 자세히 보기 →</a></div></section>)}{[['analytics','데이터 분석·측정','방문부터 실제 문의 접수까지 기록을 대조합니다.'],['consulting','마케팅 컨설팅','검색·콘텐츠·채널의 우선순위를 정합니다.']].map(([id,title,intro])=><section key={id} className="fn-row"><h2>{title}</h2><div><p>{intro}</p><a href={'/services/'+id+'/'}>{title} 자세히 보기 →</a></div></section>)}<Bottom/></div>;
  if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>대표 페이지 한 곳의 기본 점검과 개선 의견은 무료입니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p>{[
  ['유료 정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
  ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
@@ -63,8 +72,8 @@ export function FunnelPage({path}:{path:string}){
    <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
   </div><LeadForm kind="contact"/></div>;
  if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>고객이 검색하고 비교하고 문의하는 과정에서 직접 확인할 기준을 모았습니다.</p><InsightCards items={cards}/></div>;
- if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>검색 페이지를 확인하고 광고 성과와 캠페인 링크를 직접 정리하세요.</p><ToolLinks/></div>;
+ if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>검색 페이지를 확인하고 광고 성과와 캠페인 링크를 직접 정리하세요.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
- if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><a className="fn-button" href="/cases/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
+ if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
  return <div className="fn-section"><h1>{toolsList.find(t=>t[0]===slug)?.[1]}</h1>{slug==='audit'?<AuditTool/>:<><Roas/><a className="fn-button" href={auditLink}>광고 랜딩 전환 진단 신청 →</a></>}</div>
 }

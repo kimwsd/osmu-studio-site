@@ -17,10 +17,31 @@ for folder in ("studio-edition", "pages-dist"):
 known.update("/solutions/industries/" + name for name in "beauty dining ecommerce fashion fitness hospitality industrial professional-care wedding".split())
 known.update("/tools/" + name for name in ("ad-budget","ad-metrics","break-even-roas"))
 known.update("/" + p.name for p in root.glob("*.html"))
+edition = json.loads((root / "lib/edition-index.json").read_text("utf8"))
+keep.update(edition)
+keep.update({"/faq", "/resources", "/tools/checklist", "/tools/plan-finder", "/tools/share-preview"})
+keep.update(p.rstrip("/") for p in release["previous"] if p.startswith("/insights/category/"))
+keep.update({"/solutions", "/work", "/process", "/services/consulting", "/services/onpage"})
+keep.update(p.rstrip("/") for p in release["previous"] if p.startswith("/solutions/"))
+keep.discard("/cases")
+aliases = {
+    "/studio": "/about/", "/studio.html": "/about/", "/cases": "/work/", "/work.html": "/work/", "/about.html": "/about/", "/process.html": "/process/",
+    "/services/seo": "/services/3eo/", "/services/aeo-geo": "/services/3eo/",
+    "/services/web": "/services/website/", "/services/web-digital": "/services/website/",
+    "/service-web-digital.html": "/services/website/",
+}
+for prefix, pairs in {
+    "services": {"ai-search-visibility":"3eo","page-optimization":"onpage","search-journey":"journey","website-conversion":"website","content-production":"content","campaign-performance":"performance","workflow-automation":"ax"},
+    "solutions": {"saas-demo":"b2b-saas","consultation-fit":"professional","product-purchase":"commerce"}
+}.items():
+    for source,target in pairs.items():
+        aliases[f"/{prefix}/{source}"] = f"/{prefix}/{target}/"
+known.update(aliases)
 redirect = {}
 gone = set()
 for path in sorted({p.rstrip("/") or "/" for p in known} - keep):
-    if path in ("/index.html","/home.html","/about","/about.html","/studio","/studio.html"): dest = "/"
+    if path in aliases: dest = aliases[path]
+    elif path in ("/index.html","/home.html","/about","/about.html","/studio","/studio.html"): dest = "/"
     elif path in ("/work","/work.html","/solutions","/process","/process.html") or path.startswith("/solutions/"): dest = "/cases/"
     elif path in ("/admin.html","/editor"): dest = "/admin/"
     elif path in ("/service.html","/services.html","/services/consulting","/service-web-digital.html"): dest = "/services/"

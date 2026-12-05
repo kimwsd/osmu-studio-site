@@ -1,12 +1,12 @@
 import {auditLink, servicePaths, services} from '@/lib/funnel-catalog';
 import type {offerGuides} from '@/lib/offer-guides';
 
-export function OfferGuide({offer}: {offer: typeof offerGuides[number]}) {
+export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[number]; hasHero?:boolean}) {
   const {guide} = offer;
   return <article className="fn-section fn-page fn-offer-guide">
     <header>
       <a className="fn-intake-switch" href={offer.overview}>← {offer.backLabel}</a>
-      <h1>{offer.title}</h1>
+      {!hasHero&&<h1>{offer.title}</h1>}
       <h2>{guide.question}</h2>
       <p>{guide.answer}</p>
     </header>

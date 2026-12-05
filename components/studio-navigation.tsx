@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronDown, FileText, Layers, Menu, Route, Search, SlidersHorizontal, Workflow, X, type LucideIcon} from 'lucide-react';
+import {platformSolutions} from '@/lib/solution-links';
 import {auditLink, blueprints, servicePaths, services, solutionLinks, toolsList} from '@/lib/funnel-catalog';
 import '../studio-edition/assets/osmu-original/navigation/menu.css';
 import './studio-navigation.css';
@@ -10,15 +11,19 @@ type Entry = readonly [string, string, string, LucideIcon];
 type Group = {label: string; title: string; href: string; entries: readonly Entry[]};
 const serviceIcons = [Search, FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Workflow];
 const groups: Group[] = [
-  {label:'About', title:'회사 소개', href:'/', entries:[
-    ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/#approach',Route],
+  {label:'About', title:'회사 소개', href:'/about/', entries:[
+    ['회사 소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
+    ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/process/',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
+    ['자주 묻는 질문','자료 준비와 프로젝트 진행 안내','/faq/',BookOpen],
     ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
-  {label:'Service', title:'서비스', href:'/services/', entries:services.map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const)},
-  {label:'Solution', title:'솔루션', href:'/cases/#blueprints', entries:solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)},
-  {label:'Work', title:'작업 사례', href:'/cases/', entries:[
-    ['실측 기록','홈·문의·인사이트 화면 점검 결과','/cases/#measured',ChartNoAxesCombined],
-    ['업종별 설계 예시','상황별 개선 과정과 납품물','/cases/#blueprints',Workflow]]},
+  {label:'Service', title:'서비스', href:'/services/', entries:[['서비스 전체 보기','서비스별 작업 범위와 결과물','/services/',Layers],...services.map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
+  {label:'Solution', title:'솔루션', href:'/solutions/', entries:[['솔루션 전체 보기','업무별·업종별 솔루션 찾기','/solutions/',Layers],...platformSolutions.map(([id,title,desc])=>[title,desc,'/solutions/'+id+'/',Workflow] as const),...solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)]},
+  {label:'Work', title:'작업 사례', href:'/work/', entries:[
+    ['작업 사례 전체 보기','업종별 적용 서비스와 결과물','/work/',BookOpen],
+    ['제조 · 산업','제품 검색에서 견적 접수까지','/work/manufacturing/',Workflow],
+    ['B2B · SaaS','데모 요청과 담당자 배정','/work/b2b-saas/',Layers],
+    ['커머스 · 자사몰','상품 선택과 실제 주문','/work/commerce/',ChartNoAxesCombined]]},
   {label:'Insights', title:'인사이트', href:'/insights/', entries:[
     ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
     ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},

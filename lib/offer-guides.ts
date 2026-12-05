@@ -169,6 +169,6 @@ export const offerGuides = [
   ...blueprints.map(([title], index) => {
     const [id, path] = solutionLinks[index];
     const guide = solutionGuides[id];
-    return {path, title: title + ' 솔루션', guide, overview: '/cases/#blueprints', backLabel: '업종별 솔루션 보기', related: guide.related};
+    return {path, title: title + ' 솔루션', guide, overview: '/solutions/', backLabel: '업종별 솔루션 보기', related: guide.related};
   }),
 ];

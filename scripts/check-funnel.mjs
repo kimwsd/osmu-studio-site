@@ -24,10 +24,11 @@ const auditTarget=new URL(oldAudit.headers.get('location'),origin);
 assert.equal(auditTarget.pathname,'/free-audit/');
 assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
 assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
-const guides=paths.filter(path=>path.startsWith('/services/')&&path!=='/services/'||path.startsWith('/solutions/'));
-assert.equal(guides.filter(path=>path.startsWith('/services/')).length,7);
-assert.equal(guides.filter(path=>path.startsWith('/solutions/')).length,3);
-assert.equal(paths.length,8+guides.length+cms.articles.length);
+const guides=['/services/3eo/','/services/onpage/','/services/journey/','/services/website/','/services/content/','/services/performance/','/services/ax/','/solutions/b2b-saas/','/solutions/professional/','/solutions/commerce/'];
+const edition=JSON.parse(await readFile('lib/edition-index.json','utf8'));
+const cases=JSON.parse(await readFile('scripts/work-scenarios.json','utf8'));
+for(const path of [...Object.keys(edition).map(p=>p+'/'),...guides,...cases.map(c=>'/work/'+c.slug+'/')])assert.ok(paths.includes(path),path);
+assert.equal(new Set(paths).size,paths.length);
 for(const path of paths){
  const response=await request(path);
  assert.equal(response.status,200,path);
@@ -40,6 +41,7 @@ for(const path of paths){
   assert.ok(doc.querySelector('.fn-offer-guide a[href="/contact/"]'),path);
   assert.equal(new URL(doc.querySelector('link[rel=canonical]').getAttribute('href')).pathname,path);
  }
+ if(path.startsWith('/work/')&&path!=='/work/')assert.ok(doc.querySelector('a[href^="/solutions/"]'),path);
  if(path==='/contact/'||path==='/free-audit/'){
   const form=doc.querySelector('form.fn-form');
   assert.ok(form,path);

@@ -57,4 +57,10 @@ function mount(board) {
   update();
 }
 
-if (typeof document !== 'undefined') document.querySelectorAll('[data-calculator]').forEach(mount);
+const mounted = new WeakSet();
+export function mountCalculators(root) {
+  root.querySelectorAll('[data-calculator]').forEach(board => {
+    if (!mounted.has(board)) { mount(board); mounted.add(board); }
+  });
+}
+if (typeof document !== 'undefined') mountCalculators(document);

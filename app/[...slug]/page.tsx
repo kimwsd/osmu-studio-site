@@ -7,5 +7,5 @@ export function generateStaticParams(){return appPaths.filter(p=>p!=='/').map(p=
 type Props={params:Promise<{slug:string[]}>};
 export async function generateMetadata({params}:Props){return funnelMeta('/'+(await params).slug.join('/'))}
 export default async function Page({params}:Props){const path='/'+(await params).slug.join('/');if(!appPaths.includes(path))notFound();
- if(path.startsWith('/insights/')||['/privacy','/terms','/admin'].includes(path))return <PageContent path={path}/>;
+ if((path.startsWith('/insights/')&&!path.startsWith('/insights/category/'))||['/privacy','/terms','/admin'].includes(path))return <PageContent path={path}/>;
  return <FunnelPage path={path}/>}

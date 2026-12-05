@@ -11,11 +11,11 @@ body:has(.fn-head){background:var(--fn-paper);color:var(--fn-ink);font-family:Pa
 .fn-nav nav,.fn-actions,.fn-tabs,.fn-footer div{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 .fn-nav nav a{color:inherit;text-decoration:none;font-size:14px;font-weight:700}
 .fn-nav nav a:hover,.fn-footer a:hover{text-decoration:underline;text-underline-offset:5px}
-.fn-button,.fn-tabs button{font:inherit;font-weight:700;border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;background:#393257;color:white}
+.fn-button,.fn-tabs :is(button,a){font:inherit;font-weight:700;border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;background:#393257;color:white}
 .fn-nav .fn-button,.fn-hero .fn-button,.fn-bottom .fn-button{background:var(--fn-lav);color:#171528}
 .fn-button.alt{background:transparent;border:1px solid currentColor;color:inherit}
 .fn-nav .fn-button.alt,.fn-hero .fn-button.alt,.fn-bottom .fn-button.alt{background:transparent;color:white}
-.fn-button:hover,.fn-tabs button:hover{filter:brightness(.92)}
+.fn-button:hover,.fn-tabs :is(button,a):hover{filter:brightness(.92)}
 .fn-section,.fn-hero>div,.fn-bottom,.fn-footer{width:min(1200px,calc(100% - 2 * clamp(18px,5vw,76px)));margin-inline:auto}
 .fn-section{padding-block:clamp(42px,6vw,86px)}
 .fn-section+.fn-section{border-top:1px solid var(--fn-line)}
@@ -50,8 +50,8 @@ a.fn-card:hover{border-color:#73649e}
 .fn-stage li{border-top:1px solid #4c4b60;padding-top:18px}
 .fn-stage span,.fn-stage h3{color:#cbc3ff}
 .fn-tabs{margin:22px 0;gap:8px}
-.fn-tabs button{background:#fff;border-color:var(--fn-line);color:var(--fn-ink);font-size:14px}
-.fn-tabs button[aria-pressed=true]{background:#27243c;color:#fff}
+.fn-tabs :is(button,a){background:#fff;border-color:var(--fn-line);color:var(--fn-ink);font-size:14px}
+.fn-tabs :is(a[aria-current=page],button[aria-pressed=true]){background:#27243c;color:#fff}
 .fn-bottom{border-radius:20px;padding:clamp(24px,5vw,68px);margin-block:36px}
 .fn-section .fn-bottom{width:100%}
 .fn-row{display:grid;grid-template-columns:2fr 3fr;gap:clamp(18px,4vw,65px);padding-block:30px;border-top:1px solid var(--fn-line);scroll-margin-top:130px}
