@@ -21,7 +21,7 @@ export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-hero">
    <video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-cover.webp" src="/funnel-media/columns-1080.mp4"/>
    <div>
-     <p className="fn-badge">네이버 · 구글 · AI 검색</p>
+     <img className="fn-platform-logos" src="/images/search-platform-logos.png" width={302} height={48} alt="ChatGPT, Gemini, Claude, Perplexity, Google, NAVER"/>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
      <p>오스무스튜디오가 고객의 질문을 분석하고,<br/>답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.</p>
      <Actions/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>

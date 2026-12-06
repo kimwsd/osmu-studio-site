@@ -1,6 +1,9 @@
-export function validReplyContact(value:string,allowPhone:boolean){
+export const phonePattern = String.raw`(?=(?:\D*\d){8,})\+?[0-9 \(\)\-]{8,20}`;
+const phoneNumber = new RegExp('^' + phonePattern + '$');
+export function validPhone(value:string){return phoneNumber.test(value.trim())}
+
+export function validEmail(value:string){
  const contact=value.trim();
  if(!contact||contact.length>254)return false;
- if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))return true;
- return allowPhone&&/^\+?[\d ()-]{8,20}$/.test(contact)&&contact.replace(/\D/g,'').length>=8;
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 }

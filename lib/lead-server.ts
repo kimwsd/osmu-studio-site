@@ -2,13 +2,23 @@ import 'server-only';
 import {safeLabel,safeSitePath} from './attribution';
 import {createClient} from '@supabase/supabase-js';
 import {resources,topics} from './funnel-catalog';
-import {validReplyContact} from './lead-contact';
+import {validPhone,validEmail} from './lead-contact';
 export function validateLead(p:Record<string,unknown>){
  const kind=p.lead_type;
  if(!['checklist','deck','contact','project_inquiry','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
  if(typeof p.request_id!=='string'||!/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id)||!/^[a-f\d-]+$/i.test(p.request_id))throw Error('요청 번호가 올바르지 않습니다.');
  const contact=String(p.contact_value||'').trim(),site=String(p.website_url||'').trim();
- if(!validReplyContact(contact,kind==='contact'))throw Error('회신받을 이메일 또는 연락처를 확인해 주세요.');
+ if(!validEmail(contact))throw Error('회신받을 이메일를 확인해 주세요.');
+ let memo=String(p.memo||'');
+ if(kind==='deck'||kind==='contact'){
+  const person=typeof p.person==='string'?p.person.trim():'';
+  const company=typeof p.company==='string'?p.company.trim():'';
+  const phone=typeof p.phone==='string'?p.phone.trim():'';
+  if(!person||person.length>50||/[\r\n]/.test(person))throw Error('이름을 확인해 주세요.');
+  if(!company||company.length>150||/[\r\n]/.test(company))throw Error('회사명을 확인해 주세요.');
+  if(!validPhone(phone))throw Error('연락처를 확인해 주세요.');
+  memo=['이름 · '+person,'회사명 · '+company,'연락처 · '+phone,kind==='contact'?memo.trim():''].filter(Boolean).join('\n');
+ }
  const needsBrand=kind==='contact'||kind==='project_inquiry';
  if(kind==='project_inquiry' && (typeof p.memo!=='string'||!p.memo.trim()))throw Error('문의 내용을 적어주세요.');
  if(site.length>500||(needsBrand&&!site)||(!needsBrand&&site&&!/^https?:\/\//i.test(site)))throw Error('웹사이트 주소 또는 브랜드명을 확인해 주세요.');
@@ -28,7 +38,7 @@ export function validateLead(p:Record<string,unknown>){
   for(const k of ['landing_path','content_path']){const value=safeSitePath(source[k]);if(value)attribution[k]=value}
   attribution.consent='session-v1';
  }
- return {attribution,request_id:p.request_id,lead_type:kind,contact_value:contact,website_url:site,selected_topics:tags,memo:String(p.memo||''),source_path:p.source_path,audit_context:context};
+ return {attribution,request_id:p.request_id,lead_type:kind,contact_value:contact,website_url:site,selected_topics:tags,memo,source_path:p.source_path,audit_context:context};
 }
 export function leadDb(){
  const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;

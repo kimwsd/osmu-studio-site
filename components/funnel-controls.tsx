@@ -7,11 +7,11 @@ import {usePathname} from 'next/navigation';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
 
 import {StudioNavigation} from './studio-navigation';
-import {validReplyContact} from '@/lib/lead-contact';
+import {phonePattern,validEmail} from '@/lib/lead-contact';
 
 function auditReady(form:HTMLFormElement){
  const data=new FormData(form);
- return !!String(data.get('site')||'').trim()&&validReplyContact(String(data.get('contact')||''),true)&&data.has('consent');
+ return !form.querySelector(':invalid')&&!!String(data.get('site')||'').trim()&&validEmail(String(data.get('contact')||''));
 }
 
 function projectMemo(data:FormData){
@@ -41,6 +41,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  const requestId=useRef(''),inFlight=useRef(false);
  const project=kind==='project_inquiry';
  const audit=kind==='contact';
+ const needsApplicant=kind==='deck'||audit;
  const noticeId=useId();
  const formRef=useRef<HTMLFormElement>(null);
  const [ready,setReady]=useState(false);
@@ -62,7 +63,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
     setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
     return;
   }
-  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
+  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
@@ -75,7 +76,12 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  {project&&<div className="fn-project-pair"><label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50}/></label><label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label></div>}
  {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
  {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
- <label>{kind==='contact'?'진단 결과를 받을 이메일 또는 전화번호':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type={kind==='contact'?'text':'email'} placeholder="hello@company.com"/></label>
+ {needsApplicant&&<div className="fn-project-pair">
+   <label>이름 *<input name="person" autoComplete="name" required pattern={String.raw`.*\S.*`} maxLength={50}/></label>
+   <label>회사명 *<input name="company" autoComplete="organization" required pattern={String.raw`.*\S.*`} maxLength={150}/></label>
+ </div>}
+ {needsApplicant&&<label>연락처 *<input name="phone" type="tel" autoComplete="tel" required maxLength={20} pattern={phonePattern} placeholder="010-1234-5678" title="숫자 8자리 이상으로 전화번호를 입력해 주세요."/></label>}
+ <label>{kind==='contact'?'진단 결과를 받을 이메일':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>
  {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
  {project&&<>
   <label>운영 사이트·채널 (선택)<input name="channel" maxLength={400} placeholder="홈페이지 주소 또는 운영 중인 채널 계정"/></label>

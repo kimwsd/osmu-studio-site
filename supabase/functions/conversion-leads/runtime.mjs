@@ -36,11 +36,15 @@ var resources = {
 };
 
 // lib/lead-contact.ts
-function validReplyContact(value, allowPhone) {
+var phonePattern = String.raw`(?=(?:\D*\d){8,})\+?[0-9 \(\)\-]{8,20}`;
+var phoneNumber = new RegExp("^" + phonePattern + "$");
+function validPhone(value) {
+  return phoneNumber.test(value.trim());
+}
+function validEmail(value) {
   const contact = value.trim();
   if (!contact || contact.length > 254) return false;
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return true;
-  return allowPhone && /^\+?[\d ()-]{8,20}$/.test(contact) && contact.replace(/\D/g, "").length >= 8;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
 }
 
 // lib/lead-server.ts
@@ -49,7 +53,17 @@ function validateLead(p) {
   if (!["checklist", "deck", "contact", "project_inquiry", "tool_audit"].includes(String(kind)) || (p.consent !== true || p.transfer_consent !== true)) throw Error("\uC811\uC218 \uC720\uD615\uACFC \uD544\uC218 \uB3D9\uC758\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.request_id !== "string" || !/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id) || !/^[a-f\d-]+$/i.test(p.request_id)) throw Error("\uC694\uCCAD \uBC88\uD638\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
   const contact = String(p.contact_value || "").trim(), site = String(p.website_url || "").trim();
-  if (!validReplyContact(contact, kind === "contact")) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C \uB610\uB294 \uC5F0\uB77D\uCC98\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  if (!validEmail(contact)) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  let memo = String(p.memo || "");
+  if (kind === "deck" || kind === "contact") {
+    const person = typeof p.person === "string" ? p.person.trim() : "";
+    const company = typeof p.company === "string" ? p.company.trim() : "";
+    const phone = typeof p.phone === "string" ? p.phone.trim() : "";
+    if (!person || person.length > 50 || /[\r\n]/.test(person)) throw Error("\uC774\uB984\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+    if (!company || company.length > 150 || /[\r\n]/.test(company)) throw Error("\uD68C\uC0AC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+    if (!validPhone(phone)) throw Error("\uC5F0\uB77D\uCC98\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+    memo = ["\uC774\uB984 \xB7 " + person, "\uD68C\uC0AC\uBA85 \xB7 " + company, "\uC5F0\uB77D\uCC98 \xB7 " + phone, kind === "contact" ? memo.trim() : ""].filter(Boolean).join("\n");
+  }
   const needsBrand = kind === "contact" || kind === "project_inquiry";
   if (kind === "project_inquiry" && (typeof p.memo !== "string" || !p.memo.trim())) throw Error("\uBB38\uC758 \uB0B4\uC6A9\uC744 \uC801\uC5B4\uC8FC\uC138\uC694.");
   if (site.length > 500 || needsBrand && !site || !needsBrand && site && !/^https?:\/\//i.test(site)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
@@ -75,7 +89,7 @@ function validateLead(p) {
     }
     attribution.consent = "session-v1";
   }
-  return { attribution, request_id: p.request_id, lead_type: kind, contact_value: contact, website_url: site, selected_topics: tags, memo: String(p.memo || ""), source_path: p.source_path, audit_context: context };
+  return { attribution, request_id: p.request_id, lead_type: kind, contact_value: contact, website_url: site, selected_topics: tags, memo, source_path: p.source_path, audit_context: context };
 }
 function leadDb() {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
