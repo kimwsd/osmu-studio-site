@@ -53,7 +53,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  },[audit]);
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  const purpose=material?'신청하신 자료의 열람 링크를 이메일로 보내는 데 사용합니다.':project?'문의하신 프로젝트를 검토하고 이메일로 답변하는 데 사용합니다.':'사이트를 점검하고 신청하신 진단 결과를 보내는 데 사용합니다.';
- const action=material?'무료 자료 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
+ const action=kind==='deck'?'서비스 소개서 받기':material?'무료 자료 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
