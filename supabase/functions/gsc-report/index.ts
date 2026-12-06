@@ -1,6 +1,25 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.119.0';
-const origins=new Set(['https://osmu-studio.com','http://127.0.0.1:3001']);
-const site='https://osmu-studio.com/';
+const origins=new Set(['https://www.osmu-studio.com','https://osmu-studio.com','http://127.0.0.1:3001']);
+const properties = ['sc-domain:osmu-studio.com', 'https://www.osmu-studio.com/', 'https://osmu-studio.com/'];
+
+async function reportProperty(access: string, reader: string) {
+ const response = await fetch('https://www.googleapis.com/webmasters/v3/sites', {
+  headers: { Authorization: 'Bearer ' + access }, signal: AbortSignal.timeout(15000)
+ });
+ if (!response.ok) {
+  const problem = await response.json().catch(() => ({}));
+  if (problem.error?.errors?.some((e: {reason?: string}) => e.reason === 'accessNotConfigured'))
+   throw Error('Google Cloud에서 Search Console API를 사용 설정해 주세요.');
+  throw Error('Search Console 속성 목록을 가져오지 못했습니다. Google 인증과 API 사용 설정을 확인해 주세요.');
+ }
+ const result = await response.json();
+ const readable = new Set((result.siteEntry || [])
+  .filter((entry: {permissionLevel: string}) => ['siteOwner', 'siteFullUser', 'siteRestrictedUser'].includes(entry.permissionLevel))
+  .map((entry: {siteUrl: string}) => entry.siteUrl));
+ const site = properties.find(property => readable.has(property));
+ if (!site) throw Error('Search Console의 오스무 속성에서 ' + reader + ' 계정에 조회 권한을 부여해 주세요.');
+ return site;
+}
 const b64=(value:Uint8Array)=>btoa(String.fromCharCode(...value)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const encoded=(value:unknown)=>b64(new TextEncoder().encode(JSON.stringify(value)));
 async function token(credentials:{client_email:string;private_key:string}){
@@ -32,7 +51,9 @@ Deno.serve(async req=>{
  const secret=Deno.env.get('GA4_SERVICE_ACCOUNT_JSON');
  if(!secret)return reply(503,{code:'connection_pending',error:'Google 조회 계정 연결이 필요합니다.'});
  try{
-  const access=await token(JSON.parse(secret));
+  const credentials=JSON.parse(secret);
+  const access=await token(credentials);
+  const site=await reportProperty(access,credentials.client_email);
   async function query(dimensions:string[]=[]){
    const response=await fetch('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({startDate:start,endDate:end,dimensions,type:'web',dataState:'final',rowLimit:dimensions[0]==='date'?100:500}),signal:AbortSignal.timeout(25000)});
    if(!response.ok){const problem=await response.json().catch(()=>({}));const reason=problem.error?.errors?.[0]?.reason;throw Error(response.status===403?(reason==='accessNotConfigured'?'Search Console API 사용 설정이 필요합니다.':'GSC 속성의 조회 권한과 Search Console API 사용 설정을 확인해 주세요.'):response.status===401?'Google 인증 연결을 확인해 주세요.':'GSC 조회에 실패했습니다. 잠시 후 다시 시도해 주세요.')}

@@ -1,6 +1,6 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.119.0';
 import {normalizeMeta} from './normalize.ts';
-const origins=new Set(['https://osmu-studio.com','http://127.0.0.1:3001']);
+const origins=new Set(['https://www.osmu-studio.com','https://osmu-studio.com','http://127.0.0.1:3001']);
 const pixel='1951085012534198';
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'',headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin',...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'}:{})};

@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import {AdminAds} from "./admin-ads";
 import {Megaphone,RefreshCw,Plus,ArrowUpRight,Check,Image as ImageIcon,ShieldCheck} from "lucide-react";
 import "./meta-ads-workspace.css";
 type Data=Record<string,any>;
@@ -17,6 +18,7 @@ export function MetaAdsWorkspace({site,readonly,call}:Props) {
  const [form,setForm]=useState<Data>(()=>empty(site)),[draftId,setDraftId]=useState(""),[draftAt,setDraftAt]=useState(""),[editing,setEditing]=useState<Data|null>(null),[review,setReview]=useState<Data|null>(null),[confirmed,setConfirmed]=useState(false),[token,setToken]=useState(""),[connectOpen,setConnectOpen]=useState(false);
  const [assets,setAssets]=useState<Record<string,Data[]>>({pages:[],instagram:[],images:[],videos:[]}),[assetCursors,setAssetCursors]=useState<Record<string,string|null>>({});
  const generation=useRef(0),pending=useRef(false);
+ const [reportOnly,setReportOnly]=useState(false);
  async function api(action:string,body:Data={}) {
   const response=await call({site,action,...body});
   if(response.error){let message="광고 관리 요청을 처리하지 못했습니다.";try{message=(await response.error.context.json()).error||message;}catch{}throw Error(message);}
@@ -29,7 +31,15 @@ export function MetaAdsWorkspace({site,readonly,call}:Props) {
  }
  async function load() {
   const n=++generation.current;
-  const [s,d,h]=await Promise.all([api("status"),api("drafts"),api("history")]);
+  let s;
+  try { s=await api("status"); }
+  catch (error) {
+   if(n===generation.current&&site==="osmu")setReportOnly(true);
+   throw error;
+  }
+  if(n!==generation.current)return;
+  setReportOnly(false);
+  const [d,h]=await Promise.all([api("drafts"),api("history")]);
   if(n!==generation.current)return;
   setStatus(s);setDrafts(d.drafts);setHistory(h.history);return s;
  }
@@ -82,6 +92,12 @@ export function MetaAdsWorkspace({site,readonly,call}:Props) {
   {form.mediaType==="video"?assetSelect("videos","videoId","광고 영상"):assetSelect("images","imageHash","광고 이미지")}
   {form.mediaType==="image"&&<label>새 이미지 업로드 · JPG/PNG, 최대 5MB<input type="file" accept="image/jpeg,image/png" disabled={!canManage||!!busy} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(!file)return;void run("이미지 업로드 중",async()=>{if(!["image/jpeg","image/png"].includes(file.type)||file.size>5*1024*1024)throw Error("5MB 이하 JPG 또는 PNG 이미지를 선택해 주세요.");const bytes=await new Promise<string>((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=()=>reject(Error("이미지를 읽지 못했습니다."));r.readAsDataURL(file);});const result=await api("upload_image",{name:file.name,bytes});await loadAssets("images");if(result.images[0]?.hash)updateForm("imageHash",result.images[0].hash);});}}/></label>}
  </>;
+ if(site==="osmu"&&reportOnly&&!readonly)return <section className="meta-workspace" aria-label="메타 광고 운영">
+  <header className="meta-header"><div><h1>메타 광고 운영</h1><p>최근 30일의 광고 성과를 확인하세요. 캠페인 변경은 Meta 광고 관리자에서 할 수 있습니다.</p></div>
+   <div className="meta-actions"><button disabled={!!busy} onClick={()=>void run("연결 확인 중",refresh)}><RefreshCw size={15}/>운영 연결 다시 확인</button>
+   <a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2622330841570584" target="_blank" rel="noopener noreferrer">Meta 광고 관리자 열기 <ArrowUpRight size={14}/></a></div></header>
+  <AdminAds readonly={readonly} days={30}/>
+ </section>;
  return <section className="meta-workspace" aria-label={names[site]+" 메타 광고 운영"}>
   <header className="meta-header"><div><span className="workspace-eyebrow">META ADS WORKSPACE</span><h1>메타 광고 운영</h1><p>{names[site]}의 광고를 준비하고, 변경 내용을 확인한 후 집행합니다.</p></div><div className="meta-actions"><button disabled={!!busy} onClick={()=>openDraft()}><Plus size={15}/>새 광고 초안</button><button disabled={readonly||!!busy} onClick={()=>void run("새로고침 중",refresh)}><RefreshCw size={15}/>새로고침</button></div></header>
   <div className="meta-connection"><div><Megaphone size={23}/><div><strong>{status?.accountName||names[site]}</strong><span>{status?.accountId?"광고 계정 "+status.accountId:readonly?"로그인 후 계정 확인":"연결 확인 중"}</span></div></div><div><span className={"meta-badge "+(status?.canManage?"ready":"")}>{readonly?"읽기 전용 미리보기":status?.canManage?"광고 관리 연결됨":status?.connected?"조회 연결 · 관리 권한 필요":"광고 관리 연결 대기"}</span>{!readonly&&status?.owner&&<button onClick={()=>setConnectOpen(!connectOpen)}>연결 설정</button>}<a href={adsManager} target="_blank" rel="noopener noreferrer">Meta에서 열기 <ArrowUpRight size={14}/></a></div></div>
