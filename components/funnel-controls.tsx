@@ -69,7 +69,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'75쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'자료 열람하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
+ if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'83쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'자료 열람하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
  return <form ref={formRef} className="fn-form" onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
