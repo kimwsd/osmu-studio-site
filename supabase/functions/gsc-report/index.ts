@@ -2,7 +2,7 @@ import {createClient} from 'npm:@supabase/supabase-js@2.119.0';
 const origins=new Set(['https://www.osmu-studio.com','https://osmu-studio.com','http://127.0.0.1:3001']);
 const properties = ['sc-domain:osmu-studio.com', 'https://www.osmu-studio.com/', 'https://osmu-studio.com/'];
 
-async function reportProperty(access: string, reader: string) {
+async function reportProperties(access: string, reader: string) {
  const response = await fetch('https://www.googleapis.com/webmasters/v3/sites', {
   headers: { Authorization: 'Bearer ' + access }, signal: AbortSignal.timeout(15000)
  });
@@ -16,9 +16,31 @@ async function reportProperty(access: string, reader: string) {
  const readable = new Set((result.siteEntry || [])
   .filter((entry: {permissionLevel: string}) => ['siteOwner', 'siteFullUser', 'siteRestrictedUser'].includes(entry.permissionLevel))
   .map((entry: {siteUrl: string}) => entry.siteUrl));
- const site = properties.find(property => readable.has(property));
- if (!site) throw Error('Search Console의 오스무 속성에서 ' + reader + ' 계정에 조회 권한을 부여해 주세요.');
- return site;
+ const sites = properties.filter(property => readable.has(property));
+ if (!sites.length) throw Error('Search Console의 오스무 속성에서 ' + reader + ' 계정에 조회 권한을 부여해 주세요.');
+ return sites;
+}
+type SearchRow={keys?:string[];clicks:number;impressions:number;ctr:number;position:number};
+type QueryResult={rows:SearchRow[];aggregation:string};
+const hasTraffic=(row:SearchRow|null)=>!!row&&(row.clicks>0||row.impressions>0);
+function summarize(aggregate:QueryResult, daily:QueryResult) {
+ const total=aggregate.rows[0]??null;
+ if(hasTraffic(total))return {totals:total,totalsSource:'aggregate'};
+ if(!daily.rows.length)return {totals:null,totalsSource:'unreported'};
+ const clicks=daily.rows.reduce((sum,row)=>sum+row.clicks,0);
+ const impressions=daily.rows.reduce((sum,row)=>sum+row.impressions,0);
+ const weightedPosition=daily.rows.reduce((sum,row)=>sum+row.position*row.impressions,0);
+ return {totals:{clicks,impressions,ctr:impressions?clicks/impressions:0,position:impressions?weightedPosition/impressions:0},totalsSource:'daily'};
+}
+async function selectReport(sites:string[],query:(site:string,dimensions?:string[])=>Promise<QueryResult>) {
+ const candidates=await Promise.allSettled(sites.map(async site=>{
+  const [aggregate,daily]=await Promise.all([query(site),query(site,['date'])]);
+  return {site,aggregate,daily,...summarize(aggregate,daily)};
+ }));
+ const available=candidates.flatMap(result=>result.status==='fulfilled'?[result.value]:[]);
+ if(!available.length){const first=candidates[0];throw first?.status==='rejected'?first.reason:Error('GSC 조회에 실패했습니다.');}
+ // Properties overlap, so report one property rather than adding host metrics together.
+ return available.find(item=>hasTraffic(item.totals))??available.find(item=>item.daily.rows.length>0)??available[0];
 }
 const b64=(value:Uint8Array)=>btoa(String.fromCharCode(...value)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const encoded=(value:unknown)=>b64(new TextEncoder().encode(JSON.stringify(value)));
@@ -53,13 +75,16 @@ Deno.serve(async req=>{
  try{
   const credentials=JSON.parse(secret);
   const access=await token(credentials);
-  const site=await reportProperty(access,credentials.client_email);
-  async function query(dimensions:string[]=[]){
+  const sites=await reportProperties(access,credentials.client_email);
+  async function query(site:string,dimensions:string[]=[]):Promise<QueryResult>{
    const response=await fetch('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({startDate:start,endDate:end,dimensions,type:'web',dataState:'final',rowLimit:dimensions[0]==='date'?100:500}),signal:AbortSignal.timeout(25000)});
    if(!response.ok){const problem=await response.json().catch(()=>({}));const reason=problem.error?.errors?.[0]?.reason;throw Error(response.status===403?(reason==='accessNotConfigured'?'Search Console API 사용 설정이 필요합니다.':'GSC 속성의 조회 권한과 Search Console API 사용 설정을 확인해 주세요.'):response.status===401?'Google 인증 연결을 확인해 주세요.':'GSC 조회에 실패했습니다. 잠시 후 다시 시도해 주세요.')}
    const result=await response.json();return {rows:result.rows||[],aggregation:result.responseAggregationType||'auto'};
   }
-  const [total,daily,queries,pages,devices,countries]=await Promise.all([query(),query(['date']),query(['query']),query(['page']),query(['device']),query(['country'])]);
-  return reply(200,{report:{site,start,end,days,timezone:'America/Los_Angeles',dataState:'final',collected_at:new Date().toISOString(),totals:total.rows[0]||null,daily:daily.rows,queries:queries.rows,pages:pages.rows,devices:devices.rows,countries:countries.rows,latestDataDate:daily.rows.length?daily.rows[daily.rows.length-1].keys[0]:null,limit:500,aggregation:total.aggregation}});
+  const {site,aggregate,daily,totals,totalsSource}=await selectReport(sites,query);
+  const [queries,pages,devices,countries]=await Promise.all([query(site,['query']),query(site,['page']),query(site,['device']),query(site,['country'])]);
+  const latestDataDate=daily.rows.map(row=>row.keys?.[0]).filter((date):date is string=>!!date).sort().at(-1)??null;
+  console.info('gsc-report selected',JSON.stringify({site,days,totalsSource,hasTraffic:hasTraffic(totals),latestDataDate}));
+  return reply(200,{report:{site,start,end,days,timezone:'America/Los_Angeles',dataState:'final',collected_at:new Date().toISOString(),totals,totalsSource,daily:daily.rows,queries:queries.rows,pages:pages.rows,devices:devices.rows,countries:countries.rows,latestDataDate,limit:500,aggregation:totalsSource==='daily'?daily.aggregation:aggregate.aggregation}});
  }catch(e){return reply(503,{code:'report_unavailable',error:e instanceof Error?e.message:'GSC 조회에 실패했습니다.'})}
 });
