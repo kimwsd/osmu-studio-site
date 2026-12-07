@@ -8,6 +8,7 @@ import type {CampaignLink} from '@/lib/utm-builder';
 import {MiniBars,VisualMetrics} from './admin-visual-metrics';
 import {AdminVisualOverview} from './admin-visual-overview';
 import {AdminAnalytics} from './admin-analytics';
+import {AdminChannelSummary} from './admin-channel-summary';
 import {AdminSearchConsole} from './admin-search-console';
 import {AdminAds} from './admin-ads';
 import {AdminMarketing} from './admin-marketing';
@@ -87,6 +88,7 @@ export function AdminDashboard({readonly,posts,published,release,tracking,utmCou
  <div id="dashboard-report-panel" role="tabpanel" aria-labelledby={'report-tab-'+section} tabIndex={0}>
  {section==='overview'&&<>
  <div className="ops-kpis">{metrics.map(m=><article className={'ops-kpi '+m.tone} key={m.label}><div><span><m.icon size={17}/>{m.label}</span><ArrowUpRight size={16}/></div><strong>{display(m.value)}<small>{m.unit}</small></strong>{(m.label==='방문자'||m.label==='방문 세션')&&<MiniBars values={(ga?.series||[]).slice(-14).map(r=>m.label==='방문자'?r.users??null:r.sessions??null)} label={'최근 보고일 '+m.label+' 추이'}/>}<footer><span className="metric-dot"/>{m.note}</footer></article>)}</div>
+ <AdminChannelSummary key={refreshVersion} days={days} readonly={readonly} onOpen={setSection}/>
  <VisualMetrics ga={ga} start={range.start} end={range.end}/><AdminVisualOverview ga={ga} start={range.start} end={range.end} onOpen={setSection}/><details className="visual-detail"><summary>유입 품질 · 참여 시간 · 계약 성과 상세 분석</summary><AdminMarketing ga={ga} leads={leads} loaded={loaded} start={range.start} end={range.end} onCRM={()=>onNavigate('performance')}/></details></>}
  {['ga4','visitors','meta','campaigns','tags'].includes(section)&&<AdminAnalytics utmLinks={utmLinks} onUtm={()=>setSection('utm')} key={section+refreshVersion} section={section as 'ga4'|'visitors'|'meta'|'campaigns'|'tags'} ga={ga} initialMeta={pixel} tracking={tracking} days={days} readonly={readonly} onRefresh={load}/>}
  {section==='utm'&&<AdminUtm links={utmLinks} readonly={readonly} onRefresh={onRefresh} embedded/>}

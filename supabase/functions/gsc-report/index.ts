@@ -66,8 +66,12 @@ Deno.serve(async req=>{
  if(!['admin','owner'].includes(data.user.app_metadata.role))return reply(403,{error:'관리자 전용 기능입니다.'});
   const osmuMembership = await db.from('mt_members').select('role').eq('tenant_id', 'e481e164-b873-47f6-9f86-71144464e1ad').eq('user_id', data.user.id).maybeSingle();
   if (osmuMembership.error || !['owner', 'editor'].includes(osmuMembership.data?.role || '')) return reply(403, { error: 'OSMU 관리자 권한이 없습니다.' });
- let days:number;
- try{const raw=await req.text();if(raw.length>100)throw Error();days=JSON.parse(raw).days;if(![7,30,90].includes(days))throw Error()}catch{return reply(400,{error:'조회 기간을 확인해 주세요.'})}
+ let days:number, requestedSite:string|undefined, summary:boolean;
+ try{
+  const raw=await req.text();if(raw.length>180)throw Error();
+  const input=JSON.parse(raw);days=input.days;requestedSite=input.site;summary=input.summary===true;
+  if(![7,30,90].includes(days)||(requestedSite!==undefined&&!properties.includes(requestedSite)))throw Error();
+ }catch{return reply(400,{error:'조회 기간과 검색 속성을 확인해 주세요.'})}
  const end=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const d=new Date(end+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(days-1));const start=d.toISOString().slice(0,10);
  const secret=Deno.env.get('GA4_SERVICE_ACCOUNT_JSON');
@@ -76,15 +80,20 @@ Deno.serve(async req=>{
   const credentials=JSON.parse(secret);
   const access=await token(credentials);
   const sites=await reportProperties(access,credentials.client_email);
+  if(requestedSite&&!sites.includes(requestedSite))return reply(403,{error:'선택한 검색 속성에 조회 권한이 없습니다.'});
   async function query(site:string,dimensions:string[]=[]):Promise<QueryResult>{
    const response=await fetch('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({startDate:start,endDate:end,dimensions,type:'web',dataState:'final',rowLimit:dimensions[0]==='date'?100:500}),signal:AbortSignal.timeout(25000)});
    if(!response.ok){const problem=await response.json().catch(()=>({}));const reason=problem.error?.errors?.[0]?.reason;throw Error(response.status===403?(reason==='accessNotConfigured'?'Search Console API 사용 설정이 필요합니다.':'GSC 속성의 조회 권한과 Search Console API 사용 설정을 확인해 주세요.'):response.status===401?'Google 인증 연결을 확인해 주세요.':'GSC 조회에 실패했습니다. 잠시 후 다시 시도해 주세요.')}
-   const result=await response.json();return {rows:result.rows||[],aggregation:result.responseAggregationType||'auto'};
+   const result=await response.json();
+   if(result.rows!==undefined&&!Array.isArray(result.rows))throw Error('GSC 보고서 형식을 확인해 주세요.');
+   return {rows:result.rows??[],aggregation:result.responseAggregationType||'auto'};
   }
-  const {site,aggregate,daily,totals,totalsSource}=await selectReport(sites,query);
+  const {site,aggregate,daily,totals,totalsSource}=await selectReport(requestedSite?[requestedSite]:sites,query);
+  const base={site,sites,start,end,days,timezone:'America/Los_Angeles',dataState:'final',collected_at:new Date().toISOString(),totals,totalsSource};
+  if(summary)return reply(200,{report:base});
   const [queries,pages,devices,countries]=await Promise.all([query(site,['query']),query(site,['page']),query(site,['device']),query(site,['country'])]);
   const latestDataDate=daily.rows.map(row=>row.keys?.[0]).filter((date):date is string=>!!date).sort().at(-1)??null;
   console.info('gsc-report selected',JSON.stringify({site,days,totalsSource,hasTraffic:hasTraffic(totals),latestDataDate}));
-  return reply(200,{report:{site,start,end,days,timezone:'America/Los_Angeles',dataState:'final',collected_at:new Date().toISOString(),totals,totalsSource,daily:daily.rows,queries:queries.rows,pages:pages.rows,devices:devices.rows,countries:countries.rows,latestDataDate,limit:500,aggregation:totalsSource==='daily'?daily.aggregation:aggregate.aggregation}});
+  return reply(200,{report:{...base,daily:daily.rows,queries:queries.rows,pages:pages.rows,devices:devices.rows,countries:countries.rows,latestDataDate,limit:500,aggregation:totalsSource==='daily'?daily.aggregation:aggregate.aggregation}});
  }catch(e){return reply(503,{code:'report_unavailable',error:e instanceof Error?e.message:'GSC 조회에 실패했습니다.'})}
 });

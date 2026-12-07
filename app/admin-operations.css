@@ -42,3 +42,7 @@
 .lead-inbox summary small{margin-inline-start:auto;color:#655e72}
 .lead-inbox .inquiry-message{white-space:pre-wrap}
 .lead-inbox>p{margin:12px 0}
+
+.ops-kpis.channel-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.channel-summary .ops-kpi>small{display:block}
+@media(max-width:760px){.ops-kpis.channel-summary{grid-template-columns:1fr}}
