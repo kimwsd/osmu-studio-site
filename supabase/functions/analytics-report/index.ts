@@ -1,6 +1,6 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.119.0';
 import {numericValues,reportQuality} from './quality.ts';
-const origins=new Set(['https://osmu-studio.com','http://127.0.0.1:3001']);
+const origins=new Set(['https://www.osmu-studio.com','https://osmu-studio.com','http://127.0.0.1:3001']);
 const property='563224469';
 const b64=(value:Uint8Array)=>btoa(String.fromCharCode(...value)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const encoded=(value:unknown)=>b64(new TextEncoder().encode(JSON.stringify(value)));
