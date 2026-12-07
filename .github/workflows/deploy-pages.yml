@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run cms:sync
-      - run: node --experimental-strip-types --test tests/tab-auth-session.test.mjs tests/meta-ads-workspace.test.mjs
+      - run: node --experimental-strip-types --test tests/tab-auth-session.test.mjs tests/meta-ads-workspace.test.mjs tests/content-ops.test.mjs
       - run: node --test tests/contact-validation.test.mjs tests/contact-delivery.test.mjs tests/cms-preservation.test.mjs tests/cms-status.test.mjs tests/admin-navigation.test.mjs tests/crm.test.mjs tests/operations.test.mjs tests/tracking.test.mjs tests/analytics-report.test.mjs tests/measurement-dashboard.test.mjs tests/meta-ads.test.mjs tests/marketing-metrics.test.mjs tests/inquiry-count.test.mjs tests/inquiry-crm.test.mjs tests/free-calculators.test.mjs
       - run: npm run build
       - run: npm run typecheck

@@ -1,4 +1,4 @@
-export const adminViews=['crm','tasks','performance','ads','calendar','operations','inquiries','dashboard','reports','posts','work','media','utm','integrations','quality','editor'] as const;
+export const adminViews=['crm','tasks','performance','ads','calendar','content-ops','operations','inquiries','dashboard','reports','posts','work','media','utm','integrations','quality','editor'] as const;
 export type AdminView=typeof adminViews[number];
 export function adminRoute(hash:string){
  const [candidate,postId]=hash.replace(/^#/,'').split('/');
