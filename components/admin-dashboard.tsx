@@ -17,11 +17,48 @@ import {loadLeads,loadInquiryCount} from '@/lib/crm-client';
 import {Lead,Report,period,kstDay,pipeline,dueLeads,amount,reportValue} from '@/lib/crm';
 import type {DraftPost,PublishedPost,TrackingConfig} from '@/lib/cms-types';
 type Props={readonly:boolean;posts:DraftPost[];published:PublishedPost[];release:{builtAt:string;posts:{id:string;updatedAt:string}[]}|null;tracking:TrackingConfig;utmCount:number;utmLinks:CampaignLink[];onNavigate:(view:'crm'|'posts'|'utm'|'integrations'|'tasks'|'performance'|'calendar'|'operations',id?:string)=>void;onNewPost:()=>void;onRefresh:()=>Promise<void>;onDeploy:()=>void};
+const naverPrimaryReport='https://searchadvisor.naver.com/console/site/summary?site=https%3A%2F%2Fwww.osmu-studio.com';
+const naverPreviousReport='https://searchadvisor.naver.com/console/site/summary?site=https%3A%2F%2Fosmu-studio.com';
+
+function naverOrganicSessions(report:Report|undefined,kind:'quality'|'quality_leads') {
+ const rows=report?.breakdowns??[];
+ if(!rows.some(row=>row.kind==='journey_status'&&row.name===kind&&row.events===1))return null;
+ return rows.reduce((total,row)=>row.kind===kind&&/^(?:naver|(?:[a-z0-9-]+\.)*naver\.com)\s*\/\s*organic$/i.test(row.name.trim())?total+(row.sessions??0):total,0);
+}
+
+function AdminNaverSearch({days,readonly,initial}:{days:number;readonly:boolean;initial:Report|undefined}) {
+ const [report,setReport]=useState<Report>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const request=useRef(0);
+ async function refresh(){
+  if(readonly)return;
+  const id=++request.current;
+  setBusy(true);setError('');
+  try{
+   const {data,error}=await cmsClient().functions.invoke('analytics-report',{body:{days}});
+   if(error){let message='GA4에서 네이버 유입을 조회하지 못했습니다.';try{message=(await error.context.json()).error||message}catch{}throw Error(message)}
+   if(!data?.report)throw Error('GA4 보고서 응답이 없습니다.');
+   if(id===request.current)setReport(data.report);
+  }catch(e){if(id===request.current)setError(e instanceof Error?e.message:'GA4 조회에 실패했습니다.')}
+  finally{if(id===request.current)setBusy(false)}
+ }
+ useEffect(()=>{void refresh();return()=>{request.current++}},[days,readonly]);
+ const active=readonly?undefined:report??initial;
+ const sessions=naverOrganicSessions(active,'quality'),leadSessions=naverOrganicSessions(active,'quality_leads');
+ return <section className="measurement-hub" aria-label="네이버 검색 유입">
+  <header className="measurement-header"><div><span className="workspace-eyebrow">네이버 자연검색 · GA4</span><h2>네이버에서 방문한 고객</h2><p>네이버 검색을 통해 홈페이지에 들어온 방문과 문의를 확인하세요.</p></div><button className="admin-btn" disabled={readonly||busy} onClick={()=>void refresh()}><RefreshCw size={16}/>{busy?'조회 중':'네이버 유입 갱신'}</button></header>
+  {error&&<p className="admin-notice error" role="alert">{error}{active?' 마지막으로 조회한 보고서를 표시합니다.':''}</p>}
+  <div className="measurement-kpis">{([['네이버 자연검색 방문',sessions],['상담 접수가 발생한 방문',leadSessions]] as const).map(([label,value])=><article key={label}><span>{label}</span><strong>{typeof value==='number'?amount(value):'—'}<small>회</small></strong></article>)}</div>
+  <p className="measurement-note">{readonly?'로그인 후 조회할 수 있습니다.':active?active.period_start+' — '+active.period_end+' · 한국 시간 · 마지막 조회 '+new Date(active.collected_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):busy?'GA4 데이터를 불러오는 중입니다.':'아직 조회된 GA4 보고서가 없습니다.'}</p>
+  <p className="measurement-note">GA4에서 네이버 자연검색으로 분류된 방문만 집계합니다. 상담 접수가 발생한 방문은 접수 이벤트가 한 번 이상 발생한 세션입니다. 검색결과의 노출·클릭·클릭률 및 색인 현황은 아래 서치어드바이저 원본에서 확인해 주세요.</p>
+  <footer className="measurement-links"><a href={naverPrimaryReport} target="_blank" rel="noreferrer">서치어드바이저 원본 열기 <ArrowUpRight size={14}/></a><a href={naverPreviousReport} target="_blank" rel="noreferrer">기존 주소 리포트 <ArrowUpRight size={14}/></a></footer>
+ </section>;
+}
+
 export function AdminDashboard({readonly,posts,published,release,tracking,utmCount,utmLinks,onNavigate,onNewPost,onRefresh,onDeploy}:Props){
  const [days,setDays]=useState(30),[leads,setLeads]=useState<Lead[]>([]),[reports,setReports]=useState<Report[]>([]),[inquiryCount,setInquiryCount]=useState<number|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[loaded,setLoaded]=useState(false),[chart,setChart]=useState<'ga4'|'crm'>('ga4');
  const [section,setSection]=useState('overview'),[refreshVersion,setRefreshVersion]=useState(0);
  useEffect(()=>{const nav=document.querySelector('.dashboard-report-tabs');if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView({block:'start',behavior:'instant'})},[section]);
- const dashboardTabs=[['overview','성과 요약'],['ga4','GA4 · 방문 분석'],['visitors','방문자 · 행동'],['gsc','GSC · 검색'],['meta','메타 · 광고/픽셀'],['campaigns','플랫폼 유입'],['utm','UTM 링크 설정'],['crm','고객 · 운영'],['tags','GTM · 태그 상태']];
+ const dashboardTabs=[['overview','성과 요약'],['ga4','GA4 · 방문 분석'],['visitors','방문자 · 행동'],['gsc','GSC · 검색'],['naver','네이버 · 검색'],['meta','메타 · 광고/픽셀'],['campaigns','플랫폼 유입'],['utm','UTM 링크 설정'],['crm','고객 · 운영'],['tags','GTM · 태그 상태']];
  const range=period(days);
  const loadRequest=useRef(0);
  async function load(){if(readonly)return;const request=++loadRequest.current;setBusy(true);setLoaded(false);setError('');try{
@@ -54,6 +91,7 @@ export function AdminDashboard({readonly,posts,published,release,tracking,utmCou
  {['ga4','visitors','meta','campaigns','tags'].includes(section)&&<AdminAnalytics utmLinks={utmLinks} onUtm={()=>setSection('utm')} key={section+refreshVersion} section={section as 'ga4'|'visitors'|'meta'|'campaigns'|'tags'} ga={ga} initialMeta={pixel} tracking={tracking} days={days} readonly={readonly} onRefresh={load}/>}
  {section==='utm'&&<AdminUtm links={utmLinks} readonly={readonly} onRefresh={onRefresh} embedded/>}
  {section==='gsc'&&<AdminSearchConsole key={refreshVersion} readonly={readonly} days={days}/>}
+ {section==='naver'&&<AdminNaverSearch key={days} days={days} readonly={readonly} initial={ga}/>}
  {section==='meta'&&<AdminAds key={refreshVersion} readonly={readonly} days={days}/>}
  {section==='crm'&&<OperationalSummary readonly={readonly} onNavigate={onNavigate}/>}
  {section==='crm'&&<div className="ops-main-grid"><section className="ops-card traffic-card"><div className="ops-card-heading"><div><h2>유입과 문의 추이</h2><p>{chart==='ga4'?'방문 세션 · GA4':'CRM 등록 건수 · 보관 고객 포함'}</p></div><div className="workspace-toggle"><button aria-pressed={chart==='ga4'} onClick={()=>setChart('ga4')}>방문</button><button aria-pressed={chart==='crm'} onClick={()=>setChart('crm')}>고객</button></div></div>{(chart==='ga4'&&(!ga||ga.totals.generalReportAvailable===0))||!loaded?<div className="analytics-awaiting"><div className="analytics-grid"/><div><span className="empty-icon"><Activity size={24}/></span><h3>{readonly?'로그인 후 데이터를 확인하세요.':'방문 흐름이 여기에 연결됩니다.'}</h3><p>처리된 GA4 보고서가 있어야 날짜별 세션과 유입 채널을 표시합니다. 실시간 수신과 일반 보고서는 처리 시점이 다릅니다.</p><button className="admin-text-button" onClick={()=>onNavigate('integrations')}>연결 설정 보기 <ArrowUpRight size={14}/></button></div></div>:<div className="ops-chart" role="img" aria-label={series.map(d=>d.date+': '+(d.value??'미확인')).join(', ')}><div className="chart-y"><span>{max}</span><span>{Math.round(max/2)}</span><span>0</span></div><div className="chart-bars">{series.map((d,i)=><div key={d.date} title={d.date+' · '+(d.value??'미확인')+'건'}><span style={{height:d.value===null?'0%':Math.max(d.value>0?2:0,d.value/max*100)+'%'}}/><small>{i===0||i===series.length-1||i%Math.ceil(series.length/5)===0?d.date.slice(5).replace('-','/'):''}</small></div>)}</div></div>}<footer className="traffic-footer"><span>기간 내 CRM 등록 <strong>{loaded?newLeads.length:'—'}건</strong></span><span>GA4 최근 수집 <strong>{ga?new Date(ga.collected_at).toLocaleString('ko-KR'):'연결 대기'}</strong></span></footer></section>
