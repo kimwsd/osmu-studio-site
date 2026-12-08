@@ -10,4 +10,4 @@ import './admin-expansion.css';
 import './admin-studio.css';
 import './funnel.css';
 export const metadata:Metadata={metadataBase:new URL(baseUrl),verification:{google:'VEpDz2ie4fMpY75s5TFRZHtoYPJySlKi-06ns_2dhik',other:{'naver-site-verification':'7a90952de38b230228d16d2761baf5529ba2ec5d','msvalidate.01':'82D0FACC8FE30E8C6014BBB0ABB91F36'}},icons:{icon:'/favicon-logo.svg'}};
-export default async function Layout({children}:{children:React.ReactNode}){return <html lang="ko"><head><JsonLd data={graph((await headers()).get('x-osmu-page')==='/')}/></head><body id="top"><SiteShell>{children}</SiteShell></body></html>}
+export default async function Layout({children}:{children:React.ReactNode}){const path=(await headers()).get('x-osmu-page');return <html lang="ko"><head><JsonLd data={graph(path==='/',path==='/about')}/></head><body id="top"><SiteShell>{children}</SiteShell></body></html>}

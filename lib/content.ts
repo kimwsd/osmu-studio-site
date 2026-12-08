@@ -39,7 +39,23 @@ export const categories=['전체','SEO','AEO · GEO','웹사이트','콘텐츠',
 export const sourceLinks={google:'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',ai:'https://developers.google.com/search/docs/appearance/ai-features',schema:'https://developers.google.com/search/docs/appearance/structured-data/sd-policies',canonical:'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls',ga:'https://support.google.com/analytics/answer/9322688',utm:'https://support.google.com/analytics/answer/10917952'};
 export type Article={blocks?:ContentBlock[];cover?:string;coverAlt?:string;author?:string;seoTitle?:string;seoDescription?:string;ogImage?:string;modified?:string;cmsId?:string;related?:string[];slug:string;title:string;category:string;summary:string;date:string;service:string;read:string;sections:{title:string;body:string;list?:string[];note?:string;table?:{caption:string;headers:string[];rows:string[][]};links?:{name:string;url:string}[]}[];sources:{name:string;url:string}[]};
 export const seedArticles:Article[]=insightArticles;
-export const articles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles;
+// Normalize only first-party hosts and routes the public router canonicalizes.
+export function canonicalContentHref(value:string){
+ const match=value.match(/^https?:\/\/(?:www\.)?osmu-studio\.com(?=\/|[?#]|$)/i);
+ const local=match?value.slice(match[0].length):value;
+ if(!match&&!/^\/(?![\/\\])/.test(local))return value;
+ if(/^\/[\/\\]/.test(local)||local.startsWith('\\'))return value;
+ const at=local.search(/[?#]/);
+ const path=at<0?local:local.slice(0,at);
+ const suffix=at<0?'':local.slice(at);
+ const normalized=!path?'/':/^\/(?:about|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit)(?:\/[a-z0-9-]+)*$/.test(path)?path+'/':path;
+ return (match?'https://www.osmu-studio.com':'')+normalized+suffix;
+}
+export const articles:Article[]=(cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles).map(a=>({
+ ...a,
+ sources:a.sources.map(link=>({...link,url:canonicalContentHref(link.url)})),
+ sections:a.sections.map(section=>section.links?{...section,links:section.links.map(link=>({...link,url:canonicalContentHref(link.url)}))}:section)
+}));
 export const nav=[{name:'Desk',href:'/tools',children:[['3EO Desk 전체 보기','/tools'],['웹사이트 자가 점검','/tools/checklist'],['서비스 시작점 찾기','/tools/plan-finder'],['UTM 링크 만들기','/tools/utm-builder'],['검색·공유 미리보기','/tools/share-preview']]},{name:'About',href:'/about',children:[['회사소개','/about'],['일하는 방식','/process']]},{name:'Services',href:'/services',children:services.map(s=>[s.name,'/services/'+s.slug])},{name:'Solutions',href:'/solutions',children:solutions.map(s=>[s.name,'/solutions/'+s.slug])},{name:'Insights',href:'/insights',children:[['전체 인사이트','/insights'],['실무 가이드','/resources'],['프로젝트 기록','/cases']]},{name:'Resources',href:'/resources',children:[['자료실','/resources'],['서비스 찾아보기','/tools/plan-finder'],['웹사이트 자가 점검','/tools/checklist'],['비용·일정 안내','/pricing']]}];
 const deskNav=nav.shift()!;nav.push(deskNav);
 export const routes=['/tools','/tools/utm-builder','/tools/share-preview','/','/about','/process','/services','/solutions','/insights','/resources','/cases','/contact','/pricing','/faq','/privacy','/terms','/admin','/tools/plan-finder','/tools/checklist',...services.map(s=>'/services/'+s.slug),...solutions.map(s=>'/solutions/'+s.slug),...articles.map(a=>'/insights/'+a.slug),...categories.slice(1).map((_,i)=>'/insights/category/'+['seo','aeo-geo','website','content','performance','analytics'][i])];

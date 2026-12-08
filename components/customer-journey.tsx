@@ -15,7 +15,7 @@ export function BuyerJourney(){
 export function AboutStudio(){
   return <article className="fn-section fn-page customer-about">
     <header><p>오스무스튜디오 회사 소개</p><h1>고객이 찾아온 뒤,<br/>문의까지 막히는 곳을 고칩니다.</h1>
-    <p>오스무스튜디오는 검색·콘텐츠·홈페이지·광고를 다루는 마케팅 스튜디오입니다. 방문은 느는데 견적 요청이 없다면, 고객이 어떤 말로 찾아와 무엇을 확인하지 못했는지부터 살핍니다. 그 질문에 답하는 페이지를 만들고 문의가 영업팀에 도착하는 곳까지 확인합니다.</p><nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#client-fit">우리 회사에 맞는지 보기 ↓</a><a href="#company-info">회사 정보와 연락처 ↓</a></nav></header>
+    <p>오스무 스튜디오(OSMU STUDIO)는 충남 천안에 기반을 둔 마케팅 스튜디오입니다. SEO·AEO·GEO 검색 최적화, 홈페이지·콘텐츠 제작, 광고 운영과 업무 자동화를 제공합니다. 방문은 느는데 견적 요청이 없다면, 고객이 어떤 말로 찾아와 무엇을 확인하지 못했는지부터 살핍니다. 그 질문에 답하는 페이지를 만들고 문의가 영업팀에 도착하는 곳까지 확인합니다.</p><nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#client-fit">우리 회사에 맞는지 보기 ↓</a><a href="#company-info">회사 정보와 연락처 ↓</a></nav></header>
     <section id="client-fit" className="fn-row"><h2>우리 회사에는 어떤 도움이 될까요?</h2><div>
       <h3>제조사에서 도면 없는 견적 요청이 반복될 때</h3><p>구매 담당자가 재질·수량·납기를 먼저 확인할 수 있게 제품 안내와 견적 양식을 연결합니다. 영업팀은 어떤 조건이 빠졌는지 한 번에 확인할 수 있습니다.</p><a href="/work/manufacturing/">제조업 견적 흐름 예시 →</a>
       <h3>쇼핑몰에서 광고 클릭은 늘었는데 주문이 늘지 않을 때</h3><p>광고에서 본 구성과 실제 선택할 옵션의 차이를 살핍니다. 소재별 클릭, 결제, 취소를 같은 기간으로 맞춰 다음에 수정할 광고와 상품 설명을 정합니다.</p><a href="/work/commerce/">자사몰 구매 흐름 예시 →</a></div></section>
