@@ -1,6 +1,7 @@
 import {NextResponse,type NextRequest} from 'next/server';
 import inventory from './lib/funnel-routes.json';
 const gone=new Set(inventory.gone);
+const publicPageWithoutSlash=/^\/(?:about|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit)(?:\/[a-z0-9-]+)*$/;
 export function proxy(request:NextRequest){
  const path=request.nextUrl.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'')||'/';
  if(path==='/contact' && request.nextUrl.searchParams.get('type')==='audit'){
@@ -9,6 +10,13 @@ export function proxy(request:NextRequest){
  }
  if(gone.has(path)||path.startsWith('/project/'))return new NextResponse('Gone',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow'}});
  if(request.nextUrl.pathname.endsWith('/index.html')){const url=request.nextUrl.clone();url.pathname=path==='/'?'/':path+'/';return NextResponse.redirect(url,301)}
+ // Use the same trailing slash as the canonical tag and sitemap on public pages.
+ const pathname=request.nextUrl.pathname;
+ if((request.method==='GET'||request.method==='HEAD') && publicPageWithoutSlash.test(pathname)){
+  const url=request.nextUrl.clone();
+  url.pathname=pathname+'/';
+  return NextResponse.redirect(url,308);
+ }
  const headers=new Headers(request.headers);headers.set('x-osmu-page',path);
  return NextResponse.next({request:{headers}});
 }
