@@ -7,6 +7,8 @@ import {baseUrl,isPublic,metaFor} from './seo';
 import {business,officialChannels} from './business';
 export const corePaths=[...new Set(['/',...nav.map(([url])=>String(url)),'/contact','/free-audit',...offerGuides.map(item=>item.path),...Object.keys(publishedMeta)])];
 export const appPaths=[...new Set([...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)])];
+const studioDescription='오스무 스튜디오(OSMU STUDIO)는 충남 천안에 기반을 둔 마케팅 스튜디오입니다. SEO·AEO·GEO 검색 최적화, 홈페이지·콘텐츠 제작, 광고 운영과 업무 자동화를 제공합니다.';
+const brandAliases=[business.englishName,'오스무스튜디오'];
 const desc:Record<string,string>={
  '/':'네이버·구글 검색에서 발견되고 AI 답변에 인용될 수 있도록, 오스무스튜디오가 고객의 질문을 분석하고 답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.',
  '/services':'검색·홈페이지·콘텐츠·광고·측정·업무 자동화 중 우리 고객이 멈추는 단계에 맞춰 의뢰할 일과 받을 결과물을 확인하세요.',
@@ -19,18 +21,20 @@ const desc:Record<string,string>={
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/'))return metaFor(path);
  const offer=offerGuides.find(item=>item.path===path);
- const name=publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const name=(path==='/about'?'천안 마케팅 스튜디오 · 회사 소개':undefined)||publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무스튜디오 | 검색 노출과 AI 인용을 위한 콘텐츠 마케팅':name+' | 오스무스튜디오';
- const description=publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
+ const description=(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }
-export function graph(isHome:boolean){
+export function graph(isHome:boolean,isAbout=false){
  const id=baseUrl+'/#organization';
  return {'@context':'https://schema.org','@graph':[
- {'@type':'ProfessionalService','@id':id,name:'오스무스튜디오',alternateName:'OSMU STUDIO',url:baseUrl+'/',email:business.email,logo:baseUrl+'/logo.svg',sameAs:[officialChannels.kakao],
+ {'@type':['ProfessionalService','Organization'],'@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,logo:baseUrl+'/logo.svg',sameAs:[officialChannels.kakao],
+ address:{'@type':'PostalAddress',streetAddress:business.address.replace(/^천안시 /,''),addressLocality:'천안시',addressRegion:'충청남도',addressCountry:'KR'},mainEntityOfPage:{'@id':baseUrl+'/about/#webpage'},
  knowsAbout:['AEO','GEO','SEO','On-page Optimization','Customer Search Journey Optimization','Conversion-Focused Web Development','Performance Marketing','Content Production','AX Automation'],
  hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:services.map(([key,name,description])=>({'@type':'Offer',itemOffered:{'@type':'Service',name,description,url:baseUrl+servicePaths[key]+'/'}}))}},
- {'@type':'WebSite','@id':baseUrl+'/#website',name:'오스무스튜디오',url:baseUrl+'/',publisher:{'@id':id}},
+ {'@type':'WebSite','@id':baseUrl+'/#website',name:business.name,alternateName:brandAliases,url:baseUrl+'/',inLanguage:'ko-KR',publisher:{'@id':id}},
+ ...(isAbout?[{'@type':'AboutPage','@id':baseUrl+'/about/#webpage',url:baseUrl+'/about/',name:'오스무 스튜디오 회사 소개',description:studioDescription,inLanguage:'ko-KR',mainEntity:{'@id':id},isPartOf:{'@id':baseUrl+'/#website'}}]:[]),
  ...(isHome?[{'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
 }

@@ -66,7 +66,10 @@ for(const path of paths){
  }
  if(path==='/'){
   const graph=JSON.parse(doc.querySelector('head script[type="application/ld+json"]').innerHTML)['@graph'];
-  assert.equal(graph.find(x=>x['@type']==='ProfessionalService').hasOfferCatalog.itemListElement.length,7);
+  const org=graph.find(x=>[x['@type']].flat().includes('ProfessionalService'));
+  assert.equal(org.hasOfferCatalog.itemListElement.length,7);
+  assert.equal(org.address.addressLocality,'천안시');
+  assert.ok(org.alternateName.includes('OSMU STUDIO'));
   assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,5);
   assert.equal(doc.querySelectorAll('.fn-situation').length,3);
  }
