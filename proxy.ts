@@ -13,7 +13,7 @@ export function proxy(request:NextRequest){
  // Use the same trailing slash as the canonical tag and sitemap on public pages.
  const pathname=request.nextUrl.pathname;
  if((request.method==='GET'||request.method==='HEAD') && publicPageWithoutSlash.test(pathname)){
-  const url=request.nextUrl.clone();
+  const url=new URL(request.url);
   url.pathname=pathname+'/';
   return NextResponse.redirect(url,308);
  }
