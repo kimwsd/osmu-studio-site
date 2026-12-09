@@ -70,12 +70,14 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
   return <div ref={shell} id="osmu-sitebar" onPointerLeave={e=>{if(e.pointerType==='mouse'&&!pinned&&!mobile)close()}}>
     <nav className="osmu-bar-row" aria-label="주 메뉴">
       <a href="/" className="osmu-bar-brand"><img src="/logo.svg" alt="오스무스튜디오 홈" width="166" height="29"/></a>
-      <div className="osmu-bar-items">{groups.map(g=><button key={g.label} type="button" ref={el=>{triggers.current[g.label]=el}}
+      <div className="osmu-bar-items">{groups.map(g=><div className="studio-nav-item" key={g.label}
+        onPointerEnter={e=>{if(e.pointerType==='mouse'&&!pinned)setPanel(g.label)}}>
+        <a href={g.href} aria-label={g.label+' · '+g.title}>{g.label}</a>
+        <button type="button" ref={el=>{triggers.current[g.label]=el}} aria-label={g.title+' 하위 메뉴'}
         aria-expanded={panel===g.label} aria-controls="osmu-navigation"
-        onPointerEnter={e=>{if(e.pointerType==='mouse'&&!pinned)setPanel(g.label)}}
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
         onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setPanel(g.label);setPinned(true);requestAnimationFrame(()=>shell.current?.querySelector<HTMLAnchorElement>('#osmu-navigation .osmu-nav-offer')?.focus())}}}>
-        {g.label}<ChevronDown aria-hidden="true"/></button>)}</div>
+        <ChevronDown aria-hidden="true"/></button></div>)}</div>
       <a className="osmu-bar-contact" href="/contact/">CONTACT US</a>
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>

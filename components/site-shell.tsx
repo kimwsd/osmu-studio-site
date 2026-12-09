@@ -7,5 +7,20 @@ import {business} from '@/lib/business';
 export function SiteShell({children}:{children:React.ReactNode}){
  const path=usePathname();
  if(/^\/admin\/?$/.test(path))return <main id="main" className="admin-main">{children}</main>;
- return <><FunnelHeader/><MotionMain key={path}>{children}</MotionMain><footer className="fn-footer"><img src="/logo.svg" alt="오스무스튜디오" width="180" height="30"/><div><a href="/services/">서비스</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div><small>{business.name} · 대표 {business.representative} · 사업자등록번호 {business.registration}<br/>{business.address} · {business.email}</small></footer><AttributionConsent/></>
+ return <>
+   <FunnelHeader/>
+   <MotionMain key={path}>{children}</MotionMain>
+   <footer className="fn-footer">
+     <img src="/logo.svg" alt="오스무스튜디오" width="180" height="30"/>
+     <nav aria-label="주요 페이지">
+       <a href="/about/">회사 소개</a>
+       <a href="/services/3eo/">3EO 최적화</a>
+       <a href="/work/">작업 사례</a>
+       <a href="/insights/">인사이트</a>
+     </nav>
+     <div><a href="/services/">서비스</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div>
+     <small>{business.name} · 대표 {business.representative} · 사업자등록번호 {business.registration}<br/>{business.address} · {business.email}</small>
+   </footer>
+   <AttributionConsent/>
+ </>
 }
