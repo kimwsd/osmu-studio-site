@@ -35,6 +35,16 @@ for(const path of paths){
  const doc=parse(await response.text());
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
+ if(path==='/'){
+  const primaryLinks=[['/about/','회사소개'],['/services/','서비스'],['/insights/','인사이트'],['/tools/','무료도구']];
+  const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
+  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),primaryLinks);
+  assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),primaryLinks);
+  for(const [target] of primaryLinks)assert.ok(paths.includes(target),target);
+  for(const target of ['/about/','/services/','/solutions/','/work/','/insights/','/tools/']){
+   assert.ok(doc.querySelector('header nav a[href="'+target+'"]')?.text.trim(),target);
+  }
+ }
  if(path==='/about/'||path==='/')assert.equal(doc.querySelectorAll('main .buyer-journey li').length,5,path);
  if(path==='/about/')for(const target of ['/process/','/pricing/','/free-audit/','/contact/'])assert.ok(doc.querySelector('main a[href="'+target+'"]'),target);
  if(path.startsWith('/solutions/industries/'))assert.equal(doc.querySelectorAll('.buyer-context li').length,3,path);
