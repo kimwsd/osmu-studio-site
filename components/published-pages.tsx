@@ -34,7 +34,12 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     const industry=path.startsWith('/solutions/industries/')?industryDecisions[slug]:undefined;
     return <><div className={'restored-page '+(product?'sp-page':'')} dangerouslySetInnerHTML={{__html:bodies[path].replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,(_match,prefix,quote,href)=>prefix+quote+canonicalContentHref(href)+quote)}}/>
       {industry&&<section className="fn-section fn-row buyer-context"><h2>고객은 무엇을 알아본 뒤 결정할까요?</h2><div><ol className="buyer-journey">{['첫 검색','조건 비교','신청 전 확인'].map((label,i)=><li key={label}><div><strong>{label}</strong><p>{industry[i]}</p></div></li>)}</ol><p>{industry[3]}</p><a href="/contact/">우리 업종의 작업 범위 문의 →</a></div></section>}
-      {decision&&<section className="fn-section fn-row buyer-context"><h2>{decision[0]}</h2><div><h3>함께 볼 자료</h3><p>{decision[1]}</p><h3>결과를 받으면</h3><p>{decision[2]}</p><a href={canonicalContentHref(decision[3])}>관련 서비스의 작업 범위 보기 →</a></div></section>}
+      {decision&&<section className="fn-section fn-row buyer-context"><h2>{decision[0]}</h2><div><h3>함께 볼 자료</h3><p>{decision[1]}</p>
+        {slug==='brand-check'&&<ul>
+          <li><a href="/insights/korean-ai-citation-field-study/">한국어 AI 응답 12건에서 출처와 오스무 인용을 확인한 방법</a></li>
+          <li><a href="/insights/skincare-refill-price-ai-report/">뷰티 상품의 AI 추천 링크와 실제 판매 옵션 비교</a></li>
+        </ul>}
+        <h3>결과를 받으면</h3><p>{decision[2]}</p><a href={canonicalContentHref(decision[3])}>관련 서비스의 작업 범위 보기 →</a></div></section>}
       {offer&&<OfferGuide offer={offer} hasHero/>}{reference}</>;
   }
   return <>{path==='/services/consulting'&&offer?<><PageContent path={path}/><OfferGuide offer={offer} hasHero/></>:offer?<OfferGuide offer={offer}/>:<PageContent path={path}/>}
