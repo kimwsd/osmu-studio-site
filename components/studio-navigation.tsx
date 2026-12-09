@@ -11,23 +11,23 @@ type Entry = readonly [string, string, string, LucideIcon];
 type Group = {label: string; title: string; href: string; entries: readonly Entry[]};
 const serviceIcons = [Search, FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Workflow];
 const groups: Group[] = [
-  {label:'About', title:'회사 소개', href:'/about/', entries:[
-    ['회사 소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
+  {label:'About', title:'회사소개', href:'/about/', entries:[
+    ['회사소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/process/',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
     ['자주 묻는 질문','자료 준비와 프로젝트 진행 안내','/faq/',BookOpen],
     ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
   {label:'Service', title:'서비스', href:'/services/', entries:[['서비스 전체 보기','서비스별 작업 범위와 결과물','/services/',Layers],...services.map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
+  {label:'Insights', title:'인사이트', href:'/insights/', entries:[
+    ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
+    ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},
+  {label:'Tool', title:'무료도구', href:'/tools/', entries:[['무료도구 전체 보기','마케팅 진단과 계산 도구 모음','/tools/',SlidersHorizontal],...toolsList.map(([id,title,desc])=>[title,desc,'/tools/'+id+'/',SlidersHorizontal] as const)]},
   {label:'Solution', title:'솔루션', href:'/solutions/', entries:[['솔루션 전체 보기','업무별·업종별 솔루션 찾기','/solutions/',Layers],...platformSolutions.map(([id,title,desc])=>[title,desc,'/solutions/'+id+'/',Workflow] as const),...solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)]},
   {label:'Work', title:'작업 사례', href:'/work/', entries:[
     ['작업 사례 전체 보기','업종별 적용 서비스와 결과물','/work/',BookOpen],
     ['제조 · 산업','제품 검색에서 견적 접수까지','/work/manufacturing/',Workflow],
     ['B2B · SaaS','데모 요청과 담당자 배정','/work/b2b-saas/',Layers],
     ['커머스 · 자사몰','상품 선택과 실제 주문','/work/commerce/',ChartNoAxesCombined]]},
-  {label:'Insights', title:'인사이트', href:'/insights/', entries:[
-    ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
-    ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},
-  {label:'Tool', title:'무료 도구', href:'/tools/', entries:toolsList.map(([id,title,desc])=>[title,desc,'/tools/'+id+'/',SlidersHorizontal] as const)},
 ];
 
 export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
@@ -72,7 +72,7 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
       <a href="/" className="osmu-bar-brand"><img src="/logo.svg" alt="오스무스튜디오 홈" width="166" height="29"/></a>
       <div className="osmu-bar-items">{groups.map(g=><div className="studio-nav-item" key={g.label}
         onPointerEnter={e=>{if(e.pointerType==='mouse'&&!pinned)setPanel(g.label)}}>
-        <a href={g.href} aria-label={g.label+' · '+g.title}>{g.label}</a>
+        <a href={g.href}>{g.title}</a>
         <button type="button" ref={el=>{triggers.current[g.label]=el}} aria-label={g.title+' 하위 메뉴'}
         aria-expanded={panel===g.label} aria-controls="osmu-navigation"
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
@@ -85,7 +85,7 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
       <div className="osmu-nav-chrome"><span className="osmu-window-dots" aria-hidden="true"><i/><i/><i/></span><span className="osmu-nav-address">www.osmu-studio.com{selected?.href.split('#')[0]||'/'}</span>
         <button type="button" data-nav-close="" onClick={()=>close(true)}>Esc 닫기</button></div>
       {mobile?groups.map(g=><details key={g.label} open={g.label===panel}>
-        <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{g.label} · {g.title}</summary>{links(g)}
+        <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{g.title}</summary>{links(g)}
       </details>):selected&&<div className="studio-panel-grid">{links(selected)}</div>}
       {(mobile||selected?.label==='About')&&<div className="studio-panel-actions"><a className="fn-button" href={auditLink} onClick={()=>close()}>무료 1차 진단 신청</a>
         <button type="button" className="fn-button" onClick={()=>{close(true);onDeck()}}>소개서 받기</button></div>}

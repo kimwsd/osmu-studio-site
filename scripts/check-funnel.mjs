@@ -36,10 +36,11 @@ for(const path of paths){
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
  if(path==='/'){
-  for(const target of ['/about/','/services/3eo/','/work/','/insights/']){
-   assert.ok(paths.includes(target),target);
-   assert.ok(doc.querySelector('footer nav a[href="'+target+'"]')?.text.trim(),target);
-  }
+  const primaryLinks=[['/about/','회사소개'],['/services/','서비스'],['/insights/','인사이트'],['/tools/','무료도구']];
+  const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
+  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),primaryLinks);
+  assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),primaryLinks);
+  for(const [target] of primaryLinks)assert.ok(paths.includes(target),target);
   for(const target of ['/about/','/services/','/solutions/','/work/','/insights/','/tools/']){
    assert.ok(doc.querySelector('header nav a[href="'+target+'"]')?.text.trim(),target);
   }
