@@ -1,7 +1,8 @@
+import {CheckoutRevenueCalculator} from './checkout-revenue-calculator';
 import {BookingOutcomeCalculator} from './booking-outcome-calculator';
 import {canonicalContentHref} from '@/lib/content';
 import {ContentBlock,safeMediaUrl,videoEmbed} from '@/lib/cms-types';
-export function ArticleBlocks({blocks,editorialVisuals=false,bookingCalculator=false}:{blocks:ContentBlock[];editorialVisuals?:boolean;bookingCalculator?:boolean}){return <>{blocks.map((b,i)=>{if(bookingCalculator&&b.id==='local-seo-booking-calculator')return <div key={b.id}><p>{b.text}</p><BookingOutcomeCalculator/></div>;if(b.type==='table'){const rows=(b.text||'').split('\n').filter(Boolean).map(r=>r.split('\t'));if(editorialVisuals){
+export function ArticleBlocks({blocks,editorialVisuals=false,bookingCalculator=false,checkoutCalculator=false}:{blocks:ContentBlock[];editorialVisuals?:boolean;bookingCalculator?:boolean;checkoutCalculator?:boolean}){return <>{blocks.map((b,i)=>{if(checkoutCalculator&&b.id==='checkout-revenue-calculator')return <div key={b.id}><p>{b.text}</p><CheckoutRevenueCalculator/></div>;if(bookingCalculator&&b.id==='local-seo-booking-calculator')return <div key={b.id}><p>{b.text}</p><BookingOutcomeCalculator/></div>;if(b.type==='table'){const rows=(b.text||'').split('\n').filter(Boolean).map(r=>r.split('\t'));if(editorialVisuals){
  const [headers=[],...values]=rows;
  return <div className="guide-table-wrap editorial-data-table" key={b.id}>
   <table className="guide-table">
