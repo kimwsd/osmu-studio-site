@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-<title>한국어 질문 웹 검색 API 실측: 전체 응답 열두 건 가운데 출처 주석 열한 건, 오스무 공식 인용 영 건</title>
-<rect width="800" height="450" rx="25" fill="#f5f7fa"/>
-<g font-family="sans-serif" fill="#13233b">
-<text x="47" y="68" font-size="30" font-weight="bold">같은 분모에서 두 지표를 구분합니다</text>
-<text x="47" y="111" font-size="20">2026.11.29 · 한국어 질문 3개 × 웹 검색 API 4종 · 총 12응답</text>
-<text x="47" y="172" font-size="23" font-weight="bold">출처 주석이 있는 응답</text>
-<rect x="47" y="193" width="624" height="26" rx="13" fill="#e1e7f3"/>
-<rect x="47" y="193" width="572" height="26" rx="13" fill="#295994"/>
-<text x="695" y="214" font-size="23" font-weight="bold">11/12</text>
-<text x="47" y="279" font-size="23" font-weight="bold">오스무 공식 URL을 인용한 응답</text>
-<rect x="47" y="300" width="624" height="26" rx="13" fill="#e1e7f3"/>
-<line x1="47" x2="47" y1="297" y2="329" stroke="#295994" stroke-width="3"/>
-<text x="695" y="321" font-size="23" font-weight="bold">0/12</text>
-<text x="47" y="379" font-size="18">출처: 본문의 OSMU STUDIO 관측표</text>
-<text x="47" y="409" font-size="18">표본 한정 결과 · Google AI 개요 미측정 · 전체 인용률 아님</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title desc"><title id="title">한국어 웹 검색 API 응답 12건 중 출처 주석 11건</title><desc id="desc">2026년 11월 29일 한국어 질문 3개를 웹 검색 API 4종에 입력한 응답 표본입니다. Google AI 개요는 포함하지 않았습니다.</desc><rect width="800" height="380" rx="25" fill="#f5f7fa"/><g font-family="sans-serif" fill="#13233b"><text x="47" y="68" font-size="29" font-weight="bold">웹 검색 API 응답에 출처가 붙었나요?</text><text x="47" y="111" font-size="20">2026.11.29 · 한국어 질문 3개 × 웹 검색 API 4종</text><text x="47" y="173" font-size="23" font-weight="bold">출처 주석이 있는 응답</text><rect x="47" y="196" width="624" height="28" rx="14" fill="#e1e7f3"/><rect x="47" y="196" width="572" height="28" rx="14" fill="#295994"/><text x="695" y="219" font-size="23" font-weight="bold">11/12</text><text x="47" y="294" font-size="18">출처: 본문의 응답 관측표</text><text x="47" y="326" font-size="18">표본 한정·출처 표시 여부 기준 · Google AI 개요 미측정</text></g></svg>
