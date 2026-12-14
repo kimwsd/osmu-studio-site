@@ -13,5 +13,6 @@ export const publishedMeta:Record<string,{title:string;description:string}>={
   '/services/consulting':{title:'마케팅 컨설팅',description:'고객 질문과 현재 운영 자료를 바탕으로 우선순위와 실행 범위를 정합니다.'},
   '/process':{title:'일하는 방식',description:'상담부터 설계·실행·검수까지 오스무스튜디오의 작업 과정을 확인하세요.'},
   ...Object.fromEntries(solutions.map(s=>['/solutions/'+s.slug,{title:s.name+' 솔루션',description:s.desc}])),
+  '/solutions/commerce':{title:'자사몰 광고 솔루션 · 광고 운영부터 구매 전환까지',description:'광고 클릭은 많은데 구매가 적다면 상품 페이지와 결제 흐름부터 확인하세요. 자체 운영과 대행의 선택 기준, 오스무가 제공하는 개선안을 안내합니다.'},
   ...Object.fromEntries(scenarios.map(s=>['/work/'+s.slug,{title:s.title+' | '+s.sector+' 작업 사례',description:'가상 설계 사례. '+s.after}])),
 };

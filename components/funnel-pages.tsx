@@ -23,7 +23,7 @@ export function HomeFunnel(){return <div className="fn-page">
    <div>
      <img className="fn-platform-logos" src="/images/search-platform-logos.png" width={302} height={48} alt="ChatGPT, Gemini, Claude, Perplexity, Google, NAVER"/>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
-     <p>오스무스튜디오가 고객의 질문을 분석하고,<br/>답과 근거를 담은 홈페이지와 콘텐츠를 함께 만듭니다.</p>
+     <p>오스무 스튜디오(OSMU STUDIO)는 검색과 광고로 찾아온 고객이 제품과 서비스를 이해하고 문의할 수 있도록, 답과 근거를 담은 홈페이지와 콘텐츠를 만듭니다.</p>
      <Actions/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
    </div>
  </section>
@@ -73,5 +73,11 @@ export function FunnelPage({path}:{path:string}){
  if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>노출이 고민이면 웹사이트 자가진단기로 대표 페이지를 확인하세요. 예산을 정하는 중이라면 손익분기 ROAS와 광고 예산 계산기를, 광고를 막 집행한다면 캠페인 링크를 구분하는 UTM 빌더를 사용할 수 있습니다.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
  if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
- return <div className="fn-section"><h1>{toolsList.find(t=>t[0]===slug)?.[1]}</h1>{slug==='audit'?<AuditTool/>:<><Roas/><a className="fn-button" href={auditLink}>광고 랜딩 전환 진단 신청 →</a></>}</div>
+ if(path==='/tools/roas')return <article className="fn-section fn-page">
+   <header><h1>매체별 ROAS 계산기</h1><p>ROAS는 광고비 대비 광고에 기여가 잡힌 매출의 비율입니다. 같은 기간의 광고비와 광고 기여 매출을 넣어 네이버·카카오·구글·메타·유튜브의 광고수익률을 비교하세요.</p>
+     <p><a className="fn-button" href="#roas-input">ROAS 계산하기 ↓</a></p></header>
+   <section id="roas-input" tabIndex={-1} aria-labelledby="roas-input-title"><h2 id="roas-input-title">매체별 광고비와 매출 입력</h2><Roas/></section>
+   <section className="fn-row"><h2>ROAS 300%면 이익이 났을까요?</h2><div><p>ROAS(%) = 광고 기여 매출 ÷ 광고비 × 100. 광고비 10만 원에 광고 기여 매출 30만 원이면 ROAS는 300%입니다. 광고비 1원당 매출 3원을 뜻하지만 원가·배송비·수수료까지 뺀 이익을 뜻하지는 않습니다.</p><p>여러 매체를 한꺼번에 비교할 때는 같은 주문이 두 곳에 귀속되지 않았는지도 확인하세요.</p><p><a className="fn-button" href="/tools/break-even-roas/">내 손익분기 ROAS 확인하기 →</a></p><p><a href="/tools/ad-metrics/">클릭당·전환당 비용도 계산하기 →</a></p></div></section>
+ </article>;
+ return <div className="fn-section"><h1>{toolsList.find(t=>t[0]===slug)?.[1]}</h1><AuditTool/></div>
 }
