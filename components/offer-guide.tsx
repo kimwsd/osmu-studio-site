@@ -2,6 +2,29 @@ import {IllustratedServiceHero} from './illustrated-service-hero';
 import {auditLink, servicePaths, services} from '@/lib/funnel-catalog';
 import type {offerGuides} from '@/lib/offer-guides';
 
+const commerceOptions=[
+  ['광고 도구 도입','팀이 직접 운영하고 있지만 입찰·리포트처럼 반복 업무에 시간이 많이 들 때','자사몰·매체 연동, 주문 중복 제거, 데이터 내보내기, 구독비'],
+  ['기존 계정 자체 운영','광고를 맡을 팀은 있지만 구매 감소 원인을 먼저 좁혀야 할 때','광고 메시지와 상세페이지 일치, 옵션·결제 이탈, 확정 주문 집계'],
+  ['운영·개선 의뢰','집행 담당자가 부족하거나 광고·랜딩·측정을 함께 손봐야 할 때','매체와 예산 배분, 소재 실험, 랜딩 수정 범위, 구매·취소 대조 리포트'],
+] as const;
+
+function CommerceOptions(){
+  return <section className="fn-row" aria-labelledby="commerce-options-title">
+    <h2 id="commerce-options-title">광고 도구가 필요할까요, 운영을 맡길 파트너가 필요할까요?</h2>
+    <div>
+      <p>집행은 잘되지만 반복 업무가 많으면 도구를 먼저 비교하세요. 광고 클릭은 많은데 구매가 적다면, 새 도구를 사기 전에 광고에서 본 상품과 가격이 상세페이지·결제 단계까지 같은지 확인하는 편이 좋습니다.</p>
+      <div className="guide-table-wrap"><table className="guide-table">
+        <caption>자사몰 광고 운영 방식별 선택 기준</caption>
+        <thead><tr><th scope="col">선택지</th><th scope="col">이런 팀에 맞아요</th><th scope="col">먼저 확인할 것</th></tr></thead>
+        <tbody>{commerceOptions.map(([name,fit,check])=><tr key={name}><th scope="row">{name}</th><td>{fit}</td><td>{check}</td></tr>)}</tbody>
+      </table></div>
+      <p>오스무는 광고 소프트웨어 판매사가 아닙니다. 자사몰의 광고·상세페이지·구매 기록을 대조해 먼저 고칠 곳을 찾고, 필요한 운영·제작 범위를 함께 정합니다.</p>
+      <ul><li><a href="/solutions/industries/ecommerce/">이커머스 구매 흐름 점검 범위 보기</a></li><li><a href="/services/performance/">광고 운영과 성과 측정 범위 보기</a></li></ul>
+      <p><a className="fn-button" href="/contact/?service=performance">자사몰 광고 운영 범위 상담하기 →</a></p>
+    </div>
+  </section>;
+}
+
 export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[number]; hasHero?:boolean}) {
   const {guide} = offer;
   const onpage=offer.path==='/services/onpage';
@@ -11,6 +34,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       {!hasHero&&!onpage&&<h1>{offer.title}</h1>}
       {hasHero?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
     </header>
+    {offer.path==='/solutions/commerce'&&<CommerceOptions/>}
     <section className="fn-row"><h2>상담 전에 무엇을 준비하나요?</h2><p>{guide.prepare}</p></section>
     <section className="fn-row"><h2>어떤 순서로 진행하나요?</h2>
       <ol className="fn-offer-steps">{guide.steps.map(([title, body]) =>

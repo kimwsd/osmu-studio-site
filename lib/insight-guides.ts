@@ -15,6 +15,16 @@ const sources={
  schema:{name:'Google Search Central · 구조화 데이터 일반 가이드',url:'https://developers.google.com/search/docs/appearance/structured-data/sd-policies'},
  dates:{name:'Google Search Central · 게시일과 수정일 표시',url:'https://developers.google.com/search/docs/appearance/publication-dates'}
 };
+// Apply the revised lead intro to the old CMS article without replacing later edits.
+export const originalGa4LeadTitle='문의 버튼 클릭을 전환으로 세면 무엇이 달라질까요?';
+export const originalGa4LeadSummary='문의 전환은 접수 성공이 확인된 시점에 집계합니다. 버튼 클릭, 입력 오류, 성공 응답, 영업팀의 유효 판정을 분리하면 GA4 보고서와 실제 접수 장부의 차이를 설명할 수 있습니다.';
+export const ga4LeadEditorial={
+ title:'GA4 generate_lead 설정 기준 · 문의 클릭과 실제 접수의 차이',
+ seoTitle:'GA4 generate_lead 설정 기준 · 문의 클릭과 실제 접수의 차이',
+ seoDescription:'GA4 generate_lead는 언제 기록할까요? 문의 버튼 클릭, 정상 접수, 유효 문의를 구분하고 실패·중복 전송을 검증하는 방법을 안내합니다.',
+ summary:'오스무는 문의가 정상적으로 접수된 시점에 GA4의 generate_lead를 기록합니다. 버튼 클릭, 접수 성공, 영업팀이 판정한 유효 문의는 각각 다릅니다.',
+ modified:'2026-12-14T00:29:14Z'
+};
 const common={date:'2026-11-07',modified:'2026-11-07',author:'OSMU STUDIO · 3EO'};
 export const insightArticles:Article[]=[
  {...common,slug:'seo-aeo-geo-difference',title:'SEO, AEO, GEO. 무엇부터 시작해야 할까요?',category:'AEO · GEO',service:'3eo',read:'6분',summary:'접근·색인부터 확인하고, 고객 질문에 대한 답과 검증 가능한 근거를 정리하세요. 세 영역의 역할과 실행 순서를 설명합니다.',related:['seo-indexing-versus-ranking','ai-citation-measurement','service-page-answers'],sections:[
@@ -57,7 +67,7 @@ export const insightArticles:Article[]=[
  {title:'FAQ와 상담 버튼은 다음 판단을 돕게 배치합니다',body:'FAQ에는 서비스 본문을 읽은 뒤 남는 질문을 넣습니다. “자료가 없어도 가능한가요?”, “기존 시스템을 유지할 수 있나요?”처럼 범위와 협업 조건을 다룹니다. 답변은 실제 운영 기준과 일치해야 합니다.\n\n상담 버튼 주변에는 준비할 정보와 접수 경로를 안내합니다. 버튼 클릭을 실제 접수로 집계하지 않도록 측정 기준도 나눕니다. 폼이 아직 연결되지 않았다면 그 상태와 현재 사용할 수 있는 연락 방법을 명확히 보여줘야 합니다.'},
  {title:'공개 전 최종 검수 질문',body:'긴 글보다 필요한 답이 빠지지 않는 구성이 중요합니다. 아래 질문을 사업 담당자와 제작 담당자가 함께 읽고, 확인되지 않은 항목은 보류 상태로 표시합니다.',list:['첫 문단만 읽어도 대상과 업무를 알 수 있는가','결과물을 고객이 실제 파일·화면으로 예상할 수 있는가','포함·제외·비용 변수가 서로 모순되지 않는가','사례·수치·자격·고객 로고에 공개 근거가 있는가','FAQ·메타·구조화 데이터가 본문과 같은 사실을 말하는가','모바일에서 표·버튼·문의 안내를 읽고 사용할 수 있는가']}
  ],sources:[sources.helpful,sources.schema,sources.ai]},
- {...common,slug:'ga4-lead-not-click',title:'문의 버튼 클릭을 전환으로 세면 무엇이 달라질까요?',category:'데이터 분석',service:'analytics',read:'6분',summary:'관심 행동과 실제 접수를 구분해야 유효 문의를 판단할 수 있습니다. 이벤트 정의, 실패·중복 테스트, 업무 기록 대조 방법을 설명합니다.',related:['utm-campaign-naming','service-page-answers','ai-citation-measurement'],sections:[
+ {...common,slug:'ga4-lead-not-click',...ga4LeadEditorial,category:'데이터 분석',service:'analytics',read:'6분',related:['utm-campaign-naming','service-page-answers','ai-citation-measurement'],sections:[
  {title:'클릭과 접수 성공은 서로 다른 사건입니다',body:'문의 버튼 클릭은 관심 행동이고, 실제 접수는 요청이 정해진 업무 시스템에 성공적으로 기록된 결과입니다. 두 사건을 같은 전환으로 집계하면 캠페인의 유효 문의 수를 판단하기 어렵습니다.\n\n버튼을 누른 사람은 폼 작성 중에 이탈하거나 오류를 겪을 수 있습니다. 정상 제출 뒤에도 알림 메일만 실패하는 경우와 저장 자체가 실패하는 경우가 있습니다. 이벤트를 만들기 전에 무엇을 접수 성공으로 볼지 업무 담당자와 정해야 합니다.'},
  {title:'행동의 단계와 데이터 소유자를 정합니다',body:'아래 이름은 측정 설계를 설명하는 예시입니다. generate_lead는 Google Analytics의 추천 이벤트입니다. form_start는 향상된 측정의 양식 상호작용에서 자동 수집될 수 있습니다. contact_click과 lead_qualified는 이 표의 사용자 정의 예시입니다. 기존 수집 항목과 자동 수집 이벤트를 확인해 중복을 피해야 합니다.',table:{caption:'문의 흐름의 이벤트 정의 예시',headers:['단계','기록할 시점','판단에 사용할 곳'],rows:[['contact_click','문의 버튼 클릭','관심·진입 경로 분석'],['form_start','폼 작성 시작','입력 과정의 이탈 분석'],['generate_lead','합의한 접수 성공이 확인된 시점','완료된 요청 분석'],['lead_qualified','업무 담당자가 유효 문의로 판정','CRM·영업 기록의 질적 판단']]} ,links:[sources.events]},
  {title:'GA4와 GTM, UTM의 역할을 구분합니다',body:'GA4에서는 수집된 이벤트와 유입을 분석합니다. GTM은 태그가 언제 어떤 조건으로 실행되는지 관리하는 도구로 사용할 수 있습니다. UTM은 통제할 수 있는 외부 캠페인 링크에 유입 맥락을 붙입니다. 이 세 도구가 있다고 업무 시스템의 접수 내용까지 자동으로 일치하는 것은 아닙니다.\n\n측정 정의서에는 이벤트명, 발생 조건, 허용할 매개변수, 중복 방지 기준, 담당자와 검수 방법을 적습니다. “문의 버튼을 누르면 성공” 같은 편의적 조건은 실제 업무 정의와 대조한 뒤 결정하세요.'},

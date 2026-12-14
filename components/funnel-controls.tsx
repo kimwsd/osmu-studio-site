@@ -115,6 +115,16 @@ export function AuditTool(){
 }
 export function Roas(){
  const [rows,setRows]=useState(()=>['네이버','카카오','구글','메타','유튜브'].map(name=>({name,cost:'',sales:''})));
- const cost=rows.reduce((v,r)=>v+Number(r.cost),0),sales=rows.reduce((v,r)=>v+Number(r.sales),0);
- return <div className="fn-roas"><p>같은 기간의 광고비와 광고 기여 매출을 원 단위로 입력하세요. ROAS = 매출 ÷ 광고비 × 100.</p>{rows.map((r,i)=><fieldset key={r.name}><legend>{r.name}</legend>{(['cost','sales'] as const).map(k=><label key={k}>{k==='cost'?'광고비 (원)':'매출 (원)'}<input type="number" min="0" value={r[k]} onChange={e=>setRows(rows.map((row,n)=>i===n?{...row,[k]:Number(e.target.value)<0?'':e.target.value}:row))}/></label>)}<output>{Number(r.cost)>0&&r.sales!==''?(100*Number(r.sales)/Number(r.cost)).toFixed(1)+'%':'—'}</output></fieldset>)}<p><strong>합산 ROAS　{cost>0?(100*sales/cost).toFixed(1)+'%':'—'}</strong></p></div>
+ const complete=(r:typeof rows[number])=>r.sales!==''&&Number.isFinite(Number(r.sales))&&Number.isFinite(Number(r.cost))&&Number(r.cost)>0;
+ const included=rows.filter(complete);
+ const cost=included.reduce((v,r)=>v+Number(r.cost),0),sales=included.reduce((v,r)=>v+Number(r.sales),0);
+ return <div className="fn-roas">
+  <p>광고비와 광고 기여 매출을 원 단위로 입력하세요. 매출이 없었다면 0을 입력합니다.</p>
+  {rows.map((r,i)=><fieldset key={r.name}><legend>{r.name}</legend>
+    {(['cost','sales'] as const).map(k=><label key={k}>{k==='cost'?'광고비 (원)':'광고 기여 매출 (원)'}<input type="number" min="0" step="1" value={r[k]} onChange={e=>{const value=e.target.value;setRows(current=>current.map((row,n)=>i===n?{...row,[k]:Number(value)<0?'':value}:row))}}/></label>)}
+    <output aria-label={r.name+' ROAS'}>{complete(r)?(100*Number(r.sales)/Number(r.cost)).toFixed(1)+'%':'—'}</output>
+  </fieldset>)}
+  <p><strong>합산 ROAS</strong> <output aria-label="합산 ROAS">{cost>0?(100*sales/cost).toFixed(1)+'%':'—'}</output></p>
+  <p>두 값을 모두 입력하고 광고비가 0원보다 큰 매체만 합산합니다.</p>
+ </div>
 }

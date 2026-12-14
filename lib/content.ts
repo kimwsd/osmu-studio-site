@@ -1,4 +1,4 @@
-import {insightArticles} from './insight-guides';
+import {ga4LeadEditorial,insightArticles,originalGa4LeadSummary,originalGa4LeadTitle} from './insight-guides';
 import cmsSnapshot from './cms-snapshot.json';
 import type {ContentBlock} from './cms-types';
 export const services = [
@@ -53,6 +53,8 @@ export function canonicalContentHref(value:string){
 }
 export const articles:Article[]=(cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles).map(a=>({
  ...a,
+ ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle
+   ?{...ga4LeadEditorial,modified:Date.parse(a.modified||a.date)>Date.parse(ga4LeadEditorial.modified)?a.modified||a.date:ga4LeadEditorial.modified}:{}),
  sources:a.sources.map(link=>({...link,url:canonicalContentHref(link.url)})),
  sections:a.sections.map(section=>section.links?{...section,links:section.links.map(link=>({...link,url:canonicalContentHref(link.url)}))}:section)
 }));

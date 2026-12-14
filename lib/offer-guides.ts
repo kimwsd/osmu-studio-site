@@ -190,6 +190,6 @@ export const offerGuides = [
   ...blueprints.map(([title], index) => {
     const [id, path] = solutionLinks[index];
     const guide = solutionGuides[id];
-    return {path, title: title + ' 솔루션', guide, overview: '/solutions/', backLabel: '업종별 솔루션 보기', related: guide.related};
+    return {path, title: id==='commerce'?'자사몰 광고 솔루션 · 광고 운영부터 구매 전환까지':title+' 솔루션', guide, overview: '/solutions/', backLabel: '업종별 솔루션 보기', related: guide.related};
   }),
 ];
