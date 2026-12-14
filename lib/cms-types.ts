@@ -1,5 +1,5 @@
 export type BlockKind='paragraph'|'heading'|'image'|'video'|'quote'|'list'|'table'|'links';
-export type ContentBlock={id:string;type:BlockKind;text?:string;url?:string;alt?:string;caption?:string;poster?:string};
+export type ContentBlock={id:string;type:BlockKind;text?:string;url?:string;alt?:string;caption?:string;poster?:string;level?:2|3;layout?:'steps'};
 export type PostDocument={title:string;slug:string;summary:string;category:string;service:string;author:string;cover:string;coverAlt:string;seoTitle:string;seoDescription:string;ogImage:string;blocks:ContentBlock[];sources:{name:string;url:string}[];related?:string[]};
 export type DraftPost={id:string;document:PostDocument;created_at:string;updated_at:string;deleted_at?:string|null};
 export type PublishedPost={id:string;slug:string;document:PostDocument;published_at:string;updated_at:string};
