@@ -1,6 +1,7 @@
 import {ga4LeadEditorial,insightArticles,originalGa4LeadSummary,originalGa4LeadTitle} from './insight-guides';
 import cmsSnapshot from './cms-snapshot.json';
 import moduAiLaunch from './editorial/modu-ai-korea-marketing.json';
+import toktokLocalBusiness from './editorial/toktok-doctor-local-business.json';
 import type {ContentBlock} from './cms-types';
 export const services = [
  {"slug": "3eo", "name": "3EO 검색 최적화", "en": "SEO · AEO · GEO", "tag": "검색과 AI를 잇는 기반", "intro": "SEO·AEO·GEO를 함께 설계해 검색엔진이 읽는 페이지, 질문에 답하는 콘텐츠, AI가 참조할 브랜드 근거를 정리합니다.", "audience": "검색과 AI 답변에서 서비스가 정확하게 발견되고 설명될 기반을 만들려는 기업", "problem": "검색 페이지와 AI 답변의 정보가 따로 관리되면 같은 브랜드가 서로 다른 내용으로 설명됩니다.", "deliverables": ["기술·콘텐츠·브랜드 정보 통합 진단표", "검색 의도와 고객 질문별 페이지 설계", "본문·메타·내부 링크·구조화 데이터 개선안", "검색 실적과 AI 언급·인용 관측표"], "included": ["SEO: 접근·색인·정규 URL과 검색 의도 점검", "AEO: 질문에 직접 답하는 문단과 FAQ 설계", "GEO: 공식 정보·출처·브랜드 설명의 일관성 정비", "합의한 페이지 개선과 동일 조건의 재검사"], "excluded": "검색 순위·특정 AI 추천이나 인용 보장은 제공하지 않습니다. 광고 매체비, 별도 웹사이트 재구축과 대량 콘텐츠 제작은 범위를 나누어 협의합니다.", "input": "도메인, 우선 서비스, 공식 자료와 실제 고객 질문, 접근 가능한 검색·분석 자료", "cost": "고객 질문을 몇 개의 검색·AI 서비스에서 확인할지 정합니다. 점검한 페이지의 글이나 기능을 직접 수정하고 다시 확인하는 일까지 맡길지도 비용에 영향을 줍니다.", "measure": "검색 노출·클릭·색인, AI의 브랜드 언급·공식 URL 인용·추천, 실제 문의를 구분해 기록합니다."},
@@ -54,7 +55,8 @@ export function canonicalContentHref(value:string){
 }
 const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles;
 const launchArticle=moduAiLaunch as Article;
-export const articles:Article[]=(publishedArticles.some(a=>a.slug===launchArticle.slug)?publishedArticles:[launchArticle,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))).map(a=>({
+const missingEditorial=[launchArticle,toktokLocalBusiness as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
+export const articles:Article[]=(missingEditorial.length?[...missingEditorial,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)):publishedArticles).map(a=>({
  ...a,
  ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle
    ?{...ga4LeadEditorial,modified:Date.parse(a.modified||a.date)>Date.parse(ga4LeadEditorial.modified)?a.modified||a.date:ga4LeadEditorial.modified}:{}),
