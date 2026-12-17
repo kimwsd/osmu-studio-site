@@ -1,4 +1,5 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.119.0';
+import {aiMetrics,aiReceipts} from './ai.ts';
 import {numericValues,reportQuality} from './quality.ts';
 const origins=new Set(['https://www.osmu-studio.com','https://osmu-studio.com','http://127.0.0.1:3001']);
 const property='563224469';
@@ -24,15 +25,25 @@ Deno.serve(async req=>{
  if(!['admin','owner'].includes(user.user.app_metadata.role))return respond(403,{error:'관리자 전용 기능입니다.'});
   const osmuMembership = await db.from('mt_members').select('role').eq('tenant_id', 'e481e164-b873-47f6-9f86-71144464e1ad').eq('user_id', user.user.id).maybeSingle();
   if (osmuMembership.error || !['owner', 'editor'].includes(osmuMembership.data?.role || '')) return respond(403, { error: 'OSMU 관리자 권한이 없습니다.' });
- let days:number;try{const raw=await req.text();if(raw.length>100)return respond(400,{error:'잘못된 요청입니다.'});days=JSON.parse(raw).days;if(![7,30,90].includes(days))throw Error()}catch{return respond(400,{error:'조회 기간을 확인해 주세요.'})}
- const end=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const startDate=new Date(end+'T00:00:00Z');startDate.setUTCDate(startDate.getUTCDate()-(days-1));const start=startDate.toISOString().slice(0,10);
+ let days:number,aiOnly=false;try{const raw=await req.text();if(raw.length>100)return respond(400,{error:'잘못된 요청입니다.'});const input=JSON.parse(raw);days=input.days;aiOnly=input.view==='ai';if(!(aiOnly?[0,7,28,30,90]:[7,30,90]).includes(days))throw Error()}catch{return respond(400,{error:'조회 기간을 확인해 주세요.'})}
+ const end=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const startDate=new Date(end+'T00:00:00Z');startDate.setUTCDate(startDate.getUTCDate()-(days-1));const start=days===0?'2020-01-01':startDate.toISOString().slice(0,10);
+ if(!aiOnly){
  const {data:cached,error:cacheError}=await db.from('cms_report_snapshots').select('*').eq('source','ga4').eq('period_start',start).eq('period_end',end).maybeSingle();
  if(cacheError)return respond(503,{error:'보고서 저장공간을 확인해 주세요.'});
  if(cached&&cached.totals?.schemaVersion===2&&'realtimeActiveUsers' in cached.totals&&Date.now()-Date.parse(cached.collected_at)<60000)return respond(200,{report:cached,cached:true});
+ }
  const secret=Deno.env.get('GA4_SERVICE_ACCOUNT_JSON');if(!secret)return respond(503,{code:'connection_pending',error:'GA4 집계 조회 권한 연결 대기입니다. 사이트 이벤트 수집과는 별도입니다.'});
  try{
   const access=await token(JSON.parse(secret));const qualities:any[]=[];
-  async function report(metrics:string[],dimensions:string[]=[],eventName?:string|string[],dates={startDate:start,endDate:end}){const r=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+property+':runReport',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({dateRanges:[dates],metrics:metrics.map(name=>({name})),dimensions:dimensions.map(name=>({name})),limit:10000,...(eventName?{dimensionFilter:{filter:{fieldName:'eventName',...(Array.isArray(eventName)?{inListFilter:{values:eventName}}:{stringFilter:{value:eventName,matchType:'EXACT'}})}}}:{})}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(r.status===403?'GA4 뷰어 권한과 Analytics Data API 사용 설정을 확인해 주세요.':'GA4 응답을 확인하지 못했습니다. 기존 보고서는 유지됩니다.');const result=await r.json();if(result.rowCount>10000)throw Error("조회 행이 한도를 초과했습니다. 기간을 줄여 다시 조회해 주세요.");qualities.push(reportQuality(result,dimensions.join('/')||metrics.join('/')));return result}
+  async function report(metrics:string[],dimensions:string[]=[],eventName?:string|string[],dates={startDate:start,endDate:end},filter?:object){const r=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+property+':runReport',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({dateRanges:[dates],metrics:metrics.map(name=>({name})),dimensions:dimensions.map(name=>({name})),limit:10000,...(filter?{dimensionFilter:filter}:eventName?{dimensionFilter:{filter:{fieldName:'eventName',...(Array.isArray(eventName)?{inListFilter:{values:eventName}}:{stringFilter:{value:eventName,matchType:'EXACT'}})}}}:{})}),signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(r.status===403?'GA4 뷰어 권한과 Analytics Data API 사용 설정을 확인해 주세요.':'GA4 응답을 확인하지 못했습니다. 기존 보고서는 유지됩니다.');const result=await r.json();if(result.rowCount>10000)throw Error("조회 행이 한도를 초과했습니다. 기간을 줄여 다시 조회해 주세요.");qualities.push(reportQuality(result,dimensions.join('/')||metrics.join('/')));return result}
+  if(aiOnly){
+    const [metrics,receipts]=await Promise.all([
+      aiMetrics((m,d,f)=>report(m,d,undefined,undefined,f)),
+      aiReceipts(db,start,end).catch(()=>null)
+    ]);
+    const notes=[...new Set(qualities.map(q=>q.note).filter(Boolean))];
+    return respond(200,{ai:{...metrics,receipts,start,end,collected:new Date().toISOString(),notes}});
+  }
   const [total,daily,channel,events,campaign,campaignLeads]=await Promise.all([report(['totalUsers','sessions','screenPageViews','engagedSessions','activeUsers','newUsers','userEngagementDuration','averageSessionDuration']),report(['sessions','totalUsers'],['date']),report(['sessions'],['sessionDefaultChannelGroup']),report(['eventCount'],['eventName']),report(['sessions','totalUsers'],['sessionSource','sessionMedium','sessionCampaignName','sessionManualAdContent']),report(['eventCount'],['sessionSource','sessionMedium','sessionCampaignName','sessionManualAdContent'],'generate_lead')]);
   async function realtime(dimensions:string[]=[],metrics=['activeUsers']){const r=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+property+':runRealtimeReport',{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({metrics:metrics.map(name=>({name})),dimensions:dimensions.map(name=>({name})),limit:1000}),signal:AbortSignal.timeout(15000)});if(!r.ok)return null;return r.json()}
   const [live,liveEvents]=await Promise.all([realtime(),realtime(['eventName'],['eventCount'])]);
