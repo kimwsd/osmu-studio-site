@@ -7,6 +7,7 @@ import {AdminUtm} from './admin-utm';
 import type {CampaignLink} from '@/lib/utm-builder';
 import {MiniBars,VisualMetrics} from './admin-visual-metrics';
 import {AdminVisualOverview} from './admin-visual-overview';
+import {AdminAITraffic} from './admin-ai-traffic';
 import {AdminAnalytics} from './admin-analytics';
 import {AdminChannelSummary} from './admin-channel-summary';
 import {AdminSearchConsole} from './admin-search-console';
@@ -57,10 +58,21 @@ function AdminNaverSearch({days,readonly,initial}:{days:number;readonly:boolean;
 
 export function AdminDashboard({readonly,posts,published,release,tracking,utmCount,utmLinks,onNavigate,onNewPost,onRefresh,onDeploy}:Props){
  const [days,setDays]=useState(30),[leads,setLeads]=useState<Lead[]>([]),[reports,setReports]=useState<Report[]>([]),[inquiryCount,setInquiryCount]=useState<number|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[loaded,setLoaded]=useState(false),[chart,setChart]=useState<'ga4'|'crm'>('ga4');
- const [section,setSection]=useState('overview'),[refreshVersion,setRefreshVersion]=useState(0);
+ const [aiDays,setAiDays]=useState(0);
+ const [section,selectSection]=useState(()=>typeof window!=='undefined'&&window.location.hash==='#reports/ai'?'ai':'overview'),[refreshVersion,setRefreshVersion]=useState(0);
  useEffect(()=>{const nav=document.querySelector('.dashboard-report-tabs');if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView({block:'start',behavior:'instant'})},[section]);
- const dashboardTabs=[['overview','성과 요약'],['ga4','GA4 · 방문 분석'],['visitors','방문자 · 행동'],['gsc','GSC · 검색'],['naver','네이버 · 검색'],['meta','메타 · 광고/픽셀'],['campaigns','플랫폼 유입'],['utm','UTM 링크 설정'],['crm','고객 · 운영'],['tags','GTM · 태그 상태']];
+ function setSection(next:string){
+   selectSection(next);
+   if(window.location.hash==='#reports/ai'||next==='ai')window.history.replaceState(window.history.state,'',next==='ai'?'#reports/ai':'#reports');
+ }
+ useEffect(()=>{
+   function sync(){if(location.hash==='#reports/ai')selectSection('ai');else if(location.hash==='#reports')selectSection(x=>x==='ai'?'overview':x)}
+   window.addEventListener('hashchange',sync);
+   return ()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ const dashboardTabs=[['overview','성과 요약'],['ai','AI 유입 · 문의'],['ga4','GA4 · 방문 분석'],['visitors','방문자 · 행동'],['gsc','GSC · 검색'],['naver','네이버 · 검색'],['meta','메타 · 광고/픽셀'],['campaigns','플랫폼 유입'],['utm','UTM 링크 설정'],['crm','고객 · 운영'],['tags','GTM · 태그 상태']];
  const range=period(days);
+ const aiRange=aiDays===0?{start:'2020-01-01',end:range.end}:period(aiDays);
  const loadRequest=useRef(0);
  async function load(){if(readonly)return;const request=++loadRequest.current;setBusy(true);setLoaded(false);setError('');try{
  const [l,r]=await Promise.all([loadLeads(true),cmsClient().from('cms_report_snapshots').select('*').eq('period_end',range.end)]);
@@ -82,10 +94,11 @@ export function AdminDashboard({readonly,posts,published,release,tracking,utmCou
  function overviewExport():ExportReport{const base=ga?analyticsExport(ga,'성과 요약',['channel','device','page','event','report_quality']):{title:'성과 요약',source:'GA4 · CRM · CMS',period:range.start+' ~ '+range.end,tables:[]};return {...base,source:'GA4 · CRM · CMS',tables:[{name:'대시보드 요약',headers:['지표','값','단위','집계 기준'],rows:metrics.map(m=>[m.label,m.value,m.unit,m.note])},...base.tables]}}
  function crmExport():ExportReport{return {title:'고객 운영 요약',source:'관리자 CRM · CMS',period:range.start+' ~ '+range.end,notes:['현재 파이프라인은 전체 기간 활성 고객·테스트 제외입니다. 신규 고객은 선택 기간·테스트 제외입니다.','개인 연락처·문의 본문은 포함하지 않습니다. 미수금·할 일 상세는 포함하지 않은 고객·콘텐츠 요약입니다.'],tables:[{name:'운영 요약',headers:['지표','값','집계 기준'],rows:[['활성 고객',active.length,'현재 전체'],['신규 등록',newLeads.length,'선택 기간'],['연락 예정',due.length,'오늘까지 연락 예정'],['예상 계약금액',forecast,'계약 전 활성 기회'],['공개 인사이트',live?.length??null,'실제 반영 전체']]},{name:'단계별 고객',headers:['단계','고객 수','예상 금액(원)'],rows:stages.map(s=>[s.stage,s.count,s.value])}]}}
 
- return <div className="ops-dashboard"><div className="workspace-page-title"><div><span className="workspace-eyebrow">OSMU STUDIO</span><h1>마케팅 대시보드</h1><p>유입 · 광고 · 페이지 참여 · 문의 · 계약을 연결해 확인하세요.</p></div><div className="dashboard-actions"><label className="dashboard-period"><CalendarDays size={16}/><select aria-label="대시보드 조회 기간" value={days} onChange={e=>setDays(Number(e.target.value))}><option value={7}>최근 7일</option><option value={30}>최근 30일</option><option value={90}>최근 90일</option></select></label>{section==='overview'&&<ReportExport disabled={readonly||!loaded} report={overviewExport}/>} {section==='crm'&&<ReportExport disabled={readonly||!loaded} report={crmExport}/>} <button className="admin-btn icon" aria-label="대시보드 새로고침" disabled={readonly||busy} onClick={()=>{setRefreshVersion(v=>v+1);void Promise.all([load(),onRefresh()]).catch(e=>setError(e instanceof Error?e.message:'새로고침하지 못했습니다.'))}}><RefreshCw size={17} className={busy?'spin':''}/></button></div></div>
- <div className="dashboard-quick-actions"><button className="admin-btn" onClick={()=>setSection('utm')}><Link2 size={16}/>UTM 링크 만들기</button><span>GA4 · GSC · 메타 · CRM / 실제 조회 데이터</span></div><div className="dashboard-context"><span>{section==='gsc'?'최근 '+days+'일 · GSC 미국 태평양 시간 · 확정 데이터':range.start.replaceAll('-','.')+' — '+range.end.replaceAll('-','.')+' · 한국 시간'}</span><span><i/>{busy?'조회 중':error?'확인 필요':'관리자 데이터 기준'}</span></div>{error&&<div className="admin-notice error" role="alert">{error}</div>}
+ return <div className="ops-dashboard"><div className="workspace-page-title"><div><span className="workspace-eyebrow">OSMU STUDIO</span><h1>마케팅 대시보드</h1><p>유입 · 광고 · 페이지 참여 · 문의 · 계약을 연결해 확인하세요.</p></div><div className="dashboard-actions"><label className="dashboard-period"><CalendarDays size={16}/>{section==='ai'?<select aria-label="AI 유입 조회 기간" value={aiDays} onChange={e=>setAiDays(Number(e.target.value))}><option value={0}>전체 누적</option>{[7,28,30,90].map(d=><option key={d} value={d}>최근 {d}일</option>)}</select>:<select aria-label="대시보드 조회 기간" value={days} onChange={e=>setDays(Number(e.target.value))}><option value={7}>최근 7일</option><option value={30}>최근 30일</option><option value={90}>최근 90일</option></select>}</label>{section==='overview'&&<ReportExport disabled={readonly||!loaded} report={overviewExport}/>} {section==='crm'&&<ReportExport disabled={readonly||!loaded} report={crmExport}/>} <button className="admin-btn icon" aria-label="대시보드 새로고침" disabled={readonly||busy} onClick={()=>{setRefreshVersion(v=>v+1);void Promise.all([load(),onRefresh()]).catch(e=>setError(e instanceof Error?e.message:'새로고침하지 못했습니다.'))}}><RefreshCw size={17} className={busy?'spin':''}/></button></div></div>
+ <div className="dashboard-quick-actions"><button className="admin-btn" onClick={()=>setSection('utm')}><Link2 size={16}/>UTM 링크 만들기</button><span>GA4 · GSC · 메타 · CRM / 실제 조회 데이터</span></div><div className="dashboard-context"><span>{section==='ai'?aiRange.start+' — '+aiRange.end+' · 한국 시간':section==='gsc'?'최근 '+days+'일 · GSC 미국 태평양 시간 · 확정 데이터':range.start.replaceAll('-','.')+' — '+range.end.replaceAll('-','.')+' · 한국 시간'}</span><span><i/>{busy?'조회 중':error?'확인 필요':'관리자 데이터 기준'}</span></div>{error&&<div className="admin-notice error" role="alert">{error}</div>}
  <nav className="dashboard-report-tabs" role="tablist" aria-label="마케팅 데이터 분류">{dashboardTabs.map(([id,label],i)=><button key={id} id={'report-tab-'+id} role="tab" aria-selected={section===id} aria-controls="dashboard-report-panel" tabIndex={section===id?0:-1} onClick={()=>{setSection(id);const nav=document.querySelector('.dashboard-report-tabs');if(nav&&nav.getBoundingClientRect().top<0)nav.scrollIntoView({block:'start',behavior:'instant'})}} onKeyDown={e=>{let next=i;if(e.key==='ArrowRight')next=(i+1)%dashboardTabs.length;else if(e.key==='ArrowLeft')next=(i+dashboardTabs.length-1)%dashboardTabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=dashboardTabs.length-1;else return;e.preventDefault();setSection(dashboardTabs[next][0]);document.getElementById('report-tab-'+dashboardTabs[next][0])?.focus()}}>{label}</button>)}</nav>
  <div id="dashboard-report-panel" role="tabpanel" aria-labelledby={'report-tab-'+section} tabIndex={0}>
+ {section==='ai'&&<AdminAITraffic key={aiDays+':'+refreshVersion+':'+String(readonly)} days={aiDays} readonly={readonly}/>}
  {section==='overview'&&<>
  <div className="ops-kpis">{metrics.map(m=><article className={'ops-kpi '+m.tone} key={m.label}><div><span><m.icon size={17}/>{m.label}</span><ArrowUpRight size={16}/></div><strong>{display(m.value)}<small>{m.unit}</small></strong>{(m.label==='방문자'||m.label==='방문 세션')&&<MiniBars values={(ga?.series||[]).slice(-14).map(r=>m.label==='방문자'?r.users??null:r.sessions??null)} label={'최근 보고일 '+m.label+' 추이'}/>}<footer><span className="metric-dot"/>{m.note}</footer></article>)}</div>
  <AdminChannelSummary key={refreshVersion} days={days} readonly={readonly} onOpen={setSection}/>
