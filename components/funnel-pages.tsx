@@ -38,7 +38,7 @@ export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
  <section className="fn-section"><h2>우리 업종에서는 어떻게 적용할까요?</h2><div className="fn-grid two"><a href="/work/manufacturing/" className="fn-card"><small>제조 · 가상 사례</small><h3>제품 사양 검색에서 견적 접수까지 ↗</h3><p>도면·수량·납기 정보를 기술 담당자에게 전달하는 과정을 살펴보세요.</p></a><a href="/work/" className="fn-card"><small>Work</small><h3>업종별 작업 사례 전체 보기 ↗</h3><p>적용 서비스와 결과물, 개선 전후를 판단할 기준을 확인하세요.</p></a></div>
  <p>사진을 본 고객의 다음 행동을 설계하려면 <a className="fn-intake-switch" href="/solutions/industries/beauty/">미용실·네일 예약 안내</a>와 <a className="fn-intake-switch" href="/solutions/industries/fashion/">패션 상품의 사이즈 비교 예시</a>를 살펴보세요.</p></section>
- <section className="fn-section" id="faq"><h2>상담 전에 많이 묻는 질문</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+ <section className="fn-section" id="faq"><h2>상담 전에 많이 묻는 질문</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}<p><a className="fn-intake-switch" href="/faq/">서비스 범위와 준비 자료에 관한 질문 전체 보기 →</a></p></section>
  <section className="fn-section"><h2>실무에서 확인한 인사이트</h2><InsightCards items={cards.slice(0,3)} compact/><a href="/insights/">인사이트 전체 보기 →</a></section>
  <Bottom/></div>}
 export function FunnelPage({path}:{path:string}){
