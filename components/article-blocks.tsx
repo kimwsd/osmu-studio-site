@@ -4,7 +4,11 @@ import {BookingOutcomeCalculator} from './booking-outcome-calculator';
 import {canonicalContentHref} from '@/lib/content';
 import {ContentBlock,safeMediaUrl,videoEmbed} from '@/lib/cms-types';
 export function ArticleBlocks({blocks,editorialVisuals=false,bookingCalculator=false,checkoutCalculator=false}:{blocks:ContentBlock[];editorialVisuals?:boolean;bookingCalculator?:boolean;checkoutCalculator?:boolean}){return <>{blocks.map((b,i)=>{if(checkoutCalculator&&b.id==='checkout-revenue-calculator')return <div key={b.id}><p>{b.text}</p><CheckoutRevenueCalculator/></div>;if(bookingCalculator&&b.id==='local-seo-booking-calculator')return <div key={b.id}><p>{b.text}</p><BookingOutcomeCalculator/></div>;if(b.type==='table'){
- const rows=(b.text||'').split('\n').filter(r=>r.trim()).map(r=>r.split('\t'));
+ // Illustrative paths in the migration guide are not routes on this site.
+ const tableText=b.id==='osmu-review-website-renewal-url-checklist-3'
+   ? (b.text||'').replace('/products/a\t','A형 제품 상세 페이지\t').replace('/download/a.pdf\t','A형 제품 사양서(PDF)\t').replace('/contact?utm_source=expo\t','전시회 문의 페이지(utm_source=expo)\t')
+   : b.text||'';
+ const rows=tableText.split('\n').filter(r=>r.trim()).map(r=>r.split('\t'));
  const [headers=[],...values]=rows;
  if(!headers.length||!values.length)return null;
  return <div className={'guide-table-wrap'+(editorialVisuals?' editorial-data-table':'')} key={b.id}>

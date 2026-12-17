@@ -19,7 +19,9 @@ function CommerceOptions(){
         <tbody>{commerceOptions.map(([name,fit,check])=><tr key={name}><th scope="row">{name}</th><td>{fit}</td><td>{check}</td></tr>)}</tbody>
       </table></div>
       <p>오스무는 광고 소프트웨어 판매사가 아닙니다. 자사몰의 광고·상세페이지·구매 기록을 대조해 먼저 고칠 곳을 찾고, 필요한 운영·제작 범위를 함께 정합니다.</p>
-      <ul><li><a href="/solutions/industries/ecommerce/">이커머스 구매 흐름 점검 범위 보기</a></li><li><a href="/services/performance/">광고 운영과 성과 측정 범위 보기</a></li></ul>
+      <ul><li><a href="/solutions/industries/ecommerce/">이커머스 구매 흐름 점검 범위 보기</a></li><li><a href="/services/performance/">광고 운영과 성과 측정 범위 보기</a></li>
+        <li><a href="/tools/break-even-roas/">원가와 배송비로 손익분기 ROAS 계산하기</a></li>
+        <li><a href="/solutions/industries/fashion/">패션 상품의 소재와 실측 비교 방법</a></li></ul>
       <p><a className="fn-button" href="/contact/?service=performance">자사몰 광고 운영 범위 상담하기 →</a></p>
     </div>
   </section>;

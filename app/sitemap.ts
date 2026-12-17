@@ -1,11 +1,51 @@
+import type {MetadataRoute} from 'next';
 import {baseUrl,isPublic} from '@/lib/seo';
 import {articles} from '@/lib/content';
 import {corePaths} from '@/lib/funnel-meta';
-import {publicCases} from '@/lib/work-public';
-export const dynamic='force-dynamic';
-export default async function sitemap(){
-  if(!isPublic)return [];
-  const cases=await publicCases();
-  const paths=new Set([...corePaths,...cases.map(row=>'/work/'+row.slug)]);
-  return [...Array.from(paths,p=>({url:baseUrl+p+(p==='/'?'':'/')})),...articles.map(a=>({url:baseUrl+'/insights/'+a.slug+'/',lastModified:a.modified||a.date}))];
+import config from '@/lib/cms-public.json';
+
+// Generate XML at build time. Refresh CMS-only work URLs in the background.
+// corePaths already includes all built-in work examples via publishedMeta.
+export const dynamic = 'force-static';
+export const revalidate = 1800;
+
+async function addPublishedWork(paths:Set<string>) {
+  if (!config.ready) return;
+  const signal = AbortSignal.timeout(5000);
+  const url = new URL('/rest/v1/cms_work_publications',config.url);
+  url.search = 'select=slug&order=slug.asc&limit=100';
+  for (let offset=0; ; offset+=100) {
+    url.searchParams.set('offset',String(offset));
+    const res = await fetch(url,{headers:{apikey:config.publishableKey},signal,next:{revalidate:1800}});
+    if (!res.ok) throw new Error('Work listing HTTP '+res.status);
+    const rows:{slug:string}[] = await res.json();
+    if (!Array.isArray(rows)) throw new Error('Invalid work listing');
+    for (const {slug} of rows) {
+      if (typeof slug==='string' && slug.length<=100 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+        paths.add('/work/'+slug);
+      }
+    }
+    if (rows.length<100) return;
+  }
+}
+
+export default async function sitemap():Promise<MetadataRoute.Sitemap> {
+  if (!isPublic) return [];
+  const paths = new Set(corePaths);
+  try {
+    await addPublishedWork(paths);
+  } catch (error) {
+    console.warn('Sitemap: serving built-in pages and articles without full CMS listing',error instanceof Error ? error.name : 'unknown');
+  }
+  const entries = new Map<string,MetadataRoute.Sitemap[number]>();
+  for (const path of paths) {
+    const url = baseUrl+path+(path==='/'?'':'/');
+    entries.set(url,{url});
+  }
+  for (const article of articles) {
+    const url = baseUrl+'/insights/'+article.slug+'/';
+    const date = article.modified || article.date;
+    entries.set(url,Number.isFinite(Date.parse(date)) ? {url,lastModified:new Date(date)} : {url});
+  }
+  return Array.from(entries.values());
 }
