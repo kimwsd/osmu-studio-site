@@ -20,7 +20,7 @@ const desc:Record<string,string>={
  '/contact':'프로젝트 내용과 희망 일정을 보내주시면 진행 범위와 견적에 필요한 사항을 안내합니다.',
  '/free-audit':'대표 페이지 한 곳의 제목·설명, 고객이 찾는 답, 모바일 문의 경로를 점검하고 먼저 개선할 한 가지를 무료로 안내합니다.'};
 export function funnelMeta(path:string):Metadata{
- if(path.startsWith('/insights/'))return metaFor(path);
+ if(path.startsWith('/insights/') && !publishedMeta[path])return metaFor(path);
  const offer=offerGuides.find(item=>item.path===path);
  const name=(path==='/tools/roas'?'ROAS 계산기 · 광고비와 매출로 광고수익률 계산':undefined)||(path==='/about'?'천안 마케팅 스튜디오 · 회사 소개':undefined)||publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무 스튜디오 (OSMU STUDIO) | SEO·AEO·GEO 마케팅':name+' | 오스무스튜디오';

@@ -15,8 +15,12 @@ export function SiteShell({children}:{children:React.ReactNode}){
      <nav aria-label="주요 페이지">
        <a href="/about/">회사소개</a>
        <a href="/services/">서비스</a>
+       <a href="/services/3eo/">SEO·AEO·GEO</a>
+       <a href="/process/">진행 과정</a>
+       <a href="/pricing/">비용 안내</a>
        <a href="/insights/">인사이트</a>
        <a href="/tools/">무료도구</a>
+       <a href="/resources/">자료실</a>
      </nav>
      <div><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div>
      <small>{business.name} · 대표 {business.representative} · 사업자등록번호 {business.registration}<br/>{business.address} · {business.email}</small>
