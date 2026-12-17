@@ -2,7 +2,8 @@ import type {Metadata} from 'next';
 import {articles} from './content';
 import {publishedMeta} from './published-pages';
 import {offerGuides} from './offer-guides';
-import {faqs,nav,resources,servicePaths,services,toolsList} from './funnel-catalog';
+import {directory} from './service-directory';
+import {faqs,nav,resources,toolsList} from './funnel-catalog';
 import {baseUrl,isPublic,metaFor} from './seo';
 import {business,officialChannels} from './business';
 export const corePaths=[...new Set(['/',...nav.map(([url])=>String(url)),'/contact','/free-audit','/tools/roas',...offerGuides.map(item=>item.path),...Object.keys(publishedMeta)])];
@@ -34,7 +35,7 @@ export function graph(isHome:boolean,isAbout=false){
  {'@type':['ProfessionalService','Organization'],'@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,logo:baseUrl+'/logo.svg',sameAs:[officialChannels.kakao],
  address:{'@type':'PostalAddress',streetAddress:business.address.replace(/^천안시 /,''),addressLocality:'천안시',addressRegion:'충청남도',addressCountry:'KR'},mainEntityOfPage:{'@id':baseUrl+'/about/#webpage'},
  knowsAbout:['AEO','GEO','SEO','On-page Optimization','Customer Search Journey Optimization','Conversion-Focused Web Development','Performance Marketing','Content Production','AX Automation'],
- hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:services.map(([key,name,description])=>({'@type':'Offer',itemOffered:{'@type':'Service',name,description,url:baseUrl+servicePaths[key]+'/'}}))}},
+ hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:directory.map(({path,name})=>({'@type':'Offer',url:baseUrl+path+'/',itemOffered:{'@id':baseUrl+path+'/#service',name,url:baseUrl+path+'/'}}))}},
  {'@type':'WebSite','@id':baseUrl+'/#website',name:business.name,alternateName:brandAliases,url:baseUrl+'/',inLanguage:'ko-KR',publisher:{'@id':id}},
  ...(isAbout?[{'@type':'AboutPage','@id':baseUrl+'/about/#webpage',url:baseUrl+'/about/',name:'오스무 스튜디오 회사 소개',description:studioDescription,inLanguage:'ko-KR',mainEntity:{'@id':id},isPartOf:{'@id':baseUrl+'/#website'}}]:[]),
  ...(isHome?[{'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};

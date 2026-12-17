@@ -1,5 +1,5 @@
 import 'server-only';
-import {safeLabel,safeSitePath} from './attribution';
+import {safeLabel,safeSitePath,aiReferral} from './attribution';
 import {createClient} from '@supabase/supabase-js';
 import {resources,topics} from './funnel-catalog';
 import {validPhone,validEmail} from './lead-contact';
@@ -36,6 +36,7 @@ export function validateLead(p:Record<string,unknown>){
  if(source?.consent==='session-v1'){
   for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){const value=safeLabel(source[k]);if(value)attribution[k]=value}
   for(const k of ['landing_path','content_path']){const value=safeSitePath(source[k]);if(value)attribution[k]=value}
+  Object.assign(attribution,aiReferral(source.utm_source,source.referrer_host));
   attribution.consent='session-v1';
  }
  return {attribution,request_id:p.request_id,lead_type:kind,contact_value:contact,website_url:site,selected_topics:tags,memo,source_path:p.source_path,audit_context:context};

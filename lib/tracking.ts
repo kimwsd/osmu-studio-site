@@ -1,5 +1,5 @@
 import snapshot from './cms-snapshot.json';
-import {safeLabel,safeSitePath} from './attribution';
+import {safeLabel,safeSitePath,aiReferral,readAttribution} from './attribution';
 import type {TrackingConfig} from './cms-types';
 const studioOrigins=['https://www.osmu-studio.com','https://osmu-studio.com'];
 export const tracking=snapshot.tracking as TrackingConfig;
@@ -8,7 +8,7 @@ export type MeasurementConsent={analytics:boolean;marketing:boolean;attribution:
 type TagFunction=((...args:unknown[])=>void)&{queue?:unknown[][];loaded?:boolean;version?:string;push?:TagFunction;callMethod?:TagFunction};
 declare global {interface Window {dataLayer:unknown[];gtag:TagFunction;fbq:TagFunction;_fbq:TagFunction}}
 export function readMeasurementConsent():MeasurementConsent|null{try{const c=JSON.parse(localStorage.getItem(measurementConsentKey)||'null');return c&&typeof c.analytics==='boolean'&&typeof c.marketing==='boolean'&&typeof c.attribution==='boolean'&&Number.isFinite(c.updatedAt)&&Date.now()-c.updatedAt<180*86400000?c:null}catch{return null}}
-export function publicPage(path:string){return safeSitePath(path)||(/^\/(?:resources|faq|privacy|terms|insights\/category\/[a-z0-9-]+)\/?$/.test(path)?path:'')}
+export function publicPage(path:string){return safeSitePath(path)||(/^\/(?:privacy|terms)\/?$/.test(path)?path:'')}
 export function pageGroup(path:string){return path.split('/').filter(Boolean)[0]||'home'}
 export function campaignParameters(search:string){const q=new URLSearchParams(search),result:Record<string,string>={};for(const [source,target] of [['utm_source','campaign_source'],['utm_medium','campaign_medium'],['utm_campaign','campaign_name'],['utm_content','campaign_content'],['utm_term','campaign_term']]){const value=safeLabel(q.get(source));if(value)result[target]=value}return result}
 export function measurementAllowed(kind:'analytics'|'marketing'){return typeof window!=='undefined'&&studioOrigins.includes(location.origin)&&!!publicPage(location.pathname)&&tracking.mode!=='off'&&(kind==='analytics'?tracking.analyticsEnabled:tracking.marketingEnabled)&&readMeasurementConsent()?.[kind]===true}
@@ -22,7 +22,7 @@ export function initializeMeasurement(){
  }
  if(measurementAllowed('marketing')&&/^\d+$/.test(tracking.metaPixelId)&&!window.fbq){const f:TagFunction=function(...args:unknown[]){if(f.callMethod)f.callMethod(...args);else f.queue!.push(args)};f.push=f;f.loaded=true;f.version='2.0';f.queue=[];window.fbq=window._fbq=f;f('consent','grant');f('set','autoConfig',false,tracking.metaPixelId);f('init',tracking.metaPixelId);appendScript('osmu-meta-pixel','https://connect.facebook.net/en_US/fbevents.js')}
 }
-const allowedEvents=new Set(['page_view','view_service','view_solution','view_insight','select_service','contact_start','generate_lead','contact_click','consultation_click','navigation_click','interface_click','scroll_depth_25','scroll_depth_50','scroll_depth_75','scroll_depth_90']);
+const allowedEvents=new Set(['page_view','view_service','view_work','view_solution','view_insight','select_service','contact_start','generate_lead','contact_click','consultation_click','navigation_click','interface_click','scroll_depth_25','scroll_depth_50','scroll_depth_75','scroll_depth_90']);
 const areas=new Set(['header','menu','search','main','footer']);
 export function safeClickId(value:string){return /^(header|menu|search|main|footer)(?:_(?:link|button)_\d{1,4})?$/.test(value)?value:''}
 export function clickLabel(value:string,fallback:string){const short=value.replace(/\s+/g,' ').trim().slice(0,80);return safeLabel(short)||fallback}
@@ -31,28 +31,38 @@ export function safeTrackedDestination(value:string){try{const u=new URL(value);
 export function navigationEvent(href:string,path:string,area:string){
  if(!publicPage(path)||!areas.has(area))return null;
  try{const u=new URL(href,(typeof location==='undefined' ? studioOrigins[0] : location.origin)+path);let name='navigation_click',label='',destination='',method='';
- if(studioOrigins.includes(u.origin)){if(!publicPage(u.pathname)||u.pathname.replace(/\/$/,'')===path.replace(/\/$/,''))return null;destination=u.origin+u.pathname;label=u.pathname.replace(/\/$/,'')==='/contact'?'상담하기':pageGroup(u.pathname)==='services'?'서비스 보기':pageGroup(u.pathname)==='insights'?'인사이트 보기':pageGroup(u.pathname)==='solutions'?'솔루션 보기':'페이지 이동';if(label==='상담하기')name='consultation_click'}
+ if(studioOrigins.includes(u.origin)){if(!publicPage(u.pathname)||u.pathname.replace(/\/$/,'')===path.replace(/\/$/,''))return null;destination=u.origin+u.pathname;label=u.pathname.replace(/\/$/,'')==='/free-audit'?'무료 진단 신청':u.pathname.replace(/\/$/,'')==='/contact'?'상담하기':pageGroup(u.pathname)==='work'?'작업 사례 보기':pageGroup(u.pathname)==='services'?'서비스 보기':pageGroup(u.pathname)==='insights'?'인사이트 보기':pageGroup(u.pathname)==='solutions'?'솔루션 보기':'페이지 이동';if(label==='상담하기'||label==='무료 진단 신청')name='consultation_click'}
  else{method=u.protocol==='mailto:'?'email':u.hostname==='pf.kakao.com'?'kakao':['instagram.com','www.instagram.com'].includes(u.hostname)?'instagram':'';if(!method)return null;name='contact_click';label=method==='email'?'이메일 연락':method==='kakao'?'카카오톡 연락':'인스타그램 방문';destination=method==='email'?'mailto:':u.origin+'/'}
  return {name,parameters:{page_path:path,link_url:destination,link_text:label,link_id:area,...(method?{contact_method:method}:{})}};
  }catch{return null}
 }
 export function trackInterface(action:string,area:string){if(!/^(menu_(about|services|solutions|insights|resources|desk)|service_tab_(3eo|consulting|website|content|performance|analytics)|search_open|mobile_menu|insight_more|share_link|journey_industry_[0-2]|journey_stage_[0-4]|demand_keyword_[0-3]|research_view_[0-2]|research_topic_[0-5]|research_industry_(saas|manufacturing|tech|commerce|medical|professional|education|local|hospitality|tailoring|impact))$/.test(action)||!areas.has(area))return;trackEvent('interface_click',{page_path:location.pathname,link_text:action,link_id:area})}
+function referralFields():Record<string,string>{
+ const source=new URLSearchParams(location.search).get('utm_source');
+ let host='';
+ try { host=new URL(document.referrer).hostname } catch {}
+ if(source || host && host!==location.hostname) return aiReferral(source,host);
+ // Retain first-touch evidence across full navigations only with separate attribution consent.
+ if(!readMeasurementConsent()?.attribution)return {};
+ const prior=readAttribution();
+ return aiReferral(prior?.utm_source,prior?.referrer_host);
+}
 export function trackEvent(name:string,parameters:Record<string,string|number>={}){
  if(!allowedEvents.has(name)||!measurementAllowed('analytics')||!window.gtag)return;
  const clean:Record<string,string|number>={};for(const key of ['service','content_group','content_slug','contact_method','page_path']){const value=parameters[key];if(typeof value==='string'&&(key==='page_path'?publicPage(value):safeLabel(value)))clean[key]=value}
  if(typeof parameters.link_url==='string'){const destination=safeTrackedDestination(parameters.link_url);if(destination)clean.link_url=destination}
  if(typeof parameters.link_text==='string'&&safeLabel(parameters.link_text))clean.link_text=parameters.link_text;
  if(typeof parameters.link_id==='string'&&safeClickId(parameters.link_id))clean.link_id=parameters.link_id;
- try{window.gtag('event',name,{...clean,send_to:tracking.ga4MeasurementId})}catch{}
+ try{window.gtag('event',name,{...clean,...referralFields(),send_to:tracking.ga4MeasurementId})}catch{}
 }
 let analyticsPage='',pixelPage='';const leads=new Set<string>();
 export function trackPage(path:string){
  if(!publicPage(path))return;initializeMeasurement();
  if(measurementAllowed('analytics')&&window.gtag&&analyticsPage!==path){const prior=analyticsPage;analyticsPage=path;let referrer='';try{const r=new URL(document.referrer);referrer=r.origin===location.origin?location.origin+(publicPage(r.pathname)||'/'):r.origin+'/'}catch{}
   window.gtag('set',{page_location:location.origin+path,page_referrer:prior?location.origin+prior:referrer,page_title:document.title,...campaignParameters(location.search)});trackEvent('page_view',{page_path:path,content_group:pageGroup(path)});
-  const group=pageGroup(path),slug=path.startsWith('/solutions/industries/')?path.split('/')[3]:path.split('/').filter(Boolean)[1];if(slug&&slug!=='category'&&['services','solutions','insights'].includes(group))trackEvent(group==='services'?'view_service':group==='solutions'?'view_solution':'view_insight',{content_group:group,content_slug:slug});
+  const group=pageGroup(path),slug=path.startsWith('/solutions/industries/')?path.split('/')[3]:path.split('/').filter(Boolean)[1];if(slug&&slug!=='category'&&['work','services','solutions','insights'].includes(group))trackEvent(group==='work'?'view_work':group==='services'?'view_service':group==='solutions'?'view_solution':'view_insight',{content_group:group,content_slug:slug});
  }
  if(measurementAllowed('marketing')&&window.fbq&&pixelPage!==path){pixelPage=path;window.fbq('track','PageView',{}, {eventID:crypto.randomUUID()})}
 }
-export function trackLead(reference:string){if(!/^[a-f0-9-]{36}$/i.test(reference)||leads.has(reference))return;leads.add(reference);trackEvent('generate_lead',{content_group:'contact'});try{if(measurementAllowed('marketing')&&window.fbq)window.fbq('track','Lead',{}, {eventID:'lead-'+reference})}catch{}}
+export function trackLead(reference:string){if(!/^[a-f0-9-]{36}$/i.test(reference)||leads.has(reference))return;leads.add(reference);trackEvent('generate_lead',{content_group:'contact',page_path:location.pathname,contact_method:location.pathname.startsWith('/free-audit')?'free_audit':'project_inquiry'});try{if(measurementAllowed('marketing')&&window.fbq)window.fbq('track','Lead',{}, {eventID:'lead-'+reference})}catch{}}
 export function clearMeasurementCookies(){for(const entry of document.cookie.split(';')){const name=entry.split('=')[0].trim();if(!/^(_ga($|_)|_gid$|_gat|_fbp$|_fbc$)/.test(name))continue;for(const domain of ['',location.hostname,'.'+location.hostname])document.cookie=name+'=;Max-Age=0;path=/;'+(domain?'domain='+domain+';':'')+'SameSite=Lax;Secure'}}
