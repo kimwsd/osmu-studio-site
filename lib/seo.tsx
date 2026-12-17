@@ -1,3 +1,4 @@
+import {directory} from './service-directory';
 import brand from "@/lib/brand-identity.json";
 import studioRelease from './studio-release.json';
 import {pageLastModified} from './page-updates';
@@ -26,6 +27,7 @@ export function metaFor(path:string):Metadata{
 export function pageSchema(path:string){
  const meta=metaFor(path);
  const article=path.startsWith('/insights/')?articles.find(a=>path==='/insights/'+a.slug):undefined;
+ const service=article&&directory.find(s=>s.key===article.service);
  const title=typeof meta.title==='object'&&meta.title&&'absolute' in meta.title?meta.title.absolute:'3EO';
- return {'@context':'https://schema.org','@type':path==='/about'?'AboutPage':['/insights','/services','/solutions','/resources','/cases'].includes(path)||path.includes('/category/')?'CollectionPage':'WebPage','@id':baseUrl+(path==='/'?'/':path+'/')+'#webpage',url:baseUrl+(path==='/'?'/':path+'/'),name:title,description:meta.description,...(pageLastModified(path)?{dateModified:pageLastModified(path)}:{}),...(article?{mainEntity:{'@id':baseUrl+path+'/#article'}}:path.startsWith('/insights/')?{}:{image:baseUrl+'/osmu-logo-square-20261109.png',primaryImageOfPage:{'@type':'ImageObject',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512}}),inLanguage:'ko-KR',...(path==='/about'?{about:{'@id':baseUrl+'/#organization'},mainEntity:{'@id':baseUrl+'/#organization'}}:{}),isPartOf:{'@type':'WebSite','@id':baseUrl+'/#website',...brand,url:baseUrl+'/',publisher:{'@id':baseUrl+'/#organization'}}};
+ return {'@context':'https://schema.org','@type':path==='/about'?'AboutPage':['/insights','/services','/solutions','/resources','/cases'].includes(path)||path.includes('/category/')?'CollectionPage':'WebPage','@id':baseUrl+(path==='/'?'/':path+'/')+'#webpage',url:baseUrl+(path==='/'?'/':path+'/'),name:title,description:meta.description,...(pageLastModified(path)?{dateModified:pageLastModified(path)}:{}),...(article?{relatedLink:[baseUrl+(service?.path||'/services')+'/',baseUrl+'/free-audit/'],mainEntity:{'@id':baseUrl+path+'/#article'}}:path.startsWith('/insights/')?{}:{image:baseUrl+'/osmu-logo-square-20261109.png',primaryImageOfPage:{'@type':'ImageObject',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512}}),inLanguage:'ko-KR',...(path==='/about'?{about:{'@id':baseUrl+'/#organization'},mainEntity:{'@id':baseUrl+'/#organization'}}:{}),isPartOf:{'@type':'WebSite','@id':baseUrl+'/#website',...brand,url:baseUrl+'/',publisher:{'@id':baseUrl+'/#organization'}}};
 }

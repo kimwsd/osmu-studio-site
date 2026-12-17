@@ -1,3 +1,4 @@
+import {ServiceScope} from './service-comparison';
 import {IllustratedServiceHero} from './illustrated-service-hero';
 import {auditLink, servicePaths, services} from '@/lib/funnel-catalog';
 import type {offerGuides} from '@/lib/offer-guides';
@@ -36,6 +37,18 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       {!hasHero&&!onpage&&<h1>{offer.title}</h1>}
       {hasHero?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
     </header>
+    {offer.path==='/services/3eo'&&<section className="fn-row" id="agent-search">
+      <h2>AI가 업체를 비교할 때 어떤 정보를 확인할까요?</h2>
+      <div>
+        <p>AI 에이전트 검색 최적화(ASO)는 고객이 맡긴 일을 기준으로 점검합니다. 예를 들어 “홈페이지 제작과 검색 최적화를 함께 맡길 곳을 찾아줘”라는 요청이라면 다음 세 가지를 확인해 보세요.</p>
+        <ol className="fn-offer-steps">
+          <li>공식 페이지에서 <a href="/services/website/">홈페이지 제작</a>과 검색 최적화의 작업 범위와 결과물을 구분할 수 있나요?</li>
+          <li><a href="/work/">작업 사례</a>의 수치가 실제 결과인지 가상의 목표인지 확인할 수 있나요?</li>
+          <li>비용을 결정하는 조건을 읽고 <a href="/contact/">프로젝트 문의</a>에 필요한 자료와 절차를 찾을 수 있나요?</li>
+        </ol>
+        <p>AI 답변에 나온 업체명과 출처, 그 링크를 통한 방문, 접수된 문의는 각각 별도로 확인합니다.</p>
+      </div>
+    </section>}
     {offer.path==='/solutions/commerce'&&<CommerceOptions/>}
     <section className="fn-row"><h2>상담 전에 무엇을 준비하나요?</h2><p>{guide.prepare}</p></section>
     <section className="fn-row"><h2>어떤 순서로 진행하나요?</h2>
@@ -50,6 +63,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
         const service = services.find(([key]) => key === id)!;
         return <li key={id}><a href={servicePaths[id] + '/'}>{service[1]}</a> · {service[3]}</li>;
       })}</ul></section>}
+    <ServiceScope path={offer.path}/>
     <section className="fn-row"><h2>의뢰 전에 자주 묻는 질문</h2><div>
       {guide.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </div></section>

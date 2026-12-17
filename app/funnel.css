@@ -157,3 +157,22 @@ a.fn-card:hover{border-color:#73649e}
   padding-top: 0;
   border-top: 0;
 }
+
+/* Shared by visitors and assistive browsers. Keep row and column headers in the DOM. */
+.service-comparison {margin-block:clamp(44px,6vw,88px);scroll-margin-top:112px}
+.fn-section .service-comparison table {margin:24px 0;line-height:1.65;table-layout:fixed}
+.service-comparison caption {text-align:left;color:inherit;margin-bottom:18px;line-height:1.65}
+.service-comparison tr {scroll-margin-top:112px}
+.service-comparison thead th {background:var(--fn-ink);color:white}
+.service-comparison thead th:first-child {width:25%}
+.service-comparison a {text-decoration:underline;text-underline-offset:4px}
+.service-comparison :is(th,td) {vertical-align:top;overflow-wrap:anywhere}
+.service-comparison .result-prefix {display:none}
+@media(max-width:740px){
+  .service-comparison thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .service-comparison :is(table,tbody,tr,th,td,caption) {display:block}
+  .service-comparison tbody tr {border-top:1px solid var(--fn-line);padding-block:18px}
+  .fn-section .service-comparison tbody :is(th,td) {border:0;padding:5px 0}
+  .service-comparison tbody th {font-size:1.15rem}
+  .service-comparison .result-prefix {display:inline}
+}

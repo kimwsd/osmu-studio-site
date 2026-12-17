@@ -2,7 +2,7 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {readAttribution} from '@/lib/attribution';
-import {trackLead} from '@/lib/tracking';
+import {trackEvent,trackLead} from '@/lib/tracking';
 import {usePathname} from 'next/navigation';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
 
@@ -39,6 +39,12 @@ export function FunnelHeader(){
 export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet|'tool_audit';context?:AuditContext}){
  const [busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
  const requestId=useRef(''),inFlight=useRef(false);
+ const started=useRef(false);
+ function startContact(){
+  if(started.current||!['contact','project_inquiry'].includes(kind))return;
+  started.current=true;
+  trackEvent('contact_start',{page_path:location.pathname,contact_method:kind==='contact'?'free_audit':'project_inquiry'});
+ }
  const project=kind==='project_inquiry';
  const audit=kind==='contact';
  const needsApplicant=kind==='deck'||audit;
@@ -65,13 +71,13 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
-  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);setDone(true)}
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
  if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'자료 열람하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
- return <form ref={formRef} className="fn-form" onSubmit={send} onInput={syncFields} onChange={syncFields}>
+ return <form ref={formRef} className="fn-form" aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
  {project&&<div className="fn-project-pair"><label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50}/></label><label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label></div>}
  {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
@@ -96,7 +102,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
-   <div><label><input type="checkbox" required name="consent"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
+   <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
  </fieldset>
  <div className="fn-material-action">
    {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}

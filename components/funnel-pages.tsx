@@ -1,3 +1,4 @@
+import {ServiceComparison} from './service-comparison';
 import {BuyerJourney} from './customer-journey';
 import {serviceExamples} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
@@ -6,7 +7,7 @@ import {DirectoryPage} from './published-pages';
 import {categoryGuides,insightCategories,publishedMeta} from '@/lib/published-pages';
 import {offerGuides} from '@/lib/offer-guides';
 import {OfferGuide} from './offer-guide';
-import {auditLink,blueprints,faqs,resources,servicePaths,services,solutionLinks,toolsList} from '@/lib/funnel-catalog';
+import {auditLink,faqs,resources,toolsList} from '@/lib/funnel-catalog';
 import {AuditTool,DeckButton,LeadForm,Roas,SituationTabs} from './funnel-controls';
 import {articles} from '@/lib/content';
 import {DeskTool} from './desk-interactive';
@@ -53,7 +54,7 @@ export function FunnelPage({path}:{path:string}){
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 가상 사례 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><p>상담에서 같은 질문을 계속 받으면 콘텐츠 제작을, 답을 읽은 고객이 신청을 마치지 못하면 홈페이지 제작을 살펴보세요. 문의가 접수된 뒤 담당자 배정에서 자주 멈춘다면 업무 자동화부터 검토할 수 있습니다.</p>{services.map(([key,t,d,o])=><section id={key} className="fn-row" key={key}><h2>{t}</h2><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p><a className="fn-intake-switch" href={servicePaths[key]+'/'}>{t} 자세히 보기 →</a></div></section>)}{[['analytics','데이터 분석·측정','방문부터 실제 문의 접수까지 기록을 대조합니다.'],['consulting','마케팅 컨설팅','검색·콘텐츠·채널의 우선순위를 정합니다.']].map(([id,title,intro])=><section key={id} className="fn-row"><h2>{title}</h2><div><p>{intro}</p><a href={'/services/'+id+'/'}>{title} 자세히 보기 →</a></div></section>)}<Bottom/></div>;
+ if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><p>상담에서 같은 질문을 계속 받으면 콘텐츠 제작을, 답을 읽은 고객이 신청을 마치지 못하면 홈페이지 제작을 살펴보세요. 문의가 접수된 뒤 담당자 배정에서 자주 멈춘다면 업무 자동화부터 검토할 수 있습니다.</p><ServiceComparison/><Bottom/></div>;
  if(path==='/pricing')return <div className="fn-section fn-page"><h1>비용과 의뢰 범위</h1><p>어디가 문제인지 확인하고 싶다면 대표 페이지 한 곳부터 무료로 점검받으세요. 견적이 필요하다면 페이지 수, 제작할 자료, 연결할 업무와 운영 기간을 알려주세요. 같은 홈페이지 제작이라도 이 범위에 따라 금액이 달라집니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p>{[
  ['유료 정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
  ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],

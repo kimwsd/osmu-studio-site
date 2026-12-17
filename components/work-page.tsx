@@ -49,7 +49,7 @@ export function WorkArticle({row}: {row: WorkRow}) {
   const related = workCases[(index + 1) % workCases.length];
   return <article className="fn-section work-article">
     <a href="/work/">← 작업 사례 전체 보기</a>
-    <header><small>{doc.sector} · {doc.kind==='example'?'가상 설계 사례':'프로젝트 사례'}</small><h1>{doc.title}</h1><p>{doc.summary}</p><CaseImage image={doc.cover}/></header>
+    <header><small>{doc.sector} · {doc.kind==='example'?'가상 설계 사례':'프로젝트 사례'}</small><h1>{doc.title}</h1><p>{doc.summary}</p>{doc.kind==='example'&&<p>아래 수치와 개선 과정은 이해를 돕기 위한 가정입니다. 실제 고객 성과로 해석하지 마세요.</p>}<CaseImage image={doc.cover}/></header>
     <nav className="work-contents" aria-label="사례 목차"><a href="#context">고객의 문제</a><a href="#approach">작업과 결과물</a><a href="#comparison">작업 전후</a><a href="#measurement">결과와 판단 지표</a></nav>
     <section id="context"><h2>{item?.cover_question || '어떤 문제가 있었나요?'}</h2><p>{doc.context||doc.before}</p>
       {item&&<details><summary>고객이 검색하고 비교하는 과정 보기</summary><ol className="buyer-journey">{solutionDetails[item.slug].journey.map(([stage, question, answer]) =>
@@ -73,6 +73,6 @@ export function WorkArticle({row}: {row: WorkRow}) {
       </table>
       <p>목표 처리 시간에 도달하면 월 {Number(hours.toFixed(1))}시간을 다른 업무에 쓸 수 있습니다. 시간당 3만 원을 적용하고 월 도구비 {operatingCost.toLocaleString('ko-KR')}원을 빼면 약 {value.toLocaleString('ko-KR')}원에 해당합니다. 이 계산에서는 초기 도입 비용을 제외했습니다.</p></>}
     </section>
-    <aside className="work-end"><a className="fn-button" href="/contact/">비슷한 프로젝트 문의하기 →</a><a href={'/work/' + related.slug + '/'}>다음 사례 · {related.title} →</a></aside>
+    <aside className="work-end"><a href="/services/#compare">서비스별 결과물 비교하기 →</a><a className="fn-button" href="/contact/">비슷한 프로젝트 문의하기 →</a><a href={'/work/' + related.slug + '/'}>다음 사례 · {related.title} →</a></aside>
   </article>;
 }

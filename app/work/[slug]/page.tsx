@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
 import {WorkArticle} from '@/components/work-page';
 import {publicCase} from '@/lib/work-public';
-import {baseUrl,isPublic} from '@/lib/seo';
+import {baseUrl,isPublic,JsonLd} from '@/lib/seo';
 import {safeMediaUrl} from '@/lib/cms-types';
 type Props={params:Promise<{slug:string}>};
 export const dynamic='force-dynamic';
@@ -14,5 +14,18 @@ export async function generateMetadata({params}:Props){
 }
 export default async function Page({params}:Props){
   const row=await publicCase((await params).slug);if(!row)notFound();
-  return <WorkArticle row={row}/>;
+  const url=baseUrl+'/work/'+row.slug+'/';
+  const doc=row.document;
+  const label=doc.kind==='example'?'가상 설계 사례':'프로젝트 사례';
+  return <>
+    <JsonLd data={{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',
+      url,name:doc.title,description:label+' · '+doc.summary,genre:label,inLanguage:'ko-KR',
+      isPartOf:{'@id':baseUrl+'/work/#webpage'},publisher:{'@id':baseUrl+'/#organization'},
+      breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:'홈',item:baseUrl+'/'},
+        {'@type':'ListItem',position:2,name:'작업 사례',item:baseUrl+'/work/'},
+        {'@type':'ListItem',position:3,name:doc.title,item:url}
+      ]}}}/>
+    <WorkArticle row={row}/>
+  </>;
 }
