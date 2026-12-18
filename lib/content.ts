@@ -1,3 +1,4 @@
+import {withDecisionExample} from './editorial/decision-examples';
 import {ga4LeadEditorial,insightArticles,originalGa4LeadSummary,originalGa4LeadTitle} from './insight-guides';
 import cmsSnapshot from './cms-snapshot.json';
 import moduAiLaunch from './editorial/modu-ai-korea-marketing.json';
@@ -67,7 +68,7 @@ export const articles:Article[]=(missingEditorial.length?[...missingEditorial,..
  }).join('\n')}:block),
  sources:a.sources.map(link=>({...link,url:canonicalContentHref(link.url)})),
  sections:a.sections.map(section=>section.links?{...section,links:section.links.map(link=>({...link,url:canonicalContentHref(link.url)}))}:section)
-}));
+})).map(withDecisionExample);
 export const nav=[{name:'Desk',href:'/tools',children:[['3EO Desk 전체 보기','/tools'],['웹사이트 자가 점검','/tools/checklist'],['서비스 시작점 찾기','/tools/plan-finder'],['UTM 링크 만들기','/tools/utm-builder'],['검색·공유 미리보기','/tools/share-preview']]},{name:'About',href:'/about',children:[['회사소개','/about'],['일하는 방식','/process']]},{name:'Services',href:'/services',children:services.map(s=>[s.name,'/services/'+s.slug])},{name:'Solutions',href:'/solutions',children:solutions.map(s=>[s.name,'/solutions/'+s.slug])},{name:'Insights',href:'/insights',children:[['전체 인사이트','/insights'],['실무 가이드','/resources'],['프로젝트 기록','/cases']]},{name:'Resources',href:'/resources',children:[['자료실','/resources'],['서비스 찾아보기','/tools/plan-finder'],['웹사이트 자가 점검','/tools/checklist'],['비용·일정 안내','/pricing']]}];
 const deskNav=nav.shift()!;nav.push(deskNav);
 export const routes=['/tools','/tools/utm-builder','/tools/share-preview','/','/about','/process','/services','/solutions','/insights','/resources','/cases','/contact','/pricing','/faq','/privacy','/terms','/admin','/tools/plan-finder','/tools/checklist',...services.map(s=>'/services/'+s.slug),...solutions.map(s=>'/solutions/'+s.slug),...articles.map(a=>'/insights/'+a.slug),...categories.slice(1).map((_,i)=>'/insights/category/'+['seo','aeo-geo','website','content','performance','analytics'][i])];

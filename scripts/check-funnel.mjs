@@ -58,7 +58,7 @@ for(const path of paths){
  if(path==='/'){
   const primaryLinks=[['/about/','회사소개'],['/services/','서비스'],['/insights/','인사이트'],['/tools/','무료도구']];
   const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
-  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),primaryLinks);
+  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),[...primaryLinks.slice(0,2),['/services/3eo/','SEO·AEO·GEO'],['/process/','진행 과정'],['/pricing/','비용 안내'],...primaryLinks.slice(2),['/resources/','자료실']]);
   assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),primaryLinks);
   for(const [target] of primaryLinks)assert.ok(paths.includes(target),target);
   for(const target of ['/about/','/services/','/solutions/','/work/','/insights/','/tools/']){
@@ -97,7 +97,7 @@ for(const path of paths){
  if(path==='/'){
   const graph=JSON.parse(doc.querySelector('head script[type="application/ld+json"]').innerHTML)['@graph'];
   const org=graph.find(x=>[x['@type']].flat().includes('ProfessionalService'));
-  assert.equal(org.hasOfferCatalog.itemListElement.length,7);
+  assert.equal(org.hasOfferCatalog.itemListElement.length,9);
   assert.equal(org.address.addressLocality,'천안시');
   assert.ok(org.alternateName.includes('OSMU STUDIO'));
   assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,5);
