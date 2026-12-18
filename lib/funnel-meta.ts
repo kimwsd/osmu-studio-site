@@ -27,7 +27,13 @@ const desc:Record<string,string>={
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/') && !publishedMeta[path])return metaFor(path);
  const offer=offerGuides.find(item=>item.path===path);
- const searchTitle:Record<string,string>={'/tools/audit':'무료 SEO 진단기 · 홈페이지 URL 점검','/tools/utm-builder':'UTM 링크 만들기 · GA4 캠페인 URL 빌더','/tools/checklist':'홈페이지 자가 점검 체크리스트 8가지','/tools/share-preview':'검색 결과와 SNS 공유 미리보기 · 제목과 OG 이미지','/insights':'SEO·AEO·GEO와 광고 성과 분석 인사이트','/tools':'무료 SEO 진단기·UTM 빌더·광고 계산기'};
+ const searchTitle:Record<string,string>={
+ '/services':'SEO·AI 검색·웹사이트 제작·광고 운영 서비스 비교',
+ '/resources':'마케팅 실무 자료실 · 검색 진단과 광고 성과 가이드',
+ '/insights/category/aeo-geo':'AEO·GEO 가이드 · AI 인용 확인과 브랜드 노출 사례',
+ '/insights/category/analytics':'GA4 데이터 분석 · 유입과 실제 문의 추적 가이드',
+ '/insights/category/content':'콘텐츠 기획 · 고객 질문과 서비스 페이지 작성법',
+ '/tools/audit':'무료 SEO 진단기 · 홈페이지 URL 점검','/tools/utm-builder':'UTM 링크 만들기 · GA4 캠페인 URL 빌더','/tools/checklist':'홈페이지 자가 점검 체크리스트 8가지','/tools/share-preview':'검색 결과와 SNS 공유 미리보기 · 제목과 OG 이미지','/insights':'SEO·AEO·GEO와 광고 성과 분석 인사이트','/tools':'무료 SEO 진단기·UTM 빌더·광고 계산기'};
  const name=searchTitle[path]||(path==='/tools/roas'?'ROAS 계산기 · 광고비와 매출로 광고수익률 계산':undefined)||(path==='/about'?'천안 마케팅 스튜디오 · 회사 소개':undefined)||publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무 스튜디오 (OSMU STUDIO) | SEO·AEO·GEO 마케팅':name+' | 오스무스튜디오';
  const description=(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
@@ -57,9 +63,11 @@ export function discoveryGraph(path:string) {
  const collection=category||['/insights','/solutions','/tools','/resources'].includes(path);
  const existingPage=path==='/services'||path.startsWith('/services/');
  const parent=category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
+ const categoryName=category?publishedMeta[path]?.title.replace(/ 인사이트$/,''):null;
+ const listed=path==='/insights'||category?articles.filter(a=>!category||a.category===categoryName):[];
  const crumbs=parent?[['홈','/'],parent,[name,path+'/']]:[];
  return {'@context':'https://schema.org','@graph':[
-  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
+  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
   ...(parent?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:baseUrl+href}))}]:[])
  ]};
 }

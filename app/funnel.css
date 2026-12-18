@@ -176,3 +176,19 @@ a.fn-card:hover{border-color:#73649e}
   .service-comparison tbody th {font-size:1.15rem}
   .service-comparison .result-prefix {display:inline}
 }
+
+/* Keep long tables inside the mobile viewport and retain visible keyboard focus. */
+.calc-page .calc-guide,.calc-page .calc-table-scroll {min-width:0;max-width:100%}
+.calc-page .calc-table-scroll {overflow-x:auto}
+.calc-page .calc-table-scroll:focus-visible,#analysis-data:focus-visible {outline:3px solid #196346;outline-offset:3px}
+.fn-page .fn-stage .fn-section p,.fn-page .fn-stage .fn-section .fn-intake-switch{color:#e1e1eb}
+main .insight-media figcaption,main .desk-section-heading>p,main .desk-result small,main .section:has(.desk-editor-grid)>p,
+main .atlas-side-card small,main .atlas-side-card span,main .atlas-detail>div>p,main .atlas-detail>div>.eyebrow,
+main #industry-research-notes summary span,main .atlas-tabs button[aria-pressed="false"] small,
+main #engagements article>div>small,main .process-number {color:#47594f}
+main .fn-reading {padding-block:clamp(24px,4vw,54px);border-top:1px solid #d6d8df}
+main .fn-reading p{max-width:68ch;line-height:1.75}
+main .fn-reading ul {list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+main .fn-reading a {text-decoration:underline;text-underline-offset:4px;line-height:1.65;overflow-wrap:anywhere}
+main .fn-story .story-summary {font-size:15px;line-height:1.65;color:#444850}
+@media(prefers-reduced-motion:reduce){.fn-hero video {visibility:hidden}.fn-hero {background:#191924 url('/funnel-media/columns-cover.webp') center/cover no-repeat}}
