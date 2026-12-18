@@ -1,0 +1,32 @@
+// Run against a public deployment after release: node scripts/check-public-search.mjs
+import {parse} from 'node-html-parser';
+import assert from 'node:assert/strict';
+const origin='https://www.osmu-studio.com';
+const get=async url=>{
+ const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000)});
+ assert.equal(response.status,200,url);
+ assert.doesNotMatch(response.headers.get('x-robots-tag')||'',/noindex/i,url);
+ return response.text();
+};
+const urls=[...(await get(origin+'/sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(urls).size,urls.length);
+for(const slug of ['audit','utm-builder','checklist','share-preview'])assert(urls.includes(origin+'/tools/'+slug+'/'));
+const pending=[...urls],titles=new Set();
+async function worker(){
+ while(pending.length){
+  const url=pending.shift();
+  assert.equal(new URL(url).origin,origin);
+  const root=parse(await get(url));
+  assert.equal(root.querySelector('link[rel=canonical]')?.getAttribute('href'),url,url);
+  assert.equal(root.querySelectorAll('h1').length,1,url);
+  const title=root.querySelector('title')?.text.trim();
+  assert(title&&!titles.has(title),url);titles.add(title);
+  assert(root.querySelector('meta[name=description]')?.getAttribute('content'),url);
+  for(const meta of root.querySelectorAll('meta[name=robots],meta[name=googlebot]'))assert.doesNotMatch(meta.getAttribute('content')||'',/noindex/i,url);
+  const blocks=root.querySelectorAll('script[type="application/ld+json"]');
+  assert(blocks.length,url);
+  for(const block of blocks)JSON.parse(block.rawText);
+ }
+}
+await Promise.all([worker(),worker(),worker()]);
+console.log('Passed:',urls.length);

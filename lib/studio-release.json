@@ -53,10 +53,7 @@
     "/privacy/",
     "/terms/",
     "/pricing/",
-    "/tools/utm-builder/",
-    "/tools/share-preview/",
-    "/tools/plan-finder/",
-    "/tools/checklist/"
+    "/tools/plan-finder/"
   ],
   "reusedPaths": [
     "/tools/",

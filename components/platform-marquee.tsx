@@ -1,3 +1,4 @@
+import {mediaDimensions} from '@/lib/media-dimensions';
 import rows from '@/lib/platform-logos.json';
 import './platform-marquee.css';
 
@@ -18,7 +19,7 @@ export function PlatformMarquee() {
               <ul className="brand-marquee-group" key={copy} aria-hidden={copy > 0 || undefined}>
                 {row.map(([name, file]) => (
                   <li key={name} title={name}>
-                    <img src={'/funnel-media/platforms/' + file} alt={name} />
+                    <img {...mediaDimensions('/funnel-media/platforms/' + file)} src={'/funnel-media/platforms/' + file} alt={name} />
                   </li>
                 ))}
               </ul>
