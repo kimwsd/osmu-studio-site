@@ -44,13 +44,17 @@ export function HomeFunnel(){return <div className="fn-page">
  <Bottom/></div>}
 export function FunnelPage({path}:{path:string}){
  const offer=offerGuides.find(item=>item.path===path);
- if(['/tools/checklist','/tools/plan-finder','/tools/share-preview'].includes(path))return <PageContent path={path}/>;
+ if(path==='/tools/plan-finder')return <PageContent path={path}/>;
+ if(path==='/tools/checklist')return <><PageContent path={path}/><aside className="fn-section"><h2>점검한 뒤 무엇부터 고칠까요?</h2><p>체크 개수는 검색 순위를 예측하지 않습니다. 휴대전화에서 처음 방문한 고객처럼 서비스 설명을 찾고 문의 화면까지 이동해 보세요. 버튼이 작동하지 않으면 그 문제를 먼저 고치고, 설명이 모호하면 대상과 제공 범위를 첫 문단에 적어 보세요.</p><a href="/insights/service-page-answers/">상담 전에 고객이 찾는 다섯 가지 답 보기 →</a></aside></>;
+ if(path==='/tools/share-preview')return <><PageContent path={path}/><aside className="fn-section"><h2>실제로 공유한 카드가 예시와 다른 이유는 뭘까요?</h2><p>여기서는 입력한 값으로 예시를 만듭니다. 검색엔진은 검색어에 맞춰 제목이나 설명을 바꿀 수 있고, 메신저는 예전 이미지를 저장해 두기도 합니다. 실제 페이지의 og:title, og:description, og:image와 로그인 없이 이미지 주소가 열리는지 확인하세요.</p><a href="/tools/audit/">공개 페이지의 제목과 설명 점검하기 →</a></aside></>;
+ if(path==='/tools/audit')return <article className="fn-section"><h1>무료 홈페이지 SEO 진단기</h1><p>검색에 보여주고 싶은 공개 페이지 한 곳의 주소를 입력하세요. 제목과 설명, 대표 주소처럼 검색엔진이 페이지를 구분할 때 참고하는 정보를 점검합니다. 로그인 링크나 개인정보가 포함된 주소는 입력하지 마세요.</p><AuditTool/><section id="interpret"><h2>점검을 통과했는데 검색에 안 보이면 어떻게 하나요?</h2><p>이 도구는 페이지에서 읽을 수 있는 요소를 확인합니다. 실제 등록 여부는 Google Search Console의 URL 검사와 네이버 서치어드바이저에서 확인하세요. 구글에 이미 등록됐다면 어떤 검색어로 노출됐는지 실적 보고서에서 확인하는 것이 다음 단계입니다.</p><p><a href="/insights/seo-indexing-versus-ranking/">색인 문제와 순위 문제 구별하기 →</a></p><a href="/services/3eo/">검색·AI 노출 진단 범위 보기 →</a></section></article>;
 
  if(path.startsWith('/insights/category/')){
    const category=insightCategories.find(([slug])=>path.endsWith('/'+slug))!;
    const guide=categoryGuides[category[0]];
    return <section className="fn-section"><h1>{category[1]} 인사이트</h1><p>{guide.description}</p><p><a className="fn-intake-switch" href={guide.href}>{guide.label} →</a></p><InsightCards items={cards} filter={category[1]}/></section>;
  }
+ if(path==='/services/3eo')return <><DirectoryPage path={path} offer={offer}/><aside className="fn-section fn-row"><h2>SEO·AEO·GEO 대행을 맡기기 전에 무엇을 확인할까요?</h2><div><p>업체에 대표 페이지 한 곳의 수정 전 기록과 수정 후 검증 방법을 요청하세요. 검색은 색인 여부와 비브랜드 검색어 노출을, AI 답변은 같은 질문에서 실제로 연결된 출처와 설명의 정확성을 비교합니다.</p><p><a href="/insights/seo-agency-cost-quote-checklist/">SEO 견적에서 빠지기 쉬운 항목 →</a></p><p><a href="/insights/ai-citation-measurement/">AI 인용과 브랜드 언급을 구분하는 법 →</a></p><a href="/tools/audit/">내 홈페이지부터 점검하기 →</a></div></aside></>;
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 가상 사례 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
@@ -72,10 +76,10 @@ export function FunnelPage({path}:{path:string}){
    <p>영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 결과 안내까지 무료이며 관리자 계정이나 결제 정보는 필요하지 않습니다. 브랜드명만으로 공식 사이트를 찾기 어려우면 주소를 먼저 여쭙습니다.</p>
    <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
   </div><LeadForm kind="contact"/></div>;
- if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>브랜드가 검색 결과에서 보이지 않으면 SEO부터, AI 답변의 설명이 부정확하면 AEO · GEO부터 읽어보세요. 광고 클릭과 실제 문의 건수가 다를 때 확인할 내용은 데이터 분석에 모았습니다.</p><InsightCards items={cards}/></div>;
+ if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>브랜드가 검색 결과에서 보이지 않으면 SEO부터, AI 답변의 설명이 부정확하면 AEO · GEO부터 읽어보세요. 광고 클릭과 실제 문의 건수가 다를 때 확인할 내용은 데이터 분석에 모았습니다.</p><nav className="fn-actions" aria-label="고민별 시작 가이드"><a href="/insights/seo-indexing-versus-ranking/">구글에 페이지가 안 보일 때 →</a><a href="/insights/ai-citation-measurement/">AI 인용을 확인할 때 →</a><a href="/insights/ga4-lead-not-click/">클릭과 문의가 다를 때 →</a></nav><InsightCards items={cards}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>노출이 고민이면 웹사이트 자가진단기로 대표 페이지를 확인하세요. 예산을 정하는 중이라면 손익분기 ROAS와 광고 예산 계산기를, 광고를 막 집행한다면 캠페인 링크를 구분하는 UTM 빌더를 사용할 수 있습니다.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
- if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
+ if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><h2>뉴스레터와 광고에서 온 방문을 어떻게 구분하나요?</h2><p>같은 이벤트 페이지를 안내해도 뉴스레터에는 출처 newsletter, 매체 email을 입력하고 인스타그램 광고에는 출처 instagram, 매체 paid_social을 입력하세요. 두 링크의 캠페인 이름은 spring_sale처럼 통일합니다.</p><p>외부 채널에 링크를 배포한 뒤 GA4 트래픽 획득 보고서에서 세션 소스/매체와 세션 캠페인을 확인하세요. 사이트 내부 이동에는 UTM을 붙이지 말고 이메일 주소 등 개인정보도 넣지 마세요.</p><p><a href="/insights/utm-campaign-naming/">UTM 이름을 정하는 기준과 예시 →</a></p><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
  if(path==='/tools/roas')return <article className="fn-section fn-page">
    <header><h1>매체별 ROAS 계산기</h1><p>ROAS는 광고비 대비 광고에 기여가 잡힌 매출의 비율입니다. 같은 기간의 광고비와 광고 기여 매출을 넣어 네이버·카카오·구글·메타·유튜브의 광고수익률을 비교하세요.</p>
      <p><a className="fn-button" href="#roas-input">ROAS 계산하기 ↓</a></p></header>

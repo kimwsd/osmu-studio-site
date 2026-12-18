@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
 import {PageContent} from '@/components/pages';
 import {FunnelPage} from '@/components/funnel-pages';
-import {appPaths,funnelMeta} from '@/lib/funnel-meta';
+import {appPaths,funnelMeta,discoveryGraph} from '@/lib/funnel-meta';
 import {JsonLd,pageSchema} from '@/lib/seo';
 export const dynamicParams=false;
 export function generateStaticParams(){return appPaths.filter(p=>p!=='/' && p!=='/work' && !p.startsWith('/work/')).map(p=>({slug:p.slice(1).split('/')}))}
@@ -10,4 +10,5 @@ export async function generateMetadata({params}:Props){return funnelMeta('/'+(aw
 export default async function Page({params}:Props){const path='/'+(await params).slug.join('/');if(!appPaths.includes(path))notFound();
  if(path.startsWith('/insights/')&&!path.startsWith('/insights/category/'))return <><JsonLd data={pageSchema(path)}/><PageContent path={path}/></>;
  if(['/privacy','/terms','/admin'].includes(path))return <PageContent path={path}/>;
- return <FunnelPage path={path}/>}
+ const data=discoveryGraph(path);
+ return <>{data&&<JsonLd data={data}/>}<FunnelPage path={path}/></>}
