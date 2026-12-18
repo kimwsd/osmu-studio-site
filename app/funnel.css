@@ -192,3 +192,7 @@ main .fn-reading ul {list-style:none;margin:20px 0 0;padding:0;display:grid;gap:
 main .fn-reading a {text-decoration:underline;text-underline-offset:4px;line-height:1.65;overflow-wrap:anywhere}
 main .fn-story .story-summary {font-size:15px;line-height:1.65;color:#444850}
 @media(prefers-reduced-motion:reduce){.fn-hero video {visibility:hidden}.fn-hero {background:#191924 url('/funnel-media/columns-cover.webp') center/cover no-repeat}}
+
+#research-atlas .atlas-paper .atlas-detail>div>.eyebrow,#research-atlas .atlas-paper .atlas-detail>div>p,
+#research-atlas .atlas-tabs button[aria-pressed=false] small {color:#41584b}
+#research-atlas .atlas-tabs button small {opacity:1}
