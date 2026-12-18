@@ -23,11 +23,11 @@ export function QuestionNetwork({hub,topics,selected,onSelect,id}:{hub:string;to
   <circle cx="500" cy="340" r="67" fill="#0c4935"/>
   <text x="500" y="323" textAnchor="middle" fill="#bce9cd" fontSize="12" letterSpacing="2">SEARCH TOPIC</text>
   <text x="500" y="350" textAnchor="middle" fill="#fff" fontSize="20" fontWeight="700">{hub}</text>
-  {centers.map(([x,y],i)=><g key={topics[i].name} role="button" tabIndex={0} aria-label={topics[i].name+' 질문 보기'} aria-pressed={selected===i} data-analytics-action={'research_topic_'+i} className="atlas-node" onClick={()=>onSelect(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i)}}}>
+  {centers.map(([x,y],i)=><g key={topics[i].name} onClick={()=>onSelect(i)}><g role="button" tabIndex={0} aria-label={topics[i].name+' 질문 보기'} aria-pressed={selected===i} data-analytics-action={'research_topic_'+i} className="atlas-node" onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i)}}}>
    <circle cx={x} cy={y} r="54" fill={selected===i?'#d1eddb':'transparent'}/>
    <circle cx={x} cy={y} r="43" fill={selected===i?'#0c6043':'#d7eee1'} stroke={selected===i?'#0c6043':'#b9d5c5'} strokeWidth="2"/>
-   <text x={x} y={y+5} textAnchor="middle" fill={selected===i?'#fff':'#234d3c'} fontSize="16" fontWeight="650">{topics[i].name}</text>
-   {leaves[i].map(([lx,ly],j)=><g key={j}>
+   <text x={x} y={y+5} textAnchor="middle" fill={selected===i?'#fff':'#234d3c'} fontSize="16" fontWeight="650">{topics[i].name}</text></g>
+   {leaves[i].map(([lx,ly],j)=><g style={{cursor:"pointer"}} key={j}>
     <circle cx={lx} cy={ly} r="38" fill="#fff" stroke={selected===i?'#68a987':'#e2e9e4'} strokeWidth="1.5"/>
     <text x={lx} y={ly-(labelLines(topics[i].keywords[j]).length-1)*8+4} textAnchor="middle" fill="#365344" fontSize="12">{labelLines(topics[i].keywords[j]).map((line,k)=><tspan key={k} x={lx} dy={k?16:0}>{line}</tspan>)}</text>
    </g>)}

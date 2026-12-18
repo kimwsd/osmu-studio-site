@@ -27,6 +27,13 @@ async function worker(){
    const href=new URL(a.getAttribute('href'),url);
    if(href.origin===origin&&urls.includes(origin+href.pathname+'/'))assert.fail('Noncanonical link on '+url+': '+href.pathname);
   }
+  for(const link of root.querySelectorAll('a[href],link[rel=canonical]')){
+   const href=new URL(link.getAttribute('href'),url);
+   assert.notEqual(href.hostname,'osmu-studio.com',url);
+  }
+  assert.equal(root.querySelector('meta[property="og:url"]')?.getAttribute('content'),url,url);
+  if(url===origin+'/process/')for(const title of root.querySelectorAll('svg title'))assert(title.text.trim(),url);
+  if(url===origin+'/tools/break-even-roas/')assert(root.querySelector('.calc-table-scroll[tabindex="0"]'),url);
   const blocks=root.querySelectorAll('script[type="application/ld+json"]');
   assert(blocks.length,url);
   for(const block of blocks)JSON.parse(block.rawText);

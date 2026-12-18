@@ -1,3 +1,4 @@
+import {ReadingPaths} from '@/components/reading-paths';
 import {notFound} from 'next/navigation';
 import {PageContent} from '@/components/pages';
 import {FunnelPage} from '@/components/funnel-pages';
@@ -11,4 +12,4 @@ export default async function Page({params}:Props){const path='/'+(await params)
  if(path.startsWith('/insights/')&&!path.startsWith('/insights/category/'))return <><JsonLd data={pageSchema(path)}/><PageContent path={path}/></>;
  if(['/privacy','/terms','/admin'].includes(path))return <PageContent path={path}/>;
  const data=discoveryGraph(path);
- return <>{data&&<JsonLd data={data}/>}<FunnelPage path={path}/></>}
+ return <>{data&&<JsonLd data={data}/>}<FunnelPage path={path}/><ReadingPaths path={path}/></>}
