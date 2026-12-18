@@ -23,6 +23,10 @@ async function worker(){
   assert(title&&!titles.has(title),url);titles.add(title);
   assert(root.querySelector('meta[name=description]')?.getAttribute('content'),url);
   for(const meta of root.querySelectorAll('meta[name=robots],meta[name=googlebot]'))assert.doesNotMatch(meta.getAttribute('content')||'',/noindex/i,url);
+  for(const a of root.querySelectorAll('a[href]')){
+   const href=new URL(a.getAttribute('href'),url);
+   if(href.origin===origin&&urls.includes(origin+href.pathname+'/'))assert.fail('Noncanonical link on '+url+': '+href.pathname);
+  }
   const blocks=root.querySelectorAll('script[type="application/ld+json"]');
   assert(blocks.length,url);
   for(const block of blocks)JSON.parse(block.rawText);
