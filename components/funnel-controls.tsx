@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
+import {auditAddressHint,auditUrl} from '@/lib/audit-url';
+import './page-audit.css';
 import {readAttribution} from '@/lib/attribution';
 import {trackEvent,trackLead} from '@/lib/tracking';
 import {usePathname} from 'next/navigation';
@@ -123,10 +125,44 @@ export function SituationTabs(){
 }
 export function AuditTool(){
  const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- async function check(e:FormEvent<HTMLFormElement>){e.preventDefault();const url=new FormData(e.currentTarget).get('url');setResult(null);setError('');setBusy(true);
- try{const r=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});const v=await r.json();if(!r.ok)throw Error(v.error);setResult(v)}catch(err){setError(err instanceof Error?err.message:'점검할 수 없습니다.')}finally{setBusy(false)}}
+ async function check(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  if(busy)return;
+  const url=auditUrl(new FormData(e.currentTarget).get('url'));
+  setResult(null);setError('');
+  if(!url){setError(auditAddressHint);return}
+  setBusy(true);
+  try{
+   const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})});
+   const data=await response.json().catch(()=>null);
+   if(!response.ok||!data?.checks?.length){
+    setError(data?.error||'점검을 마치지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');return
+   }
+   setResult(data);
+  }catch{setError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}
+  finally{setBusy(false)}
+ }
  const count=result?.checks.filter(c=>c.state!=='확인').length||0;
- return <><form className="fn-form" onSubmit={check}><label>점검할 공개 웹페이지 URL<input type="url" name="url" required placeholder="https://example.com" maxLength={500}/></label><button className="fn-button" disabled={busy}>{busy?'페이지를 읽는 중…':'점검 시작'}</button></form>{error&&<p role="alert">{error}</p>}{result&&<section aria-live="polite"><h2>온페이지 점검 결과</h2><dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} · {c.state}</dt><dd>{c.detail}</dd></div>)}</dl>{count>0&&<div className="fn-situation"><h3>먼저 수정할 항목을 받아보세요</h3><p>점검 결과, 검색·AI 인용에 영향을 줄 수 있는 항목 {count}건을 발견했습니다. 방금 점검한 URL에서 먼저 살펴볼 우선순위 세 가지를 이메일로 짚어드립니다.</p><LeadForm key={result.url} kind="tool_audit" context={result}/></div>}</section>}</>;
+ return <div className="page-audit">
+  <form className="fn-form" onSubmit={check} aria-busy={busy}>
+   <label htmlFor="page-audit-input">점검할 웹사이트 주소</label>
+   <div className="pa-entry">
+    <input id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+     required placeholder="www.example.com" maxLength={500} readOnly={busy} aria-describedby="pa-tip"
+     onChange={()=>{setResult(null);setError('')}}/>
+    <button type="submit" className="fn-button" disabled={busy}>{busy?'페이지를 읽는 중…':'점검 시작'}</button>
+   </div>
+   <p id="pa-tip">도메인만 입력하면 https://가 자동으로 붙습니다. www는 생략해도 됩니다.</p>
+  </form>
+  {error&&<p role="alert">{error}</p>}
+  <div aria-live="polite">{result&&<section className="pa-result">
+   <h2>온페이지 점검 결과</h2>
+   <p className="pa-site">점검한 주소　{result.url}</p>
+   <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}</dd></div>)}</dl>
+   {count>0?<div className="fn-situation"><h3>먼저 수정할 항목을 받아보세요</h3><p>점검 결과, 검색·AI 인용에 영향을 줄 수 있는 항목 {count}건을 발견했습니다. 방금 점검한 URL에서 먼저 살펴볼 우선순위 세 가지를 이메일로 짚어드립니다.</p><LeadForm key={result.url} kind="tool_audit" context={result}/></div>
+    :<p>다섯 가지 기본 항목을 모두 확인했습니다. 실제 검색 노출과 AI 인용은 <a href="/free-audit/">무료 1차 진단</a>에서 비교할 수 있습니다.</p>}
+  </section>}</div>
+ </div>;
 }
 export function Roas(){
  const [rows,setRows]=useState(()=>['네이버','카카오','구글','메타','유튜브'].map(name=>({name,cost:'',sales:''})));
