@@ -19,7 +19,7 @@
 .work-article header { margin: 2rem 0; }
 .work-article header small { font-weight: 700; color: #554c71; }
 .work-article header h1 { margin-top: .55em; }
-.work-article > section { padding-block: clamp(1.75rem,5vw,3.5rem); border-bottom: 1px solid var(--fn-line); scroll-margin-top: 9rem; }
+.work-article > section { padding-block: clamp(1.75rem,5vw,3.5rem); border-bottom: 1px solid var(--fn-line); scroll-margin-top: 4px; }
 .work-article > section h2 { max-width: none; font-size: clamp(1.6rem,3vw,2.25rem); }
 .work-article > section h3 { font-size: 1.12rem; }
 .work-contents,.work-end { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; padding-block: 1rem; }
@@ -43,3 +43,72 @@
 .work-photo img { display: block; max-width: 100%; height: auto; border-radius: .75rem; }
 .work-article > section p { white-space: pre-line; }
 .work-index .work-card .work-thumbnail { display:block; width:100%; margin-bottom:1.2rem; border-radius:0; }
+.fn-section.work-index,.fn-section.work-article{padding-top:clamp(28px,4vw,58px);overflow-wrap:anywhere;word-break:keep-all}
+.work-index>header{margin-bottom:32px}
+.work-index>header h1,.work-article header h1{margin:0 0 16px;font-size:clamp(30px,3.7vw,50px);line-height:1.28;max-width:23em;text-wrap:balance}
+.work-article header h1{margin-top:12px}
+.work-article header small{font-size:14px}
+.work-article header>p+p{font-size:14px;color:#575574}
+.work-article>section p,.work-index .wc-common p,.work-article dd{font-size:16px;line-height:1.8}
+.work-index>h2{margin-bottom:14px}
+.wc-filters,.wc-more{display:flex;flex-wrap:wrap;gap:8px}
+.wc-filters button,.wc-estimate button{border:1px solid #c9c8de;min-height:44px;background:#fff;color:#393558;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;padding:9px 16px}
+.wc-filters button[aria-pressed=true]{background:#3e355f;color:#fff;border-color:#3e355f}
+.work-index .wc-count{font-size:14px;margin:19px 0 10px;color:#5e5877}
+.work-index .fn-grid{margin-top:12px}
+.work-index .work-card{display:flex;flex-direction:column;align-items:stretch}
+.work-card .wc-card-link{margin:auto 1.2rem 0;padding-top:16px;color:#51428b;font-weight:bold;font-size:14px}
+.work-cover{height:auto;min-height:214px;gap:10px}
+.work-cover-bars{width:72%}
+.work-cover-bars>span,.work-cover-bars>div{font-size:12px}
+.wc-common{margin-top:clamp(30px,5vw,65px);padding-top:32px;border-top:1px solid var(--fn-line)}
+.wc-common h2,.work-article .wc-contact h2{font-size:clamp(23px,2.2vw,30px);margin:0 0 14px;max-width:none}
+.wc-common p{max-width:54em}
+.wc-common a,.wc-more a,.wc-contact a{color:#503983;text-decoration:underline;text-underline-offset:4px}
+.work-contents{gap:8px 16px;padding:10px 0}
+.work-contents a{font-size:14px;display:inline-flex;align-items:center;min-height:40px;font-weight:700;color:#493f76}
+.work-article .wc-paper{background:white;border:1px solid #d7d5e6;border-radius:18px;overflow:hidden;margin-bottom:28px}
+.wc-head{display:flex;align-items:center;justify-content:space-between;background:#211f39;color:#e4dcff;font-size:13px;padding:18px clamp(16px,3vw,32px);gap:8px;font-weight:700}
+.wc-head span:first-child{letter-spacing:.06em}
+.work-article .wc-paper :is(h2,blockquote,dl,.wc-decision){margin:24px clamp(16px,3vw,32px)}
+.work-article .wc-paper h2{font-size:clamp(23px,2.5vw,31px);line-height:1.4;margin-bottom:16px}
+.work-article .wc-paper blockquote{color:#40375f;border-left:3px solid #a28adb;padding:2px 0 2px 16px;font-size:clamp(17px,1.55vw,20px);font-weight:700;line-height:1.65;margin-top:14px}
+.wc-paper dl>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid #dfdeed;line-height:1.75}
+.wc-paper dt,.wc-qa h3{font-weight:bold;color:#423668}
+.wc-paper dd{margin:0;color:#3c3b50}
+.wc-paper .wc-decision{border-radius:12px;padding:20px;background:#eeeffc}
+.work-article .wc-decision h3,.wc-qa>div h3{margin:0 0 8px;line-height:1.55}
+.wc-paper .wc-decision p,.wc-qa>div p{margin-bottom:0}
+.work-article .wc-qa>div{border-top:1px solid #d6d5e4;padding:22px 0}
+.wc-qa .wc-more{gap:16px 28px;font-size:15px;font-weight:700}
+.wc-qa small{color:#5d5b74}
+.work-article details.wc-estimate{background:#fff;border:1px solid #d5d3e7;border-radius:14px;padding:20px}
+.wc-estimate>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:18px 0}
+.wc-estimate label{display:grid;gap:7px;font-size:14px;font-weight:700;line-height:1.45}
+.wc-estimate input{font-size:16px;background:#fff;border:1px solid #bdb9d1;border-radius:8px;color:#201e38;min-height:46px;padding:10px;min-width:0;width:100%}
+.wc-estimate output{display:flex;gap:8px 20px;flex-wrap:wrap;border-radius:10px;background:#ebf7f3;color:#135347;padding:16px;font-weight:700;line-height:1.6}
+.work-article .wc-estimate p{font-size:14px}
+.work-article .wc-contact{margin-top:28px;border-radius:18px;background:#e6e3fa;padding:clamp(18px,3vw,32px)}
+.work-article .wc-contact p{font-size:16px}
+.work-article .wc-contact a{font-weight:700}
+.work-article #measurement table{table-layout:fixed;font-size:15px}
+.work-article #measurement th:first-child{width:44%}
+.work-article #measurement :is(td,th){line-height:1.55;white-space:normal}
+@media(max-width:620px){
+ .work-article header{margin:18px 0}
+ .work-article>section p,.work-article dd,.work-index .wc-common p{font-size:15px}
+ .work-contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .work-contents a{font-size:13px;background:#e8e6f8;border-radius:8px;justify-content:center;text-decoration:none;min-height:44px}
+ .wc-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .wc-filters button{padding:9px 5px;font-size:13px}
+ .wc-paper dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .work-article .wc-paper :is(h2,dl,blockquote,.wc-decision){margin-block:16px}
+ .wc-paper .wc-decision,.work-article details.wc-estimate{padding:15px}
+ .wc-estimate>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .wc-estimate label{font-size:13px}
+ .work-article #measurement table{font-size:13px}
+ .work-article #measurement :is(th,td){padding:10px 5px}
+ .wc-head{font-size:12px}
+ .work-article .wc-qa>div{padding:16px 0}
+ .work-article .work-end{font-size:15px;flex-direction:column;align-items:stretch;text-align:center}
+}

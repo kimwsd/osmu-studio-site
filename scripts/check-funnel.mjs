@@ -85,6 +85,18 @@ for(const path of paths){
   assert.ok(doc.querySelector('#verification'),path);
  }
  if(path.startsWith('/work/')&&path!=='/work/')assert.ok(doc.querySelectorAll('.buyer-journey li').length>=3,path);
+ if(path==='/work/'){
+  assert.ok(doc.querySelectorAll('main .work-card').length>=cases.length);
+  assert.equal(doc.querySelectorAll('.wc-common summary').length,4);
+ }
+ if(doc.querySelector('.work-article #sample')){
+  assert.match(doc.querySelector('#sample').text,/가상 결과물 예시/);
+  assert.equal(doc.querySelectorAll('#sample dt').length,3,path);
+  assert.ok(doc.querySelector('#measurement .wc-estimate output'),path);
+  const faq=doc.querySelectorAll('script[type="application/ld+json"]').map(node=>JSON.parse(node.rawText)).find(x=>x['@type']==='FAQPage');
+  assert.equal(faq.mainEntity.length,5,path);
+  for(const q of faq.mainEntity)assert.ok(doc.querySelector('#questions').text.includes(q.name)&&doc.querySelector('#questions').text.includes(q.acceptedAnswer.text),path);
+ }
  if(guides.includes(path)){
   assert.ok(doc.querySelectorAll('.fn-offer-steps li').length>=4,path);
   assert.ok(doc.querySelectorAll('.fn-offer-guide details').length>=2,path);

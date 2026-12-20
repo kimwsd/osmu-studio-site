@@ -17,7 +17,7 @@ export function blankCase():CaseDocument {
 export const originalCases:WorkRow[] = scenarios.map(item=>({
   slug:item.slug,revision:0,document:{...blankCase(),title:item.title,sector:item.sector,summary:item.outcome,
     context:item.context,approach:item.approach,before:item.before,after:item.after,includeGuide:true,
-    result:item.kpi+'을 기준으로 월 '+item.volume+'건 중 '+item.baseline+'건에서 '+item.target+'건에 도달하는 것을 목표로 합니다.'}
+    result:'월 '+item.volume+'건을 처리할 때 ‘'+item.kpi+'’ 목표는 '+item.target+'건입니다.'}
 }));
 export function caseError(slug:string,doc:CaseDocument,forPublish:boolean){
   if(slug.length>100||!(/^[a-z0-9]+(-[a-z0-9]+)*$/).test(slug)) return '페이지 주소에는 영문 소문자·숫자와 하이픈을 사용해 주세요.';
