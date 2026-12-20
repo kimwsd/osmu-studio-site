@@ -67,7 +67,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
     <section className="fn-row"><h2>의뢰 전에 자주 묻는 질문</h2><div>
       {guide.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </div></section>
-    <footer><p>의뢰할 범위와 견적은 프로젝트 문의에서 상담할 수 있습니다. 첫 점검을 원하시면 대표 페이지 한 곳의 제목·설명, 고객이 찾는 답, 모바일 문의 경로를 무료로 살펴봅니다.</p>
+    <footer><p>의뢰할 범위와 견적은 프로젝트 문의에서 상담할 수 있습니다. 무료 1차 진단에서는 지역·검색어별 경쟁사 노출과 AI 인용 출처를 비교하고 홈페이지 개선 방향을 알려드립니다.</p>
       <div className="fn-actions"><a className="fn-button" href="/contact/">프로젝트 문의</a><a className="fn-button alt" href={auditLink}>무료 1차 진단 신청</a></div>
     </footer>
   </article></>;

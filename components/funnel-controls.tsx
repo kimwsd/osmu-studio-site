@@ -51,6 +51,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  const noticeId=useId();
  const formRef=useRef<HTMLFormElement>(null);
  const [ready,setReady]=useState(false);
+ useEffect(()=>{if(audit&&done)document.getElementById('audit-request')?.scrollIntoView({block:'start'})},[audit,done]);
  useEffect(()=>{
   if(!audit)return;
   const sync=()=>{if(formRef.current)setReady(auditReady(formRef.current))};
@@ -69,18 +70,19 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
     setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
     return;
   }
-  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
+  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
+ if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 지역·검색어별 경쟁사 비교, AI 인용 출처, 문의 경로 점검 결과를 이메일로 보내드립니다. 먼저 고칠 부분과 오스무스튜디오가 맡을 수 있는 작업도 함께 안내합니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
  return <form ref={formRef} className="fn-form" aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
  {project&&<div className="fn-project-pair"><label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50}/></label><label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label></div>}
- {kind==='contact'&&<label>진단받을 웹사이트 URL 또는 브랜드명 *<input required name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label>}
+ {audit&&<><div className="fa-heading"><h2>진단받을 브랜드를 알려주세요</h2><p>* 표시한 항목만 입력해도 신청할 수 있습니다. 관리자 계정이나 결제 정보는 필요하지 않습니다.</p></div>
+  <label>웹사이트 주소 또는 브랜드명 *<input required pattern={String.raw`.*\S.*`} name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label></>}
  {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
  {needsApplicant&&<div className="fn-project-pair">
    <label>이름 *<input name="person" autoComplete="name" required pattern={String.raw`.*\S.*`} maxLength={50}/></label>
@@ -98,7 +100,14 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   </div>
   <label>문의 내용 *<textarea required name="memo" maxLength={1350} placeholder="현재 어떤 어려움이 있고 무엇을 바꾸고 싶으신가요? 예: 제품 페이지 방문은 많지만 견적 문의가 적습니다."/></label>
  </>}
- {audit&&<label>특히 궁금한 점 (선택)<textarea name="memo" maxLength={2000} placeholder="예: 휴대전화로 들어온 고객이 견적 문의 버튼을 쉽게 찾을 수 있을까요?"/></label>}
+ {audit&&<fieldset className="fa-focus">
+   <legend>어떤 조건으로 비교할까요? <span>선택</span></legend>
+   <p>여러 개라면 쉼표로 구분해 주세요. 비워 두시면 공개된 브랜드 정보를 바탕으로 비교할 대상을 정합니다.</p>
+   <label>주요 고객 지역<input name="region" maxLength={120} placeholder="예: 천안, 아산 또는 전국"/></label>
+   <label>검색어 또는 고객이 AI에 묻는 질문<input name="keywords" maxLength={300} placeholder="예: 천안 소량 박스 제작"/></label>
+   <label>비교할 경쟁사 이름 또는 주소<input name="competitors" maxLength={350} placeholder="예: 업체명 또는 경쟁사 홈페이지 주소"/></label>
+   <label>특히 궁금한 점<textarea name="memo" maxLength={2000} placeholder="예: 검색에는 나오는데 AI가 다른 업체만 추천하는 이유가 궁금합니다."/></label>
+  </fieldset>}
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>

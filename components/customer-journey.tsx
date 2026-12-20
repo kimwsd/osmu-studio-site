@@ -24,7 +24,7 @@ export function AboutStudio(){
       <p>제작을 의뢰할 때는 받을 문서와 화면, 고객사가 준비할 자료, 담당자, 검수 시점과 비용을 견적에서 확인합니다. 결과물을 받은 뒤에는 방문·문의 시작·실제 접수 중 무엇을 기준으로 개선 여부를 판단할지 함께 정합니다.</p><a href="/process/">상담부터 인계까지 살펴보기 →</a></div></section>
     <section className="fn-row"><h2>개선한 뒤에는 무엇을 보고 판단하나요?</h2><div><p>검색 문제라면 같은 질문에 어떤 주소가 나오는지 날짜와 함께 기록합니다. 문의 문제라면 방문 수, 버튼 클릭, 실제 접수 건수를 나눠 봅니다. 예를 들어 버튼 클릭이 세 번이어도 담당자에게 견적 요청이 한 번 도착했다면 접수는 한 건으로 셉니다.</p><a href="/solutions/ad-leads/">광고와 실제 문의를 맞춰보는 예시 →</a></div></section>
     <section className="fn-row"><h2>무료 점검과 프로젝트 문의 중 어디로 가면 되나요?</h2><div>
-       <p>어디가 문제인지 궁금하다면 대표 페이지 한 곳을 보내주세요. 제목과 설명, 고객이 찾는 답, 모바일 문의 경로를 확인한 뒤 먼저 고칠 한 가지를 안내합니다.</p><a href="/free-audit/">무료 1차 진단 신청 →</a>
+       <p>어디가 문제인지 궁금하다면 대표 페이지 한 곳을 보내주세요. 지역·검색어별 경쟁사 노출과 AI 답변의 출처를 비교하고, 고객이 문의하기까지 먼저 고칠 부분을 안내합니다.</p><a href="/free-audit/">무료 1차 진단 신청 →</a>
        <p>홈페이지 제작, 광고 운영, 문의 자동화처럼 맡길 일이 정해졌다면 원하는 결과물과 일정을 알려주세요. 해당 범위의 견적에 필요한 사항을 회신합니다.</p><a href="/contact/">프로젝트 문의 →</a> · <a href="/pricing/">비용 산정 기준</a></div></section>
     <section id="company-info" className="fn-row"><h2>회사 정보와 연락처</h2><dl className="customer-profile">
       {Object.entries({'상호':business.name+' ('+business.englishName+')','대표자':business.representative,'사업자등록번호':business.registration,'소재지':business.address}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

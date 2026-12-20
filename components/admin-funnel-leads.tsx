@@ -7,7 +7,45 @@ import {AdminChecklistAnswers,type Submitted} from './admin-checklist-answers';
 
 const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',checklist_result:'제출 답변',tool_audit:'진단 리포트'};
 const statuses:Record<string,string>={new:'접수',audited:'진단 완료',replied:'회신',closed:'종료'};
-type Entry=Submitted&{lead_type:string;website_url:string;selected_topics:string[];memo:string;status:string;lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
+type Entry=Submitted&{audit_context?:{region?:string;keywords?:string;competitors?:string}|null;lead_type:string;website_url:string;selected_topics:string[];memo:string;status:string;lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
+
+const auditTemplate=`안녕하세요. 오스무스튜디오 대표 김시우입니다.
+신청하신 [브랜드]의 무료 1차 진단 결과를 보내드립니다.
+
+가장 먼저 권하는 작업은 [구체적인 수정 한 가지]입니다. [확인한 근거와 고객에게 미치는 영향]
+
+1. 지역과 검색어에 따른 노출 차이
+[조회일, 지역별 검색어]로 검색했습니다.
+• 네이버에서 [자사와 경쟁사가 나타난 영역, 페이지 링크]
+• 구글에서 [자사와 경쟁사가 나타난 영역, 페이지 링크]
+
+2. AI 답변에 등장한 업체와 출처
+두 서비스에 “[실제 질문]”이라고 물었습니다.
+• ChatGPT [언급된 업체, 인용된 페이지와 해당 내용]
+• Gemini [언급된 업체, 인용된 페이지와 해당 내용]
+검색 결과와 AI 답변은 조회 시점에 따라 달라질 수 있습니다.
+
+3. 홈페이지에서 문의까지
+[고객이 확인하기 어려운 조건 또는 모바일에서 문의를 막는 지점과 해당 URL]
+
+4. 개선 방법
+직접 적용하실 수 있는 방법은 [수정 위치와 문구 예시]입니다.
+오스무스튜디오는 [문제에 맞는 서비스, 구체적인 작업과 결과 확인 방법]을 도와드릴 수 있습니다.
+
+궁금한 점은 이 메일에 편하게 회신해 주세요.
+감사합니다.
+
+김시우 | OSMU STUDIO 대표
+osmu_studio@naver.com · https://www.osmu-studio.com`;
+
+function AuditReply(){
+ const [message,setMessage]=useState('');
+ return <details className="checklist-tools"><summary><strong>무료 1차 진단 결과 회신 양식</strong></summary>
+  <p>메일에 복사한 뒤 대괄호를 실제 확인한 내용으로 바꾸세요. AI가 업체만 언급하고 링크를 제공하지 않으면 ‘출처 확인 불가’로 표시하세요. 결과는 자동 발송되지 않습니다.</p>
+  <textarea aria-label="무료 1차 진단 회신 양식" rows={12} readOnly value={auditTemplate} style={{width:'100%',fontSize:16,lineHeight:1.6,marginBlock:12}}/>
+  <button className="admin-btn" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(auditTemplate);setMessage('양식을 복사했습니다.')}catch{setMessage('위 양식을 직접 선택해 복사해 주세요.')}}}>회신 양식 복사</button> <span role="status">{message}</span>
+ </details>
+}
 
 export function AdminFunnelLeads({readonly}:{readonly:boolean}){
  const [rows,setRows]=useState<Entry[]>([]),[message,setMessage]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0);
@@ -78,9 +116,15 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
     </section>}
     <dl className="inquiry-details"><dt>회신 연락처</dt><dd>{row.contact_value}</dd>
      {row.website_url&&<><dt>{row.lead_type==='project_inquiry'?'회사·브랜드':'웹사이트·브랜드'}</dt><dd>{row.website_url}</dd></>}
+     {row.lead_type==='contact'&&<>
+      <dt>주요 고객 지역</dt><dd>{row.audit_context?.region||'미지정'}</dd>
+      <dt>검색어·AI 질문</dt><dd>{row.audit_context?.keywords||'미지정'}</dd>
+      <dt>비교할 경쟁사</dt><dd>{row.audit_context?.competitors||'미지정'}</dd>
+     </>}
      {row.selected_topics.length>0&&<><dt>{row.lead_type==='project_inquiry'?'의뢰 희망 작업':'진단 과제'}</dt><dd>{row.selected_topics.join(' · ')}</dd></>}
      {row.memo&&<><dt>{row.lead_type==='project_inquiry'?'문의 내용':'추가 메모'}</dt><dd className="inquiry-message">{row.memo}</dd></>}
      <dt>접수번호</dt><dd>{row.id.slice(-8)}</dd><dt>관리자 알림</dt><dd>{receipt}</dd></dl>
+    {row.lead_type==='contact'&&<AuditReply/>}
     {row.audit_context?.checks?.map(c=><p key={c.name}>{c.name} · {c.state}</p>)}
     <label>처리 상태 <select value={row.status} onChange={e=>void updateStatus(row,e.target.value)}>{Object.entries(statuses).filter(([v])=>v!=='audited'||row.status===v||['contact','tool_audit'].includes(row.lead_type)).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
    </details>})}

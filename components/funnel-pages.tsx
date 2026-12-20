@@ -1,5 +1,6 @@
 import {ServiceComparison} from './service-comparison';
 import {JourneyChecklist} from './journey-checklist';
+import {FreeAuditIntro} from './free-audit-intro';
 import {BuyerJourney} from './customer-journey';
 import {serviceExamples} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
@@ -67,17 +68,7 @@ export function FunnelPage({path}:{path:string}){
  ['성장 운영','5대 매체 퍼포먼스 + 멀티포맷 콘텐츠 + AX 자동화 리테이너','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
  ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
  if(path==='/contact')return <div className="fn-section fn-contact"><div><h1>프로젝트 문의</h1><p>“제품을 본 구매 담당자가 도면을 첨부해 견적을 요청하면 좋겠어요”처럼 고객에게 기대하는 행동을 적어주세요. 현재 사이트와 희망 일정을 함께 알려주시면, 필요한 화면·자료·연동 범위를 확인해 견적에 필요한 사항을 답드립니다.</p><a className="fn-intake-switch" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a></div><LeadForm kind="project_inquiry"/></div>;
- if(path==='/free-audit')return <div className="fn-section fn-contact"><div>
-   <h1>무료 1차 진단 신청</h1>
-   <p>고객에게 가장 먼저 보여주는 페이지 한 곳을 보내주세요. 담당자가 아래 세 가지를 직접 살펴보고, 확인한 내용과 먼저 고치면 좋을 한 가지를 알려드립니다.</p>
-   <ul className="fn-audit-scope">
-    <li><strong>검색에 쓰이는 제목과 설명</strong>페이지 제목과 소개 문구에 브랜드명과 주력 상품·서비스가 드러나는지 확인합니다.</li>
-    <li><strong>고객이 찾는 답</strong>첫 화면과 본문에서 누구를 위한 서비스인지, 무엇을 받을 수 있는지 찾을 수 있는지 살펴봅니다.</li>
-    <li><strong>모바일 문의 경로</strong>휴대전화 화면에서 문의 버튼을 찾고 연락처나 신청 양식까지 이동해 봅니다.</li>
-   </ul>
-   <p>영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 결과 안내까지 무료이며 관리자 계정이나 결제 정보는 필요하지 않습니다. 브랜드명만으로 공식 사이트를 찾기 어려우면 주소를 먼저 여쭙습니다.</p>
-   <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
-  </div><LeadForm kind="contact"/></div>;
+ if(path==='/free-audit')return <div className="fn-section fn-contact fa-page"><FreeAuditIntro/><div id="audit-request"><LeadForm kind="contact"/></div></div>;
  if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><p>브랜드가 검색 결과에서 보이지 않으면 SEO부터, AI 답변의 설명이 부정확하면 AEO · GEO부터 읽어보세요. 광고 클릭과 실제 문의 건수가 다를 때 확인할 내용은 데이터 분석에 모았습니다.</p><nav className="fn-actions" aria-label="고민별 시작 가이드"><a href="/insights/seo-indexing-versus-ranking/">구글에 페이지가 안 보일 때 →</a><a href="/insights/ai-citation-measurement/">AI 인용을 확인할 때 →</a><a href="/insights/ga4-lead-not-click/">클릭과 문의가 다를 때 →</a></nav><InsightCards items={cards}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>무료 진단 도구</h1><p>노출이 고민이면 웹사이트 자가진단기로 대표 페이지를 확인하세요. 예산을 정하는 중이라면 손익분기 ROAS와 광고 예산 계산기를, 광고를 막 집행한다면 캠페인 링크를 구분하는 UTM 빌더를 사용할 수 있습니다.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}

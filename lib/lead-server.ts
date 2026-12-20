@@ -28,6 +28,17 @@ export function validateLead(p:Record<string,unknown>){
  if(!Array.isArray(tags)||tags.length>7||tags.some(v=>!topics.includes(v)))throw Error('선택한 과제를 확인해 주세요.');
  if(typeof p.source_path!=='string'||!/^\/(?!\/)[\w/-]{0,200}$/.test(p.source_path)||String(p.memo||'').length>2000)throw Error('입력 내용이 너무 길거나 올바르지 않습니다.');
  let context=null;
+ if(kind==='contact'&&p.audit_focus!==undefined){
+  const focus=p.audit_focus;
+  if(!focus||typeof focus!=='object'||Array.isArray(focus))throw Error('비교 조건을 확인해 주세요.');
+  function readFocus(key:string,limit:number){
+   const value=(focus as Record<string,unknown>)[key]??'';
+   if(typeof value!=='string'||value.length>limit||/[\r\n]/.test(value))throw Error('비교 조건의 길이와 형식을 확인해 주세요.');
+   return value.trim();
+  }
+  const region=readFocus('region',120),keywords=readFocus('keywords',300),competitors=readFocus('competitors',350);
+  if(region||keywords||competitors)context={region,keywords,competitors};
+ }
  if(kind==='checklist_result'){
   if(p.version!=='journey-v1'||!completeAnswers(p.answers)||p.source_path!=='/guides/checklist/'||typeof p.contact_value!=='string'||tags.length||memo)throw Error('18개 문항의 답변을 확인해 주세요.');
   context={version:'journey-v1',answers:p.answers};
