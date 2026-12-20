@@ -1,3 +1,4 @@
+import '@/app/globals.css';
 import {baseUrl,JsonLd} from '@/lib/seo';
 import {publicCases} from '@/lib/work-public';
 import {WorkIndex} from '@/components/work-page';

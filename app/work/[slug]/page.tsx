@@ -1,3 +1,4 @@
+import '@/app/globals.css';
 import {workGuides,workGuideDate} from '@/lib/work-guides';
 import {notFound} from 'next/navigation';
 import {WorkArticle} from '@/components/work-page';

@@ -1,3 +1,4 @@
+import '@/app/globals.css';
 import {ReadingPaths} from '@/components/reading-paths';
 import {notFound} from 'next/navigation';
 import {PageContent} from '@/components/pages';

@@ -20,4 +20,11 @@ for (const [, file] of platforms.flat()) {
   await copyFile(join('studio-edition/assets/osmu-original/measurement', file), target);
 }
 
-await sharp('public/images/pickle.png').resize(96,96,{fit:'contain',background:'#00000000'}).webp({quality:88}).toFile('public/images/pickle-96.webp');
+// The poster is visible on phones and while desktop video starts.
+await sharp(join(dir,'columns-cover.webp')).resize({width:800,withoutEnlargement:true})
+  .webp({quality:82}).toFile(join(dir,'columns-800.webp'));
+for (const icon of ['naver-bird','pickle']) {
+  await sharp('public/images/'+icon+'.png')
+    .resize(64,64,{fit:'contain',background:'#00000000'})
+    .webp({quality:88}).toFile('public/images/'+icon+'-64.webp');
+}

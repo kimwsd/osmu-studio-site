@@ -1,3 +1,4 @@
+import '@/app/globals.css';
 import {Admin} from '@/components/admin';
 import {funnelMeta} from '@/lib/funnel-meta';
 import '../admin.css';

@@ -4,7 +4,6 @@ import {useEffect, useRef, type ReactNode} from 'react';
 import './section-motion.css';
 
 const targets = [
-  ['.fn-hero > div', 'hero'],
   ['.fn-stage li', 'step'],
   ['.fn-section .fn-card', 'card'],
   ['.fn-row', 'row'],
