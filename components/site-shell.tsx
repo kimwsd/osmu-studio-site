@@ -4,7 +4,6 @@ import {AttributionConsent} from './attribution-consent';
 import {FunnelHeader} from './funnel-controls';
 import {MotionMain} from './motion-main';
 import {business,officialChannels} from '@/lib/business';
-import './kakao-contact.css';
 export function SiteShell({children}:{children:React.ReactNode}){
  const path=usePathname();
  if(/^\/admin\/?$/.test(path))return <main id="main" className="admin-main">{children}</main>;

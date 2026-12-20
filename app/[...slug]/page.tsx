@@ -1,3 +1,4 @@
+import '@/components/page-audit.css';
 import '@/app/globals.css';
 import {ReadingPaths} from '@/components/reading-paths';
 import {notFound} from 'next/navigation';

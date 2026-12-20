@@ -1,0 +1,6 @@
+.home-search-choices>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,4vw,54px);margin-top:28px}
+.home-search-choices a {display:block;border-top:1px solid #b2b5ca;padding:22px 0 28px;line-height:1.6;color:#45465d;font-size:15px;text-decoration:none}
+.home-search-choices strong {display:flex;justify-content:space-between;align-items:center;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.04em;color:var(--fn-ink);margin-bottom:6px}
+.home-search-choices a:hover strong,.home-search-choices a:focus-visible strong {color:#5341bf;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.home-search-choices>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.home-search-choices>div{grid-template-columns:1fr}.home-search-choices a{padding:16px 0}}

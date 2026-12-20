@@ -1,7 +1,6 @@
 'use client';
 
 import {useEffect, useRef, type ReactNode} from 'react';
-import './section-motion.css';
 
 const targets = [
   ['.fn-stage li', 'step'],

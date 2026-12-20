@@ -4,8 +4,6 @@ import {useEffect, useRef, useState} from 'react';
 import {BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronDown, FileText, Layers, Menu, Route, Search, SlidersHorizontal, Workflow, X, type LucideIcon} from 'lucide-react';
 import {platformSolutions} from '@/lib/solution-links';
 import {auditLink, blueprints, servicePaths, services, solutionLinks, toolsList} from '@/lib/funnel-catalog';
-import '../studio-edition/assets/osmu-original/navigation/menu.css';
-import './studio-navigation.css';
 
 type Entry = readonly [string, string, string, LucideIcon];
 type Group = {label: string; title: string; href: string; entries: readonly Entry[]};

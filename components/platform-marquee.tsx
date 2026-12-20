@@ -1,6 +1,5 @@
 import {mediaDimensions} from '@/lib/media-dimensions';
 import rows from '@/lib/platform-logos.json';
-import './platform-marquee.css';
 
 export function PlatformMarquee() {
   return (

@@ -2,7 +2,6 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {auditAddressHint,auditUrl} from '@/lib/audit-url';
-import './page-audit.css';
 import {readAttribution} from '@/lib/attribution';
 import {trackEvent,trackLead} from '@/lib/tracking';
 import {usePathname} from 'next/navigation';

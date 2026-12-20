@@ -19,3 +19,6 @@ out/
 pages-dist/
 
 public/funnel-media/
+
+/lib/shell-styles.generated.json
+/public/funnel-media/shell-*.css

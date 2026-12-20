@@ -1,4 +1,4 @@
-import {SearchChoices} from './search-services';
+import {SearchChoices} from './search-choices';
 import {BuyerJourney} from './customer-journey';
 import {auditLink,faqs} from '@/lib/funnel-catalog';
 import {DeckButton,SituationTabs} from './funnel-controls';

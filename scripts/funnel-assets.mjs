@@ -1,3 +1,5 @@
+import {build} from 'esbuild';
+import {writeFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {dirname, join} from 'node:path';
 import {copyFile,mkdir,readFile} from 'node:fs/promises';
@@ -28,3 +30,15 @@ for (const icon of ['naver-bird','pickle']) {
     .resize(64,64,{fit:'contain',background:'#00000000'})
     .webp({quality:88}).toFile('public/images/'+icon+'-64.webp');
 }
+
+// Bundle the same shell once for cacheable interior pages and inline it on home.
+const css = await build({
+  entryPoints:['app/shell.css'],bundle:true,minify:true,
+  external:['/funnel-media/*'],outdir:dir,entryNames:'[name]-[hash]',write:false
+});
+const shell = css.outputFiles.find(file=>file.path.includes('/shell-')||file.path.includes('\\shell-'));
+if (!shell || /<\/style/i.test(shell.text)) throw new Error('Unexpected stylesheet output');
+await writeFile(shell.path,shell.contents);
+await writeFile('lib/shell-styles.generated.json',JSON.stringify({
+  href:'/funnel-media/'+shell.path.split(/[\\/]/).pop(),home:shell.text
+}));
