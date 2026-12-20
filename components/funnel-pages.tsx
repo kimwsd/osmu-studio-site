@@ -1,4 +1,5 @@
 import {ServiceComparison} from './service-comparison';
+import {JourneyChecklist} from './journey-checklist';
 import {BuyerJourney} from './customer-journey';
 import {serviceExamples} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
@@ -43,6 +44,7 @@ export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-section"><h2>실무에서 확인한 인사이트</h2><InsightCards items={cards.slice(0,3)} compact/><a href="/insights/">인사이트 전체 보기 →</a></section>
  <Bottom/></div>}
 export function FunnelPage({path}:{path:string}){
+ if(path==='/guides/checklist')return <JourneyChecklist title={resources.checklist.title}/>;
  const offer=offerGuides.find(item=>item.path===path);
  if(path==='/tools/plan-finder')return <PageContent path={path}/>;
  if(path==='/tools/checklist')return <><PageContent path={path}/><aside className="fn-section"><h2>점검한 뒤 무엇부터 고칠까요?</h2><p>체크 개수는 검색 순위를 예측하지 않습니다. 휴대전화에서 처음 방문한 고객처럼 서비스 설명을 찾고 문의 화면까지 이동해 보세요. 버튼이 작동하지 않으면 그 문제를 먼저 고치고, 설명이 모호하면 대상과 제공 범위를 첫 문단에 적어 보세요.</p><a href="/insights/service-page-answers/">상담 전에 고객이 찾는 다섯 가지 답 보기 →</a></aside></>;

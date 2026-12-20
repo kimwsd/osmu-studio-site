@@ -32,7 +32,7 @@ export function FunnelHeader(){
  useEffect(()=>{const open=()=>setMagnet('deck');window.addEventListener('osmu-deck',open);return()=>window.removeEventListener('osmu-deck',open)},[]);
  useEffect(()=>{if(magnet)dialog.current?.showModal()},[magnet]);
  useEffect(()=>{setMagnet(null)},[path]);
- return <><header className="fn-head">{!/^\/(contact|free-audit)\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
+ return <><header className="fn-head">{!/^\/(contact|free-audit|guides\/checklist)\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
  <StudioNavigation key={path} onDeck={()=>setMagnet('deck')}/></header>
  {magnet&&<dialog ref={dialog} className="fn-dialog" onCancel={()=>setMagnet(null)} onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
 }
@@ -59,7 +59,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  },[audit]);
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  const purpose=material?'신청하신 자료의 열람 링크를 이메일로 보내는 데 사용합니다.':project?'문의하신 프로젝트를 검토하고 이메일로 답변하는 데 사용합니다.':'사이트를 점검하고 신청하신 진단 결과를 보내는 데 사용합니다.';
- const action=kind==='deck'?'서비스 소개서 받기':material?'무료 자료 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
+ const action=kind==='deck'?'서비스 소개서 받기':material?'체크리스트 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
@@ -75,7 +75,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'아래에서 자료를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'자료 열람하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
+ if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 남겨주신 연락처로 회신합니다. 대표 페이지에서 확인한 내용과 먼저 개선할 한 가지를 무료로 안내드립니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
  return <form ref={formRef} className="fn-form" aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
