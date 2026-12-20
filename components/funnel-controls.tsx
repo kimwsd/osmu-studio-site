@@ -71,7 +71,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
-  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);setDone(true)}
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }

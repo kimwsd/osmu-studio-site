@@ -4,9 +4,10 @@ import {createClient} from '@supabase/supabase-js';
 import {topics} from './funnel-catalog';
 import {customerReply} from './lead-reply';
 import {validPhone,validEmail} from './lead-contact';
+import {completeAnswers} from './journey-checklist';
 export function validateLead(p:Record<string,unknown>){
  const kind=p.lead_type;
- if(!['checklist','deck','contact','project_inquiry','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
+ if(typeof kind!=='string'||!['checklist','checklist_result','deck','contact','project_inquiry','tool_audit'].includes(kind)||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
  if(typeof p.request_id!=='string'||!/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id)||!/^[a-f\d-]+$/i.test(p.request_id))throw Error('요청 번호가 올바르지 않습니다.');
  const contact=String(p.contact_value||'').trim(),site=String(p.website_url||'').trim();
  if(!validEmail(contact)||/[,;<>]/.test(contact))throw Error('회신받을 이메일 주소 한 개를 입력해 주세요.');
@@ -27,6 +28,10 @@ export function validateLead(p:Record<string,unknown>){
  if(!Array.isArray(tags)||tags.length>7||tags.some(v=>!topics.includes(v)))throw Error('선택한 과제를 확인해 주세요.');
  if(typeof p.source_path!=='string'||!/^\/(?!\/)[\w/-]{0,200}$/.test(p.source_path)||String(p.memo||'').length>2000)throw Error('입력 내용이 너무 길거나 올바르지 않습니다.');
  let context=null;
+ if(kind==='checklist_result'){
+  if(p.version!=='journey-v1'||!completeAnswers(p.answers)||p.source_path!=='/guides/checklist/'||typeof p.contact_value!=='string'||tags.length||memo)throw Error('18개 문항의 답변을 확인해 주세요.');
+  context={version:'journey-v1',answers:p.answers};
+ }
  if(kind==='tool_audit'){
   const a=p.audit_context as {url?:string;checks?:{name:string;state:string;detail:string}[]};
   if(!site||a?.url!==site||!Array.isArray(a.checks)||!a.checks.length||a.checks.length>12||a.checks.some(c=>!c||!['확인','주의','누락'].includes(c.state)||typeof c.name!=='string'||c.name.length>50||typeof c.detail!=='string'||c.detail.length>600))throw Error('점검 결과를 다시 확인해 주세요.');
@@ -59,11 +64,12 @@ export async function deliver(target:string|null){
  await Promise.all(deliveries.map(async({lead,kind,attempt})=>{
   try{
    const key=lead.id+'/'+kind, admin=process.env.LEAD_OPERATOR_EMAIL||'osmu_studio@naver.com';
-   const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
+   const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',checklist_result:'체크리스트 답변',tool_audit:'진단 리포트'};
    const label=labels[String(lead.lead_type)]||'홈페이지 신청';
    const receipt=lead.id.slice(-8);
    const text=[lead.lead_type,lead.website_url,lead.contact_value,lead.selected_topics.join(', '),lead.source_path,lead.memo,lead.audit_context&&JSON.stringify(lead.audit_context)].filter(Boolean).join('\n');
    const isHook=kind==='webhook',resource=kind==='resource';
+   if(lead.lead_type==='checklist_result'&&kind!=='operator')throw Error('unexpected delivery channel');
    let bcc:string[]=[];
    if(kind==='operator'){
     const copies=await db.from('lead_alert_mailboxes').select('email');
@@ -78,7 +84,7 @@ export async function deliver(target:string|null){
    }:{
     from,to:[admin],...(bcc.length?{bcc}:{}),
     subject:'[오스무스튜디오] '+label+' 접수 · '+receipt,
-    text:label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL('/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
+    text:label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL(lead.lead_type==='checklist_result'?'/admin/#inquiries/answers':'/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
    const headers:Record<string,string>={'Content-Type':'application/json','Idempotency-Key':key};
    if(!isHook)headers.Authorization='Bearer '+process.env.RESEND_API_KEY;
    const response=await fetch(isHook?process.env.ADMIN_WEBHOOK_URL!:'https://api.resend.com/emails',{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(7000)});

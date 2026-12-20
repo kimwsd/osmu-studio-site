@@ -36,6 +36,17 @@
 .jc-choices input:checked+span,.jc button.jc-primary{background:var(--jc-purple);color:white;border-color:var(--jc-purple)}
 .jc-choices input:focus-visible+span,.jc :is(button,a):focus-visible{outline:3px solid #8571e7;outline-offset:3px}
 .jc .jc-warning{color:#a32f36;margin:0 0 12px}
+.jc .jc-submit{background:#f5f4ff;border:1px solid #d8d4f1;border-radius:14px;padding:clamp(14px,3vw,22px);margin:18px 0}
+.jc-submit label{display:flex;align-items:center;gap:10px;min-height:46px;font-size:14px;cursor:pointer}
+.jc-submit label.jc-mail{align-items:stretch;flex-direction:column;gap:6px;margin:16px 0 10px;font-weight:700}
+.jc-submit input[type=email]{font:inherit;font-size:16px;background:white;border:1px solid #bcb8d0;border-radius:9px;padding:12px;width:100%;color:inherit}
+.jc-submit input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:var(--jc-purple);margin:0}
+.jc-submit p{margin:6px 0;font-size:13px}
+.jc-submit a{color:#44357a;text-decoration:underline;display:inline-block;padding-block:7px}
+.jc-submit button{margin-top:8px;width:100%}
+@media(max-width:880px){body:has(form.jc-submit:focus-within) .osmu-kakao{display:none}}
+.jc-submit+.jc-bottom button.jc-primary{color:var(--jc-muted);background:white;border:1px solid var(--jc-line);font-size:13px}
+@media print{.jc-submit{display:none}}
 .jc-bottom,.jc-actions,.jc-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .jc-bottom{border-top:1px solid var(--jc-line);padding-top:20px}
 .jc-bottom button,.jc-actions button{border:1px solid var(--jc-line);min-height:48px}

@@ -42,6 +42,17 @@
 .lead-inbox summary small{margin-inline-start:auto;color:#655e72}
 .lead-inbox .inquiry-message{white-space:pre-wrap}
 .lead-inbox>p{margin:12px 0}
+.answer-sheet{margin:16px 0;background:#fafaff;border:1px solid #dcd9ed;border-radius:14px;padding:clamp(12px,2vw,24px);word-break:keep-all;overflow-wrap:anywhere}
+.answer-sheet .answer-totals{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.answer-sheet [data-choice]{font-size:13px;font-weight:600;padding:5px 9px;border-radius:7px;white-space:nowrap;background:#e4f5ed;color:#185b46}
+.answer-sheet [data-choice=no]{background:#ffe5da;color:#88331c}
+.answer-sheet [data-choice=unsure]{background:#ebe6ff;color:#4e387b}
+.answer-sheet .answer-first{padding:12px 14px;border-left:3px solid #605095;background:#efedf9;color:#383450}
+.answer-sheet h4{margin:20px 0 6px;font-size:15px;color:#514078}
+.answer-item{display:flex;align-items:center;justify-content:space-between;gap:7px 15px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #e6e4ef;font-size:14px}
+.answer-item>span{flex:1 1 280px}
+.answer-sheet textarea{width:100%;margin:10px 0;font-size:16px}
+.answer-sheet .answer-draft{padding-bottom:0;margin-top:12px}
 .lead-inbox .lead-filter button,.lead-inbox .checklist-buttons .admin-btn{min-height:44px}
 .lead-inbox summary>span{min-width:0}
 .lead-inbox .checklist-tools{margin:16px 0;padding:18px;background:#f5f4fb;border:1px solid #dedbec;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere}

@@ -76,6 +76,13 @@ export const stages:Stage[] = [
 ];
 
 export const items = stages.flatMap((s,stage)=>s.items.map(item=>({...item,stage})));
+export function completeAnswers(value:unknown):value is Record<string,Choice>{
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==items.length)return false;
+  return items.every(({id})=>{
+    const choice=(value as Answers)[id];
+    return Object.hasOwn(value,id)&&(choice==='yes'||choice==='no'||choice==='unsure');
+  });
+}
 export function parseAnswers(raw:string|null):Answers {
   const clean:Answers={};
   try {

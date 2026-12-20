@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, Copy, Printer, RotateCcw, Search, MessageCircle, Sparkles, Columns2, Send, Inbox} from 'lucide-react';
 import {assess, items, options, parseAnswers, stages, storageKey, type Answers, type Choice} from '@/lib/journey-checklist';
 import './journey-checklist.css';
+import {ChecklistSubmit} from './checklist-submit';
 
 const icons=[Search,MessageCircle,Sparkles,Columns2,Send,Inbox];
 const choices=Object.keys(options) as Choice[];
@@ -14,6 +15,9 @@ export function JourneyChecklist({title}:{title:string}){
  const [step,setStep]=useState(0);
  const [storage,setStorage]=useState(true);
  const [ready,setReady]=useState(false);
+ const [email,setEmail]=useState('');
+ const [busy,setBusy]=useState(false);
+ const [receipt,setReceipt]=useState('');
  const [missing,setMissing]=useState(false);
  const [copied,setCopied]=useState<'done'|'manual'|''>('');
  const pane=useRef<HTMLDivElement>(null);
@@ -31,13 +35,24 @@ export function JourneyChecklist({title}:{title:string}){
    const saved=parseAnswers(localStorage.getItem(storageKey));
    setAnswers(saved);
    setStep(items.find(item=>!saved[item.id])?.stage??last);
+   const sent=localStorage.getItem(storageKey+':sent');
+   if(sent&&/^[a-f0-9]{8}$/.test(sent)&&assess(saved).complete)setReceipt(sent);
   }catch{setStorage(false)}
+  try{
+   const value=sessionStorage.getItem('osmu:checklist-contact');
+   sessionStorage.removeItem('osmu:checklist-contact');
+   if(value){const contact=JSON.parse(value);if(contact.expires>Date.now()&&typeof contact.email==='string')setEmail(contact.email)}
+  }catch{}
   setReady(true);
  },[]);
 
  function save(next:Answers){
+  if(busy)return;
+  setReceipt('');
+  if(!Object.keys(next).length)setEmail('');
   setAnswers(next);
   try {
+   localStorage.removeItem(storageKey+':sent');
    if(Object.keys(next).length)localStorage.setItem(storageKey,JSON.stringify(next));
    else localStorage.removeItem(storageKey);
    setStorage(true);
@@ -62,6 +77,13 @@ export function JourneyChecklist({title}:{title:string}){
  async function copy(){
   try{await navigator.clipboard.writeText(summary);setCopied('done')}catch{setCopied('manual')}
  }
+ function sent(id:string){
+  setReceipt(id);
+  try{localStorage.setItem(storageKey+':sent',id)}catch{}
+  go(last);
+ }
+ const submission=report.complete?<ChecklistSubmit key={JSON.stringify(answers)} answers={answers} email={email} onEmail={setEmail} onSent={sent}
+   busy={busy} onBusy={setBusy} receipt={receipt}/>:null;
 
  return <article className="jc">
   <div className="jc-intro">
@@ -69,7 +91,7 @@ export function JourneyChecklist({title}:{title:string}){
    <p>대표 서비스 하나를 정해 고객처럼 따라가 보세요. 18개 질문에 답하면 먼저 고칠 곳을 알려드려요.</p>
   </div>
   <div className="jc-layout">
-   <aside className="jc-side">
+   <aside className="jc-side" inert={busy}>
     <div className="jc-meter">
      <strong>진행 상황</strong><span aria-live="polite"><b>{report.count}</b> / {items.length} 문항</span>
      <progress aria-label="답변한 문항" value={report.count} max={items.length}/>
@@ -91,7 +113,7 @@ export function JourneyChecklist({title}:{title:string}){
     {current?<section>
      <div className="jc-label">{pad(step+1)} / {pad(last)}　{['검색 노출 · SEO','답변 구성 · AEO','AI 인용 · GEO','선택 기준','문의 과정','접수와 회신'][step]}</div>
      <h2 id="jc-title">{current.title}</h2>
-     {current.items.map((q,i)=><fieldset key={q.id} data-empty={!answers[q.id]} disabled={!ready}>
+     {current.items.map((q,i)=><fieldset key={q.id} data-empty={!answers[q.id]} disabled={!ready||busy}>
       <legend><span>{pad(step*3+i+1)}</span>{q.question}</legend>
       <p id={'hint-'+q.id}>{q.hint}</p>
       <div className="jc-choices">
@@ -103,18 +125,20 @@ export function JourneyChecklist({title}:{title:string}){
       </div>
      </fieldset>)}
      {missing&&<p className="jc-warning" role="alert">답하지 않은 문항이 있어요. 확인이 어렵다면 ‘잘 모르겠어요’를 선택하세요.</p>}
-     <div className="jc-bottom">
+     {submission}
+     <div className="jc-bottom" inert={busy}>
       {step>0&&<button onClick={()=>go(step-1)}><ArrowLeft size={17}/>이전</button>}
       <button className="jc-primary" disabled={!ready} onClick={advance}>
-       {report.complete?'진단 결과 보기':step===last-1&&firstBlank&&firstBlank.stage<step?'남은 문항 확인':step===last-1?'진단 결과 보기':'다음 단계'}<ArrowRight size={18}/>
+       {report.complete?(receipt?'진단 결과 보기':'제출 없이 결과만 보기'):step===last-1&&firstBlank&&firstBlank.stage<step?'남은 문항 확인':step===last-1?'답변 확인하기':'다음 단계'}<ArrowRight size={18}/>
       </button>
      </div>
     </section>:<section className="jc-results">
-     <div className="jc-label">자가진단 결과　·　18문항 완료</div>
+     <div className="jc-label">자가진단 결과　·　{receipt?'제출 완료':'작성 완료 · 아직 미제출'}</div>
      <h2 id="jc-title">{verdict}</h2>
      <p className="jc-advice">{(issue||verify)&&<strong>{(issue||verify)?.question}</strong>}{advice}</p>
      <div className="jc-stats">{[['양호',report.yes.length],['개선',report.no.length],['확인 필요',report.unsure.length]].map(([label,n])=>
       <div key={label}>{label}<strong>{n}개</strong></div>)}</div>
+     {submission}
      {report.no.length>1&&<div className="jc-list">
       <h3>이어서 고칠 항목</h3>
       <p>검색 링크, 문의 제출, 접수 기록에서 막힌 곳을 우선하고 나머지는 고객이 겪는 순서로 정리했습니다.</p>
@@ -124,7 +148,7 @@ export function JourneyChecklist({title}:{title:string}){
       <h3>추가로 확인할 항목</h3>
       {report.unsure.slice(issue?0:1).map(q=><div key={q.id}><strong>{stages[q.stage].name} · {q.question}</strong><p>{q.hint}</p></div>)}
      </div>}
-     <div className="jc-review">
+     <div className="jc-review" inert={busy}>
       <h3>단계별 답변</h3>
       {stages.map((s,i)=><div key={s.name}>
         <button onClick={()=>go(i)} aria-label={s.name+' 답변 수정'}><strong>{s.name}</strong><span>{s.items.filter(q=>answers[q.id]==='yes').length} / {s.items.length} 양호　 수정 ↗</span></button>
@@ -141,12 +165,12 @@ export function JourneyChecklist({title}:{title:string}){
      <a className="jc-audit" href="/free-audit/">오스무스튜디오에 무료 1차 진단 신청하기 ↗</a>
     </section>}
    </div>
-   <div className="jc-note">
-    <span>{storage?'답변은 이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않습니다.':'브라우저 저장이 제한되어 페이지를 닫으면 답변이 사라질 수 있습니다.'}</span>
+   <div className="jc-note" inert={busy}>
+    <span>{storage?'작성 중에는 이 브라우저에 저장됩니다. 제출한 답변만 담당자가 볼 수 있습니다.':'브라우저 저장이 제한되어 페이지를 닫으면 답변이 사라질 수 있습니다.'}</span>
     {report.count>0&&<button onClick={()=>dialog.current?.showModal()}><RotateCcw size={14}/>처음부터 다시</button>}
    </div>
   </div>
-  <dialog ref={dialog} aria-labelledby="jc-reset"><h3 id="jc-reset">저장한 답변을 모두 지울까요?</h3>
+  <dialog ref={dialog} aria-labelledby="jc-reset"><h3 id="jc-reset">이 브라우저의 답변을 지울까요?</h3><p>이미 제출한 답변은 삭제되지 않습니다.</p>
    <div className="jc-actions"><button onClick={()=>dialog.current?.close()}>취소</button>
     <button className="jc-primary" onClick={()=>{dialog.current?.close();save({});go(0)}}>지우고 다시 시작</button></div>
   </dialog>

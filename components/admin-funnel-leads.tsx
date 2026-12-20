@@ -3,18 +3,20 @@ import {useEffect,useState} from 'react';
 import {cmsClient} from '@/lib/cms-client';
 import {checklistStatus} from '@/lib/checklist-reply';
 import {ChecklistActions} from './checklist-actions';
+import {AdminChecklistAnswers,type Submitted} from './admin-checklist-answers';
 
-const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
+const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',checklist_result:'제출 답변',tool_audit:'진단 리포트'};
 const statuses:Record<string,string>={new:'접수',audited:'진단 완료',replied:'회신',closed:'종료'};
-type Entry={id:string;lead_type:string;contact_value:string;website_url:string;created_at:string;selected_topics:string[];memo:string;status:string;audit_context?:{checks?:{name:string;state:string}[]};lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
+type Entry=Submitted&{lead_type:string;website_url:string;selected_topics:string[];memo:string;status:string;lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
 
 export function AdminFunnelLeads({readonly}:{readonly:boolean}){
  const [rows,setRows]=useState<Entry[]>([]),[message,setMessage]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0);
- const [filter,setFilter]=useState(()=>typeof window!=='undefined' && window.location.hash==='#inquiries/checklist'?'checklist':''),[total,setTotal]=useState(0),[loading,setLoading]=useState(false);
+ const [filter,setFilter]=useState(()=>typeof window==='undefined'?'':window.location.hash==='#inquiries/answers'?'checklist_result':window.location.hash==='#inquiries/checklist'?'checklist':''),[total,setTotal]=useState(0),[loading,setLoading]=useState(false);
+ const [linked,setLinked]=useState<Submitted[]|null>([]);
  function changeFilter(value:string){
   if(value===filter)return;
   setRows([]);setTotal(0);setOffset(0);setFilter(value);
-  window.history.replaceState(window.history.state,'',value==='checklist'?'#inquiries/checklist':'#inquiries');
+  window.history.replaceState(window.history.state,'',value==='checklist_result'?'#inquiries/answers':value==='checklist'?'#inquiries/checklist':'#inquiries');
  }
  useEffect(()=>{
   if(readonly)return;
@@ -22,9 +24,15 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
   async function load(){
    setLoading(true);
    let query=cmsClient().from('leads').select('id,lead_type,contact_value,website_url,created_at,selected_topics,memo,status,audit_context,lead_deliveries(channel,attempts,sent_at)',{count:'exact'});
-   if(filter)query=query.eq('lead_type',filter);
+   if(filter==='checklist')query=query.in('lead_type',['checklist','checklist_result']);
+   else if(filter)query=query.eq('lead_type',filter);
    const result=await query.order('created_at',{ascending:false}).order('id').range(offset,offset+24);
    if(!active)return;
+   const ids=(result.data||[]).filter(r=>r.lead_type==='checklist').map(r=>r.id);
+   const answers=ids.length?await cmsClient().from('leads').select('id,created_at,checklist_request_id,contact_value,audit_context')
+    .eq('lead_type','checklist_result').in('checklist_request_id',ids).order('created_at',{ascending:false}):{data:[],error:null};
+   if(!active)return;
+   setLinked(answers.error?null:answers.data||[]);
    setRows(result.data||[]);setTotal(result.count||0);setLoading(false);
    setMessage(result.error?'접수 목록을 불러오지 못했습니다. 새로고침해 주세요.':'');
   }
@@ -46,14 +54,22 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
    <p>홈페이지 신청 시 이메일이 자동 발송됩니다. 카카오톡이나 DM 문의에는 안내 문구를 복사해 보내세요.</p>
    <ChecklistActions/>
   </section>}
+  {filter==='checklist_result'&&<p>고객이 직접 제출한 답변만 표시됩니다. 항목을 열면 18개 선택값과 회신 초안을 볼 수 있습니다.</p>}
   <p role="status">{message||(loading?'조회 중…':(labels[filter]||'전체')+' '+total+'건')}</p>
   {rows.map(row=>{
+   const application=row.lead_type==='checklist';
+   const response=row.lead_type==='checklist_result';
+   const latest=application?linked?.find(a=>a.checklist_request_id===row.id):undefined;
    const notice=row.lead_deliveries.find(d=>d.channel==='operator');
    const receipt=notice?.sent_at?'메일 발송 접수':notice?.attempts?'메일 재시도 대기':'메일 발송 대기';
    const delivery=row.lead_type==='checklist'||row.lead_deliveries.some(d=>d.channel==='resource')?checklistStatus(row.lead_deliveries):null;
-   return <details key={row.id}><summary><strong>{labels[row.lead_type]}</strong> · <span>{row.website_url||row.contact_value}</span>
+   return <details key={row.id}><summary><strong>{application?'체크리스트 신청':response?'체크리스트 답변':labels[row.lead_type]}</strong> · <span>{application||response?row.contact_value:row.website_url||row.contact_value}</span>
+    {(application||response)&&<span className="checklist-badge" data-state={response||latest?'sent':'waiting'}>{response?'18문항 제출 완료':latest?'제출 답변 있음':linked?'제출된 답변 없음':'답변 조회 실패'}</span>}
     {delivery && <span className="checklist-badge" data-state={delivery.state}>{delivery.label}</span>}
     <small>{new Date(row.created_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · {statuses[row.status]}</small></summary>
+    {response&&<AdminChecklistAnswers entry={row}/>}
+    {latest&&<><p>같은 이메일로 제출된 최근 답변입니다. 전체 이력은 ‘제출 답변’에서 확인하세요.</p><AdminChecklistAnswers key={latest.id} entry={latest}/></>}
+    {application&&!latest&&linked&&<p>자료 발송과 답변 제출은 별개입니다. 고객이 작성한 기기에서 링크를 다시 열고 ‘18개 답변 제출하기’를 누르면 확인할 수 있습니다.</p>}
     {delivery && <section className="checklist-tools">
      <strong>받는 사람 · {row.contact_value}</strong>
      <p>{delivery.time ? '자동 발송 접수 · '+delivery.time+' (한국 시간). 실제 수신 여부는 확인할 수 없습니다.' :
