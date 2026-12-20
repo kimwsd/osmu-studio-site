@@ -19,7 +19,7 @@ export function PlatformMarquee() {
               <ul className="brand-marquee-group" key={copy} aria-hidden={copy > 0 || undefined}>
                 {row.map(([name, file]) => (
                   <li key={name} title={name}>
-                    <img {...mediaDimensions('/funnel-media/platforms/' + file)} src={'/funnel-media/platforms/' + file} alt={name} />
+                    <img loading="lazy" decoding="async" {...mediaDimensions('/funnel-media/platforms/' + file)} src={'/funnel-media/platforms/' + file} alt={name} />
                   </li>
                 ))}
               </ul>

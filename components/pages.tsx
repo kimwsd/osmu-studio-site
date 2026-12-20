@@ -10,7 +10,7 @@ import {SiteVerification} from './site-verification';
 import {ServiceFAQ} from './service-faq';
 import {Company,Desk,ServiceScopes,ServiceCatalogue} from './desk-company';
 import {DeskTool} from './desk-interactive';
-import {Admin} from './admin';
+
 import {ContactFilm} from './contact-film';
 import {Privacy} from './privacy';
 import {AnalyticsDetail} from './analytics-detail';
@@ -101,7 +101,7 @@ if(path==='/tools/plan-finder'||path==='/tools/checklist')return <><Crumbs label
 if(path==='/pricing')return <><PageHero label="SCOPE & ESTIMATE" title="같은 서비스도 견적이 달라지는 이유는 무엇인가요?" desc="홈페이지는 만들어야 할 화면 수와 예약 기능에 따라, 광고는 운영할 매체와 제작할 소재 수에 따라 비용이 달라집니다. 의뢰할 일에 해당하는 기준을 살펴보세요."/><section className="section container"><div className="info-rows">{services.map(s=><div key={s.slug}><h2>{s.name}</h2><p>{s.cost}</p></div>)}</div><div className="two-col spaced"><div><h2>견적에 포함되는 내용</h2><p>계약을 결정하기 전에 무엇을 언제 받는지, 어느 단계에서 시안을 보고 수정을 요청할 수 있는지 견적서에서 확인하세요. 업무 자동화(AX)라면 연결할 프로그램과 직원 승인이 필요한 단계, 운영 지원 범위를 함께 정합니다.</p></div><div><h2>별도로 확인하는 비용</h2><p>광고를 게재하는 비용, 사이트 주소와 서버 이용료, 유료 도구나 추가 촬영비가 필요한지 확인하세요. 프로젝트에 포함되는 항목과 별도 비용, 세금과 결제 조건은 최종 견적에서 안내합니다.</p></div></div></section></>;
 if(path==='/faq')return <><PageHero label="FAQ" title="시작 전에 궁금한 것들." desc="서비스 범위, 일정, 준비 자료와 측정에 관한 안내입니다."/><section className="section container"><FAQ/></section></>;
 if(path==='/cases')return <><PageHero label="PROJECT JOURNAL" title="무엇을 만들고, 어떻게 연결했는지." desc="OSMU STUDIO가 직접 구축한 웹사이트의 과제, 작업 범위와 완성한 결과물을 소개합니다."/><SiteVerification/></>;
-if(path==='/admin')return <Admin/>;
+
 if(path==='/privacy')return <Privacy/>;
 return <><PageHero label="INFORMATION" title="사이트 이용 안내" desc="공개 콘텐츠와 현재 제공 중인 기능의 이용 범위를 안내합니다."/><section className="section container narrow prose"><h2>공개 정보와 서비스</h2><p>이 웹사이트는 오스무 스튜디오의 3EO 서비스와 실무 인사이트를 제공합니다. 실제 의뢰 범위, 일정과 비용은 상담을 통해 확정합니다. 검색 순위나 AI의 추천·인용을 보장하지 않습니다.</p><h2>상담과 편집 화면</h2><p>상담 폼은 접수 완료 화면과 접수번호가 표시되면 저장이 완료됩니다. 승인된 관리자는 인사이트 초안을 저장하고 공개할 버전을 지정할 수 있습니다. 발행 요청과 실제 사이트 반영은 구분되며 배포 완료 후 공개 페이지가 갱신됩니다. 로그인 전 미리보기에서 편집한 내용은 저장하지 않습니다. 추가 자료와 문의는 <a href={'mailto:'+business.email}>{business.email}</a>으로 보내주세요.</p><h2>도구와 이미지</h2><p>3EO Desk는 입력한 정보를 바탕으로 작업을 돕는 도구입니다. 자가 점검 결과는 실제 사이트 자동 진단이나 검색·AI 노출 점수가 아닙니다. 공유 미리보기는 구성 예시이며 각 플랫폼의 실제 노출과 다를 수 있습니다.</p><p>서비스 설명에 사용된 AI 일러스트는 업무 개념을 표현하며 실제 구성원, 고객 프로젝트나 실적을 나타내지 않습니다.</p><Link className="text-link" href="/privacy/">개인정보처리방침 →</Link></section></>;
 }
