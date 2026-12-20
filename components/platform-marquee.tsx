@@ -15,7 +15,7 @@ export function PlatformMarquee() {
       <div className="brand-marquee-window">
         {rows.map(row => (
           <div className="brand-marquee-track" key={row[0][0]}>
-            {[0, 1, 2, 3].map(copy => (
+            {[0, 1, 2].map(copy => (
               <ul className="brand-marquee-group" key={copy} aria-hidden={copy > 0 || undefined}>
                 {row.map(([name, file]) => (
                   <li key={name} title={name}>

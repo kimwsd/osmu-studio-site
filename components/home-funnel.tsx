@@ -14,14 +14,14 @@ const heroPlatforms=[
  ['Perplexity','/funnel-media/platforms/marks/perplexity.svg'],
  ['Google','/funnel-media/platforms/marks/google.png'],
  ['NAVER','/funnel-media/platforms/marks/naver.png'],
- ['네이버 버드 (NAVER Bird)','/images/naver-bird.png'],
+ ['네이버 버드 (NAVER Bird)','/images/naver-bird-64.webp'],
  ['메타 뮤즈 (Meta Muse)','/images/meta-muse.png'],
- ['피클 (Pickle)','/images/pickle-96.webp'],
+ ['피클 (Pickle)','/images/pickle-64.webp'],
 ] as const;
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
 export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-hero">
-   <video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-cover.webp" preload="none">
+   <video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-800.webp" preload="none">
      <source media="(min-width: 901px) and (prefers-reduced-motion: no-preference)" src="/funnel-media/columns-1080.mp4" type="video/mp4"/>
    </video>
    <div>

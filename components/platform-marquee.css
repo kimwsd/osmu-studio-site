@@ -38,7 +38,7 @@
 .brand-marquee-group img {display:block; width:46%; height:46%; object-fit:contain}
 .brand-marquee-group img[alt="Kakao"] {width:66%; height:34%; object-fit:contain}
 .brand-marquee-toggle:checked ~ .brand-marquee-window .brand-marquee-track {animation-play-state:paused}
-@keyframes platforms-move-left {from {transform:translateX(0)} to {transform:translateX(-25%)}}
+@keyframes platforms-move-left {from {transform:translateX(0)} to {transform:translateX(-33.333333%)}}
 @media (prefers-reduced-motion:reduce) {
   .brand-marquee-window {mask-image:none}
   .brand-marquee-track {width:100%; animation:none}
