@@ -1,0 +1,38 @@
+.osmu-kakao {
+  position:fixed; z-index:44;
+  right:calc(26px + env(safe-area-inset-right,0px));
+  bottom:calc(26px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:56px;padding:0 21px 0 15px;border-radius:100px;
+  background:#fee500;color:#351e1c;text-decoration:none;
+  font:700 15px/1.25 Paperlogy,system-ui,sans-serif;letter-spacing:-.03em;
+  box-shadow:0 4px 18px #18142929, inset 0 0 0 1px #351e1c0a;
+  -webkit-tap-highlight-color:transparent;
+}
+.osmu-kakao svg{display:block;flex:none}
+.osmu-kakao:focus-visible{outline:3px solid #42347c;outline-offset:4px}
+.osmu-kakao:active{background:#f5dc00}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .osmu-kakao{transition:transform .18s,box-shadow .18s}
+  .osmu-kakao:hover{transform:translateY(-3px);box-shadow:0 8px 24px #18142936}
+}
+body:has(.osmu-kakao) .fn-footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body:has(.osmu-kakao) .casebook-widget{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body:has(.osmu-kakao) .casebook-panel{max-height:calc(100dvh - 188px)}
+body:has(dialog[open],#osmu-navigation:not([hidden])) .osmu-kakao{display:none}
+@media(max-width:880px){
+  .osmu-kakao{
+    right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:54px;height:54px;min-height:54px;padding:0;
+  }
+  .osmu-kakao svg{width:36px;height:34px}
+  .osmu-kakao span{display:none}
+  body:has(.osmu-kakao) .casebook-widget{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  body:has(.osmu-kakao) .measurement-consent{
+    bottom:calc(80px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px));
+  }
+  body:has(#main :is(input:not([type=radio]):not([type=checkbox]),textarea,select):focus) .osmu-kakao{display:none}
+}
+@media print{.osmu-kakao{display:none!important}}
