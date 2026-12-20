@@ -63,6 +63,11 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
         const service = services.find(([key]) => key === id)!;
         return <li key={id}><a href={servicePaths[id] + '/'}>{service[1]}</a> · {service[3]}</li>;
       })}</ul></section>}
+    {['/services/website','/services/onpage'].includes(offer.path)&&<section className="fn-row">
+      <h2>페이지를 공개한 뒤 무엇을 검수하나요?</h2>
+      <div><p><a href="/tools/audit/">홈페이지 SEO 진단기</a>에서 새 주소의 제목과 대표 URL을 확인하세요. 구글과 네이버에 실제 등록된 주소도 대조합니다.</p>
+      <p>서비스 조건이 바뀌었다면 <a href="/solutions/brand-check/">홈페이지 GEO 점검</a>으로 공식 안내와 AI 답변이 같은 조건을 설명하는지 살펴보세요.</p></div>
+    </section>}
     <ServiceScope path={offer.path}/>
     <section className="fn-row"><h2>의뢰 전에 자주 묻는 질문</h2><div>
       {guide.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}

@@ -1,3 +1,6 @@
+import {SearchChoices,SearchOffer} from './search-services';
+import {searchOffers} from '@/lib/search-offers';
+import {CheonanExample} from './cheonan-examples';
 import {ServiceComparison} from './service-comparison';
 import {JourneyChecklist} from './journey-checklist';
 import {FreeAuditIntro} from './free-audit-intro';
@@ -39,7 +42,7 @@ export function HomeFunnel(){return <div className="fn-page">
        {heroPlatforms.map(([name,src])=><img key={src} src={src} width={32} height={32} alt={name} title={name}/>)}
      </div>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
-     <p>오스무 스튜디오(OSMU STUDIO)는 검색과 광고로 찾아온 고객이 제품과 서비스를 이해하고 문의할 수 있도록, 답과 근거를 담은 홈페이지와 콘텐츠를 만듭니다.</p>
+     <p>오스무 스튜디오(OSMU STUDIO)는 천안에서 전국 기업의 검색 노출을 돕습니다. 구글·네이버 검색부터 AI 답변과 홈페이지, 문의 접수까지 고객이 어디에서 막히는지 확인하고 고칩니다.</p>
      <Actions/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
    </div>
  </section>
@@ -50,6 +53,7 @@ export function HomeFunnel(){return <div className="fn-page">
  ].map(([t,d])=><li className="fn-bubble" key={t}><h3>{t}</h3><p>{d}</p></li>)}</SpeechBubbles></section>
  <section className="fn-stage" id="approach"><div className="fn-section"><h2>고객이 처음 검색하고 문의를 마칠 때까지</h2><p>지금 막힌 단계부터 살펴보세요. 단계마다 고객이 찾는 답과 오스무가 맡을 수 있는 일이 다릅니다.</p><BuyerJourney/><p>검색 결과에 우리 페이지가 보이지 않나요? <a className="fn-intake-switch" href="/services/3eo/">SEO·AEO·GEO 진단에서 확인하는 항목 →</a></p></div></section>
  <PlatformMarquee/>
+ <SearchChoices/>
  <section className="fn-section"><h2>지금 우리 사업에는 어디부터 손대야 할까요?</h2><SituationTabs/><p>여러 문제가 겹친다면 <a className="fn-intake-switch" href="/services/consulting/">마케팅 컨설팅</a>에서 먼저 바꿀 일을 정하거나 <a className="fn-intake-switch" href="/solutions/growth/">기존 사이트의 유입과 문의 실적을 비교</a>해 보세요.</p></section>
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
  <section className="fn-section"><h2>우리 업종에서는 어떻게 적용할까요?</h2><div className="fn-grid two"><a href="/work/manufacturing/" className="fn-card"><small>제조 · 가상 사례</small><h3>제품 사양 검색에서 견적 접수까지 ↗</h3><p>도면·수량·납기 정보를 기술 담당자에게 전달하는 과정을 살펴보세요.</p></a><a href="/work/" className="fn-card"><small>Work</small><h3>업종별 작업 사례 전체 보기 ↗</h3><p>적용 서비스와 결과물, 개선 전후를 판단할 기준을 확인하세요.</p></a></div>
@@ -59,11 +63,13 @@ export function HomeFunnel(){return <div className="fn-page">
  <Bottom/></div>}
 export function FunnelPage({path}:{path:string}){
  if(path==='/guides/checklist')return <JourneyChecklist title={resources.checklist.title}/>;
+ const special=searchOffers.find(item=>item.path===path);
+ if(special)return <SearchOffer offer={special}/>;
  const offer=offerGuides.find(item=>item.path===path);
  if(path==='/tools/plan-finder')return <PageContent path={path}/>;
  if(path==='/tools/checklist')return <><PageContent path={path}/><aside className="fn-section"><h2>점검한 뒤 무엇부터 고칠까요?</h2><p>체크 개수는 검색 순위를 예측하지 않습니다. 휴대전화에서 처음 방문한 고객처럼 서비스 설명을 찾고 문의 화면까지 이동해 보세요. 버튼이 작동하지 않으면 그 문제를 먼저 고치고, 설명이 모호하면 대상과 제공 범위를 첫 문단에 적어 보세요.</p><a href="/insights/service-page-answers/">상담 전에 고객이 찾는 다섯 가지 답 보기 →</a></aside></>;
  if(path==='/tools/share-preview')return <><PageContent path={path}/><aside className="fn-section"><h2>실제로 공유한 카드가 예시와 다른 이유는 뭘까요?</h2><p>여기서는 입력한 값으로 예시를 만듭니다. 검색엔진은 검색어에 맞춰 제목이나 설명을 바꿀 수 있고, 메신저는 예전 이미지를 저장해 두기도 합니다. 실제 페이지의 og:title, og:description, og:image와 로그인 없이 이미지 주소가 열리는지 확인하세요.</p><a href="/tools/audit/">공개 페이지의 제목과 설명 점검하기 →</a></aside></>;
- if(path==='/tools/audit')return <article className="fn-section audit-page"><h1>무료 홈페이지 SEO 진단기</h1><p>웹사이트 주소를 입력하면 페이지 제목, 설명, 대표 주소, H1 제목과 구조화 데이터를 바로 점검합니다. 로그인 링크나 개인정보가 포함된 주소는 입력하지 마세요.</p><AuditTool/><section id="interpret"><h2>점검을 통과했는데 검색에 안 보이면 어떻게 하나요?</h2><p>이 도구는 페이지에서 읽을 수 있는 요소를 확인합니다. 실제 등록 여부는 Google Search Console의 URL 검사와 네이버 서치어드바이저에서 확인하세요. 구글에 이미 등록됐다면 어떤 검색어로 노출됐는지 실적 보고서에서 확인하는 것이 다음 단계입니다.</p><p><a href="/insights/seo-indexing-versus-ranking/">색인 문제와 순위 문제 구별하기 →</a></p><a href="/services/3eo/">검색·AI 노출 진단 범위 보기 →</a></section></article>;
+ if(path==='/tools/audit')return <article className="fn-section audit-page"><h1>무료 홈페이지 SEO 진단기</h1><p>웹사이트 주소를 입력하면 페이지 제목, 설명, 대표 주소, H1 제목과 구조화 데이터를 바로 점검합니다. 로그인 링크나 개인정보가 포함된 주소는 입력하지 마세요.</p><AuditTool/><CheonanExample path={path}/><section id="interpret"><h2>점검을 통과했는데 검색에 안 보이면 어떻게 하나요?</h2><p>이 도구는 페이지에서 읽을 수 있는 요소를 확인합니다. 실제 등록 여부는 Google Search Console의 URL 검사와 네이버 서치어드바이저에서 확인하세요. 구글에 이미 등록됐다면 어떤 검색어로 노출됐는지 실적 보고서에서 확인하는 것이 다음 단계입니다.</p><p><a href="/insights/seo-indexing-versus-ranking/">색인 문제와 순위 문제 구별하기 →</a></p><a href="/services/3eo/">검색·AI 노출 진단 범위 보기 →</a></section></article>;
 
  if(path.startsWith('/insights/category/')){
    const category=insightCategories.find(([slug])=>path.endsWith('/'+slug))!;

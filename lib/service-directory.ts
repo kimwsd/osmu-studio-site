@@ -1,3 +1,4 @@
+import {searchOffers} from './search-offers';
 import {services,servicePaths} from './funnel-catalog';
 
 const scope = {
@@ -16,6 +17,7 @@ export const directory = [
   ...services.map(([key,name,description,output])=>({
     key,path:servicePaths[key],name,description,output,scope:scope[key]
   })),
+  ...searchOffers,
   {key:'analytics',path:'/services/analytics',name:'데이터 분석·측정',
    description:'방문 기록과 실제 문의 접수 건수가 왜 다른지 확인합니다.',
    output:'이벤트 명세, 접수 기록 대조표, 검수 결과',scope:scope.analytics},

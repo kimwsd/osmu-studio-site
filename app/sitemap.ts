@@ -1,3 +1,4 @@
+import {searchRevision} from '@/lib/search-offers';
 import type {MetadataRoute} from 'next';
 import {workGuideDate,workGuides} from '@/lib/work-guides';
 import {studyDate,studyFor} from '@/lib/solution-studies';
@@ -45,7 +46,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   for (const path of paths) {
     const url = baseUrl+path+(path==='/'?'':'/');
     const workUpdate=path==='/work'||(path.startsWith('/work/')&&Object.hasOwn(workGuides,path.slice(6)));
-    entries.set(url,workUpdate?{url,lastModified:workGuideDate}:studyFor(path)||path==='/solutions'?{url,lastModified:studyDate}:revised.has(path)?{url,lastModified:'2026-12-18'}:{url});
+    entries.set(url,searchRevision.has(path)?{url,lastModified:'2026-12-20'}:workUpdate?{url,lastModified:workGuideDate}:studyFor(path)||path==='/solutions'?{url,lastModified:studyDate}:revised.has(path)?{url,lastModified:'2026-12-18'}:{url});
   }
   for (const article of articles) {
     const url = baseUrl+'/insights/'+article.slug+'/';

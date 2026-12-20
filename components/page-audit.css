@@ -1,8 +1,8 @@
 .fn-section.audit-page{max-width:900px;padding-top:clamp(34px,5vw,68px)}
 .fn-section.audit-page h1{max-width:none;font-size:clamp(30px,4vw,54px);margin-bottom:16px}
 .audit-page p{line-height:1.75;font-size:16px}
-.audit-page #interpret{margin-top:38px;padding-top:32px;border-top:1px solid var(--fn-line)}
-.audit-page :is(#interpret,.pa-result) h2{font-size:clamp(23px,2.1vw,31px);max-width:none;margin:0 0 14px}
+.audit-page :is(#interpret,#regional-check){margin-top:38px;padding-top:32px;border-top:1px solid var(--fn-line)}
+.audit-page :is(#interpret,#regional-check,.pa-result) h2{font-size:clamp(23px,2.1vw,31px);max-width:none;margin:0 0 14px}
 .page-audit{margin:26px 0;overflow-wrap:anywhere}
 .page-audit>.fn-form,.page-audit .pa-result{padding:clamp(18px,3vw,30px);border-radius:16px;border:1px solid var(--fn-line);background:#fcfcff;gap:10px}
 .page-audit>.fn-form label{font-size:16px}

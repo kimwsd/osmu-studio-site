@@ -1,3 +1,4 @@
+import {searchOffers} from './search-offers';
 import edition from './edition-index.json';
 import scenarios from '../scripts/work-scenarios.json';
 import {solutions} from './content';
@@ -13,6 +14,7 @@ export const categoryGuides:Record<string,{description:string;href:string;label:
 export const workCases=scenarios;
 export const publishedMeta:Record<string,{title:string;description:string}>={
   ...edition,
+  ...Object.fromEntries(searchOffers.map(item=>[item.path,{title:item.title,description:item.description}])),
   '/faq':{title:'자주 묻는 질문',description:'일정과 견적, 프로젝트 시작 전에 준비할 자료를 확인하세요.'},
   '/resources':{title:'실무 자료와 가이드',description:'서비스 선택과 웹사이트 점검에 필요한 자료를 모았습니다.'},
   ...Object.fromEntries(insightCategories.map(([slug,label])=>['/insights/category/'+slug,{title:label+' 인사이트',description:categoryGuides[slug].description}])),

@@ -33,9 +33,9 @@ export function ServiceScope({path}:{path:string}){
     </div></section>
     <JsonLd data={{'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':url+'#webpage',name:item.name,url,inLanguage:'ko-KR',
-        isPartOf:{'@id':baseUrl+'/#website'},mainEntity:{'@id':url+'#service'},
+        isPartOf:{'@id':baseUrl+'/#website'},mainEntity:{'@id':url+'#service'},breadcrumb:{'@id':url+'#breadcrumb'},
         relatedLink:[baseUrl+'/pricing/',baseUrl+'/contact/',baseUrl+'/free-audit/']},
-      {'@type':'Service','@id':url+'#service',name:item.name,serviceType:item.name,url,
+      {'@type':'Service','@id':url+'#service',name:item.name,serviceType:item.name,url,areaServed:{'@type':'Country',name:'대한민국'},
         description:item.description+' '+item.scope,provider:{'@id':baseUrl+'/#organization'},
         mainEntityOfPage:{'@id':url+'#webpage'}}
     ]}}/>

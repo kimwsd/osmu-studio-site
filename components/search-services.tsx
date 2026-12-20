@@ -1,0 +1,86 @@
+import {searchOffers} from '@/lib/search-offers';
+import {ServiceScope} from './service-comparison';
+import styles from './search-services.module.css';
+
+const choices = [
+  ['/services/3eo/', 'SEO 대행', '제품명을 검색해도 우리 페이지가 안 보일 때'],
+  ['/services/aeo/', 'AEO 대행', '홈페이지를 읽고도 같은 질문을 다시 할 때'],
+  ['/services/geo/', 'GEO 대행', 'AI가 다른 회사의 자료를 출처로 소개할 때'],
+  ['/tools/audit/', '홈페이지 SEO 진단', '공개된 주소의 제목과 검색 설정을 바로 확인할 때'],
+  ['/solutions/brand-check/', '홈페이지 GEO 점검', 'AI가 설명한 가격과 실제 조건이 다를 때'],
+  ['/services/ax/', 'AX 대행', '문의 분류와 보고서 초안에 시간이 오래 걸릴 때']
+];
+
+export function SearchChoices(){
+  return <section className={'fn-section '+styles.choices} aria-labelledby="search-choice">
+    <h2 id="search-choice">어디에서 막히고 있나요?</h2>
+    <div>{choices.map(([href,label,problem])=><a key={href} href={href}>
+      <strong>{label} <span aria-hidden="true">↗</span></strong>{problem}
+    </a>)}</div>
+  </section>
+}
+
+function AnswerExample(){
+  return <>
+    <section className="fn-row">
+      <h2>천안 AEO 대행사를 고를 때 어떤 답변을 요청할까요?</h2>
+      <div>
+        <p>같은 질문에 대한 수정 전후 문장과 판단 근거를 요청해 보세요. 예를 들어 천안의 조명 매장에 고객이 “불당동인데 배송비에 설치비도 들어가나요?”라고 물었다고 가정해 보겠습니다.</p>
+        <dl className={styles.proof}>
+          <div><dt>기존 안내</dt><dd>천안 전 지역 무료 배송 및 설치 가능</dd></div>
+          <div><dt>수정 예시</dt><dd>불당동까지 배송은 무료입니다. 설치비는 별도이며, 천장 높이와 조명 수량을 알려주시면 설치 견적을 드립니다.</dd></div>
+          <div><dt>검수 근거</dt><dd>배송 정책에서 무료 지역을, 설치 견적서에서 별도 요금과 필요한 정보를 확인합니다. 요금이 확정되지 않았다면 금액을 임의로 쓰지 않습니다.</dd></div>
+        </dl>
+        <p>위 조건은 가상의 매장 예시입니다. 실제 원고는 담당자가 확인한 정책을 기준으로 작성합니다.</p>
+      </div>
+    </section>
+    <section className="fn-row"><h2>수정한 답변을 어디에 넣나요?</h2><div>
+      <p>설치비처럼 구매를 결정하는 조건은 제품 가격 가까이에 둡니다. 견적 신청서에는 천장 높이와 조명 수량을 적을 수 있게 하고, FAQ에는 추가 비용이 생기는 상황을 정리합니다.</p>
+      <p>오스무는 상담에서 반복된 질문을 모아 페이지별로 기존 문장, 수정문, 근거 문서와 승인 담당자를 기록합니다. 공개 후에는 같은 질문이 다시 들어온 비율을 이전과 같은 기간으로 비교합니다. 문의 수가 적으면 개별 상담 기록도 함께 봅니다.</p>
+      <a className="fn-intake-switch" href="/insights/service-page-answers/">서비스 소개에서 답해야 할 다섯 가지 질문 →</a>
+    </div></section>
+    <section className="fn-row"><h2>상담 기록을 전부 보내야 하나요?</h2><div>
+      <p>이름과 연락처를 뺀 질문 몇 개, 현재 안내 페이지와 최신 정책이면 첫 상담을 시작할 수 있습니다. 질문이 많다면 구매를 미루게 만든 조건부터 고릅니다.</p>
+      <p>설명을 바꾼 뒤 AI가 어느 문서를 근거로 삼는지도 궁금하다면 <a href="/services/geo/">GEO 출처 분석</a>에서 확인할 수 있습니다.</p>
+    </div></section>
+  </>
+}
+
+function CitationExample(){
+  return <>
+    <section className="fn-row"><h2>답변 12건 중 11건에 출처가 붙었습니다. 누구의 링크일까요?</h2><div>
+      <p>오스무가 2026년 11월 29일 한국어 질문 3개를 모델 4개의 웹 검색 API로 확인한 결과입니다. 11건은 출처가 표시된 횟수입니다. 이 수치만으로 특정 브랜드가 인용된 횟수나 추천 순위를 알 수 없습니다.</p>
+      <p>작은 표본으로 기록 방식을 확인한 실험이며 일반 사용자의 검색 화면이나 구글 AI 개요는 조사에 포함하지 않았습니다.</p>
+      <p><a className="fn-intake-switch" href="/insights/korean-ai-citation-field-study/">질문 원문과 판정 기준 보기 →</a></p>
+      <a href="/images/research/osmu-ai-observations-2026-11-29.csv" download>관측 자료 내려받기 (CSV)</a>
+    </div></section>
+    <section className="fn-row"><h2>천안 GEO 대행사에 요청할 보고서 예시</h2><div>
+      <p>천안의 가공 업체를 찾는 구매자를 가정해 봅시다. “천안에서 알루미늄 소량 가공을 맡길 곳은?”과 “○○정밀은 알루미늄을 소량으로 가공하나요?”를 따로 묻습니다. 업체 이름을 알려 준 질문은 그 회사의 정보가 정확한지 확인하는 데 씁니다.</p>
+      <dl className={styles.proof}>
+        <div><dt>브랜드 언급</dt><dd>상호가 같은 타 지역 업체를 제외합니다. 답변에 나온 지역과 공정이 공식 회사 소개와 일치하는지 봅니다.</dd></div>
+        <div><dt>추천 여부</dt><dd>이름만 나열했는지, 소량 발주 조건에 맞는 곳으로 제시했는지 원문에 표시합니다.</dd></div>
+        <div><dt>공식 출처</dt><dd>링크를 열어 최종 주소가 자사 사이트인지 확인합니다. 가공 설비만 적혀 있다면 소량 주문이 가능하다는 근거는 미확인으로 남깁니다.</dd></div>
+      </dl>
+    </div></section>
+    <section className="fn-row"><h2>보고서를 받은 뒤에는 무엇을 고치나요?</h2><div>
+      <p>영업팀이 확인한 최소 수량과 예외 조건을 제품 페이지에 추가하고 오래된 안내를 정리합니다. 같은 질문과 언어, 모델, 검색 설정으로 다시 확인하고 날짜별로 답변과 출처를 보관합니다. 답변은 매번 달라질 수 있어 특정 추천이나 인용은 보장하지 않습니다.</p>
+      <p>한 페이지의 정보부터 대조하려면 <a href="/solutions/brand-check/">홈페이지 GEO 진단</a>을, 실제 질문에 대한 원고가 필요하면 <a href="/services/aeo/">AEO 답변 편집</a>을 확인하세요.</p>
+    </div></section>
+  </>
+}
+
+export function SearchOffer({offer}:{offer:typeof searchOffers[number]}){
+  const aeo=offer.key==='aeo';
+  return <article className={'fn-section fn-page '+styles.offer}>
+    <header>
+      <a className="fn-intake-switch" href="/services/3eo/">← SEO·AEO·GEO 통합 진단</a>
+      <h1>{aeo?'AEO 대행사와 함께 고치는 구매 질문과 답변':'GEO 대행사가 확인하는 AI 답변과 인용 출처'}</h1>
+      <p>{aeo?'오스무는 고객이 결정을 미룬 질문을 찾아 홈페이지의 답변을 고칩니다. 가격, 서비스 범위, 예외 조건을 한 번에 이해할 수 있도록 원고와 검수표를 드립니다.':'오스무는 생성형 AI가 회사를 어떻게 소개하고 어떤 링크를 인용했는지 대조합니다. 질문별로 답변과 근거를 기록하고, 공식 홈페이지에서 먼저 고칠 내용을 제안합니다.'}</p>
+      <a className="fn-button" href="#quote-scope">견적 기준 보기 ↓</a>
+    </header>
+    {aeo?<AnswerExample/>:<CitationExample/>}
+    <ServiceScope path={offer.path}/>
+    <div className="fn-actions"><a className="fn-button" href="/contact/?service=3eo">{aeo?'답변 편집':'AI 인용 분석'} 상담하기 →</a>
+      <a className="fn-intake-switch" href="/free-audit/">무료 1차 진단 신청</a></div>
+  </article>
+}

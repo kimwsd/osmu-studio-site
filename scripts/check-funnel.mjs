@@ -25,15 +25,19 @@ assert.equal(auditTarget.pathname,'/free-audit/');
 assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
 assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
 const searchImprovements={
- '/':{title:'오스무 스튜디오 (OSMU STUDIO)',copy:'오스무 스튜디오(OSMU STUDIO)는 검색과 광고로'},
+ '/':{title:'오스무 스튜디오 (OSMU STUDIO)',copy:'오스무 스튜디오(OSMU STUDIO)는 천안에서 전국 기업',links:['/services/aeo/','/services/geo/','/services/ax/','/tools/audit/','/solutions/brand-check/','/services/3eo/']},
  '/solutions/commerce/':{title:'자사몰 광고 솔루션',copy:'자사몰 광고 운영 방식별 선택 기준',links:['/solutions/industries/ecommerce/','/contact/?service=performance']},
  '/services/performance/':{title:'퍼포먼스 마케팅',copy:'실제 결과당 비용과 결과당 비용 목표',links:['/tools/ad-metrics/','/solutions/ad-leads/']},
- '/services/3eo/':{title:'SEO·AEO·GEO 진단 및 개선',copy:'질문별 비교표와 먼저 고칠 URL 목록',links:['/insights/seo-aeo-geo-difference/','/contact/?service=3eo']},
+ '/services/3eo/':{title:'SEO 대행사',copy:'질문별 비교표와 먼저 고칠 URL 목록',links:['/insights/seo-aeo-geo-difference/','/contact/?service=3eo']},
  '/tools/roas/':{title:'ROAS 계산기',copy:'광고비 10만 원에 광고 기여 매출 30만 원',links:['#roas-input','/tools/break-even-roas/']},
  '/tools/ad-metrics/':{title:'CPC·CPA 계산기',copy:'구매나 실제 문의 한 건에 든 비용은 CPA',links:['#ad-metrics-input','/tools/ad-budget/']},
  '/insights/ga4-lead-not-click/':{title:'GA4 generate_lead 설정 기준',copy:'정상적으로 접수된 시점에 GA4의 generate_lead',links:['/services/analytics/']},
 };
-for(const path of Object.keys(searchImprovements))assert.ok(paths.includes(path),path);
+const regionalTargets={
+ '/services/3eo/':'SEO 대행사', '/services/aeo/':'AEO 대행사', '/services/geo/':'GEO 대행사',
+ '/tools/audit/':'홈페이지 SEO', '/solutions/brand-check/':'홈페이지 GEO', '/services/ax/':'AX 대행사'
+};
+for(const path of [...Object.keys(searchImprovements),...Object.keys(regionalTargets)])assert.ok(paths.includes(path),path);
 const guides=['/services/3eo/','/services/onpage/','/services/journey/','/services/website/','/services/content/','/services/performance/','/services/ax/','/solutions/b2b-saas/','/solutions/professional/','/solutions/commerce/'];
 const edition=JSON.parse(await readFile('lib/edition-index.json','utf8'));
 const cases=JSON.parse(await readFile('scripts/work-scenarios.json','utf8'));
@@ -46,6 +50,19 @@ for(const path of paths){
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
  const seo=searchImprovements[path];
+ if(regionalTargets[path]){
+  const target=regionalTargets[path];
+  assert.ok(doc.querySelector('title').text.includes(target),path+' title');
+  assert.ok(doc.querySelector('main').text.includes('천안 '+target),path+' regional example');
+  const canonical=doc.querySelector('link[rel=canonical]').getAttribute('href');
+  assert.equal(new URL(canonical).pathname,path);
+  assert.equal(doc.querySelector('meta[property="og:url"]').getAttribute('content'),canonical);
+  assert.match(doc.querySelector('meta[name=robots]').getAttribute('content'),/^index,\s*follow\b/);
+  const nodes=doc.querySelectorAll('script[type="application/ld+json"]').flatMap(n=>JSON.parse(n.rawText)['@graph']||[]);
+  for(const kind of ['WebPage','BreadcrumbList',...(path==='/tools/audit/'?[]:['Service'])]){
+   assert.equal(nodes.filter(n=>n['@type']===kind&&n['@id']?.startsWith(canonical+'#')).length,1,path+' '+kind);
+  }
+ }
  if(seo){
   assert.ok(doc.querySelector('title')?.text.includes(seo.title),path);
   assert.ok(doc.querySelector('meta[name=description]')?.getAttribute('content'),path);
@@ -128,7 +145,10 @@ for(const path of paths){
  if(path==='/'){
   const graph=JSON.parse(doc.querySelector('head script[type="application/ld+json"]').innerHTML)['@graph'];
   const org=graph.find(x=>[x['@type']].flat().includes('ProfessionalService'));
-  assert.equal(org.hasOfferCatalog.itemListElement.length,9);
+  assert.equal(org.hasOfferCatalog.itemListElement.length,11);
+  for(const suffix of ['/services/aeo/','/services/geo/']){
+   assert.ok(org.hasOfferCatalog.itemListElement.some(offer=>new URL(offer.url).pathname===suffix),suffix);
+  }
   assert.equal(org.address.addressLocality,'천안시');
   assert.ok(org.alternateName.includes('OSMU STUDIO'));
   assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,5);

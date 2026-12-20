@@ -1,3 +1,4 @@
+import {CheonanExample} from './cheonan-examples';
 import {AboutStudio} from './customer-journey';
 import {StudyHero,StudyReport} from './solution-study';
 import {studyFor} from '@/lib/solution-studies';
@@ -38,6 +39,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     const decision=product?solutionDecisions[slug]:undefined;
 
     return <><div className={'restored-page '+(product?'sp-page':'')} dangerouslySetInnerHTML={{__html:bodies[path].replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,(_match,prefix,quote,href)=>prefix+quote+canonicalContentHref(href)+quote)}}/>
+      <CheonanExample path={path}/>
       {study&&<StudyReport slug={slug}/>}
       {decision&&<section className="fn-section fn-row buyer-context"><h2>{decision[0]}</h2><div><h3>함께 볼 자료</h3><p>{decision[1]}</p>
         {slug==='brand-check'&&<ul>
