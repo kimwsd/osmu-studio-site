@@ -5,24 +5,25 @@ function safeLabel(value) {
   return typeof value === "string" && /^[a-zA-Z0-9가-힣._ -]{1,100}$/.test(value) && !/(?:[0-9]{7,}|[0-9]{3}[ ._-][0-9]{3,4}[ ._-][0-9]{4})/.test(value) ? value : "";
 }
 function safeSitePath(value) {
-  if (value === '/') return value;
+  if (value === "/") return value;
   if (typeof value !== "string" || value.length > 200) return "";
   return /^\/(?:services(?:\/[a-z0-9-]+)?|work(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|insights(?:\/[a-z0-9-]+|\/category\/(?:seo|aeo-geo|website|content|performance|analytics))?|solutions(?:\/[a-z0-9-]+|\/industries\/(?:fitness|beauty|fashion|wedding|dining|hospitality|professional-care|industrial|ecommerce))?|contact|free-audit|about|pricing|process|cases|resources|faq|tools(?:\/[a-z0-9-]+)?)\/?$/.test(value) ? value : "";
 }
-const sources = new Map([
-  ['chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
-  ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
-  ['claude.ai','claude'], ['gemini.google.com','gemini'],
-  ['copilot.microsoft.com','copilot']
+var sources = /* @__PURE__ */ new Map([
+  ["chatgpt.com", "chatgpt"],
+  ["chat.openai.com", "chatgpt"],
+  ["perplexity.ai", "perplexity"],
+  ["www.perplexity.ai", "perplexity"],
+  ["claude.ai", "claude"],
+  ["gemini.google.com", "gemini"],
+  ["copilot.microsoft.com", "copilot"]
 ]);
-const tags = new Set(sources.values());
-
-// Only exact, known origins and explicit source labels. A click is not proof of a citation.
+var tags = new Set(sources.values());
 function aiReferral(utm, host) {
-  const tagged = typeof utm === 'string' && !!utm.trim();
-  const value = (tagged ? String(utm) : typeof host === 'string' ? host : '').trim().toLowerCase();
-  const name = sources.get(value) || (tagged && tags.has(value) ? value : '');
-  return name ? {ai_source:name, ai_source_basis:tagged ? 'utm' : 'referrer'} : {};
+  const tagged = typeof utm === "string" && !!utm.trim();
+  const value = (tagged ? String(utm) : typeof host === "string" ? host : "").trim().toLowerCase();
+  const name = sources.get(value) || (tagged && tags.has(value) ? value : "");
+  return name ? { ai_source: name, ai_source_basis: tagged ? "utm" : "referrer" } : {};
 }
 
 // lib/lead-server.ts
@@ -48,8 +49,83 @@ var resources = {
     ["\uC811\uC218", "\uB3D9\uC758\uBC1B\uC740 \uD14C\uC2A4\uD2B8 \uBB38\uC758\uC758 \uC81C\uCD9C \uC2DC\uAC01\uACFC \uB2F4\uB2F9\uC790 \uC811\uC218 \uAE30\uB85D\uC744 \uB300\uC870\uD558\uC138\uC694."],
     ["\uAC1C\uC120 \uC21C\uC11C", "\uAC80\uC0C9\uC774 \uB9C9\uD78C \uC8FC\uC18C, \uACB0\uC815\uC744 \uBC29\uD574\uD558\uB294 \uC815\uBCF4 \uACF5\uBC31, \uC811\uC218 \uB204\uB77D \uC21C\uC73C\uB85C \uB2F4\uB2F9\uC790\uC640 \uC218\uC815 \uAE30\uD55C\uC744 \uC815\uD558\uC138\uC694."]
   ] },
-  deck: { title: "\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624 \uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C & \uAC80\uC0C9\uC5EC\uC815 \uAD6C\uCD95 \uAC00\uC774\uB4DC", rows: services.map((s) => [s[1], s[2] + " \uB0A9\uD488\uBB3C\uC740 " + s[3] + "\uC785\uB2C8\uB2E4."]) }
+  deck: { title: "\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624 \uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C", rows: services.map((s) => [s[1], s[2] + " \uB0A9\uD488\uBB3C\uC740 " + s[3] + "\uC785\uB2C8\uB2E4."]) }
 };
+
+// lib/lead-reply.ts
+var mailbox = "osmu_studio@naver.com";
+var site = "https://www.osmu-studio.com";
+var greeting = "\uC548\uB155\uD558\uC138\uC694.\n\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624 \uB300\uD45C \uAE40\uC2DC\uC6B0\uC785\uB2C8\uB2E4.";
+var signature = "\uAE40\uC2DC\uC6B0 | OSMU STUDIO \uB300\uD45C";
+var motto = "\uBC1C\uACAC\uB418\uB294 \uBC29\uC2DD, \uC77C\uD558\uB294 \uBC29\uC2DD, \uBCF4\uC5EC\uC8FC\uB294 \uBC29\uC2DD.";
+var replies = {
+  checklist: {
+    subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] 2026 3EO\xB7\uACE0\uAC1D\uAC80\uC0C9\uC5EC\uC815 \uBCD1\uBAA9 \uC790\uAC00\uC9C4\uB2E8 \uCCB4\uD06C\uB9AC\uC2A4\uD2B8\uB97C \uBCF4\uB0B4\uB4DC\uB9BD\uB2C8\uB2E4",
+    intro: "\uBA3C\uC800 \u300C2026 3EO\xB7\uACE0\uAC1D\uAC80\uC0C9\uC5EC\uC815 \uBCD1\uBAA9 \uC790\uAC00\uC9C4\uB2E8 \uCCB4\uD06C\uB9AC\uC2A4\uD2B8\u300D\uB97C \uC2E0\uCCAD\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.",
+    button: "\uC790\uAC00\uC9C4\uB2E8 \uCCB4\uD06C\uB9AC\uC2A4\uD2B8 \uC5F4\uAE30",
+    details: "\uD734\uB300\uD3F0\uC774\uB098 PC\uC5D0\uC11C 18\uAC1C \uBB38\uD56D\uC5D0 \uB2F5\uD558\uC2DC\uBA74 \uAC80\uC0C9\uBD80\uD130 \uBB38\uC758 \uC811\uC218\uAE4C\uC9C0 \uC5B4\uB290 \uB2E8\uACC4\uC5D0\uC11C \uACE0\uAC1D\uC774 \uB9C9\uD788\uB294\uC9C0, \uBB34\uC5C7\uBD80\uD130 \uAC1C\uC120\uD558\uBA74 \uC88B\uC744\uC9C0 \uD655\uC778\uD558\uC2E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4.\n\n\uD604\uC7AC \uC6B4\uC601 \uC911\uC778 \uBE0C\uB79C\uB4DC\uB098 \uD648\uD398\uC774\uC9C0\uC5D0\uC11C \uC5B4\uB5A4 \uC5B4\uB824\uC6C0\uC744 \uACAA\uACE0 \uACC4\uC2E0\uAC00\uC694?",
+    list: ["\uAD6C\uAE00\uC774\uB098 \uB124\uC774\uBC84 \uAC80\uC0C9\uC5D0\uC11C \uD648\uD398\uC774\uC9C0\uAC00 \uC798 \uBCF4\uC774\uC9C0 \uC54A\uC544\uC694.", "ChatGPT\uB098 Gemini\uC5D0\uC11C \uBE0C\uB79C\uB4DC\uAC00 \uC5B8\uAE09\uB418\uAC70\uB098 \uCD94\uCC9C\uB418\uC9C0 \uC54A\uC544\uC694.", "\uD648\uD398\uC774\uC9C0 \uBC29\uBB38\uC790\uB294 \uC788\uC9C0\uB9CC \uBB38\uC758\uB098 \uAD6C\uB9E4\uB85C \uC774\uC5B4\uC9C0\uC9C0 \uC54A\uC544\uC694.", "\uAC80\uC0C9 \uCD5C\uC801\uD654\uB97C \uC5B4\uB514\uC11C\uBD80\uD130 \uC2DC\uC791\uD574\uC57C \uD560\uC9C0 \uBAA8\uB974\uACA0\uC5B4\uC694.", "\uADF8 \uBC16\uC5D0 \uD648\uD398\uC774\uC9C0 \uC6B4\uC601\uC774\uB098 \uB514\uC9C0\uD138 \uB9C8\uCF00\uD305\uC5D0 \uAD00\uD55C \uACE0\uBBFC\uC774 \uC788\uC5B4\uC694."],
+    invitation: "\uACAA\uACE0 \uACC4\uC2E0 \uC5B4\uB824\uC6C0\uC774\uB098 \uAD81\uAE08\uD55C \uC810\uC744 \uC774 \uBA54\uC77C\uC5D0 \uD3B8\uD558\uAC8C \uB2F5\uC7A5\uD574 \uC8FC\uC138\uC694. \uB0B4\uC6A9\uC744 \uC9C1\uC811 \uAC80\uD1A0\uD574 \uC6D0\uC778\uACFC \uAC1C\uC120 \uBC29\uD5A5\uC744 \uC774\uBA54\uC77C\uB85C \uC548\uB0B4\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.",
+    closing: "\uD648\uD398\uC774\uC9C0 \uC8FC\uC18C\uB098 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD568\uAED8 \uBCF4\uB0B4\uC8FC\uC2DC\uBA74 \uB354\uC6B1 \uAD6C\uCCB4\uC801\uC73C\uB85C \uB2F5\uBCC0\uB4DC\uB9B4 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uBCC4\uB3C4\uC758 \uC0C1\uB2F4 \uC2E0\uCCAD\uC740 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+  },
+  deck: {
+    subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] \uC694\uCCAD\uD558\uC2E0 \uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C\uB97C \uBCF4\uB0B4\uB4DC\uB9BD\uB2C8\uB2E4",
+    intro: "\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624 \uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C\uB97C \uC2E0\uCCAD\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.",
+    button: "\uC11C\uBE44\uC2A4 \uC18C\uAC1C\uC11C \uC5F4\uAE30 (PDF)",
+    details: "\uC18C\uAC1C\uC11C\uB97C \uBCF4\uC2DC\uBA74\uC11C \uC6B0\uB9AC \uBE0C\uB79C\uB4DC\uC5D0 \uC5B4\uB5A4 \uC11C\uBE44\uC2A4\uAC00 \uB9DE\uC744\uC9C0, \uC5B4\uB514\uC11C\uBD80\uD130 \uC2DC\uC791\uD558\uBA74 \uC88B\uC744\uC9C0 \uAD81\uAE08\uD558\uC2E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC544\uB798 \uB0B4\uC6A9 \uC911 \uD3B8\uD55C \uAC83\uB9CC \uC54C\uB824\uC8FC\uC138\uC694.",
+    list: ["\uD604\uC7AC \uC6B4\uC601 \uC911\uC778 \uBE0C\uB79C\uB4DC\uBA85\uC774\uB098 \uD648\uD398\uC774\uC9C0 \uC8FC\uC18C", "\uAC00\uC7A5 \uBA3C\uC800 \uD574\uACB0\uD558\uACE0 \uC2F6\uC740 \uBB38\uC81C\uB098 \uAE30\uB300\uD558\uB294 \uBCC0\uD654", "\uC0DD\uAC01 \uC911\uC778 \uC77C\uC815\uC774\uB098 \uC608\uC0B0 \uBC94\uC704\uAC00 \uC788\uB2E4\uBA74 \uD574\uB2F9 \uB0B4\uC6A9"],
+    invitation: "\uC774 \uBA54\uC77C\uC5D0 \uB2F5\uC7A5\uD574 \uC8FC\uC2DC\uBA74 \uC9C1\uC811 \uAC80\uD1A0\uD574 \uD544\uC694\uD55C \uC791\uC5C5\uACFC \uC6B0\uC120\uC21C\uC704\uB97C \uC548\uB0B4\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.",
+    closing: "\uC544\uC9C1 \uC758\uB8B0 \uBC94\uC704\uAC00 \uC815\uD574\uC9C0\uC9C0 \uC54A\uC544\uB3C4 \uAD1C\uCC2E\uC2B5\uB2C8\uB2E4. \uBCC4\uB3C4\uC758 \uC0C1\uB2F4 \uC2E0\uCCAD \uC5C6\uC774 \uD3B8\uD558\uAC8C \uBB38\uC758\uD574 \uC8FC\uC138\uC694."
+  },
+  project_inquiry: {
+    subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] \uD504\uB85C\uC81D\uD2B8 \uC0C1\uB2F4 \uBB38\uC758\uAC00 \uC811\uC218\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+    intro: "\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624\uC5D0 \uD504\uB85C\uC81D\uD2B8 \uC0C1\uB2F4\uC744 \uC694\uCCAD\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4. \uBCF4\uB0B4\uC8FC\uC2E0 \uBB38\uC758\uB97C \uC798 \uBC1B\uC558\uC2B5\uB2C8\uB2E4.",
+    details: "\uB0A8\uACA8\uC8FC\uC2E0 \uB0B4\uC6A9\uC744 \uC9C1\uC811 \uAC80\uD1A0\uD574 \uC694\uCCAD\uD558\uC2E0 \uC791\uC5C5\uC758 \uC9C4\uD589 \uAC00\uB2A5 \uC5EC\uBD80\uC640 \uB2E4\uC74C \uB2E8\uACC4\uB97C \uC774\uBA54\uC77C\uB85C \uC548\uB0B4\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.",
+    invitation: "\uAE30\uC874 \uD648\uD398\uC774\uC9C0\uB098 \uCC38\uACE0\uD558\uACE0 \uC2F6\uC740 \uC0AC\uB840, \uAF2D \uB9DE\uCDB0\uC57C \uD558\uB294 \uC77C\uC815\uC774 \uC788\uB2E4\uBA74 \uC774 \uBA54\uC77C\uC5D0 \uB2F5\uC7A5\uC73C\uB85C \uBCF4\uB0B4\uC8FC\uC138\uC694.",
+    closing: "\uC774\uBBF8 \uC801\uC5B4\uC8FC\uC2E0 \uB0B4\uC6A9\uC740 \uB2E4\uC2DC \uBCF4\uB0B4\uC9C0 \uC54A\uC73C\uC154\uB3C4 \uB429\uB2C8\uB2E4. \uCD94\uAC00\uD558\uC2E4 \uB0B4\uC6A9\uC774 \uC5C6\uB2E4\uBA74 \uB2F5\uBCC0\uC744 \uAE30\uB2E4\uB824 \uC8FC\uC138\uC694."
+  },
+  contact: {
+    subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] \uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8 \uC2E0\uCCAD\uC774 \uC811\uC218\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+    intro: "\uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8\uC744 \uC2E0\uCCAD\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.",
+    details: "\uB0A8\uACA8\uC8FC\uC2E0 \uD648\uD398\uC774\uC9C0 \uB610\uB294 \uBE0C\uB79C\uB4DC\uB97C \uBC14\uD0D5\uC73C\uB85C \uB300\uD45C \uD398\uC774\uC9C0\uB97C \uC9C1\uC811 \uC0B4\uD3B4\uBCF4\uACA0\uC2B5\uB2C8\uB2E4. \uACE0\uAC1D\uC774 \uC815\uBCF4\uB97C \uCC3E\uACE0 \uBB38\uC758\uD558\uB294 \uACFC\uC815\uC5D0\uC11C \uBA3C\uC800 \uAC1C\uC120\uD558\uBA74 \uC88B\uC744 \uD55C \uAC00\uC9C0\uB97C \uC601\uC5C5\uC77C \uAE30\uC900 24\uC2DC\uAC04 \uC774\uB0B4\uC5D0 \uC774\uBA54\uC77C\uB85C \uC548\uB0B4\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.",
+    invitation: "\uD2B9\uD788 \uC0B4\uD3B4\uBD24\uC73C\uBA74 \uD558\uB294 \uD398\uC774\uC9C0\uB098 \uACE0\uAC1D\uC774 \uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38\uC774 \uC788\uB2E4\uBA74 \uC774 \uBA54\uC77C\uC5D0 \uB2F5\uC7A5\uD574 \uC8FC\uC138\uC694.",
+    closing: "\uCD94\uAC00\uB85C \uBCF4\uB0B4\uC2E4 \uB0B4\uC6A9\uC774 \uC5C6\uC5B4\uB3C4 \uC811\uC218\uD558\uC2E0 \uB0B4\uC6A9\uC73C\uB85C \uC9C4\uB2E8\uC744 \uC9C4\uD589\uD569\uB2C8\uB2E4."
+  },
+  tool_audit: {
+    subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] \uD648\uD398\uC774\uC9C0 \uC9C4\uB2E8 \uB9AC\uD3EC\uD2B8 \uC2E0\uCCAD\uC774 \uC811\uC218\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+    intro: "\uD648\uD398\uC774\uC9C0 \uC9C4\uB2E8 \uB9AC\uD3EC\uD2B8\uB97C \uC2E0\uCCAD\uD574 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC810\uAC80\uD558\uC2E0 \uD398\uC774\uC9C0 \uC8FC\uC18C\uC640 \uC790\uB3D9 \uC810\uAC80 \uACB0\uACFC\uB97C \uC798 \uBC1B\uC558\uC2B5\uB2C8\uB2E4.",
+    details: "\uC790\uB3D9 \uC810\uAC80 \uACB0\uACFC\uC640 \uC2E4\uC81C \uD398\uC774\uC9C0\uB97C \uD568\uAED8 \uAC80\uD1A0\uD55C \uB4A4, \uBA3C\uC800 \uD655\uC778\uD558\uBA74 \uC88B\uC744 \uC138 \uAC00\uC9C0\uB97C \uC6B0\uC120\uC21C\uC704\uC5D0 \uB530\uB77C \uC815\uB9AC\uD574 \uC774\uBA54\uC77C\uB85C \uBCF4\uB0B4\uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.",
+    invitation: "\uAC80\uC0C9 \uB178\uCD9C, AI \uB2F5\uBCC0, \uBB38\uC758 \uC804\uD658 \uC911 \uD2B9\uD788 \uAD81\uAE08\uD55C \uBD80\uBD84\uC774 \uC788\uB2E4\uBA74 \uC774 \uBA54\uC77C\uC5D0 \uB2F5\uC7A5\uD574 \uC8FC\uC138\uC694.",
+    closing: "\uC774\uBBF8 \uC81C\uCD9C\uD558\uC2E0 \uC8FC\uC18C\uC640 \uC810\uAC80 \uACB0\uACFC\uB294 \uB2E4\uC2DC \uBCF4\uB0B4\uC9C0 \uC54A\uC73C\uC154\uB3C4 \uB429\uB2C8\uB2E4."
+  }
+};
+function escape(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("\n", "<br>");
+}
+function customerReply(kind, phone, origin) {
+  const copy = Object.hasOwn(replies, kind) ? replies[kind] : void 0;
+  if (!copy || !/^0\d{1,2}-\d{3,4}-\d{4}$/.test(phone)) throw Error("Missing reply settings");
+  const link = copy.button ? new URL("/guides/" + kind + "/", origin).href : "";
+  const text = [
+    greeting,
+    copy.intro,
+    link && copy.button + "\n" + link,
+    copy.details,
+    copy.list?.map((s) => "\u2022 " + s).join("\n"),
+    copy.invitation,
+    copy.closing,
+    "\uAC10\uC0AC\uD569\uB2C8\uB2E4.",
+    signature,
+    motto,
+    "M. " + phone + "\nE. " + mailbox + "\nW. " + site
+  ].filter(Boolean).join("\n\n");
+  const paragraph = (value) => '<p style="margin:0 0 18px">' + escape(value) + "</p>";
+  const anchor = (url, label) => '<a href="' + escape(url) + '" style="color:#48397f;text-decoration:underline">' + escape(label) + "</a>";
+  const button = copy.button ? '<p style="margin:22px 0"><a href="' + escape(link) + '" style="display:inline-block;background:#40356f;border-radius:9px;padding:14px 20px;font-size:16px;font-weight:700;color:#fff;text-decoration:none">' + escape(copy.button) + ' \u2197</a><br><span style="font-size:13px;overflow-wrap:anywhere">' + anchor(link, link) + "</span></p>" : "";
+  const list = copy.list ? '<ul style="margin:0 0 22px;padding:16px 18px 12px 34px;background:#f4f3fb;border-radius:10px">' + copy.list.map((item) => '<li style="margin-bottom:7px">' + escape(item) + "</li>").join("") + "</ul>" : "";
+  const html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#f5f5fa;color:#232139"><div style="max-width:600px;margin:auto;background:white;border-top:5px solid #40356f;padding:26px 22px;font:16px/1.75 Arial,Malgun Gothic,sans-serif;word-break:keep-all;overflow-wrap:anywhere"><div style="font-weight:bold;letter-spacing:2px;font-size:13px;color:#504480;margin-bottom:22px">OSMU STUDIO</div>' + paragraph(greeting) + paragraph(copy.intro) + button + paragraph(copy.details) + list + paragraph(copy.invitation) + paragraph(copy.closing) + paragraph("\uAC10\uC0AC\uD569\uB2C8\uB2E4.") + '<div style="border-top:1px solid #dedceb;padding-top:18px;font-size:14px;line-height:1.85"><strong style="font-size:16px">' + signature + "</strong><br>" + motto + "<br><br>M. " + anchor("tel:" + phone.replaceAll("-", ""), phone) + "<br>E. " + anchor("mailto:" + mailbox, mailbox) + "<br>W. " + anchor(site, site) + "</div></div></body></html>";
+  return { subject: copy.subject, reply_to: mailbox, text, html };
+}
 
 // lib/lead-contact.ts
 var phonePattern = String.raw`(?=(?:\D*\d){8,})\+?[0-9 \(\)\-]{8,20}`;
@@ -68,8 +144,8 @@ function validateLead(p) {
   const kind = p.lead_type;
   if (!["checklist", "deck", "contact", "project_inquiry", "tool_audit"].includes(String(kind)) || (p.consent !== true || p.transfer_consent !== true)) throw Error("\uC811\uC218 \uC720\uD615\uACFC \uD544\uC218 \uB3D9\uC758\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.request_id !== "string" || !/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id) || !/^[a-f\d-]+$/i.test(p.request_id)) throw Error("\uC694\uCCAD \uBC88\uD638\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
-  const contact = String(p.contact_value || "").trim(), site = String(p.website_url || "").trim();
-  if (!validEmail(contact)) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  const contact = String(p.contact_value || "").trim(), site2 = String(p.website_url || "").trim();
+  if (!validEmail(contact) || /[,;<>]/.test(contact)) throw Error("\uD68C\uC2E0\uBC1B\uC744 \uC774\uBA54\uC77C \uC8FC\uC18C \uD55C \uAC1C\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694.");
   let memo = String(p.memo || "");
   if (kind === "deck" || kind === "contact") {
     const person = typeof p.person === "string" ? p.person.trim() : "";
@@ -82,15 +158,15 @@ function validateLead(p) {
   }
   const needsBrand = kind === "contact" || kind === "project_inquiry";
   if (kind === "project_inquiry" && (typeof p.memo !== "string" || !p.memo.trim())) throw Error("\uBB38\uC758 \uB0B4\uC6A9\uC744 \uC801\uC5B4\uC8FC\uC138\uC694.");
-  if (site.length > 500 || needsBrand && !site || !needsBrand && site && !/^https?:\/\//i.test(site)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
-  const tags = p.selected_topics || [];
-  if (!Array.isArray(tags) || tags.length > 7 || tags.some((v) => !topics.includes(v))) throw Error("\uC120\uD0DD\uD55C \uACFC\uC81C\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  if (site2.length > 500 || needsBrand && !site2 || !needsBrand && site2 && !/^https?:\/\//i.test(site2)) throw Error("\uC6F9\uC0AC\uC774\uD2B8 \uC8FC\uC18C \uB610\uB294 \uBE0C\uB79C\uB4DC\uBA85\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+  const tags2 = p.selected_topics || [];
+  if (!Array.isArray(tags2) || tags2.length > 7 || tags2.some((v) => !topics.includes(v))) throw Error("\uC120\uD0DD\uD55C \uACFC\uC81C\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
   if (typeof p.source_path !== "string" || !/^\/(?!\/)[\w/-]{0,200}$/.test(p.source_path) || String(p.memo || "").length > 2e3) throw Error("\uC785\uB825 \uB0B4\uC6A9\uC774 \uB108\uBB34 \uAE38\uAC70\uB098 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.");
   let context = null;
   if (kind === "tool_audit") {
     const a = p.audit_context;
-    if (!site || a?.url !== site || !Array.isArray(a.checks) || !a.checks.length || a.checks.length > 12 || a.checks.some((c) => !c || !["\uD655\uC778", "\uC8FC\uC758", "\uB204\uB77D"].includes(c.state) || typeof c.name !== "string" || c.name.length > 50 || typeof c.detail !== "string" || c.detail.length > 600)) throw Error("\uC810\uAC80 \uACB0\uACFC\uB97C \uB2E4\uC2DC \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
-    context = { url: site, checks: a.checks.map(({ name, state, detail }) => ({ name, state, detail })) };
+    if (!site2 || a?.url !== site2 || !Array.isArray(a.checks) || !a.checks.length || a.checks.length > 12 || a.checks.some((c) => !c || !["\uD655\uC778", "\uC8FC\uC758", "\uB204\uB77D"].includes(c.state) || typeof c.name !== "string" || c.name.length > 50 || typeof c.detail !== "string" || c.detail.length > 600)) throw Error("\uC810\uAC80 \uACB0\uACFC\uB97C \uB2E4\uC2DC \uD655\uC778\uD574 \uC8FC\uC138\uC694.");
+    context = { url: site2, checks: a.checks.map(({ name, state, detail }) => ({ name, state, detail })) };
   }
   const attribution = {};
   const source = p.attribution;
@@ -106,7 +182,7 @@ function validateLead(p) {
     Object.assign(attribution, aiReferral(source.utm_source, source.referrer_host));
     attribution.consent = "session-v1";
   }
-  return { attribution, request_id: p.request_id, lead_type: kind, contact_value: contact, website_url: site, selected_topics: tags, memo, source_path: p.source_path, audit_context: context };
+  return { attribution, request_id: p.request_id, lead_type: kind, contact_value: contact, website_url: site2, selected_topics: tags2, memo, source_path: p.source_path, audit_context: context };
 }
 function leadDb() {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -118,7 +194,9 @@ async function deliver(target) {
   const { data, error } = await db.rpc("claim_lead_deliveries", { target });
   if (error) throw Error("queue");
   let failed = 0;
-  await Promise.all((data || []).map(async ({ lead, kind, attempt }) => {
+  const deliveries = data || [];
+  const signature2 = deliveries.some((d) => d.kind === "resource") ? db.from("lead_reply_signature").select("phone").eq("id", 1).single().then((r) => r.data?.phone) : null;
+  await Promise.all(deliveries.map(async ({ lead, kind, attempt }) => {
     try {
       const key = lead.id + "/" + kind, admin = process.env.LEAD_OPERATOR_EMAIL || "osmu_studio@naver.com";
       const labels = { project_inquiry: "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758", contact: "\uBB34\uB8CC 1\uCC28 \uC9C4\uB2E8", deck: "\uC18C\uAC1C\uC11C", checklist: "\uCCB4\uD06C\uB9AC\uC2A4\uD2B8", tool_audit: "\uC9C4\uB2E8 \uB9AC\uD3EC\uD2B8" };
@@ -132,12 +210,17 @@ async function deliver(target) {
         if (copies.error) throw Error("operator mailboxes unavailable");
         bcc = (copies.data || []).map((row) => String(row.email)).filter((email) => email !== admin);
       }
-      const body = isHook ? { event: "lead.created", id: lead.id, text } : {
-        from: process.env.LEAD_EMAIL_FROM || "OSMU STUDIO <notifications@notify.osmu-studio.com>",
-        to: [resource ? lead.contact_value : admin],
+      const from = process.env.LEAD_EMAIL_FROM || "OSMU STUDIO <notifications@notify.osmu-studio.com>";
+      const body = isHook ? { event: "lead.created", id: lead.id, text } : resource ? {
+        from: "\uAE40\uC2DC\uC6B0 | OSMU STUDIO <" + (from.match(/<([^<>]+)>/)?.[1] || from) + ">",
+        to: [lead.contact_value],
+        ...customerReply(String(lead.lead_type), await signature2, "https://www.osmu-studio.com")
+      } : {
+        from,
+        to: [admin],
         ...bcc.length ? { bcc } : {},
-        subject: resource ? resources[lead.lead_type].title : "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] " + label + " \uC811\uC218 \xB7 " + receipt,
-        text: resource ? "\uC2E0\uCCAD\uD558\uC2E0 \uC790\uB8CC\uC785\uB2C8\uB2E4.\n" + new URL("/guides/" + lead.lead_type + "/", "https://www.osmu-studio.com").href : label + " 1\uAC74\uC774 \uC811\uC218\uB410\uC2B5\uB2C8\uB2E4.\n\uC811\uC218\uBC88\uD638 " + receipt + "\n\uC5F0\uB77D\uCC98\uC640 \uC694\uCCAD \uB0B4\uC6A9\uC740 \uAD00\uB9AC\uC790 \uC811\uC218\uD568\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694.\n" + new URL("/admin/#inquiries", "https://www.osmu-studio.com").href
+        subject: "[\uC624\uC2A4\uBB34\uC2A4\uD29C\uB514\uC624] " + label + " \uC811\uC218 \xB7 " + receipt,
+        text: label + " 1\uAC74\uC774 \uC811\uC218\uB410\uC2B5\uB2C8\uB2E4.\n\uC811\uC218\uBC88\uD638 " + receipt + "\n\uC5F0\uB77D\uCC98\uC640 \uC694\uCCAD \uB0B4\uC6A9\uC740 \uAD00\uB9AC\uC790 \uC811\uC218\uD568\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694.\n" + new URL("/admin/#inquiries", "https://www.osmu-studio.com").href
       };
       const headers = { "Content-Type": "application/json", "Idempotency-Key": key };
       if (!isHook) headers.Authorization = "Bearer " + process.env.RESEND_API_KEY;

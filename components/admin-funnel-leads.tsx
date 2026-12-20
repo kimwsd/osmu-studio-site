@@ -50,7 +50,7 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
   {rows.map(row=>{
    const notice=row.lead_deliveries.find(d=>d.channel==='operator');
    const receipt=notice?.sent_at?'메일 발송 접수':notice?.attempts?'메일 재시도 대기':'메일 발송 대기';
-   const delivery=row.lead_type==='checklist'?checklistStatus(row.lead_deliveries):null;
+   const delivery=row.lead_type==='checklist'||row.lead_deliveries.some(d=>d.channel==='resource')?checklistStatus(row.lead_deliveries):null;
    return <details key={row.id}><summary><strong>{labels[row.lead_type]}</strong> · <span>{row.website_url||row.contact_value}</span>
     {delivery && <span className="checklist-badge" data-state={delivery.state}>{delivery.label}</span>}
     <small>{new Date(row.created_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · {statuses[row.status]}</small></summary>
@@ -58,7 +58,7 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
      <strong>받는 사람 · {row.contact_value}</strong>
      <p>{delivery.time ? '자동 발송 접수 · '+delivery.time+' (한국 시간). 실제 수신 여부는 확인할 수 없습니다.' :
       delivery.state==='unknown'?'자동 발송 기록을 확인할 수 없습니다. 새로고침 후 다시 확인하세요.':'자동 발송 대기 중입니다. 중복 발송에 주의하세요.'}</p>
-     <ChecklistActions address={row.contact_value}/>
+     {row.lead_type==='checklist'?<ChecklistActions address={row.contact_value}/>:<p>{row.lead_type==='deck'?'서비스 소개서 링크를 안내합니다.':'자동 메일은 접수 안내입니다. 검토를 마친 후 직접 회신해 주세요.'}</p>}
     </section>}
     <dl className="inquiry-details"><dt>회신 연락처</dt><dd>{row.contact_value}</dd>
      {row.website_url&&<><dt>{row.lead_type==='project_inquiry'?'회사·브랜드':'웹사이트·브랜드'}</dt><dd>{row.website_url}</dd></>}

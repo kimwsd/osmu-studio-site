@@ -33,7 +33,7 @@ test('every uniform response pattern can finish without scoring unknowns as a pr
 test('manual reply, automatic mail and success page use the same checklist route',()=>{
  const path=new URL(checklistUrl).pathname;
  assert.equal(path,'/guides/checklist/');
- for(const [file,expression] of [['lib/lead-server.ts',"'/guides/'+lead.lead_type+'/'"],['components/funnel-controls.tsx',"'/guides/'+kind+'/'"]]){
+ for(const [file,expression] of [['lib/lead-reply.ts',"'/guides/'+kind+'/'"],['components/funnel-controls.tsx',"'/guides/'+kind+'/'"]]){
   assert.ok(readFileSync(file,'utf8').includes(expression));
  }
  assert.ok(readFileSync('components/funnel-pages.tsx','utf8').includes("path==='/guides/checklist'"));

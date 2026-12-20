@@ -1,14 +1,15 @@
 import 'server-only';
 import {safeLabel,safeSitePath,aiReferral} from './attribution';
 import {createClient} from '@supabase/supabase-js';
-import {resources,topics} from './funnel-catalog';
+import {topics} from './funnel-catalog';
+import {customerReply} from './lead-reply';
 import {validPhone,validEmail} from './lead-contact';
 export function validateLead(p:Record<string,unknown>){
  const kind=p.lead_type;
  if(!['checklist','deck','contact','project_inquiry','tool_audit'].includes(String(kind))||(p.consent!==true||p.transfer_consent!==true))throw Error('접수 유형과 필수 동의를 확인해 주세요.');
  if(typeof p.request_id!=='string'||!/^\w{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(p.request_id)||!/^[a-f\d-]+$/i.test(p.request_id))throw Error('요청 번호가 올바르지 않습니다.');
  const contact=String(p.contact_value||'').trim(),site=String(p.website_url||'').trim();
- if(!validEmail(contact))throw Error('회신받을 이메일를 확인해 주세요.');
+ if(!validEmail(contact)||/[,;<>]/.test(contact))throw Error('회신받을 이메일 주소 한 개를 입력해 주세요.');
  let memo=String(p.memo||'');
  if(kind==='deck'||kind==='contact'){
   const person=typeof p.person==='string'?p.person.trim():'';
@@ -51,7 +52,11 @@ export async function deliver(target:string|null){
  const db=leadDb();const {data,error}=await db.rpc('claim_lead_deliveries',{target});
  if(error)throw Error('queue');
  let failed=0;
- await Promise.all(((data||[]) as Delivery[]).map(async({lead,kind,attempt})=>{
+ const deliveries=(data||[]) as Delivery[];
+ const signature=deliveries.some(d=>d.kind==='resource')
+  ? db.from('lead_reply_signature').select('phone').eq('id',1).single().then(r=>r.data?.phone)
+  : null;
+ await Promise.all(deliveries.map(async({lead,kind,attempt})=>{
   try{
    const key=lead.id+'/'+kind, admin=process.env.LEAD_OPERATOR_EMAIL||'osmu_studio@naver.com';
    const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',tool_audit:'진단 리포트'};
@@ -65,12 +70,15 @@ export async function deliver(target:string|null){
     if(copies.error)throw Error('operator mailboxes unavailable');
     bcc=(copies.data||[]).map(row=>String(row.email)).filter(email=>email!==admin);
    }
-   const body=isHook?{event:'lead.created',id:lead.id,text}:{
-    from:process.env.LEAD_EMAIL_FROM||'OSMU STUDIO <notifications@notify.osmu-studio.com>',to:[resource?lead.contact_value:admin],
-    ...(bcc.length?{bcc}:{}),
-    subject:resource?resources[lead.lead_type as keyof typeof resources].title:'[오스무스튜디오] '+label+' 접수 · '+receipt,
-    text:resource?'신청하신 자료입니다.\n'+new URL('/guides/'+lead.lead_type+'/',process.env.LEAD_PUBLIC_ORIGIN).href:
-     label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL('/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
+   const from=process.env.LEAD_EMAIL_FROM||'OSMU STUDIO <notifications@notify.osmu-studio.com>';
+   const body=isHook?{event:'lead.created',id:lead.id,text}:resource?{
+    from:'김시우 | OSMU STUDIO <'+(from.match(/<([^<>]+)>/)?.[1]||from)+'>',
+    to:[lead.contact_value],
+    ...customerReply(String(lead.lead_type),await signature,process.env.LEAD_PUBLIC_ORIGIN!)
+   }:{
+    from,to:[admin],...(bcc.length?{bcc}:{}),
+    subject:'[오스무스튜디오] '+label+' 접수 · '+receipt,
+    text:label+' 1건이 접수됐습니다.\n접수번호 '+receipt+'\n연락처와 요청 내용은 관리자 접수함에서 확인해 주세요.\n'+new URL('/admin/#inquiries',process.env.LEAD_PUBLIC_ORIGIN).href};
    const headers:Record<string,string>={'Content-Type':'application/json','Idempotency-Key':key};
    if(!isHook)headers.Authorization='Bearer '+process.env.RESEND_API_KEY;
    const response=await fetch(isHook?process.env.ADMIN_WEBHOOK_URL!:'https://api.resend.com/emails',{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(7000)});
