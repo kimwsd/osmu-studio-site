@@ -42,6 +42,23 @@
 .lead-inbox summary small{margin-inline-start:auto;color:#655e72}
 .lead-inbox .inquiry-message{white-space:pre-wrap}
 .lead-inbox>p{margin:12px 0}
+.lead-inbox .lead-filter button,.lead-inbox .checklist-buttons .admin-btn{min-height:44px}
+.lead-inbox summary>span{min-width:0}
+.lead-inbox .checklist-tools{margin:16px 0;padding:18px;background:#f5f4fb;border:1px solid #dedbec;border-radius:12px;word-break:keep-all;overflow-wrap:anywhere}
+.lead-inbox .checklist-tools p{margin-top:6px;color:#504d66;line-height:1.65}
+.lead-inbox .checklist-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.lead-inbox .checklist-buttons .admin-btn{font-size:13px;text-decoration:none;gap:7px}
+.lead-inbox .checklist-actions [role=status] span{display:flex;align-items:center;gap:5px;margin-top:10px;color:#514078;font-size:13px}
+.lead-inbox .checklist-actions textarea{width:100%;margin-top:6px;font-size:16px}
+.lead-inbox .checklist-badge{display:inline-block;color:#774608;background:#fff1d6;font-size:12px;font-weight:600;border-radius:6px;padding:4px 8px}
+.lead-inbox .checklist-badge[data-state=sent]{color:#165e4b;background:#ddf5ed}
+@media(max-width:640px){
+ .lead-inbox .checklist-tools{padding:14px}
+ .lead-inbox .checklist-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr))}
+ .lead-inbox .checklist-buttons .admin-btn{white-space:normal;min-width:0;padding:10px 5px;gap:4px}
+ .lead-inbox .checklist-buttons .admin-btn:last-child:nth-child(odd){grid-column:1/-1}
+ .lead-inbox summary small{width:100%;margin:0}
+}
 
 .ops-kpis.channel-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
 .channel-summary .ops-kpi>small{display:block}
