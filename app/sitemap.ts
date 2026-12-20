@@ -1,4 +1,5 @@
 import type {MetadataRoute} from 'next';
+import {studyDate,studyFor} from '@/lib/solution-studies';
 import {baseUrl,isPublic} from '@/lib/seo';
 import {articles} from '@/lib/content';
 import {corePaths} from '@/lib/funnel-meta';
@@ -42,7 +43,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   const revised = new Set(["/resources","/services","/insights/category/aeo-geo","/insights/category/analytics","/insights/category/content","/services/journey","/services/consulting","/services/performance","/solutions/industries/fashion","/tools/roas","/services/content","/services/analytics","/solutions/brand-check","/process","/tools/break-even-roas","/tools/audit","/tools/checklist","/tools/utm-builder","/tools/share-preview","/services/3eo","/insights","/insights/category/seo","/insights/category/website","/insights/category/performance"]);
   for (const path of paths) {
     const url = baseUrl+path+(path==='/'?'':'/');
-    entries.set(url,revised.has(path)?{url,lastModified:'2026-12-18'}:{url});
+    entries.set(url,studyFor(path)||path==='/solutions'?{url,lastModified:studyDate}:revised.has(path)?{url,lastModified:'2026-12-18'}:{url});
   }
   for (const article of articles) {
     const url = baseUrl+'/insights/'+article.slug+'/';

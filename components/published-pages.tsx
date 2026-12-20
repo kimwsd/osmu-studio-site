@@ -1,5 +1,7 @@
 import {AboutStudio} from './customer-journey';
-import {industryDecisions,solutionDecisions,serviceExamples} from '@/lib/buyer-decisions';
+import {StudyHero,StudyReport} from './solution-study';
+import {studyFor} from '@/lib/solution-studies';
+import {solutionDecisions,serviceExamples} from '@/lib/buyer-decisions';
 import {ArchiveCalculator} from './archive-calculator';
 import edition from '@/lib/edition-bodies.json';
 import {publishedMeta,workCases} from '@/lib/published-pages';
@@ -14,7 +16,7 @@ const bodies:Record<string,string>=edition;
 type Offer=typeof offerGuides[number];
 function DirectoryCards({paths}:{paths:string[]}){
   return <div className="fn-grid">{paths.map(path=><a className="fn-card" key={path} id={path.split('/').pop()} href={path+'/'}>
-    <h3>{publishedMeta[path].title}</h3><p>{publishedMeta[path].description}</p></a>)}</div>;
+    <h3>{studyFor(path)?.title||publishedMeta[path].title}</h3><p>{studyFor(path)?.topic||publishedMeta[path].description}</p></a>)}</div>;
 }
 export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   if(path==='/about')return <AboutStudio/>;
@@ -27,13 +29,16 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     <h2>업종과 사업 단계로 찾기</h2><DirectoryCards paths={solutions.map(s=>'/solutions/'+s.slug)}/>
     <h2>업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
   </article>;
+  const study=studyFor(path);
+  if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><StudyReport slug={slug}/></>;
+  if(study&&offer)return <><StudyHero slug={slug}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>가상 프로젝트의 작업 범위 보기 →</a></aside>}</>;
   if(bodies[path]){
     if(path.startsWith('/tools/'))return <ArchiveCalculator html={bodies[path]}/>;
     const product=platformSolutions.some(([id])=>path==='/solutions/'+id);
     const decision=product?solutionDecisions[slug]:undefined;
-    const industry=path.startsWith('/solutions/industries/')?industryDecisions[slug]:undefined;
+
     return <><div className={'restored-page '+(product?'sp-page':'')} dangerouslySetInnerHTML={{__html:bodies[path].replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,(_match,prefix,quote,href)=>prefix+quote+canonicalContentHref(href)+quote)}}/>
-      {industry&&<section className="fn-section fn-row buyer-context"><h2>고객은 무엇을 알아본 뒤 결정할까요?</h2><div><ol className="buyer-journey">{['첫 검색','조건 비교','신청 전 확인'].map((label,i)=><li key={label}><div><strong>{label}</strong><p>{industry[i]}</p></div></li>)}</ol><p>{industry[3]}</p><a href="/contact/">우리 업종의 작업 범위 문의 →</a></div></section>}
+      {study&&<StudyReport slug={slug}/>}
       {decision&&<section className="fn-section fn-row buyer-context"><h2>{decision[0]}</h2><div><h3>함께 볼 자료</h3><p>{decision[1]}</p>
         {slug==='brand-check'&&<ul>
           <li><a href="/insights/korean-ai-citation-field-study/">한국어 AI 응답 12건에서 출처와 오스무 인용을 확인한 방법</a></li>

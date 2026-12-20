@@ -33,9 +33,9 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
   const onpage=offer.path==='/services/onpage';
   return <>{onpage&&<IllustratedServiceHero service="onpage"/>}<article className="fn-section fn-page fn-offer-guide">
     <header>
-      <a className="fn-intake-switch" href={offer.overview}>← {offer.backLabel}</a>
+      {!offer.path.startsWith('/solutions/')&&<a className="fn-intake-switch" href={offer.overview}>← {offer.backLabel}</a>}
       {!hasHero&&!onpage&&<h1>{offer.title}</h1>}
-      {hasHero?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
+      {hasHero&&!offer.path.startsWith('/solutions/')?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
     </header>
     {offer.path==='/services/3eo'&&<section className="fn-row" id="agent-search">
       <h2>AI가 업체를 비교할 때 어떤 정보를 확인할까요?</h2>
@@ -57,7 +57,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       )}</ol>
     </section>
     <section className="fn-row" id={onpage?'project-scope':undefined}><h2>무엇을 받고 어떻게 쓰나요?</h2><p>{guide.takeaway}</p></section>
-    {!hasHero&&<section className="fn-row"><h2>가상 적용 예시</h2><p>{guide.example}</p></section>}
+    {(!hasHero||offer.path.startsWith('/solutions/'))&&<section className="fn-row"><h2>가상 적용 예시</h2><p>{guide.example}</p></section>}
     {offer.related.length > 0 && <section className="fn-row"><h2>어떤 서비스를 함께 쓰나요?</h2>
       <ul>{offer.related.map(id => {
         const service = services.find(([key]) => key === id)!;

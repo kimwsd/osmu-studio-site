@@ -24,6 +24,7 @@ const desc:Record<string,string>={
  '/insights':'검색·AI 노출, 콘텐츠, 광고와 실제 문의 측정을 다룬 오스무스튜디오의 실무 인사이트입니다.',
  '/contact':'프로젝트 내용과 희망 일정을 보내주시면 진행 범위와 견적에 필요한 사항을 안내합니다.',
  '/free-audit':'지역·검색어별 경쟁사 노출과 ChatGPT·Gemini의 인용 출처를 비교하고, 홈페이지에서 문의가 막히는 지점과 우선 개선안을 무료로 안내합니다.'};
+import {studyDate,studyFor} from './solution-studies';
 export function funnelMeta(path:string):Metadata{
  if(path.startsWith('/insights/') && !publishedMeta[path])return metaFor(path);
  const offer=offerGuides.find(item=>item.path===path);
@@ -34,9 +35,9 @@ export function funnelMeta(path:string):Metadata{
  '/insights/category/analytics':'GA4 데이터 분석 · 유입과 실제 문의 추적 가이드',
  '/insights/category/content':'콘텐츠 기획 · 고객 질문과 서비스 페이지 작성법',
  '/tools/audit':'무료 SEO 진단기 · 홈페이지 URL 점검','/tools/utm-builder':'UTM 링크 만들기 · GA4 캠페인 URL 빌더','/tools/checklist':'홈페이지 자가 점검 체크리스트 8가지','/tools/share-preview':'검색 결과와 SNS 공유 미리보기 · 제목과 OG 이미지','/insights':'SEO·AEO·GEO와 광고 성과 분석 인사이트','/tools':'무료 SEO 진단기·UTM 빌더·광고 계산기'};
- const name=searchTitle[path]||(path==='/tools/roas'?'ROAS 계산기 · 광고비와 매출로 광고수익률 계산':undefined)||(path==='/about'?'천안 마케팅 스튜디오 · 회사 소개':undefined)||publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
+ const name=studyFor(path)?.title||searchTitle[path]||(path==='/tools/roas'?'ROAS 계산기 · 광고비와 매출로 광고수익률 계산':undefined)||(path==='/about'?'천안 마케팅 스튜디오 · 회사 소개':undefined)||publishedMeta[path]?.title||offer?.title||nav.find(([p])=>p===path)?.[1]||toolsList.find(t=>path==='/tools/'+t[0])?.[1]||({'/contact':'프로젝트 문의','/free-audit':'무료 1차 진단 신청','/admin':'관리자','/privacy':'개인정보처리방침','/privacy/transfer':'처리 위탁·국외 이전 상세 안내','/terms':'이용 안내','/guides/checklist':resources.checklist.title,'/guides/deck':resources.deck.title}[path])||'오스무스튜디오';
  const title=path==='/'?'오스무 스튜디오 (OSMU STUDIO) | SEO·AEO·GEO 마케팅':name+' | 오스무스튜디오';
- const description=(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
+ const description=studyFor(path)?.answer||(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||desc[path]||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }
@@ -62,12 +63,12 @@ export function discoveryGraph(path:string) {
  const category=path.startsWith('/insights/category/');
  const collection=category||['/insights','/solutions','/tools','/resources'].includes(path);
  const existingPage=path==='/services'||path.startsWith('/services/');
- const parent=category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
+ const parent=path.startsWith('/solutions/')?['솔루션','/solutions/']:category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
  const categoryName=category?publishedMeta[path]?.title.replace(/ 인사이트$/,''):null;
  const listed=path==='/insights'||category?articles.filter(a=>!category||a.category===categoryName):[];
  const crumbs=parent?[['홈','/'],parent,[name,path+'/']]:[];
  return {'@context':'https://schema.org','@graph':[
-  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
+  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
   ...(parent?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:baseUrl+href}))}]:[])
  ]};
 }
