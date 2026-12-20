@@ -43,12 +43,29 @@ const edition=JSON.parse(await readFile('lib/edition-index.json','utf8'));
 const cases=JSON.parse(await readFile('scripts/work-scenarios.json','utf8'));
 for(const path of [...Object.keys(edition).map(p=>p+'/'),...guides,...cases.map(c=>'/work/'+c.slug+'/')])assert.ok(paths.includes(path),path);
 assert.equal(new Set(paths).size,paths.length);
+const landingPages = new Set(['/work/','/process/','/services/','/tools/','/solutions/','/services/consulting/','/faq/']);
+const landingTitles = new Set();
+const landingDescriptions = new Set();
 for(const path of paths){
  const response=await request(path);
  assert.equal(response.status,200,path);
  const doc=parse(await response.text());
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
+ assert.match(doc.querySelector('meta[name=robots]')?.getAttribute('content') || '', /^index,\s*follow\b/, path);
+ if (landingPages.has(path)) {
+  const title=doc.querySelector('title').text.trim();
+  const description=doc.querySelector('meta[name=description]').getAttribute('content').trim();
+  assert.ok(title.length >= 30 && title.length <= 60,path+' search title');
+  assert.ok(description.length >= 100 && description.length <= 160,path+' search description');
+  assert.ok(!landingTitles.has(title) && !landingDescriptions.has(description),path+' duplicate metadata');
+  landingTitles.add(title);
+  landingDescriptions.add(description);
+  assert.equal(doc.querySelector('meta[property="og:description"]').getAttribute('content'),description,path);
+ }
+ for (const image of doc.querySelectorAll('img.stage-art, .fn-story img')) {
+  assert.ok(image.getAttribute('alt')?.trim(),path+' missing illustration or cover description');
+ }
  const seo=searchImprovements[path];
  if(regionalTargets[path]){
   const target=regionalTargets[path];

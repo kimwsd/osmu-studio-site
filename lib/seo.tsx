@@ -1,3 +1,4 @@
+import {articleDescription} from './search-snippets';
 import {directory} from './service-directory';
 import brand from "@/lib/brand-identity.json";
 import studioRelease from './studio-release.json';
@@ -14,7 +15,7 @@ export function metaFor(path:string):Metadata{
  if(parts[0]==='services'&&parts[1]){const s=services.find(s=>s.slug===parts[1]);if(s){title=s.name;description=s.intro}}
  if(parts[0]==='solutions'&&parts[1]){const s=solutions.find(s=>s.slug===parts[1]);if(s){title=s.name+' 마케팅 솔루션';description=solutionDetails[s.slug].answer}}
  const article=parts[0]==='insights'?articles.find(a=>a.slug===parts[1]):undefined;
- if(article){title=article.seoTitle||article.title;description=article.seoDescription||article.summary}
+ if(article){title=article.seoTitle||article.title;description=articleDescription(path,article.seoDescription||article.summary)}
  if(parts[0]==='insights'&&parts[1]==='category'){const i=['seo','aeo-geo','website','content','performance','analytics'].indexOf(parts[2]);title=categories[i+1]+' 인사이트';description=title+'에 관한 3EO 실무 가이드.'}
  const asset=article?({'3eo':'aeo-geo',consulting:'content'} as Record<string,string>)[article.service]||article.service:'';
  const image=article?(article.ogImage||article.cover||'/images/editorial-'+asset+'.jpg'):'/osmu-logo-share-20261109.png';

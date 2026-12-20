@@ -1,4 +1,5 @@
 import {searchRevision} from '@/lib/search-offers';
+import {snippetRevision} from '@/lib/search-snippets';
 import type {MetadataRoute} from 'next';
 import {workGuideDate,workGuides} from '@/lib/work-guides';
 import {studyDate,studyFor} from '@/lib/solution-studies';
@@ -52,6 +53,12 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const url = baseUrl+'/insights/'+article.slug+'/';
     const date = article.modified || article.date;
     entries.set(url,Number.isFinite(Date.parse(date)) ? {url,lastModified:new Date(date)} : {url});
+  }
+  for (const path of snippetRevision) {
+    const entry = entries.get(baseUrl + path + (path === '/' ? '' : '/'));
+    if (entry && (!entry.lastModified || new Date(entry.lastModified).getTime() < Date.parse('2026-12-20'))) {
+      entry.lastModified = '2026-12-20';
+    }
   }
   return Array.from(entries.values());
 }
