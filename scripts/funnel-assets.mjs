@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import {dirname, join} from 'node:path';
 import {copyFile,mkdir,readFile} from 'node:fs/promises';
 const dir='public/funnel-media';
@@ -18,3 +19,5 @@ for (const [, file] of platforms.flat()) {
   await mkdir(dirname(target), {recursive: true});
   await copyFile(join('studio-edition/assets/osmu-original/measurement', file), target);
 }
+
+await sharp('public/images/pickle.png').resize(96,96,{fit:'contain',background:'#00000000'}).webp({quality:88}).toFile('public/images/pickle-96.webp');
