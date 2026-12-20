@@ -37,7 +37,9 @@ body:has(.fn-head){background:var(--fn-paper);color:var(--fn-ink);font-family:Pa
   .fn-hero .fn-button{width:min(100%,310px);min-width:0;min-height:56px}
 }
 .fn-hero small{display:block;margin-top:18px;color:#dedbea}
-.fn-platform-logos{display:block;max-width:100%;height:auto;margin-inline:auto}
+.fn-platform-logos{display:grid;grid-template-columns:repeat(9,minmax(0,32px));justify-content:space-between;align-items:center;width:min(100%,432px);gap:clamp(7px,2.5vw,18px);min-height:48px;margin-inline:auto}
+.fn-platform-logos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.fn-platform-logos img[src^="/images/"]{border-radius:23%}
 .fn-card small,.fn-row small{font-size:13px!important;font-weight:700}
 .fn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
 .fn-grid.two,.fn-contact{grid-template-columns:repeat(2,minmax(0,1fr))}

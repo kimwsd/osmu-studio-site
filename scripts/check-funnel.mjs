@@ -56,6 +56,9 @@ for(const path of paths){
   for(const destination of seo.links||[])assert.ok(doc.querySelector('main a[href="'+destination+'"]'),path+' '+destination);
  }
  if(path==='/'){
+  const icons=doc.querySelectorAll('.fn-hero .fn-platform-logos img');
+  assert.equal(icons.length,9);
+  for(const name of ['네이버 버드','메타 뮤즈','피클'])assert.ok(icons.some(icon=>icon.getAttribute('alt')?.includes(name)),name);
   const primaryLinks=[['/about/','회사소개'],['/services/','서비스'],['/insights/','인사이트'],['/tools/','무료도구']];
   const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
   assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),[...primaryLinks.slice(0,2),['/services/3eo/','SEO·AEO·GEO'],['/process/','진행 과정'],['/pricing/','비용 안내'],...primaryLinks.slice(2),['/resources/','자료실']]);

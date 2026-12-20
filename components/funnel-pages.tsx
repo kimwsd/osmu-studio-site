@@ -16,6 +16,17 @@ import {DeskTool} from './desk-interactive';
 import {InsightCards} from './insight-cards';
 import {SpeechBubbles} from './speech-bubbles';
 import {PlatformMarquee} from './platform-marquee';
+const heroPlatforms=[
+ ['ChatGPT','/funnel-media/platforms/marks/chatgpt.png'],
+ ['Gemini','/funnel-media/platforms/marks/gemini.svg'],
+ ['Claude','/funnel-media/platforms/marks/claude.svg'],
+ ['Perplexity','/funnel-media/platforms/marks/perplexity.svg'],
+ ['Google','/funnel-media/platforms/marks/google.png'],
+ ['NAVER','/funnel-media/platforms/marks/naver.png'],
+ ['네이버 버드 (NAVER Bird)','/images/naver-bird.png'],
+ ['메타 뮤즈 (Meta Muse)','/images/meta-muse.png'],
+ ['피클 (Pickle)','/images/pickle.png'],
+] as const;
 const cards=articles.map(({slug,category,title,cover,summary,date})=>({slug,category,title,cover,summary,date}));
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
 function Bottom(){return <section className="fn-bottom"><h2>우리 홈페이지에서 고객이 답을 찾고 문의할 수 있는지 무료로 확인해 보세요</h2><div className="fn-actions"><a className="fn-button" href={auditLink}>무료 1차 진단 신청하기 →</a><DeckButton>서비스 소개서 다운로드</DeckButton></div></section>}
@@ -24,7 +35,9 @@ export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-hero">
    <video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-cover.webp" src="/funnel-media/columns-1080.mp4"/>
    <div>
-     <img className="fn-platform-logos" src="/images/search-platform-logos.png" width={302} height={48} alt="ChatGPT, Gemini, Claude, Perplexity, Google, NAVER"/>
+     <div className="fn-platform-logos" role="group" aria-label="검색·AI 서비스">
+       {heroPlatforms.map(([name,src])=><img key={src} src={src} width={32} height={32} alt={name} title={name}/>)}
+     </div>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
      <p>오스무 스튜디오(OSMU STUDIO)는 검색과 광고로 찾아온 고객이 제품과 서비스를 이해하고 문의할 수 있도록, 답과 근거를 담은 홈페이지와 콘텐츠를 만듭니다.</p>
      <Actions/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
