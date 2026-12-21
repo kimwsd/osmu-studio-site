@@ -73,7 +73,7 @@ a.fn-card:hover{border-color:#73649e}
 .fn-roas fieldset{display:flex;align-items:end;gap:12px;border:1px solid var(--fn-line);border-radius:12px;padding:12px;margin-bottom:12px}.fn-roas output{min-width:60px}
 .fn-footer{border-top:1px solid var(--fn-line);padding-block:40px;text-align:center}.fn-footer img{margin:0 auto 18px}.fn-footer nav,.fn-footer div{justify-content:center;margin-bottom:18px}
 @media(max-width:900px){.fn-alert .wide{display:none}.fn-alert .small,.fn-toggle{display:inline}.fn-toggle{border:1px solid #66627e;border-radius:8px;background:transparent;color:white;padding:10px 14px}.fn-nav{min-height:54px}.fn-nav nav{display:none;position:absolute;left:0;right:0;top:100%;background:#191924;padding:20px;box-shadow:0 10px 16px #1113}.fn-nav nav[data-open=true]{display:grid;grid-template-columns:1fr 1fr}.fn-nav nav a{padding:8px}.fn-grid,.fn-grid.two,.fn-contact,.fn-stage ol,.fn-row{grid-template-columns:1fr}.fn-section h1{max-width:none}.fn-hero video{object-position:65% center}.fn-roas fieldset{flex-wrap:wrap}.fn-roas label{width:calc(50% - 8px)}}
-@media(prefers-reduced-motion:reduce){.fn-hero video{display:none}.fn-hero{background:#12111b url('/funnel-media/columns-800.webp') center/cover}}
+
 .fn-menu-actions{display:flex;align-items:center;gap:14px}
 .fn-material-action{display:grid;gap:6px}
 .fn-material-action>a{justify-self:start;text-decoration:underline;text-underline-offset:3px;font-size:13px}
@@ -193,7 +193,7 @@ main .fn-reading p{max-width:68ch;line-height:1.75}
 main .fn-reading ul {list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 main .fn-reading a {text-decoration:underline;text-underline-offset:4px;line-height:1.65;overflow-wrap:anywhere}
 main .fn-story .story-summary {font-size:15px;line-height:1.65;color:#444850}
-@media(prefers-reduced-motion:reduce){.fn-hero video {visibility:hidden}.fn-hero {background:#191924 url('/funnel-media/columns-800.webp') center/cover no-repeat}}
+
 
 #research-atlas .atlas-paper .atlas-detail>div>.eyebrow,#research-atlas .atlas-paper .atlas-detail>div>p,
 #research-atlas .atlas-tabs button[aria-pressed=false] small {color:#41584b}

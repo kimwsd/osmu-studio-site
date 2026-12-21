@@ -23,8 +23,11 @@ for (const [, file] of platforms.flat()) {
 }
 
 // The poster is visible on phones and while desktop video starts.
-await sharp(join(dir,'columns-cover.webp')).resize({width:800,withoutEnlargement:true})
-  .webp({quality:82}).toFile(join(dir,'columns-800.webp'));
+const poster = await sharp(join(dir,'columns-cover.webp')).resize({width:800,withoutEnlargement:true})
+  .webp({quality:78}).toBuffer();
+await writeFile('lib/hero-poster.generated.json',JSON.stringify({
+  poster:'data:image/webp;base64,'+poster.toString('base64')
+}));
 for (const icon of ['naver-bird','pickle']) {
   await sharp('public/images/'+icon+'.png')
     .resize(64,64,{fit:'contain',background:'#00000000'})
