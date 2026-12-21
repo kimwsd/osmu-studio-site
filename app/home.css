@@ -188,7 +188,10 @@ body:has(dialog[open],#osmu-navigation:not([hidden])) .os-contact{display:none}
  .os-footer~.osmu-kakao,.os-contact{width:var(--cta-width);right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
  .os-contact{bottom:calc(68px + env(safe-area-inset-bottom))}
  .os-vision{min-height:54svh;padding-block:15vh 6vh}
- .os-vision canvas{width:108vw;right:-28vw;opacity:.6}
+ .os-vision canvas{
+   width:min(86vw,68svh);right:-9vw;top:43%;opacity:.94;
+   mask-image:linear-gradient(65deg,transparent 10%,#0002 37%,#000 63%)
+ }
  .os-vision .os-display{font-size:13.5vw;text-shadow:0 2px 18px #0008}
  .os-services a{height:clamp(90px,11.8svh,128px);font-size:clamp(25px,8.75vw,48px)}
  .os-strip{gap:5vw}
