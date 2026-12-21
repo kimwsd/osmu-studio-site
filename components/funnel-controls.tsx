@@ -71,6 +71,11 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
     setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
     return;
   }
+  if(material && String(form.get('site')||'').trim()){
+    const website=auditUrl(form.get('site'));
+    if(!website){setError(auditAddressHint);return}
+    form.set('site',website.href);
+  }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
@@ -91,7 +96,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  </div>}
  {needsApplicant&&<label>연락처 *<input name="phone" type="tel" autoComplete="tel" required maxLength={20} pattern={phonePattern} placeholder="010-1234-5678" title="숫자 8자리 이상으로 전화번호를 입력해 주세요."/></label>}
  <label>{kind==='contact'?'진단 결과를 받을 이메일':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>
- {material&&<label>웹사이트 URL (선택)<input type="url" name="site" placeholder="https://" maxLength={500}/></label>}
+ {material&&<label>웹사이트 URL (선택)<input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} name="site" placeholder="예: example.com 또는 www.example.com" maxLength={500}/></label>}
  {project&&<>
   <label>운영 사이트·채널 (선택)<input name="channel" maxLength={400} placeholder="홈페이지 주소 또는 운영 중인 채널 계정"/></label>
   <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
