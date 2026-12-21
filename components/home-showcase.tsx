@@ -32,7 +32,7 @@ export function HomeShowcase(){
     <WorkRail>
       {originalCases.map(({slug,document:doc})=><a key={slug} href={'/work/'+slug+'/'} aria-label={doc.sector+' 가상 사례 · '+doc.title}>
         <div><img src={'/funnel-media/archive/services/sculptures/'+illustrations[slug]+'.webp'} loading="lazy" decoding="async" width="480" height="480" alt=""/></div>
-        <strong className="os-display" lang="en">{slug.replaceAll('-',' ')}</strong><small>가상 사례</small>
+        <strong className="os-display" lang="en">{slug.replaceAll('-',' ')}</strong>
       </a>)}
       <a href="/work/" className="os-all"><small>WORK ↗</small><strong className="os-display">ALL<br/>CASES</strong><span>업종별 작업 사례 전체 보기 →</span></a>
     </WorkRail>
