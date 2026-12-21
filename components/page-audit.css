@@ -8,17 +8,17 @@
 .page-audit>.fn-form label{font-size:16px}
 .pa-entry{display:flex;gap:10px}
 .page-audit .pa-entry input:not([type=checkbox]){font-size:16px;font-weight:400;min-height:52px;padding:12px 15px}
-.page-audit .pa-entry input:focus-visible{outline:2px solid #554487;outline-offset:2px}
+.page-audit .pa-entry input:focus-visible{outline:2px solid #b41c1c;outline-offset:2px}
 .page-audit .pa-entry button{flex:none;min-width:142px;min-height:52px}
-.page-audit #pa-tip,.page-audit .pa-site{font-size:14px;color:#575370;margin:0}
+.page-audit #pa-tip,.page-audit .pa-site{font-size:14px;color:#565656;margin:0}
 .page-audit [role=alert]{color:#9d282b;background:#fff6f4;border-radius:10px;padding:14px 18px}
 .page-audit dl{margin:22px 0}
-.page-audit dl>div{border-top:1px solid #e1e1ee;display:grid;grid-template-columns:205px 1fr;gap:22px;padding:18px 0;line-height:1.65}
-.page-audit dl>div:last-child{border-bottom:1px solid #e1e1ee}
+.page-audit dl>div{border-top:1px solid #e2e2e2;display:grid;grid-template-columns:205px 1fr;gap:22px;padding:18px 0;line-height:1.65}
+.page-audit dl>div:last-child{border-bottom:1px solid #e2e2e2}
 .page-audit dt{display:flex;align-items:center;gap:9px;font-weight:700;align-self:start;justify-content:flex-start}
 .page-audit dt span{padding:3px 10px;border-radius:7px;color:#895005;background:#fff0cf;font-size:13px}
-.page-audit dt [data-state="확인"]{background:#dff4eb;color:#16624e}
-.page-audit dd{margin:0;color:#3f3f58;min-width:0}
+.page-audit dt [data-state="확인"]{background:#efefef;color:#515151}
+.page-audit dd{margin:0;color:#414141;min-width:0}
 .page-audit .pa-result>p:last-child{margin:0}
 .audit-page a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:660px){

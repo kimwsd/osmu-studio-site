@@ -12,7 +12,7 @@ const heroes = {
 } as const;
 
 export function IllustratedServiceHero({service}:{service:keyof typeof heroes}) {
-  const {label,title,intro,alt}=heroes[service];
+  const {label,title,intro}=heroes[service];
   return <div className="restored-page"><section className="service-stage" data-service={service} aria-labelledby="sd-name">
     <div className="stage-frame">
       <div className="stage-copy">
@@ -20,7 +20,6 @@ export function IllustratedServiceHero({service}:{service:keyof typeof heroes}) 
         <h1 id="sd-name">{title}</h1><p className="stage-intro">{intro}</p>
         <a href="#project-scope">받을 결과물 보기 ↓</a>
       </div>
-      <div className="stage-plate"><img className="stage-art" src={'/funnel-media/archive/services/sculptures/'+service+'.webp'} width={1104} height={736} fetchPriority="high" alt={alt}/></div>
     </div>
   </section></div>;
 }

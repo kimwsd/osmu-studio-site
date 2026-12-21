@@ -1,7 +1,11 @@
-import {mediaDimensions} from '@/lib/media-dimensions';
+import {insightThumb} from '@/lib/insight-cards';
+import {searchIntents} from '@/lib/search-intents';
+import {DecisionAnswer} from './decision-answer';
+import {InsightRail,ReadingIndex} from './reading-index';
 import {directory} from '@/lib/service-directory';
 import {IllustratedServiceHero} from "./illustrated-service-hero";
-import brand from "@/lib/brand-identity.json";
+import {LeadForm} from './funnel-controls';
+import {insightCategories} from '@/lib/published-pages';
 import {ResearchAtlas} from './research-atlas';
 import {EngagementOptions,WebsiteMethod} from './engagement-options';
 import {SearchJourney,SearchDemandSample} from './search-journey';
@@ -16,18 +20,20 @@ import {Privacy} from './privacy';
 import {AnalyticsDetail} from './analytics-detail';
 import {SolutionBody,SolutionOverview} from './solution-detail';
 import {business} from '@/lib/business';
+import {ExampleFigure,LeadSample} from './insight-figures';
+import {articleExample} from '@/lib/editorial/insight-examples';
 import {ArticleBlocks} from './article-blocks';
-import {GeneratedImage,ServiceArtwork,imageAsset} from './visuals';
+import {GeneratedImage,ServiceArtwork} from './visuals';
 import Link from 'next/link';
 import {ServiceDirectory} from './service-directory';
-import {ArrowRight,ArrowUpRight,Search,Orbit,ChartNoAxesCombined,Layers,Check,Compass,FileText,MousePointer2} from 'lucide-react';
+import {MessageCircleMore,ArrowRight,ArrowUpRight,Search,Orbit,ChartNoAxesCombined,Layers,Check,Compass,FileText,MousePointer2} from 'lucide-react';
 import {services,solutions,articles,faqs,categories,canonicalContentHref} from '@/lib/content';
 import {ServiceTabs,ArticleCard,Blog,ContactForm,PlanFinder,Checklist,Share} from './interactive';
-import {baseUrl,JsonLd} from '@/lib/seo';
+import {baseUrl,JsonLd,insightDetails,insightSchema} from '@/lib/seo';
 export function Button({href='/contact/',children='프로젝트 상담하기',outline=false}:{href?:string;children?:React.ReactNode;outline?:boolean}){return <Link className={'button '+(outline?'outline':'')} href={canonicalContentHref(href)}>{children}<ArrowUpRight size={17}/></Link>}
 export function SectionHead({label,title,desc}:{label:string;title:string;desc?:string}){return <div className="section-head"><span className="eyebrow">{label}</span><h2>{title}</h2>{desc&&<p>{desc}</p>}</div>}
 export function PageHero({label,title,desc}:{label:string;title:string;desc:string}){return <section className="page-hero"><div className="container"><span className="eyebrow">{label}</span><h1>{title}</h1><p>{desc}</p></div></section>}
-export function Crumbs({label,parent}:{label:string;parent?:{name:string;href:string}}){const items=[{name:'홈',href:'/'},...(parent?[{...parent,href:canonicalContentHref(parent.href)}]:[]),{name:label,href:''}];return <><nav className="breadcrumbs container" aria-label="현재 위치">{items.map((item,i)=><span key={i}>{i>0&&<span className="crumb-separator">/</span>}{item.href?<Link href={item.href}>{item.name}</Link>:<span aria-current="page">{item.name}</span>}</span>)}</nav><JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,...(x.href?{item:baseUrl+x.href}: {})}))}}/></>}
+export function Crumbs({label,parent,schemaId}:{schemaId?:string;label:string;parent?:{name:string;href:string}}){const items=[{name:'홈',href:'/'},...(parent?[{...parent,href:canonicalContentHref(parent.href)}]:[]),{name:label,href:''}];return <><nav className="breadcrumbs container" aria-label="현재 위치">{items.map((item,i)=><span key={i}>{i>0&&<span className="crumb-separator">/</span>}{item.href?<Link href={item.href}>{item.name}</Link>:<span aria-current="page">{item.name}</span>}</span>)}</nav><JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList','@id':schemaId,itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,...(x.href?{item:baseUrl+x.href}: {})}))}}/></>}
 export function FAQ(){return <><JsonLd data={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}}/><div className="faq-list">{faqs.map(f=><details key={f.q}><summary>{f.q}<span aria-hidden="true">+</span></summary><p>{f.a}</p></details>)}</div></>}
 function HeroGraphic(){return <figure className="generated-hero"><GeneratedImage name="hero" priority/><figcaption><span>01 DISCOVER / 02 UNDERSTAND / 03 CONNECT</span><span>3EO · ONE CONNECTED JOURNEY</span></figcaption></figure>}
 export function Home(){return <><section className="home-hero container"><span className="eyebrow hero-kicker"><span className="live-dot"/> SEO · AEO · GEO MARKETING</span><h1>검색에서 발견되고,<br/>답변에서 <span className="highlight">선택되는 브랜드.</span></h1><p>OSMU STUDIO는 검색과 AI를 고려한 웹사이트·콘텐츠·마케팅을 만듭니다. 핵심 서비스 3EO는 SEO·AEO·GEO를 함께 설계합니다.<br className="mobile-break"/> 컨설팅부터 웹사이트 구축, 콘텐츠 제작·발행, 퍼포먼스 마케팅과 데이터 분석까지 함께합니다.</p><div className="actions"><Button>우리 브랜드의 다음 단계 상담하기</Button><Button outline href="/services/">서비스 살펴보기</Button></div><HeroGraphic/></section><section className="manifesto"><div className="container"><span className="eyebrow">WHY 3EO</span><h2>검색은 시작이고,<br/>목표는 비즈니스의 성장입니다.</h2><div className="three-pillars">{[['SEO','발견되는 기반','검색엔진이 읽을 수 있는 사이트와 콘텐츠'],['AEO','질문에 맞는 답','고객이 궁금해하는 조건과 선택 기준'],['GEO','신뢰할 수 있는 출처','브랜드 사실과 확인 가능한 근거']].map(([t,s,d])=><div key={t}><strong>{t}</strong><h3>{s}</h3><p>{d}</p></div>)}</div><Link href="/about/" className="text-link light">3EO의 접근 방식 <ArrowRight size={18}/></Link></div></section><section className="section container"><SectionHead label="THE QUESTIONS WE HEAR" title={'고객은 찾고 있는데,\n우리 브랜드에 도착하고 있나요?'} desc="고객의 질문과 우리 브랜드 사이, 끊어진 연결을 먼저 살펴봅니다."/><div className="problem-grid">{[[Search,'사이트는 있는데, 검색에서 찾기 어려워요.','페이지 구조와 검색 의도가 연결돼 있는지 확인합니다.'],[Orbit,'AI 답변에 우리 서비스가 다르게 나와요.','공식 정보와 질문별 근거를 일관되게 정리합니다.'],[ChartNoAxesCombined,'유입은 있는데, 문의가 어디서 오는지 몰라요.','클릭부터 접수까지 같은 기준으로 측정합니다.']].map(([Icon,t,d],i)=>{const I=Icon as typeof Search;return <div className="problem" key={i}><div className={'problem-art problem-'+i}><GeneratedImage name={['seo','aeo-geo','analytics'][i]} decorative/><span>0{i+1}</span></div><h3>{t as string}</h3><p>{d as string}</p></div>})}</div></section><section className="section soft"><div className="container"><SectionHead label="OUR SOLUTIONS" title={'발견부터 전환까지,\n필요한 실행을 하나의 흐름으로.'}/><ServiceTabs/></div></section><section className="section container"><SectionHead label="BUILT AROUND YOUR BUSINESS" title="비즈니스의 상황에 맞는 시작점" desc="사업의 형태와 지금의 과제에 따라 우선순위가 달라집니다."/><div className="solution-grid">{solutions.map((s,i)=><Link href={'/solutions/'+s.slug+'/'} key={s.slug}><span className="eyebrow">0{i+1} / {s.label}</span><h3>{s.name}</h3><p>{s.desc}</p><ArrowUpRight size={24}/></Link>)}</div></section><section className="section soft"><div className="container"><SectionHead label="HOW WE WORK" title="먼저 확인하고, 함께 실행합니다."/><ProcessRows compact/></div></section><section className="section container"><SectionHead label="INSIGHTS" title="더 나은 질문이, 다음 성장을 만듭니다."/><div className="article-grid">{articles.slice(0,3).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div><div className="center"><Button href="/insights/" outline>인사이트 전체 보기</Button></div></section><section className="section container faq-section"><SectionHead label="BEFORE WE START" title="자주 묻는 질문"/><FAQ/></section></>}
@@ -37,6 +43,7 @@ function ServicesPage(){return <><PageHero label="OUR SERVICES" title={'어디�
 function ServiceDetail({slug}:{slug:string}){const s=services.find(s=>s.slug===slug)!;return <>{slug==='consulting'?<IllustratedServiceHero service="consulting"/>:<><Crumbs label={s.name} parent={{name:'Services',href:'/services'}}/><section className="service-detail-hero container"><div><span className="eyebrow">{s.en}</span><h1>{s.name}</h1><p className="lead">{s.intro}</p><p>{s.audience}을 위한 서비스입니다.</p><Button/></div><ServiceArtwork slug={s.slug} name={s.name} en={s.en}/></section></>}{slug==='website'&&<WebsiteMethod/>}{['3eo','consulting','website','content','analytics'].includes(slug)&&<SearchJourney compact/>}{slug==='3eo'&&<section className="section soft"><div className="container"><SectionHead label="THREE PARTS. ONE PLAN." title="SEO · AEO · GEO를 하나의 실행 계획으로."/><div className="threeeo-scope">{[['SEO','검색에서 발견되는 기반','접근·색인·정규 URL과 검색 의도를 확인하고, 페이지 구조와 내부 연결을 개선합니다.'],['AEO','질문에 바로 답하는 정보','고객이 묻는 대상·범위·조건을 직답형 문단과 FAQ로 정리합니다.'],['GEO','AI가 참조할 브랜드 근거','공식 사실과 출처를 일관되게 연결하고, 고정 질문의 언급·인용·추천을 구분해 관측합니다.']].map(([name,title,body])=><div key={name}><span>{name}</span><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>}{slug==='analytics'?<AnalyticsDetail/>:<><ServiceScopes slug={slug}/><section className="section container"><div className="split-intro"><div><span className="eyebrow">THE CHALLENGE</span><h2>{s.problem}</h2></div><div><h3>무엇을 제공하나요?</h3><p>{s.intro} 아래 업무와 결과물을 기준으로 실제 적용 범위를 확정합니다.</p></div></div><div className="two-col"><div className="scope-box"><span className="eyebrow">IN SCOPE</span><h2>수행하는 일</h2><ul className="check-list">{s.included.map(t=><li key={t}><Check size={18}/>{t}</li>)}</ul></div><div className="scope-box tinted" id={slug==='consulting'?'project-scope':undefined}><span className="eyebrow">WHAT YOU RECEIVE</span><h2>전달하는 결과물</h2><ul className="check-list">{s.deliverables.map(t=><li key={t}><FileText size={18}/>{t}</li>)}</ul></div></div><div className="info-rows">{[['별도 범위·제외',s.excluded],['준비할 자료',s.input],['비용 산정 기준',s.cost],['일정 안내','자료 준비, 구현 난이도와 검수 범위를 확인한 후 단계별 일정을 안내합니다.'],['어떻게 확인하나요?',s.measure]].map(([t,d])=><div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></section><section className="section soft"><div className="container"><SectionHead label="THE PROCESS" title={slug==='consulting'?'현황을 읽고, 결정할 수 있는 전략으로.':'범위를 정하고, 실행하고, 확인합니다.'}/>{slug==='consulting'?<div className="process-list">{[['현황 정리','목표, 서비스, 운영 자원과 공유 가능한 자료를 확인합니다.'],['진단·분석','확인한 근거와 미확인 항목을 구분하고 고객 여정의 문제를 정리합니다.'],['전략·우선순위','영향과 실행 여건을 비교해 먼저 할 일과 측정 기준을 정합니다.'],['실행안 전달','담당 업무와 판단 기준을 문서로 전달하고 검토 세션에서 다음 단계를 정리합니다.']].map(([title,body],i)=><div key={title}><span className="process-number">0{i+1}</span><h3>{title}</h3><p>{body}</p></div>)}</div>:<ProcessRows/>}</div></section></>}<EngagementOptions/><ServiceFAQ slug={slug}/><section className="section container"><SectionHead label="RELATED INSIGHTS" title="상담 전에 읽어보세요"/><div className="article-grid">{articles.filter(a=>a.service===slug||(slug==='consulting'&&['seo-aeo-geo-difference','service-page-answers','ga4-lead-not-click'].includes(a.slug))).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section></>}
 function SolutionDetail({slug}:{slug:string}){return <SolutionBody slug={slug}/>}
 const insightDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+const displayDate=(date:string)=>insightDate.format(new Date(date)).replaceAll('-','.');
 const furtherReading:Record<string,string[]> = {
  'modu-ai-korea-marketing': ['modu-ai-source-check'],
  'seo-agency-cost-quote-checklist': ['saramin-seo-case-study-search-growth', 'manufacturing-rfq-search-questions'],
@@ -55,21 +62,94 @@ const furtherReading:Record<string,string[]> = {
 function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slug)!;
  const nextService=directory.find(s=>s.key===a.service);
  const reading = (furtherReading[slug] || []).map(id=>articles.find(x=>x.slug===id)).filter((x):x is typeof a=>!!x);
- const recommended = new Set([...(a.related||[]),...articles.filter(x=>x.category===a.category).map(x=>x.slug),...articles.filter(x=>x.service===a.service).map(x=>x.slug)]);
+ const recommended = new Set([...(a.related||[]),...articles.filter(x=>x.category===a.category).map(x=>x.slug),...articles.filter(x=>x.service===a.service).map(x=>x.slug),...articles.map(x=>x.slug)]);
  recommended.delete(slug);
  for(const item of reading) recommended.delete(item.slug);
  const related = Array.from(recommended).map(id=>articles.find(x=>x.slug===id)).filter((x):x is typeof a=>!!x).slice(0,3);
- const url=baseUrl+'/insights/'+a.slug+'/';
- const image=new URL(a.ogImage||a.cover||'/images/editorial-'+imageAsset(a.service)+'.jpg',baseUrl).href;
- const published=new Date(a.date).toISOString(),modified=new Date(a.modified||a.date).toISOString();
- const authorName=a.author||'OSMU STUDIO · 3EO';
- return <><Crumbs label={a.title} parent={{name:'Insights',href:'/insights/'}}/><article className="article-layout container"><header className="article-header"><span className="eyebrow">{a.category} / INSIGHTS</span><h1>{a.title}</h1><p className="lead">{a.summary}</p><div className="byline"><span className="author-avatar">3</span><div><strong><Link href="/about/">{a.author||'OSMU STUDIO · 3EO'}</Link></strong><small>작성 <time dateTime={published}>{insightDate.format(new Date(published))}</time>{modified!==published&&<> · 수정 <time dateTime={modified}>{insightDate.format(new Date(modified))}</time></>} · 약 {a.read} 읽기</small></div><Share/></div></header><figure className="article-cover">{a.cover?<img {...mediaDimensions(a.cover)} src={a.cover} alt={a.coverAlt||a.title} decoding="async"/>:<><GeneratedImage name={a.service}/><figcaption className="image-note">서비스 개념을 표현한 AI 이미지 · 3EO</figcaption></>}</figure><div className="article-body-grid"><nav className="toc" aria-label="인사이트 목차"><span className="eyebrow">ON THIS PAGE</span>{a.blocks?a.blocks.map((b,i)=>b.type==='heading'&&b.level!==3?<a key={b.id} href={'#block-'+i}>{b.text}</a>:null):a.sections.map((s,i)=><a key={i} href={'#section-'+i}>{String(i+1).padStart(2,'0')} {s.title}</a>)}<Link className="text-link" href={nextService?nextService.path+'/':'/services/'}>{nextService?.name||'서비스 비교'} <ArrowUpRight size={15}/></Link></nav><div className="article-body">{a.blocks?<ArticleBlocks blocks={a.blocks} editorialVisuals={['google-ai-search-performance-2026','local-seo-reviews-booking-conversion','ecommerce-cart-abandonment-checkout-ux','saramin-seo-case-study-search-growth'].includes(a.slug)} bookingCalculator={a.slug==='local-seo-reviews-booking-conversion'} checkoutCalculator={a.slug==='ecommerce-cart-abandonment-checkout-ux'}/>:<InsightSections sections={a.sections}/>}{reading.length>0&&<aside aria-label="관련 실무 가이드"><strong>관련 실무 가이드</strong><ul>{reading.map(item=><li key={item.slug}><Link href={'/insights/'+item.slug+'/'}>{item.title}</Link></li>)}</ul></aside>}<p className="article-edit-note">본문의 예시는 적용 방법을 설명하기 위한 자료입니다. 실제 성과를 제시하는 경우에는 대상·기간·측정 근거를 별도로 표시합니다.</p><section className="sources"><h2>참고 자료</h2><ul>{a.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.name} <ArrowUpRight size={13}/></a></li>)}</ul><p>이 글은 실무 판단을 돕는 안내이며 검색 순위나 AI 인용을 보장하지 않습니다.</p></section><div className="article-cta"><h3>우리 사이트에서도 확인해 볼까요?</h3><p>{({
+ const {url,cover,primary,published,modified,author}=insightDetails(a);
+ const example=articleExample(a);
+ const figures:Record<string,React.ReactNode>=Object.create(null);
+ if(example?.after){
+  const lead=slug==='ai-referral-qualified-leads-ga4'&&a.blocks?.some(b=>b.id===example.after&&b.text?.includes('유효 3건, 중복 1건, 보류 1건'));
+  figures[example.after]=<>{lead&&<LeadSample/>}<ExampleFigure article={a}/></>;
+ }
+ const contents=a.blocks?a.blocks.flatMap((b,i)=>b.type==='heading'&&b.level!==3&&b.text?[{id:'block-'+i,title:b.text}]:[]):a.sections.map((s,i)=>({id:'section-'+i,title:s.title}));
+ const intent=searchIntents['/insights/'+slug];
+ const priority=['seo-aeo-geo-difference','ai-citation-measurement','seo-indexing-versus-ranking'].includes(slug);
+ const extra=intent?[{id:'decision-title',title:intent[1]}]:[];
+ const category=insightCategories.find(([,label])=>label===a.category)?.[0];
+ const serviceHref=nextService?nextService.path+'/':'/services/';
+ return <>
+  <meta property="og:updated_time" content={modified}/>
+  <Crumbs label={a.title} parent={{name:'Insights',href:'/insights/'}} schemaId={url+'#breadcrumb'}/>
+  <article className="os-article">
+   <header>
+    <img className="insight-cover" src={cover} alt={primary.caption} width={primary.width} height={primary.height} fetchPriority="high"/>
+    <div className="os-date">
+     <Link href={category?'/insights/category/'+category+'/':'/insights/'}>{a.category}</Link>
+     <time dateTime={published}>{displayDate(published)}</time>
+    </div>
+    <h1>{a.title}</h1>
+   </header>
+   <div className="os-columns">
+    <div className="os-copy">
+     <p className="reading-time"><span aria-hidden="true">📖</span> 읽는 시간 약 {a.read}</p>
+     <p className="os-summary">{a.summary}</p>
+     <div className="os-byline">
+      <div><Link href="/about/" rel="author">{author}</Link>
+       {modified!==published&&<small>수정 <time dateTime={modified}>{displayDate(modified)}</time></small>}
+      </div>
+      <Share/>
+     </div>
+     <ReadingIndex items={priority?[...extra,...contents]:[...contents,...extra]}/>
+     {priority&&<DecisionAnswer path={'/insights/'+slug}/>}
+     {a.blocks?<ArticleBlocks blocks={a.blocks} insertAfter={figures} editorialVisuals={['google-ai-search-performance-2026','local-seo-reviews-booking-conversion','ecommerce-cart-abandonment-checkout-ux','saramin-seo-case-study-search-growth'].includes(a.slug)} bookingCalculator={a.slug==='local-seo-reviews-booking-conversion'} checkoutCalculator={a.slug==='ecommerce-cart-abandonment-checkout-ux'}/>:<><ExampleFigure article={a}/><InsightSections sections={a.sections}/></>}
+     {!priority&&<DecisionAnswer path={'/insights/'+slug}/>}
+     <p className="article-edit-note">본문의 예시는 적용 방법을 설명하기 위한 자료입니다. 실제 성과를 제시하는 경우에는 대상·기간·측정 근거를 별도로 표시합니다.</p>
+     <section className="sources">
+      {a.sources.length>0&&<><h2>참고 자료</h2><ul>{a.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.name} <ArrowUpRight size={13}/></a></li>)}</ul></>}
+      <p>이 글은 실무 판단을 돕는 안내이며 검색 순위나 AI 인용을 보장하지 않습니다.</p>
+     </section>
+     <nav className="article-cta insight-links" aria-label="관련 실무 가이드">
+      {reading.map(item=><p key={item.slug}>함께 읽기 → <Link href={'/insights/'+item.slug+'/'}>{item.title}</Link></p>)}
+      {['service-page-answers','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/aeo/">AEO 답변 수정 전후 예시 보기 →</Link></p>}{['korean-ai-citation-field-study','ai-citation-measurement','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/geo/">GEO 대행 보고서에서 확인할 근거 보기 →</Link></p>}{['seo-indexing-versus-ranking','website-renewal-url-checklist'].includes(slug)&&<p><Link href="/tools/audit/">홈페이지 SEO 무료 진단하기 →</Link></p>}
+      <p><Link href={serviceHref}>{nextService?nextService.name+' 작업 범위와 결과물 보기 →':'서비스별 결과물 비교하기 →'}</Link></p>
+      <p><Link href="/free-audit/">무료 1차 진단 신청하기 →</Link></p>
+     </nav>
+     <section className="insight-next">
+      <span lang="en">NEXT STEP</span>
+      <h2>우리 사이트에서도 확인해 볼까요?</h2>
+      <p>{({
  '3eo':'고객이 물을 질문 하나를 골라, 검색이나 AI에 나온 설명이 우리 공식 페이지의 조건과 맞는지 읽어보세요.',
  analytics:'같은 날짜의 문의 버튼 클릭과 실제 접수를 대조해 보세요. 두 수치의 차이를 적어두면 무엇을 점검해야 할지 좁힐 수 있습니다.',
  content:'어제 상담에서 다시 설명했던 질문 하나를 골라보세요. 그 답이 고객이 먼저 읽는 페이지에 있는지 확인해 보세요.',
  performance:'가장 많이 노출된 광고 하나를 휴대전화로 열어보세요. 광고가 약속한 구성과 조건을 도착한 화면에서 바로 찾을 수 있나요?',
  website:'처음 온 고객처럼 대표 페이지에서 범위와 비용 기준을 찾고, 문의 양식까지 이동해 보세요.'
- } as Record<string,string>)[a.service]}</p>{['service-page-answers','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/aeo/">AEO 답변 수정 전후 예시 보기 →</Link></p>}{['korean-ai-citation-field-study','ai-citation-measurement','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/geo/">GEO 대행 보고서에서 확인할 근거 보기 →</Link></p>}{['seo-indexing-versus-ranking','website-renewal-url-checklist'].includes(slug)&&<p><Link href="/tools/audit/">홈페이지 SEO 무료 진단하기 →</Link></p>}<p><Link href={nextService?nextService.path+'/':'/services/'}>{nextService?nextService.name+' 작업 범위와 결과물 보기 →':'서비스별 결과물 비교하기 →'}</Link></p><Button href="/free-audit/">무료 1차 진단 신청하기</Button></div></div></div></article><section className="section soft"><div className="container"><SectionHead label="KEEP READING" title="함께 읽으면 좋은 글"/><div className="article-grid">{related.map((x,i)=><ArticleCard key={x.slug} article={x} index={i}/>)}</div></div></section><JsonLd data={{'@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',url,headline:a.title,description:a.summary,datePublished:published,dateModified:modified,author:{'@type':'Organization',name:authorName,url:baseUrl+'/about/'},publisher:{'@type':'Organization','@id':baseUrl+'/#organization',...brand,url:baseUrl+'/',logo:{'@type':'ImageObject',url:baseUrl+'/logo.svg'}},mainEntityOfPage:{'@id':url+'#webpage'},articleSection:a.category,inLanguage:'ko-KR',citation:[...new Set(a.sources.map(x=>x.url))],image:[image]}}/></>}
+ } as Record<string,string>)[a.service]}</p>
+      <a href="#insight-inquiry"><MessageCircleMore size={19} aria-hidden="true"/> 프로젝트 문의하기</a>
+     </section>
+    </div>
+    <InsightRail>
+     <section id="insight-inquiry" tabIndex={-1} aria-label="오스무에 문의하기">
+      <LeadForm kind="project_inquiry" insight/>
+     </section>
+     <section className="insight-picks" aria-label="추천 아티클">
+      <h2>추천 아티클 <span aria-hidden="true">↘</span></h2>
+      {related.map(item=>{
+       const info=insightDetails(item);
+       return <Link key={item.slug} href={'/insights/'+item.slug+'/'} prefetch={false}>
+        <img src={insightThumb(item.slug)} width="736" height="920" loading="lazy" decoding="async" alt=""/>
+        <div className="os-date"><span>{item.category}</span><time dateTime={info.published}>{displayDate(info.published)}</time></div>
+        <h3>{item.title}</h3>
+       </Link>;
+      })}
+     </section>
+    </InsightRail>
+   </div>
+  </article>
+  <JsonLd data={insightSchema(a)}/>
+ </>;
+}
 export function PageContent({path}:{path:string}){const bits=path.split('/').filter(Boolean);if(path==='/')return <Home/>;if(bits[0]==='services')return bits[1]?<ServiceDetail slug={bits[1]}/>:<ServicesPage/>;if(bits[0]==='insights'){if(bits[1]&&bits[1]!=='category')return <ArticlePage slug={bits[1]}/>;const idx=['seo','aeo-geo','website','content','performance','analytics'].indexOf(bits[2]);return <><PageHero label="3EO INSIGHTS" title="질문에서 시작하는, 성장의 기록." desc="검색과 AI, 콘텐츠와 데이터. 비즈니스의 다음 선택을 위한 실무 인사이트를 나눕니다."/><section className="section container blog-section"><Blog initialCategory={idx>=0?categories[idx+1]:'전체'}/></section></>}
 if(bits[0]==='solutions')return bits[1]?<SolutionDetail slug={bits[1]}/>:<><PageHero label="SOLUTIONS" title="같은 목표, 서로 다른 시작점." desc="업종과 성장 단계에 따라 먼저 확인할 질문과 실행 순서를 살펴보세요."/><section className="section container"><SolutionOverview/></section></>;
 if(path==='/contact')return <section className="inquiry-page" aria-labelledby="inquiry-title">

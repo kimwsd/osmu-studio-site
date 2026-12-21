@@ -5,6 +5,7 @@ import {auditAddressHint,auditUrl} from '@/lib/audit-url';
 import {readAttribution} from '@/lib/attribution';
 import {trackEvent,trackLead} from '@/lib/tracking';
 import {usePathname} from 'next/navigation';
+import {business,officialChannels} from '@/lib/business';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
 
 import {StudioNavigation} from './studio-navigation';
@@ -26,18 +27,86 @@ export type AuditContext={url:string;checks:{name:string;state:'확인'|'주의'
 export function DeckButton({children='소개서 받기'}:{children?:React.ReactNode}){
  return <button type="button" className="fn-button alt" onClick={()=>window.dispatchEvent(new Event('osmu-deck'))}>{children}</button>;
 }
+export function ChecklistButton({banner=false}:{banner?:boolean}={}){
+ return <button type="button" className={banner?"os-promo":"os-check"} aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event('osmu-checklist'))}><span>우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?</span>{!banner&&<br/>}<strong><span>2026 3EO·고객검색여정 병목 </span>자가진단 체크리스트 무료 받기 <span aria-hidden="true">→</span></strong></button>;
+}
 export function FunnelHeader(){
  const path=usePathname();
  const [magnet,setMagnet]=useState<Magnet|null>(null);
  const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const open=()=>setMagnet('deck');window.addEventListener('osmu-deck',open);return()=>window.removeEventListener('osmu-deck',open)},[]);
+ useEffect(()=>{
+   const open=()=>setMagnet('checklist');
+   window.addEventListener('osmu-checklist',open);
+   return ()=>window.removeEventListener('osmu-checklist',open);
+ },[]);
  useEffect(()=>{if(magnet)dialog.current?.showModal()},[magnet]);
  useEffect(()=>{setMagnet(null)},[path]);
- return <><header className="fn-head">{!/^\/(contact|free-audit|guides\/checklist)\/?$/.test(path)&&<button className="fn-alert" onClick={()=>setMagnet('checklist')}><span className="wide">우리 웹사이트는 ChatGPT·Gemini 답변에 추천될까?　<strong>2026 3EO·고객검색여정 병목 자가진단 체크리스트 무료 받기 →</strong></span><span className="small">우리 사이트는 AI가 추천할까?　<strong>3EO 자가진단 체크리스트 받기 →</strong></span></button>}
- <StudioNavigation key={path} onDeck={()=>setMagnet('deck')}/></header>
- {magnet&&<dialog ref={dialog} className="fn-dialog" onCancel={()=>setMagnet(null)} onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
+ return <><header className="fn-head os-head">
+ <ChecklistButton banner/>
+ <StudioNavigation home key={path} onDeck={()=>setMagnet('deck')}/></header>
+ {magnet&&<dialog ref={dialog} className="fn-dialog" onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
 }
-export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet|'tool_audit';context?:AuditContext}){
+function BriefChoice({name,title,options,onClear}:{name:string;title:string;options:string[];onClear:()=>void}){
+ const [value,setValue]=useState('');
+ return <fieldset className="brief-choice">
+   <legend>{title} <small>선택</small></legend>
+   <div className="fn-chips">
+    {options.map(option=><label key={option}>
+      <input name={name} type="radio" value={option} checked={value===option} onChange={()=>setValue(option)}/>
+      {option}
+    </label>)}
+    {value&&<button type="button" onClick={e=>{
+      setValue('');
+      const group=e.currentTarget.parentElement;
+      group?.querySelector('input')?.focus();
+      onClear();
+    }}>선택 해제</button>}
+   </div>
+ </fieldset>
+}
+
+const budgets=['상담 후 결정','300만 원 미만','300만~1,000만 원 미만','1,000만~3,000만 원 미만','3,000만 원 이상'];
+const timelines=['가능한 한 빨리','1개월 이내','1~3개월 이내','3개월 이후','일정 협의'];
+
+function InsightBrief(){
+ const [selected,setSelected]=useState<string[]>([]);
+ return <>
+  <div className="brief-title"><h2>오스무에 문의하기</h2><img src="/logo.svg" width="72" height="10" alt="OSMU STUDIO"/></div>
+  <p>궁금한 점을 남겨주시면 담당자가 이메일로 답변드립니다. 첨부 파일은 <a href={'mailto:'+business.email}>{business.email}</a>으로 보내주세요.</p>
+  <div className="insight-pair">
+   <label>이름<input name="person" autoComplete="name" maxLength={50}/></label>
+   <label>이메일 <span aria-label="필수">*</span><input required name="contact" maxLength={254} type="email" autoComplete="email"/></label>
+   <label>업종<input name="industry" maxLength={80}/></label>
+   <label>소속(회사명) <span aria-label="필수">*</span><input name="site" required pattern={String.raw`.*\S.*`} maxLength={500} autoComplete="organization"/></label>
+  </div>
+  <fieldset>
+   <legend>관심 분야 (중복 선택)</legend>
+   <details className="insight-topics">
+    <summary aria-label={'관심 분야 선택'+(selected.length?' · '+selected.join(', '):'')}>{selected.join(', ')}</summary>
+    {topics.slice(0,-1).map(t=><label key={t}>
+     <input name="topic" type="checkbox" value={t} onChange={e=>setSelected(e.currentTarget.checked?[...selected,t]:selected.filter(s=>s!==t))}/>{t}
+    </label>)}
+   </details>
+  </fieldset>
+  <label>문의 내용 <span aria-label="필수">*</span><textarea name="memo" required rows={3} maxLength={1350}/></label>
+  <details className="insight-extra">
+   <summary>사이트·예산·일정 추가 (선택)</summary>
+   <label>운영 사이트·채널<input name="channel" maxLength={400}/></label>
+   <label>예상 예산<select name="budget"><option value="">선택 사항</option>{budgets.map(v=><option key={v}>{v}</option>)}</select></label>
+   <label>희망 착수 시점<select name="timeline"><option value="">선택 사항</option>{timelines.map(v=><option key={v}>{v}</option>)}</select></label>
+   <div className="insight-options"><a href="/contact/">전체 문의 페이지</a><a href={officialChannels.kakao+'/chat'} target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a></div>
+  </details>
+  <fieldset className="insight-consent">
+   <legend><a href="/privacy/#collection" target="_blank" rel="noreferrer">개인정보 수집·이용 동의 ↗</a> <span aria-label="필수">*</span></legend>
+   <p>문의 검토와 회신에 사용하며 접수일부터 최대 1년간 보관합니다.</p>
+   <div><label><input type="radio" name="consent" value="agree" required/>동의합니다</label>
+   <label><input type="radio" name="consent" value="decline"/>동의하지 않습니다</label></div>
+  </fieldset>
+ </>;
+}
+
+export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'contact'|'project_inquiry'|Magnet|'tool_audit';context?:AuditContext}){
  const [busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
  const requestId=useRef(''),inFlight=useRef(false);
  const started=useRef(false);
@@ -51,6 +120,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  const needsApplicant=kind==='deck'||audit;
  const noticeId=useId();
  const formRef=useRef<HTMLFormElement>(null);
+ const confirmTransfer=useRef<HTMLDialogElement>(null);
  const [ready,setReady]=useState(false);
  useEffect(()=>{if(audit&&done)document.getElementById('audit-request')?.scrollIntoView({block:'start'})},[audit,done]);
  useEffect(()=>{
@@ -67,6 +137,20 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
   const submitter=(e.nativeEvent as SubmitEvent).submitter;
   const form=new FormData(e.currentTarget,submitter);
+  if(insight){
+    if(form.get('consent')!=='agree'){
+      setError('온라인 접수에는 개인정보 수집·이용 동의가 필요합니다. 이메일로도 문의하실 수 있습니다.');
+      return;
+    }
+    if(!String(form.get('memo')||'').trim()){setError('문의 내용을 적어주세요.');return}
+    const dialog=confirmTransfer.current;
+    if(!dialog?.open||form.get('transfer')!=='agree'){
+      setError('');
+      if(dialog&&!dialog.open)dialog.showModal();
+      return;
+    }
+    dialog.close();
+  }
   if(form.get('transfer')!=='agree'){
     setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
     return;
@@ -76,7 +160,7 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
     if(!website){setError(auditAddressHint);return}
     form.set('site',website.href);
   }
-  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:form.has('consent'),transfer_consent:form.has('transfer')};
+  const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:insight?form.get('consent')==='agree':form.has('consent'),transfer_consent:form.get('transfer')==='agree'};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
@@ -84,9 +168,23 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
  }
  if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 지역·검색어별 경쟁사 비교, AI 인용 출처, 문의 경로 점검 결과를 이메일로 보내드립니다. 먼저 고칠 부분과 오스무스튜디오가 맡을 수 있는 작업도 함께 안내합니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
- return <form ref={formRef} className="fn-form" aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
- {project&&<label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>}
- {project&&<div className="fn-project-pair"><label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50}/></label><label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label></div>}
+ return <form ref={formRef} className={insight?"insight-form":"fn-form"} aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
+ {project&&insight&&<InsightBrief/>}
+ {project&&!insight&&<>
+  <div className="brief-bar"><strong>PROJECT BRIEF</strong><span>＊ 필수 항목</span></div>
+  <div className="brief-heading">
+   <h2>오스무에 문의하기</h2>
+   <p>현재 사이트와 희망 일정을 함께 알려주시면, 필요한 화면·자료·연동 범위를 확인해 견적에 필요한 사항을 답드립니다.</p>
+  </div>
+  <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
+  <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>
+  <BriefChoice onClear={()=>{requestId.current=''}} name="timeline" title="희망 착수 시점" options={timelines}/>
+  <div className="brief-team">
+   <label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>
+   <label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50} placeholder="담당자 이름"/></label>
+   <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label>
+  </div>
+ </>}
  {audit&&<><div className="fa-heading"><h2>진단받을 브랜드를 알려주세요</h2><p>* 표시한 항목만 입력해도 신청할 수 있습니다. 관리자 계정이나 결제 정보는 필요하지 않습니다.</p></div>
   <label>웹사이트 주소 또는 브랜드명 *<input required pattern={String.raw`.*\S.*`} name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label></>}
  {context&&<label>점검한 URL<input name="site" value={context.url} readOnly/></label>}
@@ -95,16 +193,14 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
    <label>회사명 *<input name="company" autoComplete="organization" required pattern={String.raw`.*\S.*`} maxLength={150}/></label>
  </div>}
  {needsApplicant&&<label>연락처 *<input name="phone" type="tel" autoComplete="tel" required maxLength={20} pattern={phonePattern} placeholder="010-1234-5678" title="숫자 8자리 이상으로 전화번호를 입력해 주세요."/></label>}
- <label>{kind==='contact'?'진단 결과를 받을 이메일':project?'답변받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>
+  {project?(!insight&&<div className="fn-project-pair">
+   <label>답변받을 이메일 *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>
+   <label>운영 사이트·채널 (선택)<input name="channel" maxLength={400} placeholder="홈페이지 주소 또는 운영 중인 채널 계정"/></label>
+  </div>):<label>{kind==='contact'?'진단 결과를 받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>}
  {material&&<label>웹사이트 URL (선택)<input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} name="site" placeholder="예: example.com 또는 www.example.com" maxLength={500}/></label>}
- {project&&<>
-  <label>운영 사이트·채널 (선택)<input name="channel" maxLength={400} placeholder="홈페이지 주소 또는 운영 중인 채널 계정"/></label>
-  <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
-  <div className="fn-project-pair">
-   <label>예상 예산 (선택)<select name="budget" defaultValue=""><option value="">선택해 주세요</option>{['상담 후 결정','300만 원 미만','300만~1,000만 원 미만','1,000만~3,000만 원 미만','3,000만 원 이상'].map(v=><option key={v}>{v}</option>)}</select></label>
-   <label>희망 착수 시점 (선택)<select name="timeline" defaultValue=""><option value="">선택해 주세요</option>{['가능한 한 빨리','1개월 이내','1~3개월 이내','3개월 이후','일정 협의'].map(v=><option key={v}>{v}</option>)}</select></label>
-  </div>
-  <label>문의 내용 *<textarea required name="memo" maxLength={1350} placeholder="현재 어떤 어려움이 있고 무엇을 바꾸고 싶으신가요? 예: 제품 페이지 방문은 많지만 견적 문의가 적습니다."/></label>
+ {project&&!insight&&<>
+  <label>문의 내용 *<textarea aria-describedby="brief-example" required name="memo" maxLength={1350} placeholder="현재 어떤 어려움이 있고 무엇을 바꾸고 싶으신가요? 예: 제품 페이지 방문은 많지만 견적 문의가 적습니다."/></label>
+  <p id="brief-example">“제품을 본 구매 담당자가 도면을 첨부해 견적을 요청하면 좋겠어요”처럼 고객에게 기대하는 행동을 적어주세요.</p>
  </>}
  {audit&&<fieldset className="fa-focus">
    <legend>어떤 조건으로 비교할까요? <span>선택</span></legend>
@@ -114,15 +210,29 @@ export function LeadForm({kind,context}:{kind:'contact'|'project_inquiry'|Magnet
    <label>비교할 경쟁사 이름 또는 주소<input name="competitors" maxLength={350} placeholder="예: 업체명 또는 경쟁사 홈페이지 주소"/></label>
    <label>특히 궁금한 점<textarea name="memo" maxLength={2000} placeholder="예: 검색에는 나오는데 AI가 다른 업체만 추천하는 이유가 궁금합니다."/></label>
   </fieldset>}
+ {insight?<div className="insight-action">
+  <button className="insight-submit" type="submit" disabled={busy} aria-haspopup="dialog">{busy?'접수 중…':'제출하기'}</button>
+  <dialog ref={confirmTransfer} aria-labelledby="inquiry-confirm-title" className="insight-confirm">
+   <h3 id="inquiry-confirm-title">문의 제출 전 확인</h3>
+   <p>입력하신 정보는 Vercel을 거쳐 싱가포르의 Supabase에 최대 1년간 보관되며, 미국의 Resend가 이메일 발송을 처리합니다.</p>
+   <p><a href="/privacy/transfer/" target="_blank" rel="noreferrer">처리 업체와 이전 항목·보관 기간 확인 ↗</a></p>
+   <p>국외 이전에 동의하지 않으시면 취소 후 <a href={'mailto:'+business.email}>{business.email}</a>으로 직접 문의하실 수 있습니다.</p>
+   <div>
+    <button type="button" onClick={()=>confirmTransfer.current?.close()}>취소</button>
+    <button type="submit" name="transfer" value="agree" disabled={busy}>국외 이전에 동의하고 제출</button>
+   </div>
+  </dialog>
+ </div>:<>
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
  </fieldset>
  <div className="fn-material-action">
+   {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 가상 작업 사례 살펴보기</a>}
    {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
    <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
- </div>{error&&<p role="alert">{error}</p>}</form>
+ </div></>}{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>

@@ -1,5 +1,9 @@
 // Intrinsic dimensions of published assets. Unknown CMS assets retain their natural size.
 const sizes:Record<string,[number,number]> = {
+ "/images/insight-series/toktok-doctor-chatgpt-comparison-flow.svg": [1000, 520],
+ "/images/insight-series/local-ai-naver-place-flow.png": [1000, 790],
+ "/images/insight-series/ai-brand-correction-flow.svg": [720, 800],
+ "/images/insight-series/adot-all-call-guide-flow.svg": [1000, 760],
  "/funnel-media/platforms/analytics.png": [96, 96],
  "/funnel-media/platforms/marks/bigquery.svg": [24, 24],
  "/funnel-media/platforms/marks/chatgpt.png": [48, 48],

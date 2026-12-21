@@ -28,7 +28,7 @@ const groups: Group[] = [
     ['커머스 · 자사몰','상품 선택과 실제 주문','/work/commerce/',ChartNoAxesCombined]]},
 ];
 
-export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
+export function StudioNavigation({onDeck,home=false}:{onDeck:()=>void;home?:boolean}) {
   const [panel,setPanel]=useState<string|null>(null);
   const [mobile,setMobile]=useState(false);
   const [pinned,setPinned]=useState(false);
@@ -60,6 +60,20 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
     document.addEventListener('keydown',escape);
     return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside);document.removeEventListener('keydown',escape)};
   },[shown,mobile,panel]);
+  useEffect(()=>{
+    if(!home)return;
+    const header=shell.current!.closest('header')!;
+    let previous=scrollY;
+    function scroll(){
+      if(Math.abs(scrollY-previous)<6&&scrollY>80)return;
+      header.toggleAttribute('data-scrolled',scrollY>80);
+      header.toggleAttribute('data-away',scrollY>80&&scrollY>previous);
+      previous=scrollY;
+    }
+    header.toggleAttribute('data-scrolled',scrollY>80);
+    window.addEventListener('scroll',scroll,{passive:true});
+    return ()=>window.removeEventListener('scroll',scroll);
+  },[home]);
   function links(group:Group) {
     return <ul>{group.entries.map(([title,desc,href,Icon])=><li key={href}><a className="osmu-nav-offer" href={href} onClick={()=>close()}>
       <span className="osmu-nav-icon"><Icon size={20} aria-hidden="true"/></span><span className="osmu-nav-copy"><strong>{title}</strong><small>{desc}</small></span>
@@ -70,7 +84,7 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
       <a href="/" className="osmu-bar-brand"><img src="/logo.svg" alt="오스무스튜디오 홈" width="166" height="29"/></a>
       <div className="osmu-bar-items">{groups.map(g=><div className="studio-nav-item" key={g.label}
         onPointerEnter={e=>{if(e.pointerType==='mouse'&&!pinned)setPanel(g.label)}}>
-        <a href={g.href}>{g.title}</a>
+        <a href={g.href} aria-label={home?g.label+' · '+g.title:undefined} data-label={home?g.label:undefined}><span>{g.title}</span></a>
         <button type="button" ref={el=>{triggers.current[g.label]=el}} aria-label={g.title+' 하위 메뉴'}
         aria-expanded={panel===g.label} aria-controls="osmu-navigation"
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
@@ -83,8 +97,9 @@ export function StudioNavigation({onDeck}:{onDeck:()=>void}) {
       <div className="osmu-nav-chrome"><span className="osmu-window-dots" aria-hidden="true"><i/><i/><i/></span><span className="osmu-nav-address">www.osmu-studio.com{selected?.href.split('#')[0]||'/'}</span>
         <button type="button" data-nav-close="" onClick={()=>close(true)}>Esc 닫기</button></div>
       {mobile?groups.map(g=><details key={g.label} open={g.label===panel}>
-        <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{g.title}</summary>{links(g)}
+        <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{home?<><span className="os-display">{g.label}</span><small>{g.title}</small></>:g.title}</summary>{links(g)}
       </details>):selected&&<div className="studio-panel-grid">{links(selected)}</div>}
+      {home&&mobile&&<a className="os-menu-contact os-display" href="/contact/">Contact</a>}
       {(mobile||selected?.label==='About')&&<div className="studio-panel-actions"><a className="fn-button" href={auditLink} onClick={()=>close()}>무료 1차 진단 신청</a>
         <button type="button" className="fn-button" onClick={()=>{close(true);onDeck()}}>소개서 받기</button></div>}
     </nav>

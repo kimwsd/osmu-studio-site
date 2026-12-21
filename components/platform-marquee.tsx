@@ -12,13 +12,13 @@ export function PlatformMarquee() {
         </label>
       </div>
       <div className="brand-marquee-window">
-        {rows.map(row => (
+        {[rows[0].slice(0,4),rows[1].slice(0,4),[...rows[0].slice(4),...rows[1].slice(4)]].map(row => (
           <div className="brand-marquee-track" key={row[0][0]}>
             {[0, 1, 2].map(copy => (
               <ul className="brand-marquee-group" key={copy} aria-hidden={copy > 0 || undefined}>
                 {row.map(([name, file]) => (
                   <li key={name} title={name}>
-                    <img loading="lazy" decoding="async" {...mediaDimensions('/funnel-media/platforms/' + file)} src={'/funnel-media/platforms/' + file} alt={name} />
+                    <img loading="lazy" decoding="async" {...mediaDimensions('/funnel-media/platforms/' + file)} src={'/funnel-media/platforms/' + file} alt={name} /><span aria-hidden="true">{name}</span>
                   </li>
                 ))}
               </ul>

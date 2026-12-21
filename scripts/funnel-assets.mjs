@@ -1,8 +1,9 @@
+import {renderInsights} from './render-insight-cards.mjs';
 import {build} from 'esbuild';
 import {writeFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {dirname, join} from 'node:path';
-import {copyFile,mkdir,readFile} from 'node:fs/promises';
+import {copyFile,mkdir,readFile,readdir} from 'node:fs/promises';
 const dir='public/funnel-media';
 await mkdir(dir,{recursive:true});
 for(const file of ['columns-1080.mp4','columns-cover.webp'])await copyFile('studio-edition/assets/osmu-original/studio/toolkit/'+file,dir+'/'+file);
@@ -15,6 +16,18 @@ for(const [folder, files] of [
   await mkdir(target,{recursive:true});
   for(const file of files)await copyFile(join('studio-edition/assets/osmu-original',folder,file+'.webp'),join(target,file+'.webp'));
 }
+await renderInsights();
+
+// Share dimensions with the server-rendered article and social tags without loading images at request time.
+const series='/images/insight-series/';
+const sizes={};
+for(const file of (await readdir('public'+series)).sort()){
+  if(!/\.(png|jpe?g|webp|avif)$/i.test(file))continue;
+  const {width,height}=await sharp('public'+series+file).metadata();
+  sizes[series+file]={width,height};
+}
+await writeFile('lib/insight-image-sizes.json',JSON.stringify(sizes,null,1)+'\n');
+
 const platforms = JSON.parse(await readFile(new URL('../lib/platform-logos.json', import.meta.url), 'utf8'));
 for (const [, file] of platforms.flat()) {
   const target = join(dir, 'platforms', file);

@@ -1,3 +1,4 @@
+import {DecisionAnswer} from './decision-answer';
 import {publishedMeta, workCases} from '@/lib/published-pages';
 import {solutionDetails} from '@/lib/solution-details';
 import {safeMediaUrl} from '@/lib/cms-types';
@@ -7,33 +8,23 @@ import {CasePicker,TimeEstimate} from './work-controls';
 import {JsonLd,baseUrl} from '@/lib/seo';
 import './work-page.css';
 
-type WorkCase = (typeof workCases)[number];
 const services: Record<string, string> = {
   '3eo': '검색·AI 브랜드 점검', journey: '고객 검색 여정', website: '홈페이지 제작',
   performance: '퍼포먼스 마케팅', analytics: '데이터 분석·측정', ax: 'AX 업무 자동화', content: '콘텐츠 제작',
 };
 
-function CaseCover({item}: {item: WorkCase}) {
-  return <div className="work-cover" data-case={item.slug} aria-hidden="true">
-    <span>{item.sector}</span>
-    <strong>{item.cover_question}</strong>
-    <div className="work-cover-bars"><span>{item.kpi}</span>{[['기준', item.baseline], ['목표', item.target]].map(([label, count]) =>
-      <div key={label}><b>{label}</b><span><i style={{width: (Number(count) / item.volume * 100) + '%'}} /></span><b>{count}건</b></div>
-    )}</div>
-  </div>;
-}
-
 export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   return <section className="fn-section work-index"><header><h1>작업 사례</h1>
     <p>견적을 내기 전에 같은 질문을 반복하시나요? 광고를 늘려도 실제 상담이 늘지 않나요? 비슷한 고민을 골라 오스무스튜디오가 제안하는 작업과 담당자가 받을 결과물 예시를 확인하세요.</p></header>
+    <DecisionAnswer path="/work"/>
     <h2 id="blueprints">어떤 문제를 해결하고 싶으세요?</h2>
     <CasePicker groups={rows.map(row=>guideFor(row)?.group||'')}>{rows.map(row => {
       const {slug,document:doc}=row;
-      const item=workCases.find(entry=>entry.slug===slug),guide=guideFor(row);
+      const guide=guideFor(row);
       return (
       <a key={slug} href={'/work/' + slug + '/'} className="fn-card fn-story work-card">
-        {doc.cover.url ? <img className="work-thumbnail" src={safeMediaUrl(doc.cover.url)} alt={doc.cover.alt} loading="lazy" width="480" height="270"/> : item && doc.includeGuide && doc.kind==='example' ? <CaseCover item={item}/> : <div className="work-cover"><span>{doc.sector}</span><strong>{doc.title}</strong></div>}<small>{doc.sector} · {doc.kind==='project'?'프로젝트 사례':'가상 사례'}</small>
+        <small>{doc.sector} · {doc.kind==='project'?'프로젝트 사례':'가상 사례'}</small>
         <h3>{doc.title}</h3><p>{doc.before}</p>
         {guide&&<span className="wc-card-link">{guide.label} 보기 ↗</span>}
       </a>
@@ -49,7 +40,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
 
 function CaseImage({image}:{image:WorkImage}) {
   const src=safeMediaUrl(image.url);
-  return src?<figure className="work-photo"><img src={src} alt={image.alt} loading="lazy"/></figure>:null;
+  return src&&image.alt?<p>{image.alt}</p>:null;
 }
 export function WorkArticle({row}: {row: WorkRow}) {
   const {document:doc,slug}=row;
@@ -79,6 +70,7 @@ export function WorkArticle({row}: {row: WorkRow}) {
       </div>
       <h3>작업이 끝나면 이렇게 확인합니다</h3><p>{guide.verify}</p>
     </section>}
+    {doc.kind==='example'&&<DecisionAnswer path={'/work/'+slug}/>}
     <section id="approach"><h2>{item?.approach_title || '어떤 작업을 했나요?'}</h2><p>{doc.approach}</p>
       {item&&<><h3>서비스별로 받는 결과물</h3><dl className="work-deliverables">{Object.entries(item.services).map(([key, output]) =>
         <div key={key}><dt><a href={'/services/' + key + '/'}>{services[key]}</a></dt><dd>{output}</dd></div>

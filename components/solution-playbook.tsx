@@ -9,7 +9,7 @@ export function SolutionPlaybook({slug,name}:{slug:string;name:string}) {
       <div className="solution-data-header"><span>OSMU / {name}</span><span>MEASUREMENT MAP</span></div>
       <div className="solution-data-layout">
         <div><span className="eyebrow">CUSTOMER JOURNEY</span><h3>어디에서 멈추고,<br/>무엇으로 이어질까요?</h3><p>각 단계의 행동을 나누면<br/>다음 개선점이 보입니다.</p><span className="solution-data-badge">측정 구조 예시 · 실제 성과 아님</span></div>
-        <div><img src={`/images/solutions/${slug}-measurement.svg`} width="480" height="420" loading="lazy" alt={`${name}: ${data.stages.join(" → ")}. 실제 성과가 아닌 측정 구조 예시.`}/><ol className="sr-only">{data.stages.map((stage,i)=><li key={stage}><span className="solution-flow-number">0{i+1}</span><div><strong>{stage}</strong><small>{['검색 노출·클릭','페이지·콘텐츠 탐색','접수 성공 기록','업무 시스템에서 확인'][i]}</small></div><span aria-hidden="true">{i<3?'↓':'✓'}</span></li>)}</ol></div>
+        <div><ol className="os-steps">{data.stages.map((stage,i)=><li key={stage}><span className="solution-flow-number">0{i+1}</span><div><strong>{stage}</strong><small>{['검색 노출·클릭','페이지·콘텐츠 탐색','접수 성공 기록','업무 시스템에서 확인'][i]}</small></div><span aria-hidden="true">{i<3?'↓':'✓'}</span></li>)}</ol></div>
       </div>
       <div className="solution-data-sources"><span>SEARCH CONSOLE <b>검색 기회</b></span><span>GA4 <b>동의한 방문 행동</b></span><span>접수 DB / CRM <b>고유 문의·진행 결과</b></span></div>
       <figcaption>흐름도는 단계 간 연결을 설명합니다. 방문자의 이탈률이나 실제 전환 규모를 나타내는 그래프가 아닙니다. 서로 다른 도구의 수치를 단순 합산하지 않습니다.</figcaption>

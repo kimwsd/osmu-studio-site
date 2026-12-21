@@ -10,7 +10,7 @@ const bundle=buildSync({stdin:{contents:"export * from './lib/attribution';expor
 const mod={exports:{}};
 new Function('module','exports','require',bundle.outputFiles[0].text)(mod,mod.exports,require);
 const {safeSitePath,aiReferral,directory,articles}=mod.exports;
-for(const path of ['/work/','/work/manufacturing/','/insights/category/seo/','/faq/','/resources/'])assert.equal(safeSitePath(path),path);
+for(const path of ['/cheonan/','/work/','/work/manufacturing/','/insights/category/seo/','/faq/','/resources/'])assert.equal(safeSitePath(path),path);
 for(const path of ['/admin/','/api/leads','/work/../../admin','/work/test?email=x','//','/work/private/a'])assert(!safeSitePath(path));
 assert.equal(aiReferral('chatgpt.com','').ai_source,'chatgpt');
 assert.equal(aiReferral('','chatgpt.com').ai_source_basis,'referrer');
@@ -35,7 +35,13 @@ async function page(path){
 try{
  if(proc)for(let n=0;n<60;n++){try{await fetch(origin+'/robots.txt');break}catch{await wait(250)}}
  const index=await page('/services/');
- assert.equal(index.html.querySelectorAll('#compare tbody tr').length,directory.length);
+ const servicesList=index.html.querySelectorAll('#compare .service-list > details');
+ assert.equal(servicesList.length,directory.length);
+ for(const item of directory){
+   const row=servicesList.find(el=>el.id===item.key);
+   assert.ok(row?.querySelector('summary')?.text.includes(item.name),item.key+' summary');
+   assert.ok(row.querySelector('a[href="'+item.path+'/"]'),item.key+' detail');
+ }
  for(const item of directory){
    const path=item.path+'/';
    assert(index.links.includes(path),path);
@@ -45,7 +51,14 @@ try{
    assert.equal(services[0]['@id'],canonical+'#service');
    assert.equal(services[0].provider['@id'],new URL('/#organization',canonical).href);
    assert(graph.some(x=>x['@id']===canonical+'#webpage'&&x.mainEntity?.['@id']===services[0]['@id']));
-   for(const link of ['/pricing/','/contact/','/free-audit/'])assert(links.includes(link),path+link);
+   // Service-specific consultation links retain their preselection query.
+   for(const link of ['/pricing/','/contact/','/free-audit/']){
+     const target=new URL(link,canonical);
+     assert(links.some(href=>{
+       const url=new URL(href,canonical);
+       return url.origin===target.origin&&url.pathname===target.pathname;
+     }),path+' missing '+link);
+   }
    if(item.key==='3eo')assert(html.querySelector('#agent-search'));
  }
  for(const p of ['/contact/','/free-audit/']){

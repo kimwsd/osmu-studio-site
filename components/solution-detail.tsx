@@ -1,3 +1,4 @@
+import {DecisionAnswer} from './decision-answer';
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,Check} from 'lucide-react';
 import {solutions,services} from '@/lib/content';
@@ -11,6 +12,7 @@ export function SolutionBody({slug}:{slug:string}){
 
  return <>
  <StudyHero slug={slug} journey={d.journey}/>
+ <DecisionAnswer path={'/solutions/'+slug}/>
  <StudyReport slug={slug} extra={d.faq}/>
  <nav className="solution-jumps container" aria-label="솔루션 페이지 목차">{[['situation','현재의 과제'],['delivery','실행과 산출물'],['content-map','페이지 설계'],['readiness','준비와 측정'],['solution-faq','자주 묻는 질문']].map(([id,t],i)=><a key={id} href={'#'+id}><span>0{i+1}</span>{t}</a>)}</nav>
  <section id="situation" className="section container"><div className="desk-section-heading"><span className="eyebrow">01 / THE CHALLENGE</span><h2>먼저 풀어야 할 질문은<br/>업종마다 다릅니다.</h2><p>{d.audience}</p></div><div className="solution-issues">{d.issues.map(([t,b],i)=><article key={t}><span>0{i+1}</span><h3>{t}</h3><p>{b}</p></article>)}</div></section>

@@ -1,3 +1,4 @@
+import {DecisionAnswer} from './decision-answer';
 import {CheonanExample} from './cheonan-examples';
 import {AboutStudio} from './customer-journey';
 import {StudyHero,StudyReport} from './solution-study';
@@ -27,18 +28,29 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>가상 프로젝트에서 실제로 검토할 정보와 고객사가 인계받는 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
   if(path==='/solutions')return <article className="fn-section"><h1>우리 회사에 맞는 마케팅 솔루션 찾기</h1><p>“AI가 우리 가격을 잘못 알려줘요”처럼 막힌 일이 분명하면 업무별 솔루션부터 살펴보세요. 무엇이 문제인지 아직 모른다면 아래에서 우리 업종을 골라 고객이 비교하는 조건과 신청 과정을 확인할 수 있습니다.</p><h2>지금 해결할 업무로 찾기</h2>
     <DirectoryCards paths={platformSolutions.map(([id])=>'/solutions/'+id)}/>
+    <DecisionAnswer path={path}/>
     <h2>업종과 사업 단계로 찾기</h2><DirectoryCards paths={solutions.map(s=>'/solutions/'+s.slug)}/>
     <h2>업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
   </article>;
   const study=studyFor(path);
-  if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><StudyReport slug={slug}/></>;
-  if(study&&offer)return <><StudyHero slug={slug}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>가상 프로젝트의 작업 범위 보기 →</a></aside>}</>;
+  if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug}/></>;
+  if(study&&offer)return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>가상 프로젝트의 작업 범위 보기 →</a></aside>}</>;
   if(bodies[path]){
     if(path.startsWith('/tools/'))return <ArchiveCalculator html={bodies[path]}/>;
     const product=platformSolutions.some(([id])=>path==='/solutions/'+id);
     const decision=product?solutionDecisions[slug]:undefined;
 
-    return <><div className={'restored-page '+(product?'sp-page':'')} dangerouslySetInnerHTML={{__html:bodies[path].replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,(_match,prefix,quote,href)=>prefix+quote+canonicalContentHref(href)+quote)}}/>
+    const markup=bodies[path]
+      .replace(/<(div|figure) class="(?:stage-plate|rs-art)">\s*<img\b[^>]*>\s*<\/\1>/gi,'')
+      .replace(/(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,(_match,prefix,quote,href)=>prefix+quote+canonicalContentHref(href)+quote);
+    // These saved service and product pages begin with a standalone introductory section.
+    const introEnd=markup.indexOf('</section>');
+    const split=(product||service||path.startsWith('/services/'))&&introEnd>=0?introEnd+'</section>'.length:markup.length;
+    return <><div className={'restored-page '+(product?'sp-page':'')}>
+      <div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(0,split)}}/>
+      <DecisionAnswer path={path}/>
+      {split<markup.length&&<div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(split)}}/>}
+     </div>
       <CheonanExample path={path}/>
       {study&&<StudyReport slug={slug}/>}
       {decision&&<section className="fn-section fn-row buyer-context"><h2>{decision[0]}</h2><div><h3>함께 볼 자료</h3><p>{decision[1]}</p>

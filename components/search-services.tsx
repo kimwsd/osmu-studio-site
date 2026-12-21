@@ -1,3 +1,4 @@
+import {DecisionAnswer} from './decision-answer';
 import {searchOffers} from '@/lib/search-offers';
 import {ServiceScope} from './service-comparison';
 import styles from './search-services.module.css';
@@ -60,6 +61,7 @@ export function SearchOffer({offer}:{offer:typeof searchOffers[number]}){
       <p>{aeo?'오스무는 고객이 결정을 미룬 질문을 찾아 홈페이지의 답변을 고칩니다. 가격, 서비스 범위, 예외 조건을 한 번에 이해할 수 있도록 원고와 검수표를 드립니다.':'오스무는 생성형 AI가 회사를 어떻게 소개하고 어떤 링크를 인용했는지 대조합니다. 질문별로 답변과 근거를 기록하고, 공식 홈페이지에서 먼저 고칠 내용을 제안합니다.'}</p>
       <a className="fn-button" href="#quote-scope">견적 기준 보기 ↓</a>
     </header>
+    <DecisionAnswer path={offer.path}/>
     {aeo?<AnswerExample/>:<CitationExample/>}
     <ServiceScope path={offer.path}/>
     <div className="fn-actions"><a className="fn-button" href="/contact/?service=3eo">{aeo?'답변 편집':'AI 인용 분석'} 상담하기 →</a>

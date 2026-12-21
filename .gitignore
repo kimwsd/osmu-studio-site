@@ -19,6 +19,7 @@ out/
 pages-dist/
 
 public/funnel-media/
+/public/images/insight-cards/
 
 /lib/shell-styles.generated.json
 /public/funnel-media/shell-*.css

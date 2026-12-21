@@ -3,7 +3,7 @@ export function safeLabel(value:unknown){return typeof value==='string'&&/^[a-zA
 export function safeSitePath(value:unknown){
   if (value === '/') return value;
   if (typeof value !== "string" || value.length > 200) return "";
-  return /^\/(?:services(?:\/[a-z0-9-]+)?|work(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|insights(?:\/[a-z0-9-]+|\/category\/(?:seo|aeo-geo|website|content|performance|analytics))?|solutions(?:\/[a-z0-9-]+|\/industries\/(?:fitness|beauty|fashion|wedding|dining|hospitality|professional-care|industrial|ecommerce))?|contact|free-audit|about|pricing|process|cases|resources|faq|tools(?:\/[a-z0-9-]+)?)\/?$/.test(value) ? value : "";
+  return /^\/(?:services(?:\/[a-z0-9-]+)?|work(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|insights(?:\/[a-z0-9-]+|\/category\/(?:seo|aeo-geo|website|content|performance|analytics))?|solutions(?:\/[a-z0-9-]+|\/industries\/(?:fitness|beauty|fashion|wedding|dining|hospitality|professional-care|industrial|ecommerce))?|contact|free-audit|about|cheonan|pricing|process|cases|resources|faq|tools(?:\/[a-z0-9-]+)?)\/?$/.test(value) ? value : "";
 }
 const sources = new Map([
   ['chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],

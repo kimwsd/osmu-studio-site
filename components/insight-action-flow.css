@@ -4,5 +4,51 @@
 .insight-action-flow figcaption{font-weight:700;font-size:14px;color:#242027;margin-bottom:12px}
 .insight-action-flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .insight-action-flow li{display:flex;align-items:flex-start;gap:9px;border:1px solid #e6e2ea;background:#fff;border-radius:10px;padding:12px;font-size:13px;line-height:1.65;color:#242027;word-break:keep-all}
-.insight-action-flow li span{font-weight:700;color:#5b2b74;font-variant-numeric:tabular-nums}
+.insight-action-flow li span{font-weight:700;color:#b41c1c;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.insight-action-flow ol{grid-template-columns:1fr}.insight-action-flow{padding:14px}}
+
+/* Article figures, worksheets and numeric tables */
+.os-copy .insight-graphic{margin:34px 0 44px;max-width:100%}
+.os-copy .insight-example{max-width:min(100%,480px)}
+.os-copy .insight-graphic a{display:block;cursor:zoom-in}
+.os-copy .insight-graphic img{width:100%;height:auto;border-radius:0}
+.os-copy .insight-graphic figcaption,.os-copy .lead-outcomes figcaption{font-size:15px;line-height:1.65;color:#555e63;word-break:keep-all;overflow-wrap:anywhere;margin:12px 0 0}
+.os-copy .insight-graphic figcaption strong,.os-copy .lead-outcomes figcaption strong{display:block;color:#25282d;margin-bottom:4px;font-size:16px}
+.insight-example details{margin:6px 0;font-size:15px;color:#3f4f4b}
+.insight-example summary{cursor:pointer;padding-block:7px;font-size:14px}
+.os-copy .insight-example details p,.os-copy .insight-example details ul{margin:8px 0}
+.os-copy .insight-example details ul{padding-inline-start:20px}
+.os-copy .guide-table-wrap{overflow:visible;border:0;border-radius:0;background:transparent}
+.os-copy table.guide-table{font-size:15px;line-height:1.7;margin:0;min-width:0;width:100%;border-collapse:collapse;table-layout:fixed}
+.os-copy table.guide-table caption{color:#25282d;font-weight:650;text-align:left;caption-side:top;font-size:16px;padding:0 0 12px}
+.os-copy .guide-table tr>:is(th,td){padding:13px 12px;border:1px solid #dedfe3;text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;color:#444b54;vertical-align:top;background:white}
+.os-copy .guide-table thead tr>th{background:#f4f5f6;font-weight:650;color:#292c34}
+.os-copy .guide-table tbody tr>th{color:#232730;font-weight:600}
+.os-copy .guide-table .bar-scale{font-size:12px;line-height:1.5;display:block;font-weight:400;color:#53635e}
+.os-copy meter:is(.cell-bar,.lead-outcomes meter){display:block;border:0;background:#e1f1e8;border-radius:3px;overflow:hidden;width:100%;height:10px;appearance:none;min-width:0}
+.os-copy .cell-bar{margin-top:7px}
+.os-copy meter::-webkit-meter-bar{background:#e1f1e8;border:0;height:10px}
+.os-copy meter::-webkit-meter-optimum-value{background:#13875c}
+.os-copy meter::-moz-meter-bar{background:#13875c}
+.os-copy .lead-outcomes{margin:32px 0;padding:22px;background:#f4faf6;border-radius:12px}
+.os-copy .lead-outcomes figcaption{margin:0 0 20px}
+.lead-outcomes>div{display:grid;align-items:center;grid-template-columns:3em 1fr 3em;gap:14px;margin-top:12px;font-size:16px}
+.lead-outcomes b{text-align:right;font-variant-numeric:tabular-nums}
+.os-copy .insight-action-flow{border:0;border-radius:0;background:#f2f9f4}
+.os-copy .insight-action-flow ol{gap:21px}
+.os-copy .insight-action-flow li{display:block;position:relative;border:1px solid #d4e3da;border-radius:6px;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+.os-copy .insight-action-flow li span{display:block;white-space:nowrap;color:#136943;margin-bottom:6px}
+.os-copy .insight-action-flow li:not(:last-child)::after{content:"";position:absolute;width:7px;height:7px;top:50%;right:-14px;border:solid #417561;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:640px){
+ .os-copy .insight-action-flow li:not(:last-child)::after{top:auto;right:50%;bottom:-14px;transform:translateX(50%) rotate(135deg)}
+ .os-copy .guide-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .os-copy table.guide-table,.os-copy .guide-table :is(caption,tbody,tr,td,th){display:block;width:100%}
+ .os-copy .guide-table tr{margin:0 0 14px;border:1px solid #dcdfe0;border-radius:8px;overflow:hidden}
+ .os-copy .guide-table tbody tr>:is(th,td){border:0;padding:10px 14px;font-size:15px}
+ .os-copy .guide-table tbody tr>th{background:#eff6f1;color:#142d24}
+ .os-copy .guide-table tbody tr>td+td{border-top:1px solid #e1e4e5}
+ .os-copy .guide-table tbody tr>td::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:#52625c;margin-bottom:3px}
+ .os-copy .insight-graphic{margin:26px 0 36px}
+}
+
+.os-copy :is(.insight-example,.lead-outcomes,.guide-table[id]){scroll-margin-top:104px}

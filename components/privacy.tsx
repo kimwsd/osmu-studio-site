@@ -55,7 +55,7 @@ export function Privacy() {
           <p>파기 대상에는 접수 데이터베이스와 메일함, 운영자가 보유한 백업·내려받은 사본이 포함됩니다. 전자파일은 복원할 수 없도록 삭제하고 종이 사본은 파쇄합니다.</p>
         </section>
         <section id="choices"><h2>3. 쿠키와 선택적 측정</h2>
-          <p>화면의 ‘쿠키·측정 설정’에서 방문 분석, 광고 측정, 상담 경로 저장을 각각 선택하거나 철회할 수 있습니다. 모두 거절해도 페이지 열람과 상담 신청을 이용할 수 있습니다.</p>
+          <p>이 페이지 하단의 ‘쿠키·측정 설정’에서 방문 분석, 광고 측정, 상담 경로 저장을 각각 선택하거나 철회할 수 있습니다. 모두 거절해도 페이지 열람과 상담 신청을 이용할 수 있습니다.</p>
           <ul>
             <li><strong>방문 분석</strong>을 허용하면 Google Tag Manager를 통해 Google Analytics에 페이지·유입 경로, 접속 환경, 쿠키 식별자, 클릭·스크롤·참여 시간과 전환 이벤트를 보낼 수 있습니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></li>
             <li><strong>광고 측정</strong>을 허용하면 Meta Pixel로 페이지 조회와 상담 완료 이벤트, 쿠키 식별자와 접속 환경을 보낼 수 있습니다. Google과 Meta의 측정 정보는 미국 등 국외에서 처리될 수 있습니다. 이름·회신 연락처·문의 본문은 이벤트 항목에서 제외합니다. <a href="https://www.facebook.com/privacy/policy/">Meta 개인정보처리방침</a></li>

@@ -1,14 +1,1352 @@
 {
   "initialized": true,
-  "revision": "5de11e61224cce2aacc3eb51c6340d2aa51acf22f7d4b84821a996bd6f0ba91e",
+  "revision": "95c9b70aa804555dccb4b5dc87e1910ff50905c66134f492587619b09c10e916",
   "articles": [
+    {
+      "slug": "seo-agency-cost-quote-checklist",
+      "title": "SEO 대행 비용은 왜 업종과 홈페이지 상황에 따라 다를까?",
+      "category": "SEO",
+      "summary": "지역 매장, 기업 서비스, 쇼핑몰의 SEO 작업은 왜 다를까요? 고객이 검색에서 확인하는 정보와 홈페이지 상태에 따라 달라지는 견적 기준을 정리했습니다.",
+      "date": "2026-12-14T04:52:38.446049+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
+      "service": "3eo",
+      "read": "6분",
+      "sections": [],
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo",
+          "name": "Google Search Central · SEO 업체 선정 가이드"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/ai-features",
+          "name": "Google Search Central · AI 기능과 웹사이트"
+        }
+      ],
+      "related": [
+        "seo-indexing-versus-ranking",
+        "ga4-lead-not-click",
+        "seo-aeo-geo-difference"
+      ],
+      "blocks": [
+        {
+          "id": "cost-1",
+          "text": "SEO 대행 비용은 업종과 홈페이지 상황에 따라 다릅니다. 업종마다 고객이 검색에서 확인하는 정보와 문의·구매까지의 경로가 다르고, 사이트마다 고쳐야 할 페이지 수와 개발 범위가 다르기 때문입니다. 업종 이름만으로 견적을 정하기보다 어떤 페이지를 왜 고쳐야 하는지부터 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-2",
+          "alt": "SEO 견적을 비교하는 순서: 목표 한 가지 결정, 수정 범위와 작업자 확정, 같은 기간의 총비용 합산, 성과와 인수인계 확인.",
+          "url": "/images/insight-series/seo-agency-cost-quote-checklist-flow.svg",
+          "type": "image",
+          "caption": "SEO 계약 전 견적 비교 순서. 오스무 스튜디오의 실무 체크리스트이며 시장 조사 수치가 아닙니다."
+        },
+        {
+          "id": "cost-3",
+          "text": "01. SEO 대행 비용은 무엇을 포함하느냐에 따라 달라집니다",
+          "type": "heading"
+        },
+        {
+          "id": "cost-4",
+          "text": "1회 진단: 대표 페이지의 색인·검색 데이터·중복 주소·내부 링크를 점검하고 개선 순서를 정합니다. 보고서만 주는지, 개발 확인까지 하는지가 중요합니다.\n초기 수정: 제목·설명, 검색 로봇이 읽는 본문, 사이트맵·대표 주소, 링크 오류를 실제 운영 사이트에 반영합니다. 개발과 배포가 별도이면 견적에 따로 적어야 합니다.\n월 운영: 신규 콘텐츠, 기존 페이지 개선, 검색 실적 보고를 반복합니다. 원고 수뿐 아니라 기존 글 수정, 이미지, 등록, 검수 시간도 확인하세요.\nAI 검색 점검: 실제 비브랜드 질문 표본, 조회 플랫폼, 인용 원문 링크, 재측정 횟수가 있는지 확인합니다. 일반 검색 실적 보고와 별개 산출물로 구분하세요.",
+          "type": "list"
+        },
+        {
+          "id": "cost-5",
+          "text": "02. 업종에 따라 왜 필요한 작업이 다를까요?",
+          "type": "heading"
+        },
+        {
+          "id": "cost-6",
+          "text": "지역 매장을 찾는 고객은 위치·영업시간·예약 방법부터 확인할 수 있습니다. 기업 서비스 구매자는 제공 범위와 실제 사례를 비교하고, 쇼핑몰 고객은 상품과 옵션 정보를 확인한 뒤 구매를 판단합니다. 고객의 질문이 다르면 먼저 정리할 페이지와 필요한 자료도 달라집니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-7",
+          "text": "업종 예시\t고객이 확인하는 정보\t먼저 살펴볼 작업\n지역 매장\t고객 질문: 위치·이용 조건·예약 방법\t작업 예시: 업체 정보와 예약 연결 확인\n기업 서비스\t고객 질문: 대상·작업 범위·사례·문의 절차\t작업 예시: 대표 서비스 페이지와 견적 문의 구조 정리\n쇼핑몰\t고객 질문: 상품 차이·옵션·재고·배송 조건\t작업 예시: 상품·카테고리 구조와 중복 URL 점검",
+          "type": "table",
+          "caption": "업종에 따른 작업 예시입니다. 모든 사이트에 동일한 작업이 필요한 것은 아닙니다."
+        },
+        {
+          "id": "cost-8",
+          "text": "03. 같은 업종인데도 견적이 왜 다를까요?",
+          "type": "heading"
+        },
+        {
+          "id": "cost-9",
+          "text": "같은 업종이라도 대표 페이지가 이미 검색에 등록돼 있고 내용만 부족한 사이트와, 구글이 페이지를 읽지 못하거나 주소가 중복되는 사이트는 출발점이 다릅니다. 누가 개발하고 배포할지, 기존 자료를 재활용할 수 있는지에 따라서도 외부에 맡길 범위가 달라집니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-10",
+          "text": "홈페이지 상황\t먼저 확인할 것\t견적 범위가 달라지는 이유\n신규 사이트\t우선: 검색 등록·사이트맵·대표 페이지\t이유: 검색엔진이 찾고 읽을 수 있는 기본 구조부터 필요\n기존 사이트의 정보 부족\t우선: 필요한 정보와 빠진 페이지\t이유: 개발보다 서비스 설명·사례·FAQ 정리가 우선일 수 있음\n사이트 개편 또는 주소 변경\t우선: 이전 주소·대표 주소·내부 링크\t이유: 기존 검색 유입을 잃지 않도록 주소별 이전과 배포 검수가 필요\n상품·페이지가 많은 사이트\t우선: 중복 주소·상품 옵션·분류 구조\t이유: 페이지별 수정보다 공통 템플릿과 규칙 개선이 중요할 수 있음",
+          "type": "table",
+          "caption": "홈페이지 상태에 따라 먼저 확인할 작업과 견적 범위가 달라지는 이유입니다."
+        },
+        {
+          "id": "cost-11",
+          "text": "업종이나 페이지 수만으로 난이도를 단정할 수는 없습니다. 페이지가 많아도 공통 템플릿에서 한 번에 고칠 수 있고, 페이지가 적어도 수정 권한이나 자료가 없으면 작업이 늘어납니다. 견적을 비교할 땐 ‘진단 보고서 제공’과 ‘운영 사이트 적용·검수’를 따로 적어달라고 하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-12",
+          "text": "04. 계약 전에 이 다섯 가지를 견적서에 적어 달라고 하세요",
+          "type": "heading"
+        },
+        {
+          "id": "cost-13",
+          "text": "어떤 페이지를 고치나요? 첫 달에 손댈 URL과 수정 내용을 최소 한 가지 예시로 적습니다.\n누가 운영 사이트에 적용하나요? 업체·사내 개발팀 중 책임자를 정하고 테스트와 배포가 포함인지 묻습니다.\n콘텐츠 비용에 어디까지 포함되나요? 주제 조사, 취재, 원고, 시각 자료, 업로드, 수정 횟수와 원본 소유권을 확인합니다.\n성과를 어떤 기준으로 검증하나요? 일반 검색과 AI 인용은 따로 보고, 브랜드·비브랜드와 문의 버튼 클릭·실제 접수를 구분합니다.\n계약이 끝나면 무엇을 넘겨주나요? 작업 이력, 원본, 측정 설정과 계정 권한을 인수인계 목록에 넣습니다.",
+          "type": "list"
+        },
+        {
+          "id": "cost-14",
+          "text": "05. 첫 달에는 어떤 성과를 받아야 하나요?",
+          "type": "heading"
+        },
+        {
+          "id": "cost-15",
+          "text": "첫 달에는 순위 상승을 약속받기보다 현재 지표, 우선 수정 목록, 실제 배포 URL, 검수 결과를 받으세요. Google은 SEO 변경의 효과를 보기까지 일반적으로 4개월에서 1년이 걸릴 수 있다고 안내합니다. 이 범위는 고객별 성과 보장이나 최소 계약 기간이 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-16",
+          "text": "Google 검색 센터 · SEO 업체를 고를 때 확인할 점 | https://developers.google.com/search/docs/fundamentals/do-i-need-seo\n오스무 인사이트 · 색인과 검색 순위가 다른 이유 | https://www.osmu-studio.com/insights/seo-indexing-versus-ranking/\n오스무 인사이트 · 문의 버튼 클릭을 실제 문의와 구분하는 법 | https://www.osmu-studio.com/insights/ga4-lead-not-click/",
+          "type": "links"
+        },
+        {
+          "id": "cost-17",
+          "text": "자주 묻는 질문",
+          "type": "heading"
+        },
+        {
+          "id": "cost-18",
+          "text": "SEO는 무조건 월 계약이어야 하나요? 아닙니다. 색인, 리디렉션, 사이트 개편처럼 범위가 명확하면 진단과 수정만 분리할 수 있습니다. 콘텐츠를 지속적으로 발행하고 성과를 보며 개선해야 한다면 월 운영을 검토하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-19",
+          "text": "AI 검색 최적화까지 넣으면 비용이 왜 달라지나요? 실제 질문으로 여러 서비스를 확인하고 인용 출처와 경쟁 답변을 기록하는 작업, 그리고 그 결과를 콘텐츠에 반영하는 작업이 추가될 수 있습니다. Google 검색의 AI 기능에 노출되기 위한 별도 전용 마크업 요건은 없으며, AI 검색에 보인다고 실제 문의가 보장되는 것도 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-20",
+          "text": "Google 검색 센터 · AI 기능과 웹사이트 | https://developers.google.com/search/docs/appearance/ai-features",
+          "type": "links"
+        },
+        {
+          "id": "cost-21",
+          "text": "검색광고비도 SEO 견적에 포함되나요? 대행 계약에 따로 포함한다고 적혀 있지 않으면 구분하세요. 검색광고 매체비와 자연 검색용 기술·콘텐츠 작업비는 서로 다른 예산입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-22",
+          "text": "견적을 받기 전, 페이지 하나부터 고르세요",
+          "type": "heading"
+        },
+        {
+          "id": "cost-23",
+          "text": "문의가 들어와야 하는 서비스 페이지 하나를 고르고 ‘발견이 안 된다’, ‘방문은 있는데 문의가 없다’ 중 어디가 문제인지 적어보세요. 같은 페이지와 상황을 모든 업체에 보내면 불필요한 월 운영비와 꼭 필요한 수정비를 나눠 비교하기 쉬워집니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "cost-24",
+          "text": "SEO·AEO·GEO 서비스 범위 확인 | https://www.osmu-studio.com/services/3eo/\n오스무 무료 진단으로 먼저 볼 페이지 보내기 | https://www.osmu-studio.com/free-audit/",
+          "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "견적을 받기 전에 업체에 무엇을 보내면 좋을까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "대표 URL, 가장 중요한 문의·구매 목표, 내부에서 수정할 수 있는 범위를 알려주세요. 지역 매장과 쇼핑몰은 필요한 고객 정보가 다르고, 같은 업종에서도 기존 페이지와 담당 인력에 따라 업체가 할 일이 달라집니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "대표 URL과 목표 하나 전달\n진단·콘텐츠·개발·배포 책임을 나눠 비교\n계약 전에 검수 결과와 인수인계 항목 확인",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
+        }
+      ],
+      "cover": "/images/insight-series/seo-agency-cost-quote-checklist-cover.jpg",
+      "coverAlt": "SEO 대행 비용, 어떻게 비교할까? 진단비·개발비·월 운영료를 같은 기준으로.",
+      "author": "OSMU STUDIO",
+      "seoTitle": "SEO 대행 비용이 다른 이유 | 업종·사이트별 견적 기준",
+      "seoDescription": "같은 SEO 대행이라도 업종, 홈페이지 상태, 페이지 수, 개발·콘텐츠 작업 범위에 따라 견적이 달라집니다. 내 사이트에 필요한 작업부터 확인하세요.",
+      "ogImage": "/images/insight-series/seo-agency-cost-quote-checklist-cover.jpg",
+      "cmsId": "f3cb3f7d-a606-4b3a-8616-eead6b5f28a6"
+    },
+    {
+      "slug": "saramin-seo-case-study-search-growth",
+      "title": "홈페이지 검색 유입을 늘리려면 어디부터 개선해야 할까?",
+      "category": "SEO",
+      "summary": "국내 채용 플랫폼 사람인의 공개 SEO 사례를 통해 검색 접근·대표 주소·구조화 데이터·전환 측정의 개선 순서를 살펴봅니다. 중소기업이 광고비를 늘리기 전에 확인할 항목을 정리했습니다.",
+      "date": "2026-12-13T23:56:42.88624+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
+      "service": "3eo",
+      "read": "8분",
+      "sections": [],
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/case-studies/saramin-case-study?hl=ko",
+          "name": "Google Search Central · 사람인 SEO 투자 사례 (2020.04.08)"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2020/04/showcasing-value-of-seo",
+          "name": "Google Search Central · SEO의 가치 (2020.04.08)"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "name": "Google Search Central · 생성형 AI 검색 최적화 공식 가이드"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console",
+          "name": "Google Search Central · Search Console과 Google Analytics 데이터 활용"
+        }
+      ],
+      "related": [
+        "seo-indexing-versus-ranking",
+        "website-renewal-url-checklist",
+        "seo-aeo-geo-difference",
+        "ai-referral-qualified-leads-ga4"
+      ],
+      "blocks": [
+        {
+          "id": "saramin-1",
+          "text": "DAILY INSIGHT 004 · 공개 사례 분석",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-2",
+          "text": "핵심 요약",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-3",
+          "text": "홈페이지 검색 유입을 늘리려면 글을 무조건 늘리기보다 검색엔진이 기존 페이지를 읽고 올바른 주소를 색인할 수 있는지 먼저 확인하세요. 국내 채용 플랫폼 사람인은 검색 접근 오류를 정리한 뒤 중복 URL과 구조화 데이터를 개선했습니다. Google Search Central이 2020년 4월 8일 공개한 사례에서 초기 자연 검색 유입은 15% 증가했고, 2019년 9월 Google 자연 검색 유입은 전년 동월보다 102% 늘었습니다. 단일 기업의 과거 관측이며, 같은 작업으로 동일한 성과가 난다는 뜻은 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-4",
+          "text": "01. 광고를 끄면 홈페이지 방문도 사라지는 이유는 무엇일까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-5",
+          "text": "광고는 예산을 통해 방문 기회를 확보합니다. 자연 검색은 고객이 검색할 때 적절한 공개 페이지를 찾도록 만드는 별도의 유입 경로입니다. 홈페이지가 있어도 대표 페이지가 검색 대상이 아니거나, 서비스 설명이 고객 질문과 맞지 않거나, 서로 다른 주소에 동일한 설명이 반복되면 먼저 어느 문제가 있는지 구분해야 합니다. 광고와 SEO를 양자택일할 필요는 없습니다. 문제를 진단하지 않은 채 콘텐츠나 광고비만 늘리는 것을 피하는 것이 핵심입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-6",
+          "text": "02. 사람인은 어떤 순서로 SEO를 개선했을까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-7",
+          "text": "공개 사례에 따르면 사람인은 2015년 Search Console을 도입했습니다. 첫해에는 수집 오류를 찾아 수정했고, 이후 검색엔진이 페이지를 이해하도록 불필요한 키워드 메타 태그를 제거하고 대표 URL을 정리했습니다. 채용 공고와 탐색경로 등 실제 제공 정보에 맞는 구조화 데이터도 적용했습니다. 여러 개선을 점진적으로 시행한 사례이므로 각각의 작업이 유입 증가에 얼마나 기여했는지는 공개 자료로 분리할 수 없습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-8",
+          "text": "단계\t사람인의 작업\t우리 홈페이지의 확인 항목\n접근·수집\t수집 오류 수정\t대표 서비스 URL 정상 응답·색인 여부\n중복 관리\t대표 URL 정리\twww·비www, 옵션·중복 페이지 대표 주소\n정보 이해\t채용 공고·탐색경로 등의 마크업\t보이는 상품·업체·글 정보와 마크업 일치\n검증\t검색 도구로 오류 확인\t배포 후 URL 검사와 변경 전후 기록",
+          "type": "table",
+          "caption": "공개 사례의 실행 순서와 중소기업 적용 방법"
+        },
+        {
+          "id": "saramin-9",
+          "text": "Google Search Central · 사람인 SEO 투자 사례 (2020.04.08) | https://developers.google.com/search/case-studies/saramin-case-study?hl=ko\nGoogle Search Central · SEO의 가치 (2020.04.08) | https://developers.google.com/search/blog/2020/04/showcasing-value-of-seo",
+          "type": "links"
+        },
+        {
+          "id": "saramin-10",
+          "text": "03. 검색 유입이 늘었을 때 실제 사업 성과도 좋아졌을까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-11",
+          "text": "Google이 공개한 자료에는 자연 검색 유입뿐 아니라 신규 가입과 전환율 변화도 포함되어 있습니다. 검색 유입, 신규 가입 수, 전환율은 서로 다른 지표입니다. 아래 수치는 Google Search Central의 사람인 사례 원문에 기재된 증가율이며 각각의 원래 분모나 절대 건수는 공개되지 않았습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-12",
+          "text": "지표\t증가율\t측정 범위\n초기 자연 검색 유입\t+15%\t2015년 도입 후 첫해\nGoogle 자연 검색 유입\t+102%\t2019년 9월 전년 동월 대비\nGoogle 자연 검색 신규 가입\t+93%\t공개 사례 결과\nGoogle 자연 검색 전환율\t+9%\t전년 대비 상대 변화",
+          "type": "table",
+          "caption": "사람인 공개 사례 지표 · 단위: 증가율 %"
+        },
+        {
+          "id": "saramin-13",
+          "alt": "사람인 공개 사례: 첫해 자연 검색 유입 +15%. 2019년 9월 Google 자연 검색 유입 전년 동월 대비 +102%. Google 자연 검색 신규 가입 +93%, 전환율 상대 변화 +9%. 서로 다른 지표이며 합산하지 않음.",
+          "url": "/images/insight-series/saramin-seo-case-figures.svg",
+          "type": "image",
+          "caption": "출처: Google Search Central (2020.04.08). 2019년 9월의 전년 동월 대비 Google 자연 검색 유입과 별도로 보고된 가입·전환율은 하나의 전환 퍼널이 아닙니다. 하단 작업 순서는 중소기업을 위한 OSMU STUDIO 점검안입니다."
+        },
+        {
+          "id": "saramin-14",
+          "text": "102% 증가는 기존 유입의 약 2.02배라는 뜻입니다. 전환율의 9% 증가는 9%p 증가와 다릅니다. 보고된 지표만으로 매출이나 투자수익률을 계산할 수 없고, 특정 작업의 인과 효과를 증명하지도 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-15",
+          "text": "04. 지금 홈페이지에서 가장 먼저 무엇을 확인해야 할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-16",
+          "text": "대표 서비스 또는 상품 URL 하나를 골라 고객과 검색엔진 양쪽에서 확인합니다. 정상 응답과 검색 가능 여부를 확인한 뒤 구매 조건이 본문에 실제로 적혀 있는지 점검합니다. 오류가 없다면 검색 실적에서 노출은 있지만 클릭이 적은 질문, 클릭은 있지만 상담이 적은 페이지를 각각 찾습니다. Search Console의 URL 검사에서 Google이 선택한 대표 주소는 색인된 버전에서 확인하세요. 실시간 테스트에 통과했다고 해서 색인되거나 원하는 대표 주소가 선택된 것은 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-17",
+          "text": "현재 증상\t우선 확인\t다음 행동\n검색 결과에 페이지가 없음\tURL 검사·색인 상태\t수집 제한과 대표 주소부터 수정\n노출은 있으나 클릭이 적음\t질의·페이지별 노출 및 클릭\t제목·설명과 고객 질문의 관련성 점검\n방문은 있으나 문의가 적음\t서비스 설명·상담 접수\t비용 기준·이용 조건·문의 경로 보완\nAI 답변에 잘못된 정보가 나옴\t원문과 답변 출처\t공식 서비스 사실과 외부 정보 대조",
+          "type": "table",
+          "caption": "문제별 진단 및 의사결정 기준"
+        },
+        {
+          "id": "saramin-18",
+          "text": "05. 업종에 따라 어떤 정보를 먼저 공개해야 할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-19",
+          "text": "고객이 업체명을 모르더라도 무엇을 찾는지부터 정의해야 합니다. 다음은 실제 검색량이나 고객 성과가 아닌, 구매 과정에 따라 설계한 질문 예시입니다. 각각의 질문이 대표 페이지에서 해결되는지 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-20",
+          "text": "업종\t고객 질문 예시\t필요한 페이지 정보\n전문 서비스\t첫 상담에 무엇을 준비해야 하나요?\t상담 범위·비용 산정·준비 자료\n뷰티·패션\t제품 옵션별 가격이 왜 다른가요?\t상품 옵션·가격·재고·사이즈\n로컬 사업자\t첫 방문 예약은 어떻게 하나요?\t위치·시간·이용 조건·예약 경로\n제조업\t소량 주문도 가능한가요?\t최소 수량·사양·납기·견적 절차",
+          "type": "table",
+          "caption": "업종별 비브랜드 질문과 필요한 공식 정보"
+        },
+        {
+          "id": "saramin-21",
+          "text": "법률·의료 등의 전문 정보는 해당 분야 전문가 검수 및 광고 규정 확인이 필요합니다. 비용을 고정하기 어렵다면 확정되지 않은 금액을 지어내지 말고 견적에 영향을 미치는 조건과 상담 시 안내할 항목을 명확히 설명합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-22",
+          "text": "06. 2026년 AI 검색에서도 같은 방식이 통할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-23",
+          "text": "Google은 생성형 검색이 기존 검색의 기술적 기반과 품질 시스템을 활용한다고 안내합니다. 기존 SEO를 유지하면서 고객 질문에 독립적으로 이해되는 답, 정확한 조건, 근거 자료를 제공하는 것이 중요합니다. Google AI 검색을 위한 별도의 특수 스키마가 필수는 아니며 구조화 데이터 자체가 인용을 보장하지 않습니다. 사람인 사례는 2019년 자연 검색 결과이므로 현재 AI 검색 추천이나 인용의 증거로 해석하면 안 됩니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-24",
+          "text": "Google Search Central · 생성형 AI 검색 최적화 공식 가이드 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "type": "links"
+        },
+        {
+          "id": "saramin-25",
+          "text": "07. 마케팅 담당자가 요청할 작업과 확인할 결과물",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-26",
+          "text": "첫 진단은 대표 URL과 주요 고객 질문을 기준으로 범위를 정하고, 변경 전의 검색 및 상담 기준선을 남기는 것이 좋습니다. 예상 비용은 페이지 수, 기존 사이트 구조, 콘텐츠 검수, 개발 수정 범위, 분석 계정 연동 등에 따라 달라집니다. 계약 시 어떤 URL을 수정하는지, 무엇을 검수하는지, 어떤 데이터를 보고할지 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-27",
+          "text": "우선순위\t요청할 작업\t완료 기준\n1\t대표 URL 접근·색인 진단\t정상 응답·대표 주소·검색 정책 기록\n2\t서비스·상품 본문 보강\t질문별 답·비용 기준·이용 조건 제공\n3\t구조화 데이터 및 내부 링크\t본문과 일치하는 마크업·연결 검증\n4\t검색·전환 측정\tSearch Console과 GA4·실제 접수 분리",
+          "type": "table",
+          "caption": "SEO 개선 실행 작업표"
+        },
+        {
+          "id": "saramin-28",
+          "text": "변경 전후 기간을 같은 길이로 잡고 계절성, 광고, 제품 변경 등의 영향도 기록합니다. Search Console의 클릭 수와 GA4의 세션 수는 수집 기준이 다르므로 같은 숫자로 취급하지 않습니다. 문의 버튼 클릭을 실제 상담 접수로 계산하지 않는 것도 중요합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-29",
+          "text": "Google Search Central · Search Console과 Google Analytics 데이터 활용 | https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console",
+          "type": "links"
+        },
+        {
+          "id": "saramin-30",
+          "text": "08. 자주 묻는 질문",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-31",
+          "text": "Q. 홈페이지에 글을 많이 올리면 검색 유입이 늘어날까요?\nA. 발행량만으로 결정되지 않습니다. 고객에게 필요한 고유 정보와 페이지의 접근·색인 상태부터 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-32",
+          "text": "Q. SEO를 하면 사람인처럼 유입이 두 배 늘어날까요?\nA. 보장할 수 없습니다. 해당 사례는 특정 기업의 과거 성과이며 규모, 수요, 사이트 상태와 작업 범위가 다릅니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-33",
+          "text": "Q. 홈페이지 리뉴얼과 SEO 중 무엇을 먼저 해야 하나요?\nA. 접근과 검색 상태부터 확인하고 기존 사이트에서 개선할 수 있는지 판단하세요. 전면 리뉴얼이 필요하다면 기존 주소와 검색 자산을 보존하는 계획을 함께 세워야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-34",
+          "text": "Q. 구조화 데이터를 넣으면 AI에 인용되나요?\nA. 인용을 보장하지 않습니다. 화면에 있는 정확한 사실을 설명하는 마크업과 유용한 본문을 제공하고 실제 응답은 따로 측정하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-35",
+          "text": "조사 범위와 한계",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-36",
+          "text": "자료 확인 기준일: 2026년 12월 13일. Google Search Central의 2020년 4월 8일 공개 사례 및 검색·분석 공식 문서를 검토했습니다. 관측 대상은 국내 채용 플랫폼 사람인 1개 기업이며, 사례에서 절대 유입 수·실험군·대조군·개별 작업별 기여도는 제공되지 않습니다. 새로운 검색 실측이나 오스무 고객사 성과가 아닙니다. 본문의 업종별 질문과 실행표는 실무 적용을 위한 설계 예시입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-37",
+          "text": "결론. 검색 유입을 늘리기 전에 검색 가능한 홈페이지인지 확인하세요.",
+          "type": "heading"
+        },
+        {
+          "id": "saramin-38",
+          "text": "검색 마케팅은 기술 개선, 고객 질문에 대한 콘텐츠, 실제 사업 성과 측정을 함께 설계하는 작업입니다. 대표 서비스 하나에서 시작해 접근·색인, 답변과 조건, 유입 및 상담 결과를 연결해 개선 우선순위를 정하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "saramin-39",
+          "text": "SEO·AEO·GEO 관련 서비스 | https://www.osmu-studio.com/services/3eo/\n무료 1차 진단 신청 | https://www.osmu-studio.com/free-audit/",
+          "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "공개 사례에서 내 사이트에 가져올 것은 무엇일까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "사람인의 수치가 아니라 개선과 검증의 순서를 가져오세요. 우리 사이트에서는 가장 중요한 대표 페이지를 고른 뒤, 크롤링·색인 문제를 먼저 분리하고 문의 흐름과 검색 실적을 각각 기록하는 것이 출발점입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "유입을 늘리고 싶은 대표 URL 선정\n색인 기록과 현재 공개 페이지를 따로 검사\n수정 후 검색 클릭과 실제 접수를 별도 집계",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
+        }
+      ],
+      "cover": "/images/insight-series/saramin-seo-case-cover.png",
+      "coverAlt": "OSMU INSIGHTS 기술 SEO. 홈페이지 검색 유입, 어디부터 개선할까?",
+      "author": "OSMU STUDIO",
+      "seoTitle": "홈페이지 검색 유입 늘리는 방법 | 사람인 SEO 공개 사례",
+      "seoDescription": "사람인의 Google 자연 검색 유입 공개 사례를 바탕으로 홈페이지 접근·색인, 중복 URL, 구조화 데이터 및 상담 전환을 점검하는 순서를 알아보세요.",
+      "ogImage": "/images/insight-series/saramin-seo-case-cover.png",
+      "cmsId": "d2217429-d7c3-4555-be81-d54159508e45"
+    },
+    {
+      "slug": "ecommerce-cart-abandonment-checkout-ux",
+      "title": "장바구니에 담는데, 왜 결제는 안 할까?",
+      "category": "웹사이트",
+      "summary": "광고비를 늘리기 전에 어디서 고객이 멈추는지 확인하세요. 장바구니 이탈 연구를 바탕으로 배송비·회원가입·결제 오류를 점검하고 GA4 구매 퍼널을 읽는 방법을 정리했습니다.",
+      "date": "2026-12-12T06:20:26.275252+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
+      "service": "website",
+      "read": "8분",
+      "sections": [],
+      "sources": [
+        {
+          "url": "https://baymard.com/blog/cart-abandonment-rate",
+          "name": "Baymard Institute · Cart Abandonment Rate (2026.10.28)"
+        },
+        {
+          "url": "https://baymard.com/research-articles/current-state-of-checkout-ux",
+          "name": "Baymard Institute · Checkout UX 2026 Benchmark (2026.11.03)"
+        },
+        {
+          "url": "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=ko",
+          "name": "Google for Developers · GA4 전자상거래 측정"
+        }
+      ],
+      "related": [
+        "product-variant-price-stock-audit",
+        "ga4-lead-not-click",
+        "website-renewal-url-checklist",
+        "seo-aeo-geo-difference"
+      ],
+      "blocks": [
+        {
+          "id": "checkout-1",
+          "text": "DAILY INSIGHT 003 · BENCHMARK · 2026.12.12",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-2",
+          "text": "핵심 요약",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-3",
+          "text": "장바구니에 담는 고객이 있는데 구매가 적다면 광고비를 늘리기 전에 모바일에서 장바구니부터 주문 확인까지 직접 거쳐보세요. 배송비와 도착 예정일이 늦게 보이는지, 가입 없이는 진행하기 어려운지, 결제가 실패하는지부터 확인합니다. 결제 화면에서 막히는 경우와 아직 구매할 준비가 되지 않은 경우는 해결책이 다릅니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-4",
+          "text": "01. 광고비가 더 필요한 상황인지 어떻게 구분할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-5",
+          "text": "상품 상세 조회나 장바구니 추가부터 적다면 유입과 상품 설명을 함께 봅니다. 장바구니가 꾸준히 만들어지는데 결제 시작이나 구매 완료 단계에서 크게 줄어든다면, 방문자를 늘리기에 앞서 어느 화면에서 이탈하는지 확인하는 편이 낫습니다. 수치로 구간을 좁힌 다음 실제 화면, 고객 문의, 결제 오류 기록으로 원인 후보를 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-6",
+          "alt": "상품 정보 확인, 장바구니, 결제 시작, 구매 완료의 순서. 각 단계에서 옵션과 재고, 총액과 배송, 입력과 결제수단, 주문 확인을 점검합니다.",
+          "url": "/images/insight-series/checkout-ux-journey.svg",
+          "type": "image",
+          "caption": "OSMU STUDIO 점검 모형. 실제 고객 이동 경로나 단계별 이탈률을 측정한 결과가 아닙니다."
+        },
+        {
+          "id": "checkout-7",
+          "text": "감소 구간\t먼저 확인할 것\n상품 상세 → 장바구니\t옵션별 재고·추가금, 규격과 사용 조건\n장바구니 → 결제 시작\t총액, 배송비·도착 예정일, 비회원 주문 경로\n결제 시작 → 구매 완료\t모바일 입력 오류, 결제수단, 실패 후 재시도\n실제 주문과 GA4 구매 건수가 다름\t태그 누락·중복, 결제 모듈 복귀와 주문번호 확인",
+          "type": "table",
+          "caption": "단계별로 먼저 볼 화면"
+        },
+        {
+          "id": "checkout-8",
+          "text": "02. 장바구니 이탈률 70.22%는 어떤 숫자인가요?",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-9",
+          "text": "Baymard Institute가 2006~2025년에 발표된 장바구니 이탈률 자료 50개를 동일한 비중으로 평균한 값은 70.22%입니다. 기관이 요약한 개별 연구의 관측 범위는 약 55~84%입니다. 표본 크기로 가중한 하나의 글로벌 실측값도, 우리 쇼핑몰의 정상·비정상을 가르는 기준도 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-10",
+          "text": "지표\t수치\t해석\n연구별 이탈률 단순 평균\t70.22%\t서로 다른 공개 자료 50개 종합\n개별 연구 관측 범위(요약)\t약 55~84%\t같은 조건에서 측정된 상·하한이 아님\n평균의 보완값\t29.78%\t100%에서 평균 이탈률을 뺀 값. 전체 방문자의 구매율이 아님",
+          "type": "table",
+          "caption": "Baymard 장바구니 이탈 벤치마크 · 2026년 10월 28일 공개 자료"
+        },
+        {
+          "id": "checkout-11",
+          "text": "03. 고객은 어떤 이유로 결제를 포기할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-12",
+          "text": "Baymard가 공개한 미국 온라인 쇼핑객 설문에서 42%는 둘러보는 중이거나 살 준비가 되지 않아 장바구니를 이탈한 경험을 답했습니다. 탐색 응답을 별도로 두고 공개한 이유 중에서는 추가 비용, 배송 속도, 결제 신뢰, 가입이 눈에 띕니다. 국내 쇼핑몰의 실제 이탈 사유 비율로 사용하면 안 됩니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-13",
+          "alt": "Baymard 미국 설문 주요 이탈 이유: 추가 비용 40%, 느린 배송 20%, 결제정보 신뢰 부족 19%, 회원가입 요구 18%, 길거나 복잡한 결제 17%, 사이트 오류 17%.",
+          "url": "/images/insight-series/checkout-ux-reasons.svg",
+          "type": "image",
+          "caption": "출처: Baymard Institute, Cart Abandonment Rate. 단순 탐색 응답 별도. 선택된 항목의 응답 비율이며, 합계 100%인 구성비가 아닙니다."
+        },
+        {
+          "id": "checkout-14",
+          "text": "주요 이유\t비율\t첫 확인\n배송비·세금 등 추가 비용\t40%\t배송비와 총액을 언제 보여주는가\n느린 배송\t20%\t발송과 도착 예정일을 구분하는가\n결제 정보 신뢰 부족\t19%\t결제 주체와 도움받을 곳이 분명한가\n회원가입 요구\t18%\t비회원 구매가 가능하고 찾기 쉬운가\n길거나 복잡한 결제\t17%\t필수 입력이 과하지 않고 오류를 바로 알리는가\n사이트 오류·중단\t17%\t결제 실패 후 내용 보존과 재시도가 가능한가",
+          "type": "table",
+          "caption": "미국 쇼핑객 설문 · 주요 이탈 사유와 확인할 화면"
+        },
+        {
+          "id": "checkout-15",
+          "text": "예를 들어 상품 가격이 5만 원인데 주소를 입력한 뒤에야 추가 배송비를 알 수 있다면, 고객은 결제 단계에서 구매 여부를 다시 판단해야 합니다. 금액이 주소나 상품 구성에 따라 달라진다면, 상세페이지나 장바구니에서 계산 기준부터 설명하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-16",
+          "text": "04. 주요 쇼핑몰도 놓치는 결제 UX",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-17",
+          "text": "Baymard의 별도 2026년 벤치마크에서 조사한 미국·유럽 주요 쇼핑몰 중 결제 UX가 보통 이하인 곳은 데스크톱과 모바일 사이트 각각 59%였습니다. 앱은 별도 집단으로 60%였습니다. 이것은 UX 평가 등급이지 구매자가 이탈한 비율이 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-18",
+          "text": "평가 대상\t보통 이하 비중\n데스크톱 웹\t59%\n모바일 웹\t59%\n앱\t60%",
+          "type": "table",
+          "caption": "Baymard 결제 경험 평가 · 2026년 11월 3일 업데이트"
+        },
+        {
+          "id": "checkout-19",
+          "text": "휴대폰으로 대표 상품을 골라 비회원 경로, 주소 입력, 쿠폰 적용과 결제 오류 복구를 각각 확인해 보세요. 첫 화면이 예쁜지보다, 고객이 마지막까지 금액을 이해하고 실패했을 때 다시 진행할 수 있는지가 먼저입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-20",
+          "text": "05. 상품 상세에서 먼저 답할 구매 질문",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-21",
+          "text": "업종\t고객이 무엇을 확인할까?\t먼저 보여줄 정보\n화장품\t내 피부 타입에 맞을까?\t사용 대상, 성분, 사용 조건과 주의사항\n패션\t평소 입는 사이즈와 같을까?\t실측, 착용 정보, 사이즈 교환 조건\n주얼리\t소재와 관리 조건은?\t실제 소재, 관리법, 보증 범위\n향수\t어떤 향이고 시향할 수 있나?\t향 구성, 용량, 시향 방법\n가구\t공간에 들어가고 설치되나?\t실측, 반입 조건, 배송·설치비\n식품\t받고 얼마나 보관할 수 있나?\t소비기한 안내, 보관법, 배송 방식\n맞춤 제작\t언제 받고 변경할 수 있나?\t제작 기간, 변경·취소 조건",
+          "type": "table",
+          "caption": "업종별 콘텐츠 설계 예시 · 검색량 또는 실측 조사 아님"
+        },
+        {
+          "id": "checkout-22",
+          "text": "SEO는 정확한 상품 URL과 탐색 경로, AEO는 구매 전 질문에 대한 답, GEO는 AI가 확인할 수 있는 공식 상품 정보의 일관성을 맡습니다. 장바구니 이후에는 배송·재고·비용·결제 편의가 구매 결정을 뒷받침합니다. 검색 노출, AI 인용과 구매는 각각 확인해야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-23",
+          "text": "관련 글: 옵션마다 다른 가격과 재고, 검색에는 어떻게 보일까? | https://www.osmu-studio.com/insights/product-variant-price-stock-audit/",
+          "type": "links"
+        },
+        {
+          "id": "checkout-24",
+          "text": "06. GA4에서 이탈 지점을 찾는 법",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-25",
+          "text": "먼저 결제 시스템의 실제 주문과 `purchase` 구현을 대조합니다. 주문번호에 해당하는 `transaction_id`가 주문마다 고유한지, 새로고침이나 결제 모듈 복귀 때 중복·누락이 없는지 확인하세요. 단계 전환율은 같은 기간, 사용자 집단, 관찰 기준에서 순서대로 진행한 사람 수를 사용해 계산합니다. 이벤트 총횟수를 사용자 수와 섞지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-26",
+          "text": "이벤트\t의미\nview_item\t상품 상세 조회\nadd_to_cart\t장바구니에 상품 추가\nbegin_checkout\t결제 절차 시작\nadd_shipping_info\t배송 정보 제출\nadd_payment_info\t결제 정보 제출\npurchase\t구매 완료",
+          "type": "table",
+          "caption": "GA4 추천 전자상거래 이벤트"
+        },
+        {
+          "id": "checkout-27",
+          "alt": "가상 쇼핑몰 순차 분석: 장바구니 추가 사용자 1,500명, 결제 시작 700명, 구매 완료 350명. 장바구니 이후 미구매율 76.7%, 결제 시작 이후 미구매율 50.0%.",
+          "url": "/images/insight-series/checkout-ux-funnel.svg",
+          "type": "image",
+          "caption": "계산용 가상 예시. 같은 사용자 집단의 순차 진행을 가정했습니다. 고객사 또는 업계 데이터가 아닙니다."
+        },
+        {
+          "id": "checkout-28",
+          "text": "가상 예시에서 장바구니 이후 미구매율은 1 − 350 ÷ 1,500 ≈ 76.7%, 결제 시작 이후 미구매율은 1 − 350 ÷ 700 = 50.0%입니다. 이 결과만으로 배송비와 결제 오류 중 무엇이 원인인지는 알 수 없습니다. 기기, 결제수단, 오류 기록을 함께 확인하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-29",
+          "text": "관련 글: 문의 버튼 클릭과 실제 전환을 구분하는 법 | https://www.osmu-studio.com/insights/ga4-lead-not-click/",
+          "type": "links"
+        },
+        {
+          "id": "checkout-30",
+          "text": "07. 같은 방문자 수에서 전환율이 바뀌면",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-31",
+          "text": "월 방문자 10,000명, 평균 주문액 50,000원, 현재 1.5%와 가정 2.0%를 비교합니다. 구매 방문자당 평균 한 주문을 가정했으며, 두 경우에 방문자 수·객단가·광고비는 같습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-revenue-calculator",
+          "text": "입력값을 바꿔 시나리오를 비교하세요. 방문자 수 × 구매 전환율 × 평균 주문액으로 계산합니다. 세금·배송·취소·반품·비용을 따로 반영하지 않는 단순 추정이며 광고 기여 매출, 순이익, 성과 예측이 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-33",
+          "text": "08. 광고비 증액 전 우선순위",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-34",
+          "text": "우선순위\t할 일\t확인 기준\nP0\t실제 주문과 측정 대조\t구매 누락·중복 없고 주문번호가 맞는가\nP0\t모바일 구매 경로 확인\t대표 기기에서 처음부터 끝까지 진행되는가\nP0\t결제 오류 복구 테스트\t실패 이유와 재시도 방법이 보이는가\nP1\t최종 비용 일찍 안내\t배송비, 추가금, 예상 일정이 보이는가\nP1\t상품 상세 보강\t규격·옵션·재고·교환 조건이 있는가\nP1\t가입·입력 부담 줄이기\t비회원 경로와 필요한 항목이 명확한가\nP2\t질문·비교 콘텐츠 보강\t상담·반품에서 반복되는 질문에 답하는가",
+          "type": "table",
+          "caption": "7가지 점검 작업"
+        },
+        {
+          "id": "checkout-35",
+          "text": "한 번에 다 바꾸기보다 문제가 의심되는 한 구간과 지표를 정하세요. 비교 기간의 유입 구성, 행사, 재고, 배송 조건이 달라졌다면 해석에 포함합니다. 광고 예산을 늘릴지 여부는 그다음에 판단해도 늦지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-36",
+          "text": "09. 자주 묻는 질문",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-37",
+          "text": "장바구니 이탈률이 70%면 정상인가요?",
+          "type": "quote"
+        },
+        {
+          "id": "checkout-38",
+          "text": "업종, 기기, 유입 채널, 측정 기준에 따라 다릅니다. 외부 평균보다 같은 정의로 측정한 자기 쇼핑몰의 이전 결과와 먼저 비교하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-39",
+          "text": "리타게팅 광고로 해결할 수 있나요?",
+          "type": "quote"
+        },
+        {
+          "id": "checkout-40",
+          "text": "상품을 잊은 고객을 다시 데려오는 데 쓸 수 있지만, 배송 조건이나 결제 오류가 그대로면 같은 지점에서 다시 막힐 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-41",
+          "text": "리뉴얼과 광고 중 무엇을 먼저 해야 하나요?",
+          "type": "quote"
+        },
+        {
+          "id": "checkout-42",
+          "text": "유입이 적다면 노출과 상품 타깃을, 결제 과정에서 크게 줄어든다면 그 구간을 먼저 확인하세요. 문제 하나를 해결하기 위해 전체 리뉴얼이 꼭 필요한 것은 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-43",
+          "text": "검색 최적화가 매출을 올려주나요?",
+          "type": "quote"
+        },
+        {
+          "id": "checkout-44",
+          "text": "상품을 발견하고 비교하는 과정에 도움을 줄 수 있습니다. 노출, 클릭, 결제는 별도로 측정하며 구매율 상승을 약속하지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-45",
+          "text": "자료를 읽을 때 주의할 점",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-46",
+          "text": "자료 확인 기준일: 2026년 12월 12일. 공개 연구 50개 종합 평균, 미국 소비자 설문, 미국·유럽 주요 사이트 UX 평가는 서로 다른 근거입니다. 수치를 하나의 고객 집단이나 실제 매출 퍼널로 연결하지 않았습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-47",
+          "text": "광고비를 늘리기 전, 가장 많이 보는 상품 페이지부터",
+          "type": "heading"
+        },
+        {
+          "id": "checkout-48",
+          "text": "대표 상품 하나와 모바일 결제 경로부터 확인하면 상세 정보, 배송 조건, 결제 과정 중 어디를 먼저 손봐야 할지 범위를 좁힐 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "checkout-49",
+          "text": "OSMU STUDIO 무료 1차 진단 | https://www.osmu-studio.com/free-audit/",
+          "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "장바구니 이후 이탈이 커지면 어떤 주문부터 재현할까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "배송 조건이 다른 두 장바구니를 모바일에서 각각 열고 최종 결제 전까지 확인하세요. 분석에서 이탈이 많은 구간과 직접 재현한 불편을 분리 기록해야, 같은 화면을 고친 뒤 다시 비교할 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "배송비가 달라지는 대표 주문 조건 고르기\n비회원 화면에서 총액과 오류를 확인하기\n같은 조건으로 재검수하고 단계별 이탈률 비교하기",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
+        }
+      ],
+      "cover": "/images/insight-series/checkout-ux-cover.jpg",
+      "coverAlt": "OSMU 인사이트 003, 웹사이트. 장바구니에 담는데, 왜 결제는 안 할까?",
+      "author": "OSMU STUDIO",
+      "seoTitle": "쇼핑몰 장바구니 이탈 원인과 구매 전환율 개선 방법 | OSMU STUDIO",
+      "seoDescription": "배송비, 회원가입, 결제 오류 중 어디에서 고객이 멈출까요? Baymard 벤치마크와 GA4로 장바구니 이탈을 점검하는 방법을 알아보세요.",
+      "ogImage": "/images/insight-series/checkout-ux-cover.jpg",
+      "cmsId": "5c4f96f8-0f14-4a96-8567-a1f40a60fadb"
+    },
+    {
+      "slug": "local-seo-reviews-booking-conversion",
+      "title": "리뷰는 좋은데, 왜 예약은 없을까?",
+      "category": "SEO",
+      "summary": "긍정적인 리뷰 이후 고객이 무엇을 더 확인하는지 살펴보고, 지역 검색에서 서비스 비교와 예약까지 막히는 지점을 점검합니다.",
+      "date": "2026-12-11T06:17:55.506738+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
+      "service": "3eo",
+      "read": "8분",
+      "sections": [],
+      "sources": [
+        {
+          "url": "https://www.brightlocal.com/research/local-consumer-review-survey/",
+          "name": "BrightLocal · Local Consumer Review Survey 2026"
+        },
+        {
+          "url": "https://support.google.com/business/answer/7091?hl=ko",
+          "name": "Google 비즈니스 프로필 · 지역 검색 순위 개선"
+        },
+        {
+          "url": "https://support.google.com/business/answer/9918094?hl=ko",
+          "name": "Google 비즈니스 프로필 · 성과 지표"
+        },
+        {
+          "url": "https://support.google.com/business/answer/3474122?hl=ko",
+          "name": "Google 비즈니스 프로필 · 리뷰 요청 및 보상 정책"
+        }
+      ],
+      "related": [
+        "seo-aeo-geo-difference",
+        "service-page-answers",
+        "ga4-lead-not-click",
+        "ai-citation-measurement"
+      ],
+      "blocks": [
+        {
+          "id": "local-seo-1",
+          "text": "별점이 높은데 예약이 적다면, 리뷰를 더 모으기 전에 고객이 리뷰 다음에 보는 화면을 확인하세요. 원하는 서비스인지, 가격과 추가금은 얼마인지, 가능한 시간은 언제인지 바로 알 수 있어야 예약 여부를 결정할 수 있습니다. 검색에 잘 나타나는 문제와, 방문한 고객이 예약을 마치는 문제는 따로 확인해야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-2",
+          "text": "01. 리뷰가 많으면 검색 상위에 노출될까요?",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-3",
+          "text": "Google은 지역 검색의 주요 기준으로 관련성, 거리, 인지도를 안내합니다. 좋은 리뷰가 인지도에 도움이 될 수 있지만, 리뷰 수만으로 상위 노출을 보장할 수는 없습니다. 정확한 가중치도 공개되지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-4",
+          "text": "기준\t확인할 내용\n관련성\t검색한 조건과 업체 정보가 얼마나 맞는가\n거리\t고객의 검색 위치와 사업장 사이의 거리\n인지도\t리뷰, 외부 웹사이트 링크 등에 나타나는 업체의 인지도",
+          "type": "table",
+          "caption": "Google 지역 검색의 세 가지 주요 기준"
+        },
+        {
+          "id": "local-seo-5",
+          "text": "예를 들어 필라테스 센터라면 '친절하다'는 리뷰만으로는 초보자 수업이 있는지 알 수 없습니다. 실제로 운영하는 개인·그룹·임산부 수업을 각각 설명하고, 업체 프로필과 홈페이지에서 같은 정보를 안내하세요. 구글의 기준을 네이버 순위 공식으로 해석하지는 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-6",
+          "text": "02. 고객은 좋은 리뷰를 읽은 다음 무엇을 할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-7",
+          "text": "BrightLocal은 2026년 미국 성인 1,002명에게 좋은 리뷰를 읽은 다음 어떤 행동을 할 가능성이 있는지 물었습니다. 응답 행동을 추가 조사와 구매·예약 준비로 분류해 66% 대 34%로 요약했습니다. 이는 실제 행동을 추적한 전환율이나 서로 배타적인 고객 집단의 비율이 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-8",
+          "alt": "미국 성인 설문에서 좋은 리뷰 이후의 후속 행동: 업체 홈페이지 방문 54%, 추가 리뷰 확인 37%, 업체 SNS 확인 24%.",
+          "url": "/images/insight-series/local-seo-reviews-booking-conversion-actions.svg",
+          "type": "image",
+          "caption": "BrightLocal, Local Consumer Review Survey 2026. 미국 성인 1,002명 대상, 복수 응답. 실제 예약 기록 아님."
+        },
+        {
+          "id": "local-seo-9",
+          "text": "행동\t응답 비율\n업체 홈페이지 방문\t54%\n추가 리뷰 확인\t37%\n업체 SNS 확인\t24%",
+          "type": "table",
+          "caption": "긍정적인 리뷰를 읽은 뒤 할 가능성이 있다고 답한 행동"
+        },
+        {
+          "id": "local-seo-10",
+          "text": "홈페이지 방문이 가장 많이 선택된 행동이었다는 점은 점검의 출발점입니다. 프로필에서 연결한 첫 화면에 서비스 범위, 가격과 추가금, 가능한 시간, 예약 버튼이 보이는지 확인해 보세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-11",
+          "text": "03. 발견에서 예약까지, 고객이 확인하는 다섯 단계",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-12",
+          "alt": "지역 고객 여정 예시: 발견, 신뢰 확인, 조건 비교, 불확실성 해소, 예약과 방문.",
+          "url": "/images/insight-series/local-seo-reviews-booking-conversion-journey.svg",
+          "type": "image",
+          "caption": "OSMU STUDIO 실무 설계 모델. 실측 경로나 전환율이 아닙니다."
+        },
+        {
+          "id": "local-seo-13",
+          "text": "단계\t고객의 질문\t정보를 찾는 곳\n발견\t우리 동네에 어떤 업체가 있을까?\t네이버 플레이스·구글 지도·AI 검색\n신뢰 확인\t다른 고객들의 경험은 어땠을까?\t리뷰·별점·이용 사진\n조건 비교\t가격과 서비스가 나에게 맞을까?\t홈페이지·가격표·서비스 안내\n불확실성 해소\t처음 방문해도 괜찮을까?\tFAQ·이용 절차·취소 규정\n예약 및 방문\t언제, 어떻게 이용할 수 있을까?\t예약 페이지·전화·상담",
+          "type": "table",
+          "caption": "지역 사업자의 고객 여정 설계 예시"
+        },
+        {
+          "id": "local-seo-14",
+          "text": "고객이 꼭 이 순서로 움직이는 것은 아닙니다. 리뷰를 보강할지, 조건 안내를 고칠지, 예약 단계를 줄일지 판단하는 체크리스트로 쓰세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-15",
+          "text": "04. 업종마다 예약 전에 확인하는 정보가 다릅니다",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-16",
+          "text": "업종\t고객의 예상 질문\t필요한 정보\n필라테스\t운동을 처음 해도 될까요?\t초보자 프로그램·체험 가격\n미용실\t염색하면 총비용이 얼마인가요?\t기장별 추가금·시술 시간\n피부관리실\t어떤 관리를 선택해야 할까요?\t관리 종류·대상·이용 조건\n사진관\t보정본은 몇 장 받나요?\t촬영 구성·보정 범위·소요 시간\n맞춤정장\t결혼식 전에 제작할 수 있나요?\t제작 기간·피팅 일정·가격\n음식점\t단체 예약도 되나요?\t좌석·주차·예약 조건\n인테리어\t견적에 어디까지 포함되나요?\t공사 범위·추가 비용·상담 절차",
+          "type": "table",
+          "caption": "업종별 예상 질문과 공개할 정보. 실제 검색량 조사가 아닌 설계 예시."
+        },
+        {
+          "id": "local-seo-17",
+          "text": "반복 질문을 공식 안내에 반영하면 고객이 스스로 조건을 비교하기 쉽습니다. 공개된 정보는 AI 답변이 참고할 수 있는 근거가 되지만, 실제 인용이나 추천은 별도로 확인해야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-18",
+          "text": "05. 예약이 적다면 어디부터 점검해야 할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-19",
+          "text": "관측한 현상\t우선 점검\t확인할 것\n검색 노출이 적음\t로컬 SEO\t업종 분류·주소·영업시간·서비스와 검색어의 관련성\n프로필 조회는 많고 웹사이트 클릭은 적음\t프로필과 연결 경로\t서비스 설명·사진·가격 안내·홈페이지 링크\n웹사이트 방문은 있지만 예약이 적음\t정보와 예약 절차\t가격·이용 조건·모바일 예약 흐름\n예약은 생기지만 방문이 적음\t예약 운영\t예약 확인·방문 안내·일정 변경·취소 조건",
+          "type": "table",
+          "caption": "증상별 첫 점검 지점. 원인은 실제 운영 데이터로 확인합니다."
+        },
+        {
+          "id": "local-seo-20",
+          "text": "프로필에서 바로 전화하거나 예약할 수 있다면 웹사이트 클릭이 적다는 사실만으로 이탈을 단정하지 마세요. 각 채널의 예약 기록을 따로 대조하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-21",
+          "text": "06. 리뷰에서 실제 검색·콘텐츠 개선으로 연결하기",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-22",
+          "text": "영역\t개선 작업\t기대하는 역할\nSEO\t업체 정보와 실제 서비스 페이지 정비\t관련 검색에서 발견되는 기반\nAEO\t가격·이용 대상·절차에 직접 답변\t고객의 의문 해소\nGEO\t공식 정보·검증 가능한 사례와 출처 공개\tAI가 참고할 수 있는 근거 제공\nCRO\t모바일 예약 경로와 이용 편의 개선\t방문 이후 예약 판단 지원",
+          "type": "table",
+          "caption": "SEO·AEO·GEO와 예약 개선의 역할"
+        },
+        {
+          "id": "local-seo-23",
+          "text": "리뷰를 그대로 복사하기보다 반복되는 질문을 찾으세요. 초보자도 참여할 수 있냐는 문의가 자주 온다면, 대상 수업·체험 비용·준비물·첫 방문 절차를 한 화면에서 안내하는 편이 실용적입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-24",
+          "text": "07. 7일 실행 계획",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-25",
+          "text": "일정\t실행 작업\t완료 기준\n1일차\t업체 정보 확인\t상호·주소·전화·영업시간 대조\n2일차\t리뷰와 상담 확인\t반복 질문과 불편 정리\n3일차\t대표 서비스 보강\t가격·범위·이용 대상 안내\n4일차\tFAQ 작성\t구매 전 질문에 구체적으로 답변\n5일차\t예약 동선 점검\t휴대폰에서 예약 완료까지 확인\n6일차\t검색 접근성 점검\t공개 페이지 접근 및 색인 상태 확인\n7일차\t기준 기록\t프로필 조회·클릭·예약 완료를 따로 기록",
+          "type": "table",
+          "caption": "지역 사업자가 일주일 동안 할 일"
+        },
+        {
+          "id": "local-seo-26",
+          "text": "7일은 작업 일정 예시입니다. 일주일 안에 검색 순위나 예약이 개선된다는 뜻은 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-27",
+          "text": "08. 조회, 버튼 클릭, 예약 완료를 분리해서 보세요",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-28",
+          "text": "Google 비즈니스 프로필은 업체 유형과 지원 기능에 따라 프로필 조회, 웹사이트 클릭, 전화 클릭, 길찾기, 예약 등 성과를 보여줍니다. Google을 통한 예약 지표는 지원되는 예약 제공업체를 통한 예약 등 적용 조건을 확인해야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-29",
+          "text": "지표\t확인하는 것\n프로필 조회\t업체 프로필이 조회된 정도\n홈페이지 클릭\t프로필에서 웹사이트로 가려는 행동\n전화 버튼 클릭\t전화 시도 행동. 통화 연결과 다름\n예약 완료\t완료된 예약. 예약 버튼 클릭과 다름\n실제 방문\t해당 예약 집단의 방문 완료\n취소 건수\t취소 기록. 아직 방문일이 되지 않은 예약과 분리",
+          "type": "table",
+          "caption": "성과 지표별 확인 범위"
+        },
+        {
+          "id": "local-seo-30",
+          "text": "예약 성과 계산기",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-booking-calculator",
+          "text": "홈페이지 세션, 해당 세션에서 예약한 건수, 그 예약 중 방문 완료 건수를 동일한 범위에서 비교합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-32",
+          "text": "항목\t계산 결과\n예약 전환율\t예약한 세션 10 ÷ 세션 200 = 5.0%\n예약 대비 방문율\t방문 완료 8 ÷ 같은 예약 10 = 80.0%",
+          "type": "table",
+          "caption": "가상 예시와 계산식"
+        },
+        {
+          "id": "local-seo-33",
+          "text": "한 세션당 예약 여부를 한 번만 세고, 같은 예약 집단을 추적한 단순 모델입니다. 여러 채널의 예약이 섞였거나 아직 방문일이 오지 않았다면 별도로 표시하세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-34",
+          "text": "09. 자주 묻는 질문",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-35",
+          "text": "질문\t답변\n리뷰가 많으면 구글이나 네이버에서 무조건 상위에 나오나요?\t아닙니다. Google은 관련성·거리·인지도를 고려합니다. 네이버에 동일한 기준을 적용할 수는 없습니다.\n별점이 높은데 예약이 없는 이유는 뭔가요?\t가격 불확실성, 원하는 서비스의 부재, 예약 시간 부족, 모바일 예약 불편 등을 각각 확인하세요.\n지역 사업자도 홈페이지가 필요한가요?\t업체 프로필이나 예약 플랫폼으로 충분할 수도 있습니다. 가격·서비스 비교와 전문성 자료를 정리할 곳이 필요하다면 홈페이지를 검토하세요.\n리뷰가 많으면 ChatGPT에도 추천되나요?\t리뷰 수만으로 보장할 수 없습니다. 실제 답변, 출처와 해당 사업자가 맞는지 따로 확인하세요.\n리뷰 이벤트는 해도 되나요?\tGoogle 지도에서는 리뷰 작성·변경·삭제 대가로 금전·할인·무료 상품이나 서비스를 제공하는 것이 금지됩니다. 보상 없이 실제 이용 경험에 대한 솔직한 리뷰를 요청하세요. 다른 플랫폼은 해당 정책을 확인하세요.",
+          "type": "table",
+          "caption": "리뷰와 예약 FAQ"
+        },
+        {
+          "id": "local-seo-36",
+          "text": "결론. 리뷰 다음의 화면을 먼저 점검하세요",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-37",
+          "text": "좋은 리뷰로 관심을 끌었다면, 다음 화면에서는 내가 이용할 수 있는 서비스인지, 총비용과 가능한 시간이 무엇인지 답해야 합니다. 지도에서 업체를 찾은 상태로 휴대폰을 들고, 서비스 확인부터 예약 완료까지 직접 따라가 보세요.",
+          "type": "paragraph"
+        },
+        {
+          "id": "local-seo-38",
+          "text": "OSMU STUDIO 무료 진단 및 상담 안내 | https://www.osmu-studio.com/free-audit/\n서비스 페이지에서 고객이 찾는 다섯 가지 답 | https://www.osmu-studio.com/insights/service-page-answers/\nSEO, AEO, GEO. 무엇부터 시작해야 할까요? | https://www.osmu-studio.com/insights/seo-aeo-geo-difference/\n문의 버튼 클릭을 전환으로 세면 무엇이 달라질까요? | https://www.osmu-studio.com/insights/ga4-lead-not-click/\nAI의 브랜드 언급, 출처 인용, 추천은 서로 다릅니다 | https://www.osmu-studio.com/insights/ai-citation-measurement/",
+          "type": "links"
+        },
+        {
+          "id": "local-seo-39",
+          "text": "연구 범위와 한계",
+          "type": "heading"
+        },
+        {
+          "id": "local-seo-40",
+          "text": "자료 확인: 2026년 12월 11일. BrightLocal의 미국 성인 패널 설문은 응답자가 하겠다고 답한 행동을 보여줍니다. 한국 고객의 행동이나 국내 매장의 예약률, 오스무 고객의 실제 성과로 일반화할 수 없습니다. 업종별 질문과 고객 여정은 실무 적용 예시입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "리뷰는 좋은데 예약 페이지에서 무엇을 먼저 봐야 할까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "처음 오는 고객이 가격, 이용 가능 시간, 준비물과 취소 조건을 모바일에서 찾을 수 있는지 확인하세요. 리뷰가 신뢰를 만들었더라도 예약 전에 조건을 확인할 수 없으면 상담이나 예약 전환을 따로 진단해야 합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "리뷰에서 기대하는 서비스 조건 하나 고르기\n검색 프로필에서 모바일 예약 페이지까지 따라가기\n클릭·예약 완료·실제 방문을 각각 확인하기",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
+        }
+      ],
+      "cover": "/images/insight-series/local-seo-reviews-booking-conversion-cover.jpg",
+      "coverAlt": "오스무 인사이트 로컬 SEO: 리뷰는 좋은데, 왜 예약은 없을까?",
+      "author": "OSMU STUDIO",
+      "seoTitle": "리뷰는 좋은데 예약이 없는 이유 | 로컬 SEO 개선 가이드",
+      "seoDescription": "긍정적인 리뷰 이후 고객은 무엇을 더 확인할까요? 2026년 소비자 설문을 바탕으로 지역 검색, 서비스 정보, 모바일 예약 동선을 점검하는 법을 소개합니다.",
+      "ogImage": "/images/insight-series/local-seo-reviews-booking-conversion-cover.jpg",
+      "cmsId": "cafa3816-196f-487e-bbd9-4f1a1c95b99b"
+    },
+    {
+      "slug": "google-ai-search-performance-2026",
+      "title": "AI 검색에 노출되는 우리 홈페이지, 실제 고객도 들어오고 있을까?",
+      "category": "AEO · GEO",
+      "summary": "2026년 12월 구글 서치콘솔 업데이트와 52개 웹사이트의 외부 조사로 AI 검색의 노출·클릭, 답변 인용, 실제 상담을 각각 측정하는 방법을 정리했습니다.",
+      "date": "2026-12-10T07:58:31.989689+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
+      "service": "3eo",
+      "read": "8분",
+      "sections": [],
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+          "name": "Google Search Central · 생성형 AI 검색 데이터 API 지원 (2026.12.09)"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+          "name": "Google Search Central · 생성형 AI 검색 실적 업데이트 (2026.12.01)"
+        },
+        {
+          "url": "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports",
+          "name": "Google Search Central · 생성형 AI 검색 실적 보고서 도입 (2026.06.03)"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/16984139",
+          "name": "Google Search Console 고객센터 · 생성형 AI 실적 보고서"
+        },
+        {
+          "url": "https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744",
+          "name": "Dan Lauer · 52개 웹사이트 AI 검색 클릭 데이터 분석 (2026.12.07)"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "name": "Google Search Central · 생성형 AI 검색 최적화 가이드"
+        },
+        {
+          "url": "https://support.google.com/webmasters/answer/6211453",
+          "name": "Google Search Console · 보고서 데이터 이상 이력"
+        }
+      ],
+      "related": [
+        "seo-aeo-geo-difference",
+        "ai-citation-measurement",
+        "ai-referral-qualified-leads-ga4"
+      ],
+      "blocks": [
+        {
+          "id": "ai-search-1",
+          "text": "구글 서치콘솔에서 AI 개요(AI Overviews)와 AI 모드(AI Mode)에 표시된 우리 홈페이지 링크의 노출, 클릭, 클릭률을 확인할 수 있습니다. 2026년 12월 9일부터는 공식 API에서도 이 데이터를 가져올 수 있습니다. 다만 링크가 노출된 횟수, AI가 답변에서 브랜드를 언급하거나 출처로 인용한 횟수, 실제 상담·구매 건수는 서로 다른 지표입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-2",
+          "text": "01. AI 검색에 추천된다는데 왜 상담은 늘지 않을까요?",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-3",
+          "text": "고객은 AI 답변 안에서 가격이나 선택 기준을 먼저 비교하고 궁금증을 해결할 수 있습니다. 브랜드가 언급되더라도 공식 링크가 표시되지 않을 수 있고, 링크에 들어와도 상담이나 구매를 하지 않을 수 있습니다. 그러므로 노출, 방문, 전환을 따로 봐야 어디를 개선할지 알 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-journey-v2",
+          "alt": "일반 검색은 결과를 본 뒤 페이지를 비교하는 경로, AI 검색은 AI 답변에서 일부 비교한 뒤 필요할 때 공식 페이지를 여는 경로의 예입니다.",
+          "url": "/images/insight-series/google-ai-search-performance-2026-journey-v2.png",
+          "type": "image",
+          "caption": "일반 검색과 AI 검색의 예시 경로. 모든 고객이 이 순서로 행동한다는 뜻이 아닙니다."
+        },
+        {
+          "id": "ai-search-4",
+          "text": "경로\t클릭 전\t링크를 연 뒤\n일반 검색\t검색 결과에서 후보를 고름\t여러 홈페이지에서 조건 비교\nAI 검색\t답변 안에서 먼저 일부 조건 비교\t필요할 때 공식 페이지에서 상세 확인",
+          "type": "table",
+          "caption": "일반 검색과 AI 검색에서 고객이 비교하는 시점"
+        },
+        {
+          "id": "ai-search-5",
+          "text": "02. 2026년 12월, 구글 AI 검색 실적에서 달라진 점",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-6",
+          "text": "발표\t변경 사항\n6월 3일\t생성형 AI 실적 보고서 도입 발표\n12월 1일\tAI 검색 클릭·CTR과 Search Console Insights 관련 기능 발표\n12월 9일\tSearch Analytics API에 생성형 AI 실적 범위 추가",
+          "type": "table",
+          "caption": "Google Search Console 생성형 AI 실적 주요 업데이트"
+        },
+        {
+          "id": "ai-search-7",
+          "text": "Search Analytics API에서 검색 유형을 웹(type: web), 범위를 생성형 AI(scope: generativeAi)로 지정하면 AI 개요와 AI 모드를 합친 노출·클릭·CTR이 반환됩니다. 평균 순위나 검색어별 원문, 답변별 인용 횟수는 제공하지 않습니다. Search Console Insights의 질문 그룹은 별도로 단계적으로 제공되는 기능입니다. 독립 Gemini 앱, ChatGPT, Perplexity 등의 실적도 포함되지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-8",
+          "text": "03. 실제 52개 웹사이트의 AI 검색 성과는 어땠을까요?",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-9",
+          "text": "Dan Lauer가 2026년 12월 7일 Search Engine Land에 공개한 분석은 2026년 8월 31일부터 11월 30일까지 92일간 웹사이트 52곳의 서치콘솔 데이터를 비교했습니다. 아래는 외부 표본의 집계값입니다. 한국 시장 전체나 오스무 고객의 실측 결과는 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-11",
+          "alt": "AI 검색 CTR 1.46%, 비AI 웹 1.79%, 전체 1.73%. 차이는 0.33%p이며 52곳 중 22곳은 AI 검색 CTR이 더 높았습니다.",
+          "url": "/images/insight-series/google-ai-search-performance-2026-ctr-v2.png",
+          "type": "image",
+          "caption": "52개 사이트 합산 · 2026년 8월 31일~11월 30일. 자료: Dan Lauer, Search Engine Land, 2026.12.07."
+        },
+        {
+          "id": "ai-search-10",
+          "text": "검색 유형\t노출 수\t클릭 수\t클릭률\n전체 웹 검색\t2억 7,250만\t472만\t1.73%\nAI 검색\t4,530만\t65.9만\t1.46%\n비AI 웹 검색\t2억 2,720만\t406만\t1.79%",
+          "type": "table",
+          "caption": "52개 외부 사이트 검색 성과 · 클릭률은 클릭 ÷ 노출"
+        },
+        {
+          "id": "ai-search-12",
+          "text": "표본에서 AI 검색이 차지한 비중은 노출 16.6%, 클릭 14.0%였습니다. 합산 클릭률은 비AI보다 0.33%p 낮았지만, 52곳 중 22곳(42%)은 오히려 AI 검색 클릭률이 더 높았습니다. 이 비교는 AI 답변 내부 링크의 성과이며, AI 개요가 일반 검색 결과의 클릭을 얼마나 줄였는지 보여주는 실험은 아닙니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-13",
+          "text": "04. AI 노출 비중이 늘어도 방문자가 같은 비율로 늘진 않습니다",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-15",
+          "alt": "AI 노출 비중은 9월 11.3%, 10월 15.6%, 11월 20.9%였습니다. 클릭 비중은 각각 12.9%, 14.5%, 15.4%였습니다.",
+          "url": "/images/insight-series/google-ai-search-performance-2026-share-v2.png",
+          "type": "image",
+          "caption": "노출 비중은 9월 대비 11월 9.6%p, 클릭 비중은 2.5%p 상승했습니다. 분모는 각 월의 전체 웹 검색이며, 클릭 수 증가폭을 뜻하지 않습니다. 자료: Search Engine Land, 2026.12.07."
+        },
+        {
+          "id": "ai-search-14",
+          "text": "월\tAI 노출 비중\tAI 클릭 비중\n9월\t11.3%\t12.9%\n10월\t15.6%\t14.5%\n11월\t20.9%\t15.4%\n9월 → 11월\t+9.6%p\t+2.5%p",
+          "type": "table",
+          "caption": "2026년 9~11월 · 각 월의 전체 웹 검색이 분모"
+        },
+        {
+          "id": "ai-search-16",
+          "text": "이 표본에서는 9월부터 11월까지 AI 노출 자체가 약 9% 늘었고 비AI 노출은 약 41% 줄었습니다. 비AI 노출이 줄어든 영향이 컸기 때문에, 비중만 보고 방문이나 매출이 늘었다고 판단하면 안 됩니다. 구글은 연구 기간 중 11월 9~11일에 AI 노출이 일부 적게 기록됐다고 안내했으며, 이 분석에 미친 정확한 영향은 알 수 없습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-17",
+          "text": "05. SEO·AEO·GEO·전환은 무엇으로 판단하나요?",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-18",
+          "alt": "검색 노출과 클릭은 서치콘솔, 언급과 인용과 추천은 플랫폼 답변 표본, 실제 상담과 구매는 GA4와 접수 기록으로 각각 측정합니다.",
+          "url": "/images/insight-series/google-ai-search-performance-2026-framework-v2.png",
+          "type": "image",
+          "caption": "오스무스튜디오 측정 도식. 서로 다른 세 자료를 연결해 보되, 개인 단위 전환율로 합치지 않습니다."
+        },
+        {
+          "id": "ai-search-19",
+          "text": "영역\t고객이 확인하는 것\t측정 항목\nSEO\t원하는 업체나 제품을 찾을 수 있나?\t색인·노출·클릭\nAEO\t내 상황에 대한 답을 찾을 수 있나?\t질문별 답변 포함 여부·정확성\nGEO\tAI가 공식 정보를 출처로 쓰거나 추천하나?\t브랜드 언급·공식 URL 인용·추천을 각각 기록\n전환\t방문 후 상담이나 구매가 일어났나?\t접수 완료·유효 상담·예약·구매",
+          "type": "table",
+          "caption": "오스무의 검색 성과 구분"
+        },
+        {
+          "id": "ai-search-20",
+          "text": "AEO와 GEO는 정의에 따라 겹칠 수 있습니다. 위 구분은 업무와 측정 방법을 정리하기 위한 실무 기준입니다. 브랜드 언급, 공식 링크 인용, 추천은 같은 사건으로 합산하지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-21",
+          "text": "SEO·AEO·GEO 차이와 작업 우선순위 | https://www.osmu-studio.com/insights/seo-aeo-geo-difference/\nAI의 브랜드 언급·출처 인용·추천을 구분하는 법 | https://www.osmu-studio.com/insights/ai-citation-measurement/",
+          "type": "links"
+        },
+        {
+          "id": "ai-search-22",
+          "text": "06. 업종별로 구매 전에 먼저 답해야 할 질문이 다릅니다",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-23",
+          "text": "업종\t고객이 궁금해할 질문\t공식 페이지에 필요한 내용\n법률사무소\t계약금을 돌려받지 못하면 어떻게 해야 하나요?\t상담 범위·대응 절차·준비 자료\n병원·의원\t첫 진료를 받을 때 무엇을 준비해야 하나요?\t방문 안내·진료 절차·의료진 정보\n필라테스\t개인 수업과 그룹 수업 중 무엇이 적합할까요?\t수업 방식·비용·이용 조건\n화장품\t민감성 피부라면 무엇을 비교해야 하나요?\t성분·사용법·주의사항\n인테리어\t30평 아파트 공사비는 무엇에 따라 달라지나요?\t견적 기준·공사 범위\n제조업\t소량 주문 제작도 가능한가요?\t최소 수량·제작 조건·납기\n마케팅\t광고비를 쓰는데 왜 문의가 늘지 않을까요?\t유입·전환 확인 방법",
+          "type": "table",
+          "caption": "고객 질문과 콘텐츠 예시 · 실측 검색량이나 인용 결과가 아님"
+        },
+        {
+          "id": "ai-search-24",
+          "text": "전문직은 첫 방문 절차와 상담 범위를, 제품 브랜드는 비교·호환·조건처럼 구매 판단에 필요한 정보를 먼저 공개하는 편이 유용합니다. 의료·법률 관련 안내는 해당 분야 전문가의 검수를 거칩니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-25",
+          "text": "07. 우리 홈페이지의 AI 검색 성과를 확인하는 법",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-26",
+          "text": "서치콘솔에서 운영 중인 속성으로 들어가 생성형 AI 실적 보고서의 노출·클릭·CTR을 확인합니다. 보고서가 보이지 않으면 해당 속성에서 확인할 데이터가 부족할 수 있습니다. 미표시를 인용 0건으로 기록하지 않습니다.\n전체 웹 검색과 AI 검색을 같은 속성·기간·국가·검색 유형·집계 단위로 맞춥니다. 전체 웹 검색에 이미 AI 검색이 포함되므로 둘을 더하지 않습니다.\n대표 상품의 구매 전 질문을 정리하고, 각 질문에 답하는 공식 페이지를 연결합니다.\n같은 질문을 구글 AI 검색, ChatGPT, Gemini, Perplexity, Claude, 네이버 AI 브리핑에서 따로 표본 조사합니다. 정상 응답만 비교하고 언급·인용·추천을 별도로 기록합니다.\n클릭 이후의 행동은 GA4에서, 실제 상담·예약·구매는 접수 기록이나 CRM에서 확인합니다. 식별되지 않은 유입을 AI 유입으로 단정하지 않습니다.",
+          "type": "list"
+        },
+        {
+          "id": "ai-search-27",
+          "text": "지표\t계산\nAI 검색 CTR\tAI 검색 클릭 ÷ AI 검색 노출 × 100\nAI 클릭 비중\tAI 검색 클릭 ÷ 전체 웹 검색 클릭 × 100\nAI 노출 비중\tAI 검색 노출 ÷ 전체 웹 검색 노출 × 100\n표본 인용률\t공식 URL이 인용된 답변 ÷ 정상 측정 답변 × 100\n유효 상담률\t유효 상담 ÷ 접수 완료 상담 × 100",
+          "type": "table",
+          "caption": "리포트 계산 기준"
+        },
+        {
+          "id": "ai-search-28",
+          "text": "분모가 0이거나 보고서 데이터가 확인되지 않으면 비율을 표시하지 않습니다. API에서 집계 행이 없는 경우와 노출은 있으나 클릭이 0인 경우, 요청에 실패한 경우도 구분합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-29",
+          "text": "GA4와 접수 기록으로 실제 상담을 확인하는 법 | https://www.osmu-studio.com/insights/ai-referral-qualified-leads-ga4/\n문의 버튼 클릭을 상담으로 집계하면 생기는 차이 | https://www.osmu-studio.com/insights/ga4-lead-not-click/",
+          "type": "links"
+        },
+        {
+          "id": "ai-search-30",
+          "text": "08. 검색 성과를 보고 어디부터 개선할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-31",
+          "text": "관측 결과\t우선 점검\n검색 노출이 거의 없음\t주요 페이지의 접근, 색인, 대표 주소 확인\n노출은 있지만 클릭이 적음\t실제 검색 의도와 페이지 제목·요약·제공 정보가 맞는지 확인\n브랜드 언급은 있지만 공식 사이트 인용이 드묾\t가격·사례·비교·근거를 확인할 수 있는 공식 페이지 보강\n방문은 있지만 유효 상담이 적음\t비용·조건·상담 버튼과 폼, 실제 접수 누락 확인",
+          "type": "table",
+          "caption": "상태에 따라 먼저 확인할 작업"
+        },
+        {
+          "id": "ai-search-32",
+          "text": "09. 대행사에 어떤 성과 보고서를 요청해야 할까요?",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-33",
+          "text": "측정 기간과 서치콘솔 속성\n전체 웹 검색과 그 안의 AI 검색 수치\n증감 비중과 실제 노출·클릭 건수\n성과가 발생한 대표 랜딩 페이지\nAI 답변을 관찰한 질문·플랫폼·확인일\n언급·공식 링크 인용·추천의 구분\n실제 상담과 단순 버튼 클릭의 구분\n다음에 개선할 페이지와 확인할 기준",
+          "type": "list"
+        },
+        {
+          "id": "ai-search-34",
+          "text": "10. 자주 묻는 질문",
+          "type": "heading"
+        },
+        {
+          "id": "ai-search-35",
+          "text": "질문\t답변\n구글 AI 개요에 인용된 횟수도 나오나요?\t서치콘솔은 링크 노출·클릭을 보여줍니다. 답변별 인용 횟수, AI 개요와 AI 모드의 별도 수치나 검색어별 원문은 해당 API로 볼 수 없습니다.\nGemini와 ChatGPT 인용도 서치콘솔에 나오나요?\t별도 AI 플랫폼은 서치콘솔 리포트에 포함되지 않습니다. 플랫폼별 답변을 따로 관찰해야 합니다.\nAI 검색 실적을 자동 보고할 수 있나요?\t2026년 12월 9일부터 Search Analytics API에 생성형 AI 범위가 추가됐습니다. 속성에 집계된 데이터가 있으면 정기 보고에 활용할 수 있습니다.\nAI 검색을 최적화하면 SEO는 필요 없나요?\t검색엔진이 페이지를 발견하고 이해할 수 있어야 AI 검색에도 활용될 수 있습니다. 접근성과 유용한 본문을 먼저 갖추는 편이 좋습니다.\nAI 노출이 늘면 매출도 늘까요?\t노출만으로는 판단할 수 없습니다. 방문 이후 상담 접수와 구매를 별도로 확인해야 합니다.",
+          "type": "table",
+          "caption": "구글 생성형 AI 검색 실적 FAQ"
+        },
+        {
+          "id": "ai-search-36",
+          "text": "검색 성과를 확인할 때는 노출·클릭, 답변 속 인용, 실제 상담을 한 줄로 합치지 마세요. 세 가지를 분리하면 이번 달에 검색 접근성을 고칠지, 답변에 쓰일 근거를 보강할지, 상담 경로를 개선할지 판단할 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "ai-search-37",
+          "text": "자료 확인: 2026년 12월 10일. 외부 연구는 B2B 소프트웨어·의료·제조·이커머스·금융·비영리 등 52곳을 포함합니다. 한국어 검색어별 결과나 인과효과, 개별 플랫폼의 인용 횟수와 실제 계약 성과는 확인하지 않았습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "사내 보고서에서 AI 노출과 상담을 어떻게 나눠 쓰나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "Google 검색 AI 실적은 노출·클릭으로, 질문별 점검은 답변과 연결된 URL로, 상담은 접수 기록으로 표시하세요. 한 자료에서 관측하지 않은 결과를 다른 자료로 추정하지 않고, 조회 기간과 단위를 표 머리에서 확인할 수 있게 구성합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "Google AI 실적에서 기간·국가·페이지 확인\n비브랜드 질문·답변의 공식 링크를 표본으로 저장\n접수 장부에 유입 확인 가능 여부와 상담 결과 기록",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
+        }
+      ],
+      "cover": "/images/insight-series/google-ai-search-performance-2026-cover.jpg",
+      "coverAlt": "오스무스튜디오 인사이트. 구글 AI 검색의 노출과 클릭을 어떻게 구분해 측정하는지 소개합니다.",
+      "author": "OSMU STUDIO",
+      "seoTitle": "구글 AI 검색 노출·클릭 확인 방법 | 2026년 서치콘솔 업데이트",
+      "seoDescription": "구글 서치콘솔에서 AI 개요·AI 모드의 노출과 클릭을 확인하는 법. 52개 사이트 연구를 바탕으로 클릭·답변 인용·실제 상담을 구분해 측정합니다.",
+      "ogImage": "/images/insight-series/google-ai-search-performance-2026-cover.jpg",
+      "cmsId": "e864b584-b53a-4c78-8687-e7c0f1241da5"
+    },
     {
       "slug": "search-to-content-casebook",
       "title": "고객이 묻고 나면 무엇을 발행할까? 제품·서비스·콘텐츠 미디어 마케팅 사례 12선",
       "category": "AEO · GEO",
       "summary": "필터 교체품을 사는 사람, 빈집 청소를 예약하는 사람, 웹툰 첫 화를 고르는 사람은 서로 다른 근거를 찾습니다. 12가지 가상 사례로 검색 질문을 발행물·배포 채널·성과 측정까지 연결합니다.",
       "date": "2026-11-30T14:34:20.33612+00:00",
-      "modified": "2026-11-30T14:34:20.33612+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
       "read": "8분",
       "sections": [],
@@ -273,6 +1611,29 @@
           "id": "strategy-48",
           "text": "Google Analytics · 상품별 전자상거래 측정 | https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=ko\nYouTube 고객센터 · 영상 구간별 시청 지속 시간 | https://support.google.com/youtube/answer/9314415?hl=ko",
           "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "하나의 검색 질문을 여러 매체에 그대로 올려도 되나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "핵심 답과 근거는 유지하되 채널에서 가능한 다음 행동에 맞춰 형태를 바꾸세요. 비교표가 필요한 질문은 사이트에 상세 기준을 두고, 짧은 채널에서는 가장 중요한 구분 하나와 원문 링크를 연결하는 편이 이해하기 쉽습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "고객이 마지막에 내릴 결정을 한 문장으로 쓰기\n공식 원문에 조건·예외·비교 기준 남기기\n채널별 클릭·시청·문의 지표를 구분하기",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/search-to-content-casebook.png",
@@ -289,9 +1650,9 @@
       "category": "AEO · GEO",
       "summary": "11월 30일 키엘 공식몰에서 125mL와 150mL 세트는 모두 71,250원이었습니다. 표시가를 대표 용량으로 나누면 10mL당 5,700원과 4,750원입니다. AI가 공식몰을 인용했을 때 링크가 어떤 용량·색상을 여는지, 네이버 뷰티 검색 9건에서는 어떤 출처가 보였는지도 살폈습니다.",
       "date": "2026-11-30T14:00:28.567304+00:00",
-      "modified": "2026-12-09T13:22:41.517806+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
-      "read": "13분",
+      "read": "14분",
       "sections": [],
       "sources": [
         {
@@ -623,13 +1984,36 @@
           "id": "content-strategy-followup-5",
           "text": "제품·서비스·콘텐츠 미디어 12개 사례에서 다음 콘텐츠 고르기 | https://osmu-studio.com/insights/search-to-content-casebook/",
           "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "리필 비교표에 가격 말고 무엇을 같이 적어야 할까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "용량과 구성품, 구매 가능 여부, 확인 날짜를 같은 행에 적으세요. 예전 관측의 표시 가격은 현재 결제 금액으로 쓰지 않고, AI가 붙인 링크도 실제로 그 용량과 구성품을 여는지 따로 확인합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "같은 상품군에서 비교할 정확한 구성과 용량 선택\n공식몰의 표시 조건·확인 날짜 기록\nAI 출처 링크가 해당 옵션을 여는지 검증",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/skincare-refill-price-ai-report.png",
       "coverAlt": "같은 가격의 크림, 리필이 더 저렴할까? OSMU 뷰티·이커머스 리포트",
       "author": "OSMU STUDIO",
       "seoTitle": "같은 71,250원, 어느 크림이 더 저렴할까? 뷰티 상품의 AI 검색 점검 리포트",
-      "seoDescription": "11월 30일 키엘 공식몰에서 125mL와 150mL 세트는 모두 71,250원이었습니다. 표시가를 대표 용량으로 나누면 10mL당 5,700원과 4,750원입니다. AI가 공식몰을 인용했을 때 링크가 어떤 용량·색상을 여는지, 네이버 뷰티 검색 9건에서는 어떤 출처가 보였는지도 살폈습니다.",
+      "seoDescription": "키엘 리필 세트의 용량·표시 가격과 AI가 연결한 공식몰 옵션을 비교했습니다. 조사일 기준의 자료이며 현재 판매 조건은 공식몰에서 확인하세요.",
       "ogImage": "/images/insight-series/skincare-refill-price-ai-report.png",
       "cmsId": "4f4baeeb-1432-4f8f-9bc4-c7d9543b84f3"
     },
@@ -639,7 +2023,7 @@
       "category": "AEO · GEO",
       "summary": "12개 업종의 구매 질문을 견적·데모·예약·구매 페이지에 적용하는 가상 사례를 담았습니다. 네 AI의 공개 관측표와 추천 순위·브랜드 인용 가시성을 해석하는 계산 예시를 함께 제공합니다.",
       "date": "2026-11-30T12:36:49.639361+00:00",
-      "modified": "2026-11-30T14:34:20.33612+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
       "read": "10분",
       "sections": [],
@@ -725,7 +2109,8 @@
         {
           "id": "casebook-14",
           "text": "정밀가공 · 도면이 없는 첫 문의를 어떻게 견적으로 연결할까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-15",
@@ -745,7 +2130,8 @@
         {
           "id": "casebook-18",
           "text": "영업용 CRM · 15명이 쓰는 비용과 데이터 이전 위험을 어떻게 비교할까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-19",
@@ -765,7 +2151,8 @@
         {
           "id": "casebook-22",
           "text": "필라테스 · 퇴근 후 체험 수업에 실제로 갈 수 있을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-23",
@@ -785,7 +2172,8 @@
         {
           "id": "casebook-26",
           "text": "직무 교육 · 수료 뒤에 어떤 작업물이 남을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-27",
@@ -805,7 +2193,8 @@
         {
           "id": "casebook-30",
           "text": "스킨케어 쇼핑몰 · 본품과 리필의 가격을 같은 기준으로 볼 수 있을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-31",
@@ -825,7 +2214,8 @@
         {
           "id": "casebook-34",
           "text": "식품 정기배송 · 휴가 전 어느 날까지 배송을 건너뛸 수 있을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-35",
@@ -845,7 +2235,8 @@
         {
           "id": "casebook-38",
           "text": "반려동물 사료 · 두 포장의 하루 급여비를 어떻게 비교할까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-39",
@@ -865,7 +2256,8 @@
         {
           "id": "casebook-42",
           "text": "가족 숙소 · 유아 침대는 요청한 순간 확정될까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-43",
@@ -885,7 +2277,8 @@
         {
           "id": "casebook-46",
           "text": "세무사무소 · 쇼핑몰 월 기장료에는 어떤 업무가 들어갈까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-47",
@@ -905,7 +2298,8 @@
         {
           "id": "casebook-50",
           "text": "오피스 인테리어 · 영업을 계속하면서 층별로 공사할 수 있을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-51",
@@ -925,7 +2319,8 @@
         {
           "id": "casebook-54",
           "text": "냉장 물류 · 금요일 마감 이후 주문은 실제로 언제 나갈까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-55",
@@ -945,7 +2340,8 @@
         {
           "id": "casebook-58",
           "text": "공유오피스 · 6인 팀이 두 명 늘면 같은 지점에 머물 수 있을까?",
-          "type": "heading"
+          "type": "heading",
+          "level": 3
         },
         {
           "id": "casebook-59",
@@ -991,6 +2387,29 @@
           "id": "content-strategy-followup-3",
           "text": "콘텐츠 제작·배포 채널·성과 판단까지 보는 후속 사례집 | https://osmu-studio.com/insights/search-to-content-casebook/",
           "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "열두 업종 중 첫 실행 과제는 어떻게 고르나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "가상 사례의 수치를 가져오기보다, 실제 구매 결정에서 자주 막히는 조건 한 가지부터 고르세요. 예를 들어 공유오피스는 인원 변경 가능 여부, 제조는 도면 없이 견적을 검토할 수 있는 범위를 명확히 안내하는 식입니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "고객이 계약 전 확인할 조건 한 가지 선정\n공식 페이지에 조건·예외·다음 행동 연결\n질문별 출처와 실제 접수 장부를 별도로 확인",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/industry-ai-search-casebook.png",
@@ -1007,9 +2426,9 @@
       "category": "SEO",
       "summary": "검색이나 AI 추천에 다른 옵션 가격이 나오면 고객이 누른 링크를 새 창에서 열어 보세요. 처음 선택된 색상·용량, 화면 가격, 구매 가능 여부를 같은 시각의 상품 피드와 대조하면 링크·상품 페이지·피드 중 어디를 고칠지 좁힐 수 있습니다.",
       "date": "2026-11-29T12:51:47.465285+00:00",
-      "modified": "2026-12-09T13:20:36.590576+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
-      "read": "4분",
+      "read": "5분",
       "sections": [],
       "sources": [
         {
@@ -1121,6 +2540,29 @@
           "id": "section-11",
           "text": "OSMU STUDIO에서는 같은 SKU로 새 창 진입, 옵션 변경, 품절 전환을 다시 재현할 수 있도록 검수표에 주소와 시각을 남기는 방식을 권합니다. 리치 결과 테스트는 구문과 지원 속성 확인에 쓰고 실제 주문 가능 여부는 상품 화면에서 확인하세요. 검색이나 AI가 답변에 어느 옵션을 선택할지는 별도로 관측할 결과입니다.",
           "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "검색 링크가 자꾸 다른 옵션을 열면 어떻게 확인하나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "대표 상품 한 개와 문제 옵션 한 개를 같은 시각에 비교하세요. 새 창에서 열린 옵션, 방문 페이지 가격과 재고, 상품 피드·구조화 데이터의 옵션 식별자가 모두 같은 조합인지 대조합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "검색에 표시된 실제 목적지 주소 보관\n새 창에서 자동 선택 옵션·가격·구매 가능 여부 기록\n피드와 ProductGroup·Product 설명을 같은 옵션으로 확인",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/product-variant-price-stock-audit.png",
@@ -1137,7 +2579,7 @@
       "category": "데이터 분석",
       "summary": "GA4 트래픽 획득에서 세션 기준 AI 유입을 확인한 뒤, 접수 성공과 CRM의 유효 판정을 연결하세요. 식별 가능한 세션의 접수율과 영업 검토가 끝난 문의의 유효율은 분모가 달라 따로 계산합니다.",
       "date": "2026-11-29T12:51:47.465285+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "analytics",
       "read": "4분",
       "sections": [],
@@ -1250,6 +2692,29 @@
           "id": "section-11",
           "text": "AI 유입 세션과 전체 CRM 접수 건수만 있다면 두 수치를 나란히 제시하고, 두 기록을 연결할 키가 없었다고 적으세요. 문의 폼에서 자발적으로 답한 “어디에서 알게 되셨나요?”는 별도 열에 보관하면 유용합니다. 고객의 기억과 분석 도구의 관측이 다를 때 둘을 덮어쓰지 않아야 다음 달에도 같은 기준으로 비교할 수 있습니다.",
           "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "AI 방문이 잡힌 달에 실제 상담은 어떻게 대조하나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "GA4와 CRM에서 기간과 접수 성공의 정의부터 맞추세요. 유입을 식별할 수 없는 접수는 미확인으로 남기고, 영업 검토가 끝난 문의끼리만 유효율을 비교합니다. 개인 식별 정보는 분석 도구로 보내지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "세션 소스와 랜딩 페이지로 확인 가능한 AI 방문 분리\n서버 접수 성공과 CRM 접수 상태를 같은 기간으로 대조\n검토 완료·보류·유입 미확인을 각각 표시",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/ai-referral-qualified-leads-ga4.png",
@@ -1266,7 +2731,7 @@
       "category": "콘텐츠",
       "summary": "소량 가공 견적 페이지에는 가능한 재질·수량, 도면 없이 상담할 수 있는 범위, 납기 산정 시점을 공개하세요. 생산 담당자의 답을 검색 질문과 접수 양식에 연결하고, 추가 확인 없이 검토 가능한 견적 비율로 효과를 살핍니다.",
       "date": "2026-11-29T12:51:47.465285+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "content",
       "read": "4분",
       "sections": [],
@@ -1366,6 +2831,29 @@
           "id": "section-10",
           "text": "OSMU STUDIO가 권하는 검수는 영업 담당자에게 지난 문의에서 반복된 질문 세 개를 받아, 각각의 답을 새 페이지에서 직접 찾아보게 하는 것입니다. 다음으로 접수 기록에서 도면·수량·희망 일정이 갖춰진 건과 추가 확인이 필요한 건을 나눕니다. 공개 전후에 같은 기간과 기준을 적용하고, 박람회나 광고 집행처럼 문의 구성을 바꾼 사건도 기록하세요. 이 예시는 발행 방법을 설명하기 위한 것으로 특정 제조사의 성과 수치를 사용하지 않았습니다.",
           "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "생산팀이 검토할 수 있는 문의만 먼저 받으려면?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "고객에게 도면을 무조건 요구하기보다, 현재 자료로 가능한 검토와 정식 견적에 반드시 필요한 정보를 구분하세요. 보안이 필요한 설계 자료는 공개 폼에서 무리하게 받지 않고 회사가 승인한 전달 경로를 안내합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "구매 문의에서 가장 많이 빠지는 조건 하나 선정\n가능한 초기 상담과 정식 견적 조건을 분리\n생산팀이 추가 질문 없이 검토한 접수만 따로 집계",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/manufacturing-rfq-search-questions.png",
@@ -1380,11 +2868,11 @@
       "slug": "korean-ai-citation-field-study",
       "title": "AI 답변에 출처가 붙는다는 건 무슨 뜻일까? 한국어 검색 응답 12건 관측",
       "category": "AEO · GEO",
-      "summary": "2026년 11월 29일, 한국어 질문 3개를 네 모델의 웹 검색 API에서 확인했습니다. 응답 12건 중 11건에 출처가 붙었고 오스무 공식 URL이 인용된 응답은 0건이었습니다. 이 조사에서 구글 검색의 AI 개요는 측정하지 않았습니다.",
+      "summary": "2026년 11월 29일, 한국어 질문 3개를 네 모델의 웹 검색 API에서 확인했습니다. 응답 12건 중 11건에 출처가 붙었습니다. 이 표본에서는 출처 표시 여부만 다루며 Google 검색의 AI 개요는 측정하지 않았습니다.",
       "date": "2026-11-29T12:51:47.465285+00:00",
-      "modified": "2026-12-09T12:57:36.656485+00:00",
+      "modified": "2026-12-14T07:45:52.446799+00:00",
       "service": "3eo",
-      "read": "3분",
+      "read": "4분",
       "sections": [],
       "sources": [
         {
@@ -1425,12 +2913,12 @@
         },
         {
           "id": "citation-study-observations-csv",
-          "text": "질문 원문·모델·오스무 인용 여부 12건 내려받기 (CSV) | https://www.osmu-studio.com/images/research/osmu-ai-observations-2026-11-29.csv",
+          "text": "질문 원문·모델·출처 주석 여부 12건 내려받기 (CSV) | https://www.osmu-studio.com/images/research/osmu-ai-observations-2026-11-29.csv",
           "type": "links"
         },
         {
           "id": "osmu-review-korean-ai-citation-field-study-5",
-          "text": "‘없음’으로 기록한 한 건에서도 질의 자체는 완료됐습니다. 출처 주석이 생긴 응답은 11/12이고, 공식 osmu-studio.com URL이 본문 근거로 확인된 응답은 0/12입니다. 같은 URL이 여러 문장에 붙어도 해당 응답은 한 번으로 셌습니다. 링크가 많은 한 답변이 전체 결과를 좌우하지 않게 하기 위해서입니다.",
+          "text": "‘없음’으로 기록한 한 건에서도 질의 자체는 완료됐습니다. 출처 주석이 생긴 응답은 12건 중 11건입니다. 출처가 여러 개 붙은 답변도 한 건으로 집계했습니다. 출처가 붙었다는 사실은 답변의 정확성이나 특정 브랜드가 추천됐다는 뜻이 아닙니다.",
           "type": "paragraph"
         },
         {
@@ -1473,13 +2961,43 @@
           "id": "osmu-review-korean-ai-citation-field-study-13",
           "text": "제조사 견적에는 필요한 도면과 수량, 쇼핑몰에는 옵션별 가격과 재고, 상담 측정에는 접수 성공과 유효 판정의 기준이 필요합니다. 먼저 담당자가 확인한 값으로 공식 페이지에 답을 쓰고, 발행 후 같은 질문으로 다시 관측합니다. Google은 검색 AI 기능에서도 색인 가능한 페이지와 화면에서 읽을 수 있는 본문을 안내합니다. 아래 Google 문서는 기능 설명의 근거이며, 표에 실린 12건의 수치는 OSMU의 자체 관측입니다.",
           "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-chart",
+          "alt": "2026년 11월 29일 한국어 질문 3개와 웹 검색 API 4종의 총 12개 응답 중 출처 주석이 붙은 응답은 11건. Google AI 개요는 미측정.",
+          "url": "/images/insight-series/korean-ai-citation-field-study-sample.svg",
+          "type": "image",
+          "caption": "2026년 11월 29일 공개 관측표 요약 | 응답 12건 기준. 출처 표시 여부만 집계했으며 전체 검색 결과로 일반화할 수 없습니다."
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "같은 질문을 다시 물었는데 결과가 달라지면?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "이 관측은 한국어 질문과 웹 검색 API 표본입니다. 다시 볼 때에는 질문 문구·플랫폼·조회 조건을 기록하고, 일반 웹 검색이나 Google AI 개요의 결과를 동일 표본에 합치지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "같은 질문과 응답 환경을 기록\n링크 없음과 출처 확인 불가를 분리\n응답 원문·발견 링크·측정 한계를 함께 저장",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/korean-ai-citation-field-study.png",
       "coverAlt": "AI 검색 리서치 · 같은 질문, 네 AI는 출처를 어떻게 달았을까?",
       "author": "OSMU STUDIO",
       "seoTitle": "AI 답변에 출처가 붙는다는 건 무슨 뜻일까? 한국어 검색 응답 12건 관측",
-      "seoDescription": "2026년 11월 29일, 한국어 질문 3개를 네 모델의 웹 검색 API에서 확인했습니다. 응답 12건 중 11건에 출처가 붙었고 오스무 공식 URL이 인용된 응답은 0건이었습니다. 이 조사에서 구글 검색의 AI 개요는 측정하지 않았습니다.",
+      "seoDescription": "한국어 질문 3개를 네 모델의 웹 검색 API에서 관측했습니다. 응답 12건 중 11건에 출처가 표시됐고, 이를 확인한 판정 기준을 공개합니다.",
       "ogImage": "/images/insight-series/korean-ai-citation-field-study.png",
       "cmsId": "facfefbf-dd87-4ed3-9c12-80f70bcc10c2"
     },
@@ -1489,7 +3007,7 @@
       "category": "웹사이트",
       "summary": "리뉴얼 견적을 받을 때 기존 주소·새 주소·이동 방식·배포 후 확인 결과가 담긴 표를 요청하세요. 유입이 있던 페이지 하나를 골라 예전 링크를 눌렀을 때 같은 질문에 답하는 새 페이지로 도착하는지 확인할 수 있습니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-12-09T13:20:36.579815+00:00",
+      "modified": "2026-12-14T07:45:52.446799+00:00",
       "service": "website",
       "read": "6분",
       "sections": [],
@@ -1574,13 +3092,13 @@
         },
         {
           "id": "customer-search-renewal-observation",
-          "text": "점검 단계\t오스무 운영 사이트에서 확인한 값\t구매자가 확인할 점\n예전 링크 열기\tosmu-studio.com/insights/product-variant-price-stock-audit/ → HTTP 308\t업체가 제출한 주소표와 실제 이동 목적지가 같은가\n도착 주소 열기\twww.osmu-studio.com/insights/product-variant-price-stock-audit/ → HTTP 200\t고객이 보던 상품 옵션 점검 글이 그대로 열리는가\n검색 유입 점검\t위 두 응답만으로는 검색 순위·클릭 변화 판정 불가\t변경 전후 같은 페이지·기간 조건으로 Search Console 실적 비교",
+          "text": "점검 단계\t예시 판정\t구매자가 확인할 점\n예전 링크 열기\t가상의 기존 서비스 주소가 새 주소로 영구 이동\t제출받은 주소표와 실제 도착 주소가 같은가\n새 링크 열기\t새 페이지가 정상 응답하고 같은 서비스를 설명\t기존 고객의 질문에 답하고 상담할 수 있는가\n검색 유입 점검\t이동과 정상 응답만으로는 순위·클릭 변화 판정 불가\t변경 전후 같은 페이지·기간 조건으로 검색 실적 비교",
           "type": "table",
-          "caption": "2026년 12월 9일 오스무의 기존 도메인 링크와 대표 주소를 직접 요청한 결과"
+          "caption": "리뉴얼 업체의 인수인계 결과를 확인하는 가상 예시이며 특정 사이트의 측정값이 아닙니다."
         },
         {
           "id": "customer-search-renewal-target",
-          "text": "표에서 확인한 최종 도착 페이지 열기 | https://www.osmu-studio.com/insights/product-variant-price-stock-audit/",
+          "text": "Google 검색 센터 · URL이 바뀌는 사이트 이전 절차 | https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
           "type": "links"
         },
         {
@@ -1658,12 +3176,35 @@
           "id": "7-list",
           "text": "기존→신규 URL 대응표와 처리 사유\n페이지별 공개·비공개 정책\n리디렉션·정본·sitemap 검증 기록\n수정 전 검색 지표와 측정 기간\n배포 후 이슈·복구 내역과 재점검 일정",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "리뉴얼 직전에 주소 하나만 먼저 확인한다면?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "기존 유입이나 문의가 확인된 서비스 페이지를 먼저 고르세요. 예전 링크의 최종 도착 화면이 같은 고객 질문에 답하는지 검수하고, 가까운 대체 페이지가 없는 주소를 모두 홈으로 보내는 방식은 피합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "기존 유입이 있던 대표 URL 선정\n옛 링크에서 최종 URL과 응답 상태 확인\n새 화면의 내용·대표 주소·문의 동선까지 검수",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/website-renewal-url-checklist.png",
       "coverAlt": "웹사이트 리뉴얼 · 홈페이지 개편 전, 어떤 URL을 남길까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "홈페이지 리뉴얼 SEO 체크리스트 | 기존 URL과 검색 유입",
       "seoDescription": "리뉴얼 견적을 받을 때 기존 주소·새 주소·이동 방식·배포 후 확인 결과가 담긴 표를 요청하세요. 유입이 있던 페이지 하나를 골라 예전 링크를 눌렀을 때 같은 질문에 답하는 새 페이지로 도착하는지 확인할 수 있습니다.",
       "ogImage": "/images/insight-series/website-renewal-url-checklist.png",
       "cmsId": "1f0d9307-d214-4292-a292-f8cf808d11c3"
@@ -1674,7 +3215,7 @@
       "category": "콘텐츠",
       "summary": "서비스 페이지에는 누구를 위한 일인지, 무엇을 받는지, 어디까지 맡기는지, 어떻게 진행하는지, 무엇으로 결과를 확인하는지가 필요합니다. 실제 상담 질문을 페이지 문장과 검수 항목으로 바꾸는 예시입니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "content",
       "read": "5분",
       "sections": [],
@@ -1825,25 +3366,48 @@
           "id": "7-list",
           "text": "첫 문단만 읽어도 대상과 업무를 알 수 있는가\n결과물을 고객이 실제 파일·화면으로 예상할 수 있는가\n포함·제외·비용 변수가 서로 모순되지 않는가\n사례·수치·자격·고객 로고에 공개 근거가 있는가\nFAQ·메타·구조화 데이터가 본문과 같은 사실을 말하는가\n모바일에서 표·버튼·문의 안내를 읽고 사용할 수 있는가",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "서비스팀이 원고를 검수할 때 뭘 확인하면 좋을까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "상담 담당자에게 평소 설명하는 포함·제외 조건 하나씩을 받아 실제 페이지와 비교하세요. 추가 작업이나 고객 준비가 필요한 시점이 문장에 없으면 견적 단계에서 같은 질문을 반복하게 됩니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "가장 자주 다시 설명하는 조건 고르기\n서비스 범위·예외·담당자 역할을 같은 화면에 표시\n문의 버튼을 누르기 전에 준비할 자료가 보이는지 확인",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/service-page-answers.png",
       "coverAlt": "서비스 기획 · 상담 전에 고객이 찾는 다섯 가지 답",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "서비스 페이지에 꼭 필요한 고객 질문 5가지",
       "seoDescription": "서비스 페이지에는 누구를 위한 일인지, 무엇을 받는지, 어디까지 맡기는지, 어떻게 진행하는지, 무엇으로 결과를 확인하는지가 필요합니다. 실제 상담 질문을 페이지 문장과 검수 항목으로 바꾸는 예시입니다.",
       "ogImage": "/images/insight-series/service-page-answers.png",
       "cmsId": "48027878-a059-48ad-ae4a-10c883df867a"
     },
     {
       "slug": "ga4-lead-not-click",
-      "title": "문의 버튼 클릭을 전환으로 세면 무엇이 달라질까요?",
+      "title": "GA4 generate_lead 설정 기준 · 문의 클릭과 실제 접수의 차이",
       "category": "데이터 분석",
-      "summary": "문의 전환은 접수 성공이 확인된 시점에 집계합니다. 버튼 클릭, 입력 오류, 성공 응답, 영업팀의 유효 판정을 분리하면 GA4 보고서와 실제 접수 장부의 차이를 설명할 수 있습니다.",
+      "summary": "오스무는 문의가 정상적으로 접수된 시점에 GA4의 generate_lead를 기록합니다. 버튼 클릭, 접수 성공, 영업팀이 판정한 유효 문의는 각각 다릅니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "analytics",
-      "read": "5분",
+      "read": "6분",
       "sections": [],
       "sources": [
         {
@@ -2001,13 +3565,36 @@
           "id": "7-list",
           "text": "이벤트명·발생 조건·매개변수 정의서\n성공·실패·중복·동의별 QA 결과\nGTM 변경 이력과 배포 버전\nGA4 수신 확인 및 접수 기록 대조표\n유효 문의 판정 기준과 제외 규칙\n개인정보 점검 항목과 운영 담당자",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "테스트 문의 한 건이 보고서에 여러 번 잡히면?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "같은 성공 화면을 다시 열거나 제출 버튼을 두 번 눌러 보세요. 버튼 클릭과 달리 실제 접수 한 건을 기준으로 서버 기록과 분석 이벤트를 대조하면, 중복 발화와 재접수를 나눌 수 있습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "테스트 표시가 된 문의로 정상 제출하기\n새로고침과 연속 클릭에서 중복 여부 확인\n버튼 이벤트·성공 이벤트·접수 건수를 나란히 기록",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/ga4-lead-not-click.png",
       "coverAlt": "GA4 측정 · 문의 버튼 클릭을 접수로 세고 있나요?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
-      "seoDescription": "문의 전환은 접수 성공이 확인된 시점에 집계합니다. 버튼 클릭, 입력 오류, 성공 응답, 영업팀의 유효 판정을 분리하면 GA4 보고서와 실제 접수 장부의 차이를 설명할 수 있습니다.",
+      "seoTitle": "GA4 generate_lead 설정 기준 · 문의 클릭과 실제 접수의 차이",
+      "seoDescription": "GA4 generate_lead는 언제 기록할까요? 문의 버튼 클릭, 정상 접수, 유효 문의를 구분하고 실패·중복 전송을 검증하는 방법을 안내합니다.",
       "ogImage": "/images/insight-series/ga4-lead-not-click.png",
       "cmsId": "49d7c0e2-4f5a-4ab5-902e-d9f2cf77c1e5"
     },
@@ -2017,9 +3604,9 @@
       "category": "SEO",
       "summary": "사이트맵 제출은 URL을 알리는 단계입니다. 검색에 보이지 않는 페이지는 엔진별로 대표 URL의 색인 기록, 최근 수집 상태, 질문별 노출을 차례로 확인해야 수정 대상을 찾을 수 있습니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
-      "read": "5분",
+      "read": "6분",
       "sections": [],
       "sources": [
         {
@@ -2176,12 +3763,35 @@
           "id": "7-list",
           "text": "검사 URL·검사 시각·공개 또는 수정 시점\n현재 응답·noindex·robots·canonical\nsitemap 마지막 읽기 날짜와 발견 수\nURL 검사 등록 상태·최근 크롤링·선택 정본\n검색 실적의 조회 기간과 페이지 필터\n원인 확인·수정·재검사 담당자와 다음 일정",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "검색에 안 보이는 URL을 점검표에 어떻게 남길까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "공개 URL 하나를 정하고 실시간 테스트와 Google에 저장된 검사 결과를 한 줄씩 기록하세요. 접근은 되지만 대표 주소가 다르면 우선 URL 간 신호를 점검하고, 색인이 확인된 뒤에만 목표 질문의 노출을 비교합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "정규 URL과 사이트맵 포함 여부 확인\n저장된 색인·대표 주소와 실시간 검사 분리\n색인 이후 목표 검색어의 노출·클릭 확인",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/seo-indexing-versus-ranking.png",
       "coverAlt": "기술 SEO · 사이트맵을 냈는데 왜 검색에 안 보일까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "사이트맵을 제출했는데 검색에 안 나올 때 | 색인 점검",
       "seoDescription": "사이트맵 제출은 URL을 알리는 단계입니다. 검색에 보이지 않는 페이지는 엔진별로 대표 URL의 색인 기록, 최근 수집 상태, 질문별 노출을 차례로 확인해야 수정 대상을 찾을 수 있습니다.",
       "ogImage": "/images/insight-series/seo-indexing-versus-ranking.png",
       "cmsId": "58e28c13-6142-416e-b0b4-e1e5d5542ff2"
@@ -2192,9 +3802,9 @@
       "category": "AEO · GEO",
       "summary": "AI 검색 최적화는 고객 질문 하나와 답이 될 페이지 하나에서 시작하세요. 검색에 잡히는지, 고객의 조건에 답하는지, AI가 그 문장을 설명하며 어느 URL을 인용하는지 순서대로 확인하면 첫 수정 대상을 정할 수 있습니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-12-09T13:20:36.598562+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "3eo",
-      "read": "6분",
+      "read": "7분",
       "sections": [],
       "sources": [
         {
@@ -2367,12 +3977,35 @@
           "id": "7-list",
           "text": "대표 서비스 URL과 상담 대상이 명확한가\n검색 콘솔에서 해당 URL의 실제 상태를 확인했는가\n첫 문단이 제공 업무와 대상에 직접 답하는가\n업무 범위와 제외·별도 협의 조건이 있는가\n중요한 주장에 원자료와 확인 날짜가 있는가\n수정 내역과 이후 비교할 질문·지표를 남겼는가",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "한 번에 다 할 수 없다면 어떤 순서가 좋을까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "검색엔진이 읽지 못하는 페이지라면 SEO 진단이 먼저입니다. 이미 읽히는데도 답이 부족하다면 AEO 관점에서 고객 질문에 답을 보강하고, 내용이 충분해졌다면 GEO 관점에서 실제 답변의 인용과 설명이 정확한지 표본으로 확인합니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "대표 서비스 페이지의 색인과 설명 확인\n구매 전 질문 하나에 대한 근거와 예외 보강\nAI 답변에서 언급·추천·링크 인용을 따로 기록",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/seo-aeo-geo-difference.png",
       "coverAlt": "3EO 전략 · SEO · AEO · GEO 어디서 시작할까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "SEO·AEO·GEO 차이와 우리 사이트의 개선 순서",
       "seoDescription": "AI 검색 최적화는 고객 질문 하나와 답이 될 페이지 하나에서 시작하세요. 검색에 잡히는지, 고객의 조건에 답하는지, AI가 그 문장을 설명하며 어느 URL을 인용하는지 순서대로 확인하면 첫 수정 대상을 정할 수 있습니다.",
       "ogImage": "/images/insight-series/seo-aeo-geo-difference.png",
       "cmsId": "85c7b338-39c6-42f6-b453-62ffeb0f4a87"
@@ -2383,7 +4016,7 @@
       "category": "AEO · GEO",
       "summary": "대행사가 AI 검색에 노출됐다고 보고하면 질문 원문, 답변 날짜, 연결된 URL을 요청하세요. 회사명을 넣은 질문과 고객이 문제만 적은 질문을 따로 집계하고, 링크를 열어 실제로 어느 글이 답변의 근거가 됐는지 확인하면 됩니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-12-09T13:20:36.604469+00:00",
+      "modified": "2026-12-14T07:45:52.446799+00:00",
       "service": "3eo",
       "read": "7분",
       "sections": [],
@@ -2441,13 +4074,13 @@
         },
         {
           "id": "customer-search-citation-example",
-          "text": "검색 상황\t12월 9일 한국 모바일 구글에서 관측한 것\t보고서에 남길 판정\n뷰티 리포트 제목에 가깝게 검색\tAI 개요에 오스무 뷰티 리포트 URL이 붙고 10mL당 가격 차이를 설명함\t제목 검색에서 해당 인사이트 직접 인용\n구글 자동완성 표현 ‘ai 검색 최적화 방법’으로 검색\t수집한 출처 7개 중 요즘IT의 검색 최적화 글 등이 있었고 오스무 URL은 없었음\t이 일반 질문에서 확보한 출처 기준 오스무 미확인",
+          "text": "검색 상황\t가상 답변에서 확인할 것\t보고서에 남길 판정\n자사 글 제목에 가깝게 검색\tAI 답변의 출처가 해당 글을 직접 링크하는지 확인\t제목 검색의 인용으로만 기록\n업체명을 뺀 문제 해결 질문\t실제로 표시된 출처와 도착 URL을 확인\t비브랜드 질문으로 별도 집계\n출처 카드가 열리지 않음\t원본 URL을 확인할 수 없음\t미인용이 아니라 판정 보류",
           "type": "table",
-          "caption": "자사 글 찾기와 고객의 문제 검색을 따로 기록한 예"
+          "caption": "집계 방법을 설명하는 가상 예시입니다. 특정 업체의 실제 노출이나 인용 수치가 아닙니다."
         },
         {
           "id": "customer-search-citation-links",
-          "text": "오스무 뷰티 리포트에서 비교한 실제 용량과 가격 | https://www.osmu-studio.com/insights/skincare-refill-price-ai-report/\nGoogle 검색의 생성형 AI 실적 보고서 읽는 법 | https://support.google.com/webmasters/answer/16984139?hl=ko",
+          "text": "Google 검색의 생성형 AI 실적 보고서 읽는 법 | https://support.google.com/webmasters/answer/16984139?hl=ko",
           "type": "links"
         },
         {
@@ -2462,7 +4095,7 @@
         },
         {
           "id": "customer-search-vendor-example",
-          "text": "오스무 공개 표본 · 한국어 질문 3개를 네 모델에서 측정한 판정표 12행 (CSV) | https://www.osmu-studio.com/images/research/osmu-ai-observations-2026-11-29.csv",
+          "text": "한국어 질문의 출처 표기 여부와 관측 방법 | https://www.osmu-studio.com/insights/korean-ai-citation-field-study/",
           "type": "links"
         },
         {
@@ -2508,7 +4141,7 @@
         },
         {
           "id": "4-note",
-          "text": "위 숫자는 집계 방법을 설명하는 가상 예시입니다. OSMU의 실제 인용 성과가 아닙니다.",
+          "text": "위 숫자는 집계 방법을 설명하는 가상 예시이며 실제 인용 성과가 아닙니다.",
           "type": "quote"
         },
         {
@@ -2566,12 +4199,35 @@
           "id": "7-links",
           "text": "OSMU 업종별 업무 예시 보기 | /cases/",
           "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "월간 리포트에서 표본이 바뀌었나요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "이번 달에 새 질문을 추가했다면 기존 질문만 묶은 비교표와 신규 질문 표를 별도로 보세요. 기존 질문의 인용률 변화와 질문 구성이 달라진 효과를 섞으면 원인을 판단할 수 없습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "고정 질문과 플랫폼 목록을 저장하기\n성공 응답과 출처를 열 수 있었던 응답을 구분하기\n동일 질문의 공식 링크·답변 정확도를 전월과 대조하기",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/ai-citation-measurement.png",
       "coverAlt": "AI 검색 관측 · 브랜드 언급과 인용, 어떻게 구분할까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "AI 검색 인용 확인 방법 | 언급·추천·공식 링크 구분",
       "seoDescription": "대행사가 AI 검색에 노출됐다고 보고하면 질문 원문, 답변 날짜, 연결된 URL을 요청하세요. 회사명을 넣은 질문과 고객이 문제만 적은 질문을 따로 집계하고, 링크를 열어 실제로 어느 글이 답변의 근거가 됐는지 확인하면 됩니다.",
       "ogImage": "/images/insight-series/ai-citation-measurement.png",
       "cmsId": "b9608057-5600-4600-8fe9-c5b23f12d206"
@@ -2582,7 +4238,7 @@
       "category": "퍼포먼스",
       "summary": "UTM은 광고 링크의 출처·매체·캠페인을 같은 이름으로 집계하기 위한 표기입니다. 같은 캠페인에서 이름이 갈라진 경우를 예로 들어 링크 발행, 리디렉션 검수, GA4 보고서 정리까지 설명합니다.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "performance",
       "read": "6분",
       "sections": [],
@@ -2743,12 +4399,35 @@
           "id": "7-links",
           "text": "3EO UTM 링크 만들기 | /tools/utm-builder/",
           "type": "links"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "캠페인 링크를 바꿨는데 유입이 두 줄로 나뉘면?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "이전 링크와 새 링크에서 source·medium·campaign의 값을 그대로 적어보세요. 대소문자나 철자가 다른 값을 정리한 뒤, 기존에 배포된 링크와 앞으로 발행할 링크를 구분해 기록합니다. 내부 이동 링크에는 캠페인 UTM을 다시 붙이지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "기존 광고와 새 링크의 UTM 세 필드를 비교\n리디렉션 뒤 목적지에서 매개변수가 남는지 확인\n이름 사전에 최종 표기와 발행일 등록",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/utm-campaign-naming.png",
       "coverAlt": "캠페인 측정 · 같은 광고가 왜 두 캠페인으로 잡힐까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "UTM 이름 규칙 | 광고 유입을 한 기준으로 집계하는 법",
       "seoDescription": "UTM은 광고 링크의 출처·매체·캠페인을 같은 이름으로 집계하기 위한 표기입니다. 같은 캠페인에서 이름이 갈라진 경우를 예로 들어 링크 발행, 리디렉션 검수, GA4 보고서 정리까지 설명합니다.",
       "ogImage": "/images/insight-series/utm-campaign-naming.png",
       "cmsId": "cf93c89c-2db9-4c46-ba41-1b44769d8354"
@@ -2759,9 +4438,9 @@
       "category": "콘텐츠",
       "summary": "오래된 글은 바뀐 주장부터 고칩니다. 가격·기능·신청 조건을 원자료와 대조해 수정 범위를 정하고, 본문·표·공유 요약·수정일이 같은 사실을 설명하는지 검수하세요.",
       "date": "2026-11-07T00:00:00+00:00",
-      "modified": "2026-11-29T13:23:05.415441+00:00",
+      "modified": "2026-12-14T07:20:49.363056+00:00",
       "service": "content",
-      "read": "5분",
+      "read": "6분",
       "sections": [],
       "sources": [
         {
@@ -2914,12 +4593,35 @@
           "id": "7-list",
           "text": "무엇이 달라졌고 왜 수정했는가\n어떤 원자료를 확인했는가\n관련 서비스·FAQ·메타에도 반영했는가\n화면·링크·구조화 데이터 검수를 마쳤는가\n다음 관찰에서 무엇을 비교할 것인가",
           "type": "list"
+        },
+        {
+          "id": "insight-editorial-20261214-section",
+          "text": "우리 사이트에 적용하기",
+          "type": "heading"
+        },
+        {
+          "id": "insight-editorial-20261214-question",
+          "text": "수정일을 바꾸기 전에 어떤 근거를 남길까요?",
+          "type": "heading",
+          "level": 3
+        },
+        {
+          "id": "insight-editorial-20261214-answer",
+          "text": "조건이 바뀐 페이지의 수정 전 화면과 공식 안내를 한 쌍으로 보관하세요. 본문에 실제로 바뀐 판단 근거를 적고, 단순 오탈자 수정과 신청 대상·조건 변경을 같은 편집으로 집계하지 않습니다.",
+          "type": "paragraph"
+        },
+        {
+          "id": "insight-editorial-20261214-steps",
+          "text": "바뀐 신청 조건과 공식 공지 대조\n본문·비교표·버튼 목적지의 조건을 함께 수정\n변경이 있는 페이지에만 수정 이력 남기기",
+          "type": "list",
+          "layout": "steps",
+          "caption": "직접 확인하는 순서"
         }
       ],
       "cover": "/images/insight-series/content-update-not-date.png",
       "coverAlt": "콘텐츠 편집 · 오래된 글, 무엇부터 고칠까?",
       "author": "OSMU STUDIO · 3EO",
-      "seoTitle": "",
+      "seoTitle": "오래된 콘텐츠 업데이트 | 날짜보다 먼저 고칠 것",
       "seoDescription": "오래된 글은 바뀐 주장부터 고칩니다. 가격·기능·신청 조건을 원자료와 대조해 수정 범위를 정하고, 본문·표·공유 요약·수정일이 같은 사실을 설명하는지 검수하세요.",
       "ogImage": "/images/insight-series/content-update-not-date.png",
       "cmsId": "fc956de0-9991-4d7b-8f28-df393a1d4bc2"

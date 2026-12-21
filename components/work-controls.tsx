@@ -7,7 +7,7 @@ export function CasePicker({groups,children}:{groups:string[];children:ReactNode
  const cards=Children.toArray(children).filter((_,i)=>!active||groups[i]===active);
  return <>
   {options.length>1&&<div className="wc-filters" role="group" aria-label="고민별 사례 선택">
-   {['',...options].map(group=><button key={group} type="button" aria-pressed={active===group} onClick={()=>setActive(group)}>{group||'전체'}</button>)}
+   {['',...options].map(group=><button key={group} type="button" aria-pressed={active===group} onClick={()=>setActive(group)}>{group||'전체'} <span>{group?groups.filter(g=>g===group).length:groups.length}</span></button>)}
   </div>}
   <p className="wc-count" role="status">{active||'전체'} 사례 {cards.length}개</p>
   <div className="fn-grid">{cards}</div>

@@ -1,3 +1,4 @@
+import {searchIntents} from './search-intents';
 import {searchTitle,searchDescription} from './search-snippets';
 import type {Metadata} from 'next';
 import {articles} from './content';
@@ -7,7 +8,7 @@ import {directory} from './service-directory';
 import {faqs,nav,resources,toolsList} from './funnel-catalog';
 import {baseUrl,isPublic,metaFor} from './seo';
 import {business,officialChannels} from './business';
-export const corePaths=[...new Set(['/',...nav.map(([url])=>String(url)),'/contact','/free-audit','/tools/roas','/tools/audit','/tools/utm-builder','/tools/checklist','/tools/share-preview',...offerGuides.map(item=>item.path),...Object.keys(publishedMeta)])];
+export const corePaths=[...new Set(['/','/cheonan',...nav.map(([url])=>String(url)),'/contact','/free-audit','/tools/roas','/tools/audit','/tools/utm-builder','/tools/checklist','/tools/share-preview',...offerGuides.map(item=>item.path),...Object.keys(publishedMeta)])];
 export const appPaths=[...new Set([...corePaths,...toolsList.map(t=>'/tools/'+t[0]),'/admin','/privacy','/terms','/guides/checklist','/guides/deck',...articles.map(a=>'/insights/'+a.slug)])];
 const studioDescription='오스무 스튜디오(OSMU STUDIO)는 충남 천안에 기반을 둔 마케팅 스튜디오입니다. SEO·AEO·GEO 검색 최적화, 홈페이지·콘텐츠 제작, 광고 운영과 업무 자동화를 제공합니다.';
 const brandAliases=[business.englishName,'오스무스튜디오'];
@@ -19,7 +20,7 @@ export function funnelMeta(path:string):Metadata{
  const title=path==='/'?'오스무 스튜디오 (OSMU STUDIO) | 천안 기반 SEO·AEO·GEO 대행사':name+' | 오스무스튜디오';
  const description=searchDescription[path]||studyFor(path)?.answer||(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name;
  const url=baseUrl+path+(path==='/'?'':'/');
- return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
+ return {title:{absolute:title},description,...(searchIntents[path]?{keywords:[searchIntents[path][0]]}:{}),alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }
 export function graph(isHome:boolean,isAbout=false){
  const id=baseUrl+'/#organization';
@@ -43,12 +44,12 @@ export function discoveryGraph(path:string) {
  const category=path.startsWith('/insights/category/');
  const collection=category||['/insights','/solutions','/tools','/resources'].includes(path);
  const existingPage=path==='/services'||path.startsWith('/services/');
- const parent=path.startsWith('/solutions/')?['솔루션','/solutions/']:category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
+ const parent=path==='/cheonan'?['오스무 스튜디오 소개','/about/']:path.startsWith('/solutions/')?['솔루션','/solutions/']:category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
  const categoryName=category?publishedMeta[path]?.title.replace(/ 인사이트$/,''):null;
  const listed=path==='/insights'||category?articles.filter(a=>!category||a.category===categoryName):[];
  const crumbs=parent?[['홈','/'],parent,[name,path+'/']]:[];
  return {'@context':'https://schema.org','@graph':[
-  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(path==='/solutions/brand-check'?{mainEntity:{'@id':url+'#service'}}:{}),...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
+  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(searchIntents[path]?{keywords:searchIntents[path][0]}:{}),...(path==='/solutions/brand-check'?{mainEntity:{'@id':url+'#service'}}:{}),...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
   ...(path==='/solutions/brand-check'?[{'@type':'Service','@id':url+'#service',url,name:'홈페이지 GEO 진단',description:metadata.description,provider:{'@id':baseUrl+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}}]:[]),
   ...(parent?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:baseUrl+href}))}]:[])
  ]};

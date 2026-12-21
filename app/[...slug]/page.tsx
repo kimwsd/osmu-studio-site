@@ -1,3 +1,4 @@
+import {DecisionAnswer} from '@/components/decision-answer';
 import '@/components/page-audit.css';
 import '@/app/globals.css';
 import {ReadingPaths} from '@/components/reading-paths';
@@ -14,4 +15,6 @@ export default async function Page({params}:Props){const path='/'+(await params)
  if(path.startsWith('/insights/')&&!path.startsWith('/insights/category/'))return <><JsonLd data={pageSchema(path)}/><PageContent path={path}/></>;
  if(['/privacy','/terms'].includes(path))return <PageContent path={path}/>;
  const data=discoveryGraph(path);
- return <>{data&&<JsonLd data={data}/>}<FunnelPage path={path}/><ReadingPaths path={path}/></>}
+ const afterContent=path.startsWith('/tools/')||path.startsWith('/insights/category/')||
+  ['/services/consulting','/services/onpage','/resources','/tools','/faq','/process','/about','/free-audit'].includes(path);
+ return <>{data&&<JsonLd data={data}/>}<FunnelPage path={path}/>{afterContent&&<DecisionAnswer path={path}/>}<ReadingPaths path={path}/></>}

@@ -5,6 +5,6 @@
 .proof {margin:24px 0;background:#fff;border:1px solid var(--fn-line);border-radius:18px;padding:6px clamp(16px,3vw,30px);font-size:16px}
 .proof>div {display:grid;grid-template-columns:7em 1fr;gap:12px;padding:18px 0;line-height:1.7}
 .proof>div+div {border-top:1px solid var(--fn-line)}
-.proof dt {font-weight:bold;color:#493b9c}
+.proof dt {font-weight:bold;color:#b41c1c}
 .proof dd {margin:0}
 @media(max-width:610px){.proof>div{grid-template-columns:1fr;gap:4px}.offer header h1{text-wrap:wrap}}

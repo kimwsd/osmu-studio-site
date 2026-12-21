@@ -1,3 +1,4 @@
+import {serviceLabels} from '@/lib/service-labels';
 import {directory} from '@/lib/service-directory';
 import {baseUrl,JsonLd} from '@/lib/seo';
 
@@ -5,14 +6,21 @@ export function ServiceComparison(){
   const url=baseUrl+'/services/';
   return <section className="service-comparison" id="compare" aria-labelledby="comparison-title">
     <h2 id="comparison-title">무엇을 맡기고 어떤 결과물을 받을 수 있나요?</h2>
-    <table>
-      <caption>서비스 이름을 선택하면 준비할 자료와 작업 순서를 볼 수 있습니다.</caption>
-      <thead><tr><th scope="col">서비스</th><th scope="col">해결할 문제</th><th scope="col">받는 결과물</th></tr></thead>
-      <tbody>{directory.map(item=><tr id={item.key} key={item.key}>
-        <th scope="row"><a href={item.path+'/'}>{item.name} <span aria-hidden="true">↗</span></a></th>
-        <td>{item.description}</td><td><strong className="result-prefix">결과물 · </strong>{item.output}</td>
-      </tr>)}</tbody>
-    </table>
+    <p>서비스 이름을 선택하면 준비할 자료와 작업 순서를 볼 수 있습니다.</p>
+    <div className="service-list">
+     {directory.map((item,i)=><details name="services" id={item.key} key={item.key} open={i===0}>
+      <summary>
+       <span className="os-display" lang="en">{serviceLabels[item.key]||item.key}</span>
+       <span>{item.name}</span>
+       <i aria-hidden="true"/>
+      </summary>
+      <div className="service-answers">
+       <div><strong>해결할 문제</strong><p>{item.description}</p></div>
+       <div><strong>받는 결과물</strong><p>{item.output}</p></div>
+       <a href={item.path+'/'}>{item.name} 자세히 보기 ↗</a>
+      </div>
+     </details>)}
+    </div>
     <p>진단만 필요한지, 실제 제작과 운영까지 맡길지에 따라 견적이 달라집니다. <a href="/pricing/">비용과 의뢰 범위 확인하기</a></p>
     <JsonLd data={{'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,
       name:'오스무 스튜디오 서비스 비교',isPartOf:{'@id':baseUrl+'/#website'},

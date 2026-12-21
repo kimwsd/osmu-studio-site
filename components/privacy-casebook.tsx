@@ -5,7 +5,7 @@ import {BookOpen, X} from 'lucide-react';
 
 const dismissalKey = 'osmu-casebook-dismissed';
 
-export function PrivacyCasebook({href, cover}: {href: string; cover?: string}) {
+export function PrivacyCasebook({href}: {href: string; cover?: string}) {
   const [open, setOpen] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
   const interacted = useRef(false);
@@ -39,7 +39,6 @@ export function PrivacyCasebook({href, cover}: {href: string; cover?: string}) {
       }}><BookOpen size={18} aria-hidden="true"/> 사례집</button>
     <div id="casebook-panel" className="casebook-panel" hidden={!open}>
       <button className="casebook-close" type="button" aria-label="사례집 안내 닫기" onClick={close}><X size={18} aria-hidden="true"/></button>
-      {cover && <img src={cover} alt="12개 업종 고객의 구매 질문을 다룬 AI 검색 사례집 표지" width="320" height="180" />}
       <div className="casebook-copy"><h2>12개 업종의 AI 검색 사례집</h2>
       <p>제조 견적부터 숙소 예약까지, 고객이 구매 전에 던지는 질문을 가상 사례로 살펴보세요.</p>
       <a href={href}>업종별 사례 읽기 <span aria-hidden="true">↗</span></a></div>
