@@ -1,3 +1,4 @@
+import hero from '@/lib/hero-poster.generated.json';
 import {SearchChoices} from './search-choices';
 import {BuyerJourney} from './customer-journey';
 import {auditLink,faqs} from '@/lib/funnel-catalog';
@@ -21,12 +22,12 @@ const heroPlatforms=[
 function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
 export function HomeFunnel(){return <div className="fn-page">
  <section className="fn-hero">
-   <video aria-hidden="true" autoPlay loop muted playsInline poster="/funnel-media/columns-800.webp" preload="none">
+   <video aria-hidden="true" autoPlay loop muted playsInline poster={hero.poster} preload="none">
      <source media="(min-width: 901px) and (prefers-reduced-motion: no-preference)" src="/funnel-media/columns-1080.mp4" type="video/mp4"/>
    </video>
    <div>
      <div className="fn-platform-logos" role="group" aria-label="검색·AI 서비스">
-       {heroPlatforms.map(([name,src])=><img key={src} src={src} width={32} height={32} alt={name} title={name}/>)}
+       {heroPlatforms.map(([name,src])=><img key={src} fetchPriority="low" decoding="async" src={src} width={32} height={32} alt={name} title={name}/>)}
      </div>
      <h1>검색에서 발견되고,<br/>AI가 인용하는 브랜드로</h1>
      <p>오스무 스튜디오(OSMU STUDIO)는 천안에서 전국 기업의 검색 노출을 돕습니다. 구글·네이버 검색부터 AI 답변과 홈페이지, 문의 접수까지 고객이 어디에서 막히는지 확인하고 고칩니다.</p>
