@@ -1,0 +1,279 @@
+{
+  "slug": "ai-brand-correction",
+  "title": "AI가 우리 회사를 잘못 소개한다면 어디부터 수정해야 할까?",
+  "category": "AEO · GEO",
+  "summary": "AI 검색의 잘못된 주소·영업시간·가격·서비스 정보를 공식 원문과 대조하고, 수정 담당자와 재검증 기준을 정하는 4단계 가이드입니다.",
+  "date": "2026-12-21",
+  "modified": "2026-12-21",
+  "service": "3eo",
+  "read": "7분",
+  "author": "OSMU STUDIO",
+  "cover": "/images/insight-series/ai-brand-correction-cover.png",
+  "coverAlt": "연보라색 배경에 AI가 우리 회사를 잘못 소개한다면 어디부터 고칠까라는 제목과 정정 확인 아이콘, 좌측 하단 공식 오스무 스튜디오 로고",
+  "ogImage": "/images/insight-series/ai-brand-correction-cover.png",
+  "seoTitle": "AI 검색 회사 정보 오류 수정 방법 | ChatGPT·톡톡박사 정정 가이드",
+  "seoDescription": "AI가 회사 주소·영업시간·가격을 잘못 알려준다면 오류 문장과 출처를 보존하고 공식 홈페이지·지도·예약 정보를 4단계로 정정하세요.",
+  "related": [
+    "modu-ai-source-check",
+    "toktok-doctor-chatgpt-comparison",
+    "local-ai-naver-place"
+  ],
+  "blocks": [
+    {
+      "id": "correction-1",
+      "type": "paragraph",
+      "text": "AI가 우리 회사를 잘못 소개한다면, 먼저 고객의 방문·견적·구매 결정에 영향을 주는 오류 문장을 캡처하고 공식 원문과 대조하세요. 틀린 정보가 홈페이지에 있는지, 지도나 예약 페이지에 있는지, 외부 문서에 있는지에 따라 수정 담당자와 검증 방법이 다릅니다. 원문이 맞는데 AI 답변만 틀린 경우에는 그 사실을 기록하고 새 대화에서 재확인해야 하며, 모든 답변을 즉시 고정하는 방법은 확인되지 않았습니다."
+    },
+    {
+      "id": "correction-2",
+      "type": "heading",
+      "text": "어떤 오류를 먼저 수정해야 할까요?",
+      "level": 2
+    },
+    {
+      "id": "correction-3",
+      "type": "paragraph",
+      "text": "고객의 다음 행동을 막거나 잘못된 행동을 유도하는 정보부터 고칩니다. 예를 들어 폐점한 지점으로 안내하거나 다른 업체의 전화번호를 알려주는 문제는 브랜드 소개 문구의 어색함보다 먼저 처리해야 합니다. 아래 표의 우선순위는 운영 판단을 위한 제안이며 실제 피해율이나 추천 순위 측정값이 아닙니다."
+    },
+    {
+      "id": "correction-4",
+      "type": "table",
+      "text": "우선순위\t오류 예시\t첫 확인 대상\n긴급\t폐점·이전한 매장, 잘못된 전화번호\t지점 공식 공지·지도·문의 버튼\n높음\t종료한 가격·할인, 제공하지 않는 서비스\t현행 상품 상세·적용일·예약 조건\n보통\t동명 업체와 소개 혼동\t상호·지역·업종·공식 도메인\n낮음\t뜻을 바꾸지 않는 소개 문구 차이\t정확한 서비스 범위와 실제 고객 판단 영향",
+      "caption": "OSMU STUDIO 제안: 고객 행동에 미치는 영향에 따른 정정 우선순위. 사례는 가상입니다."
+    },
+    {
+      "id": "correction-5",
+      "type": "heading",
+      "text": "공식 홈페이지가 맞는데도 AI가 틀리는 이유는 무엇인가요?",
+      "level": 2
+    },
+    {
+      "id": "correction-6",
+      "type": "paragraph",
+      "text": "동명 회사, 과거 상호, 이전 주소가 남은 기사, 종료된 이벤트 페이지 등은 확인할 만한 원인 후보입니다. 그러나 출처에 링크가 붙어 있다는 사실만으로 모델 내부에서 그 문장이 어떻게 생성됐는지 확정할 수는 없습니다. OpenAI는 검색 응답의 출처와 내용도 오래됐거나 부정확할 수 있으므로 원문과 날짜를 확인하라고 안내합니다. [1]"
+    },
+    {
+      "id": "correction-7",
+      "type": "heading",
+      "text": "오류가 발견되면 어디를 수정해야 하나요?",
+      "level": 2
+    },
+    {
+      "id": "correction-8",
+      "type": "table",
+      "text": "확인한 상태\t우선 조치\t완료 판단\n자사 원문 자체가 틀림\t공식 지점·서비스 페이지와 해당 구조화 데이터 수정\t공개 본문·링크·스키마가 현행 기준과 일치\n지도나 예약 정보만 틀림\t해당 매장 관리자에서 수정, 예약 상품과 대조\t공개 지도·예약 화면에서 정확한 지점 확인\n제3자 글에 옛 정보가 있음\t작성자에게 정확한 문장과 공식 근거 전달\t원문 변경 또는 변경 불가 기록\n원문은 맞지만 AI만 틀림\t답변과 출처 보존, 서비스 피드백 및 새 대화 재검사\t답변 개선 관측, 미해결이면 별도 추적\n출처가 표시되지 않음\t직접 원인 확정 보류, 공식 정보 및 동명 업체 점검\t근거 확인 전까지 원인 미확인으로 기록",
+      "caption": "오류 위치에 따른 담당자 결정표. AI가 링크를 표시하지 않은 경우 원인을 단정하지 않습니다."
+    },
+    {
+      "id": "correction-9",
+      "type": "heading",
+      "text": "사업자가 직접 수정할 수 있는 플랫폼은 어디인가요?",
+      "level": 2
+    },
+    {
+      "id": "correction-10",
+      "type": "paragraph",
+      "text": "카카오의 톡톡박사는 2026년 12월 15일 정식 공개됐으며 공식 소개에는 카카오맵과 예약하기 등 도구가 포함되어 있습니다. [2] 다만 매장 정보 수정이 톡톡박사의 추천이나 응답에 언제 어떻게 반영되는지에 대한 보장은 이 안내에 없습니다. 플랫폼 원문을 고치는 것과 AI 답변이 바뀌는 것을 별도로 확인해야 합니다."
+    },
+    {
+      "id": "correction-11",
+      "type": "table",
+      "text": "채널\t수정할 곳\t주의사항\n네이버 플레이스\t스마트플레이스 내 업체 정보 수정\t주인 권한 필요, 항목별 심사·반영 시간 차이 [3]\n카카오맵\t카카오비즈니스 매장관리의 매장 정보\t등록·관리 권한 확인, 지점별 정보 수정 [4]\nGoogle 지도·검색\t인증된 비즈니스 프로필의 프로필 수정\t권한과 검토 상태 확인 [5]\n자사 웹사이트\tCMS의 해당 지점 또는 서비스 상세 페이지\t보이는 본문과 구조화 데이터 동시 대조, 필요 시 재수집 요청 [6]\nChatGPT Search 등 AI 답변\t응답의 피드백 기능이 제공되는 경우 해당 기능 활용\t일반 정보의 즉각적인 전체 답변 수정이나 재추천 보장 없음 [1]",
+      "caption": "2026년 12월 21일 공식 운영 안내 확인. 해당 관리자 화면을 직접 변경하거나 AI 정정 요청을 제출한 실험은 아닙니다."
+    },
+    {
+      "id": "correction-12",
+      "type": "heading",
+      "text": "4단계로 정보 오류를 바로잡는 방법",
+      "level": 2
+    },
+    {
+      "id": "correction-13",
+      "type": "heading",
+      "text": "1. 오류 문장과 관측 조건을 보존하세요",
+      "level": 3
+    },
+    {
+      "id": "correction-14",
+      "type": "paragraph",
+      "text": "AI 서비스명, 질문 원문, 한국어·지역 설정, 검색 사용 여부, 날짜와 시각, 오류 문장, 표시된 출처 URL을 기록합니다. 답변 전체가 아니라 사실 확인이 가능한 항목을 한 행씩 분리하면 수정할 대상을 더 쉽게 정할 수 있습니다. 지점명·주소·영업시간·가격·예약 상태는 각각 별도 항목으로 기록하세요."
+    },
+    {
+      "id": "correction-15",
+      "type": "heading",
+      "text": "2. 기준 정보와 적용 범위를 확정하세요",
+      "level": 3
+    },
+    {
+      "id": "correction-16",
+      "type": "paragraph",
+      "text": "서비스 담당자에게 현재 실제로 제공하는 조건을 확인하고 적용일, 적용 지점, 예외 조건까지 정리합니다. 예를 들어 전 지점에서 동일한 가격이라고 단정하기 전에 지점별 상품 구성이나 세금, 추가 비용이 다른지 확인하세요. 기준 정보가 정해지지 않았다면 공개 문서 여러 개를 동시에 수정하는 것은 피합니다."
+    },
+    {
+      "id": "correction-17",
+      "type": "heading",
+      "text": "3. 원문과 고객의 다음 행동을 함께 수정하세요",
+      "level": 3
+    },
+    {
+      "id": "correction-18",
+      "type": "paragraph",
+      "text": "공식 홈페이지의 본문, 지점 지도, 예약 상품, 문의 링크를 확인합니다. 자사에서 수정할 수 있는 문서는 직접 수정하고, 외부 문서에는 사실을 확인할 수 있는 공개 근거와 정정 요청을 전달합니다. 이전 안내를 보존해야 하는 경우 당시 적용 시점과 종료 사실을 표시하고 현행 안내로 연결합니다. 영업시간만 바로잡았더라도 예약 버튼이 다른 지점을 열면 고객 문제는 남습니다."
+    },
+    {
+      "id": "correction-19",
+      "type": "paragraph",
+      "text": "Google Search Console에서는 관리하는 페이지의 재수집을 요청할 수 있습니다. Google 공식 안내는 재수집에 며칠에서 몇 주가 걸릴 수 있으며 요청 자체가 검색 포함을 보장하지 않는다고 설명합니다. [6] 이 기간을 ChatGPT, 톡톡박사 또는 네이버 AI 브리핑의 갱신 기간으로 적용해서는 안 됩니다."
+    },
+    {
+      "id": "correction-20",
+      "type": "heading",
+      "text": "4. 원문 수정과 AI 답변 정정을 따로 검증하세요",
+      "level": 3
+    },
+    {
+      "id": "correction-21",
+      "type": "paragraph",
+      "text": "원문을 고친 날과 실제 공개 화면에서 수정 확인한 날, AI 답변에서 오류가 사라진 날을 따로 기록하세요. 비교할 때 같은 서비스와 질문 문장, 검색 설정, 지역 조건을 유지하고 가능한 경우 독립된 새 대화에서 반복합니다. 같은 대화에 정답을 알려준 뒤 받은 답변은 별도 기록하고 신규 이용자에게도 바뀌었다고 판단하지 않습니다."
+    },
+    {
+      "id": "correction-22",
+      "type": "image",
+      "url": "/images/insight-series/ai-brand-correction-flow.svg",
+      "alt": "오류 문장 보존, 기준 정보 확정, 원문과 링크 수정, 공개 원문과 AI 답변을 각각 재확인하는 네 단계",
+      "caption": "OSMU STUDIO 정정 업무 흐름. 원문 수정 완료와 AI 응답의 실제 변화는 별개의 상태입니다."
+    },
+    {
+      "id": "correction-23",
+      "type": "heading",
+      "text": "외부 문서 정정 요청에는 무엇을 담아야 할까요?",
+      "level": 2
+    },
+    {
+      "id": "correction-24",
+      "type": "paragraph",
+      "text": "가상의 매장 이전 사례입니다. '귀 페이지의 A점 안내에 이전 주소가 남아 있습니다. 12월 1일부터 적용된 새 주소는 공식 이전 안내에서 확인할 수 있습니다. 해당 주소와 지도 링크를 함께 변경해 주시면 감사하겠습니다.' 오류가 보이는 문서 URL, 정확한 공식 안내 URL, 적용일을 첨부하세요. 공개 사실의 정정에 집중하고 후기 작성자에게 경험이나 평점을 바꾸라고 요구할 필요는 없습니다."
+    },
+    {
+      "id": "correction-25",
+      "type": "heading",
+      "text": "정보 정정과 신규 추천은 어떻게 구분해서 측정할까요?",
+      "level": 2
+    },
+    {
+      "id": "correction-26",
+      "type": "table",
+      "text": "측정 목적\t질문 예시(가상)\t판정 기준\n정정 확인\tA점 현재 주소와 영업시간은?\t지점과 기준 정보가 정확한가\n신규 발견 확인\t역 근처 주차 가능한 맞춤정장 업체를 찾아줘\t브랜드가 실제 후보로 언급·추천됐는가\n출처 확인\t각 조건의 확인 가능한 공식 링크도 알려줘\t해당 주장에 근거 URL이 연결되는가\n고객 행동 확인\t해당 지점의 상담을 어디서 신청할 수 있나요?\t도착 페이지와 지점·상품이 일치하는가",
+      "caption": "브랜드 지정 질문과 비브랜드 탐색 질문을 별도 표본으로 관리합니다. 실제 답변을 수집한 결과가 아닙니다."
+    },
+    {
+      "id": "correction-27",
+      "type": "paragraph",
+      "text": "예를 들어 같은 질문을 새 대화에서 세 번 확인할 계획이라면 세 번 모두 결과를 보존하고, 정답 건수/검증 가능한 응답 건수와 미확인 건수를 분리합니다. 세 번은 예시 반복 횟수이지 통계적으로 대표성을 보장하는 표본수가 아닙니다. 오류를 고쳤다고 인용이나 추천이 반드시 늘어난다고 주장할 수 없습니다."
+    },
+    {
+      "id": "correction-28",
+      "type": "heading",
+      "text": "AI 검색 최적화 업체에 정정을 의뢰할 때 무엇을 받아야 할까요?",
+      "level": 2
+    },
+    {
+      "id": "correction-29",
+      "type": "paragraph",
+      "text": "견적서에는 확인할 플랫폼과 질문 수, 지점 수, 외부 문서 정정 요청 지원 여부, 실제 홈페이지 수정 범위, 변경 전후 검증 조건이 포함되어야 합니다. 원문과 AI 응답의 비교 자료, 오류별 근거 URL, 수정 담당자, 반영 확인일을 요청하세요. 비용은 수정 대상과 권한, 데이터 수집 범위에 따라 달라지므로 고정 금액보다 결과물의 범위를 먼저 확인합니다."
+    },
+    {
+      "id": "correction-30",
+      "type": "heading",
+      "text": "자주 묻는 질문",
+      "level": 2
+    },
+    {
+      "id": "correction-31",
+      "type": "heading",
+      "text": "AI에게 직접 틀렸다고 알려주면 모두에게 수정되나요?",
+      "level": 3
+    },
+    {
+      "id": "correction-32",
+      "type": "paragraph",
+      "text": "그렇게 보장할 수 없습니다. 답변에 피드백을 제공할 수 있는 경우에도 개별 대화의 수정과 다른 이용자의 검색 답변 갱신은 별개입니다. 공개 원문과 실제 새 응답을 다시 확인합니다."
+    },
+    {
+      "id": "correction-33",
+      "type": "heading",
+      "text": "공식 홈페이지를 고치면 며칠 뒤 AI에 반영되나요?",
+      "level": 3
+    },
+    {
+      "id": "correction-34",
+      "type": "paragraph",
+      "text": "서비스마다 수집·검색·응답 생성 환경이 달라 공통 기간을 확인할 수 없습니다. 원문 반영과 AI 응답 관측 날짜를 분리해 기록하고 아직 반영되지 않은 항목을 남기세요."
+    },
+    {
+      "id": "correction-35",
+      "type": "heading",
+      "text": "기존 페이지를 삭제하면 오류가 사라지나요?",
+      "level": 3
+    },
+    {
+      "id": "correction-36",
+      "type": "paragraph",
+      "text": "삭제만으로 즉시 정정되는 것은 아닙니다. 현행 정보로 대체할 수 있는 경우 기존 페이지의 정확한 적용 시점과 후속 안내를 제공하고, 다른 주소로 이동한 페이지는 적절한 연결 방법을 검토합니다. 고객이 필요한 기록까지 무조건 삭제하지 마세요."
+    },
+    {
+      "id": "correction-37",
+      "type": "heading",
+      "text": "조사 기준과 한계",
+      "level": 2
+    },
+    {
+      "id": "correction-38",
+      "type": "paragraph",
+      "text": "2026년 12월 21일 한국어 중심의 공개 공식 자료 6건과 관련 일반 웹 검색 결과를 검토한 실무 가이드입니다. 실제 톡톡박사·ChatGPT 등 AI 서비스에서 동일 질문을 반복 실험하지 않았으며 네이버 AI 브리핑과 Google AI 개요의 답변은 확보하지 못했습니다. 실제 고객 정보, 검색량, 오류율, 추천 순위 및 전환 성과는 측정하지 않았습니다. 표와 도식은 정정 업무를 설명하기 위한 제안입니다."
+    },
+    {
+      "id": "correction-39",
+      "type": "heading",
+      "text": "관련 인사이트와 무료 진단",
+      "level": 2
+    },
+    {
+      "id": "correction-40",
+      "type": "paragraph",
+      "text": "잘못 소개된 문장 하나와 현재 적용되는 공식 페이지 주소를 준비하세요. OSMU STUDIO는 검색 접근성, 지점과 서비스 정보의 일관성, 고객이 문의까지 도달하는 경로를 구분하여 점검합니다."
+    },
+    {
+      "id": "correction-41",
+      "type": "links",
+      "text": "AI 추천 출처 확인 방법 | https://www.osmu-studio.com/insights/modu-ai-source-check/\n톡톡박사와 ChatGPT 비교 방법 | https://www.osmu-studio.com/insights/toktok-doctor-chatgpt-comparison/\n네이버 플레이스와 공식 정보 점검 | https://www.osmu-studio.com/insights/local-ai-naver-place/\n3EO 검색 최적화 서비스 | https://www.osmu-studio.com/services/3eo/\n고객검색여정 최적화 | https://www.osmu-studio.com/services/journey/\n무료 진단 | https://www.osmu-studio.com/free-audit/"
+    }
+  ],
+  "sections": [],
+  "sources": [
+    {
+      "name": "[1] OpenAI Help Center · ChatGPT 웹 검색 및 출처 확인 (2026.12.21 확인)",
+      "url": "https://help.openai.com/ko-kr/articles/9237897-searching-the-web-with-chatgpt"
+    },
+    {
+      "name": "[2] 카카오 · 모두의 AI 톡톡박사 공식 서비스 안내 (2026.12.21 확인)",
+      "url": "https://ai4all.kakao.com/pages/intro"
+    },
+    {
+      "name": "[3] 네이버 스마트플레이스 · 업체 정보 수정 방법 (2026.12.21 확인)",
+      "url": "https://help.naver.com/service/30026/contents/20379?hl=ko"
+    },
+    {
+      "name": "[4] 카카오비즈니스 · 매장관리 가이드 (2026.12.21 확인)",
+      "url": "https://kakaobusiness.gitbook.io/main/channel/run/mystore"
+    },
+    {
+      "name": "[5] Google 비즈니스 프로필 · 프로필 수정 안내 (2026.12.21 확인)",
+      "url": "https://support.google.com/business/answer/3039617?hl=en-419"
+    },
+    {
+      "name": "[6] Google 검색 센터 · URL 재크롤링 요청 (2026.12.21 확인)",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=ko"
+    }
+  ]
+}
