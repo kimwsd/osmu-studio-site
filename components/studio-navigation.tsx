@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronDown, FileText, Layers, Menu, Route, Search, SlidersHorizontal, Workflow, X, type LucideIcon} from 'lucide-react';
+import {ConsultationLinks} from './consultation-links';
 import {platformSolutions} from '@/lib/solution-links';
 import {auditLink, blueprints, servicePaths, services, solutionLinks, toolsList} from '@/lib/funnel-catalog';
 
@@ -28,7 +29,7 @@ const groups: Group[] = [
     ['커머스 · 자사몰','상품 선택과 실제 주문','/work/commerce/',ChartNoAxesCombined]]},
 ];
 
-export function StudioNavigation({onDeck,home=false}:{onDeck:()=>void;home?:boolean}) {
+export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:()=>void;home?:boolean;contactPage?:boolean}) {
   const [panel,setPanel]=useState<string|null>(null);
   const [mobile,setMobile]=useState(false);
   const [pinned,setPinned]=useState(false);
@@ -91,6 +92,7 @@ export function StudioNavigation({onDeck,home=false}:{onDeck:()=>void;home?:bool
         onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setPanel(g.label);setPinned(true);requestAnimationFrame(()=>shell.current?.querySelector<HTMLAnchorElement>('#osmu-navigation .osmu-nav-offer')?.focus())}}}>
         <ChevronDown aria-hidden="true"/></button></div>)}</div>
       <a className="osmu-bar-contact" href="/contact/">CONTACT US</a>
+      {home&&<ConsultationLinks placement="bar" contact={contactPage} onNavigate={()=>close()}/>}
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>
     <nav id="osmu-navigation" hidden={!shown} data-view={mobile?'mobile':'desktop'} aria-label="하위 메뉴">

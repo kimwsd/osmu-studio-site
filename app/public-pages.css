@@ -219,27 +219,20 @@ body:has(.os-inner[data-group=services][data-index]) .os-head:not([data-scrolled
  .os-inner .work-index .fn-grid .work-card{min-height:270px}
  .os-inner .work-index .wc-filters button,.os-inner[data-index] .fn-tabs a{padding-inline:14px}
 }
-/* Keep both actions visible, with space reserved while a form is in use. */
+html:has(.os-inner){scroll-padding-bottom:16px}
+@media(min-width:881px){
 html:has(.os-inner){scroll-padding-bottom:104px}
-body:has(.os-inner) .os-footer~.osmu-kakao{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));transform:none}
-body:has(.os-inner) .os-footer~:is(.os-contact,.osmu-kakao):focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 6px black}
-body:has(.os-inner :is(input,textarea,select):focus) .os-footer~:is(.os-contact,.osmu-kakao){visibility:hidden}
-@media(max-width:880px){
- body:has(.os-inner) .os-footer~:is(.os-contact,.osmu-kakao){width:calc(50% - 20px);height:44px;min-height:44px;bottom:calc(14px + env(safe-area-inset-bottom));gap:4px;right:16px;padding-inline:12px}
- body:has(.os-inner) .os-footer~.os-contact{left:16px;right:auto}
-}
-@media(max-width:350px){
-}
-
+body:has(.os-inner) .os-consult-end>:is(.os-contact,.osmu-kakao):focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 6px black}
+body:has(.os-inner :is(input,textarea,select):focus) .os-consult-end>:is(.os-contact,.osmu-kakao){visibility:hidden}
 
 /* Reading and editing take priority over the floating shortcuts. */
-body:has(.os-inner) .os-head[data-away]~:is(.os-contact,.osmu-kakao):not(:focus-visible){
+body:has(.os-inner) .os-head[data-away]~.os-consult-end>:is(.os-contact,.osmu-kakao):not(:focus-visible){
   transform:translateY(calc(110% + 48px));opacity:0;pointer-events:none
 }
-body:has(.os-inner) .os-head[data-away]~.os-footer:is(:focus-within,[data-visible])~:is(.os-contact,.osmu-kakao),
-body:has(.os-inner) .os-head[data-away]~:is(.os-contact,.osmu-kakao):focus-visible{opacity:1;pointer-events:auto;transform:none}
-@media(max-width:1339px){
- body:has(.os-inner:is([data-group=contact],[data-group=free-audit])) .os-head~.os-footer~:is(.os-contact,.osmu-kakao){
+body:has(.os-inner) .os-head[data-away]~.os-footer:is(:focus-within,[data-visible])~.os-consult-end>:is(.os-contact,.osmu-kakao),
+body:has(.os-inner) .os-head[data-away]~.os-consult-end>:is(.os-contact,.osmu-kakao):focus-visible{opacity:1;pointer-events:auto;transform:none}
+@media (max-width:1339px){
+ body:has(.os-inner:is([data-group=contact],[data-group=free-audit])) .os-head~.os-footer~.os-consult-end>:is(.os-contact,.osmu-kakao){
    position:absolute;bottom:auto;margin-top:-72px;transform:none;opacity:1;pointer-events:auto
  }
 }
@@ -247,7 +240,8 @@ body:has(.os-inner) .os-head[data-away]~:is(.os-contact,.osmu-kakao):focus-visib
  body:has(.os-inner:is([data-group=contact],[data-group=free-audit])) .os-contact{right:var(--edge);bottom:calc(84px + env(safe-area-inset-bottom));width:var(--cta-width)}
 }
 @media(prefers-reduced-motion:no-preference){
- body:has(.os-inner) .os-footer~:is(.os-contact,.osmu-kakao){transition:opacity .18s,transform .24s}
+ body:has(.os-inner) .os-footer~.os-consult-end>:is(.os-contact,.osmu-kakao){transition:opacity .18s,transform .24s}
+}
 }
 @media(max-width:880px){
  .os-inner[data-group=contact] .os-mast{font-size:min(9.8vw,60px)}

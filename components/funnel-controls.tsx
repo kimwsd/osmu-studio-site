@@ -44,7 +44,7 @@ export function FunnelHeader(){
  useEffect(()=>{setMagnet(null)},[path]);
  return <><header className="fn-head os-head">
  <ChecklistButton banner/>
- <StudioNavigation home key={path} onDeck={()=>setMagnet('deck')}/></header>
+ <StudioNavigation home contactPage={path==='/contact/'||path==='/contact'} key={path} onDeck={()=>setMagnet('deck')}/></header>
  {magnet&&<dialog ref={dialog} className="fn-dialog" onClose={()=>setMagnet(null)} aria-labelledby="magnet-title"><button className="fn-close" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button><h2 id="magnet-title">{resources[magnet].title}</h2><LeadForm kind={magnet}/></dialog>}</>;
 }
 function BriefChoice({name,title,options,onClear}:{name:string;title:string;options:string[];onClear:()=>void}){
