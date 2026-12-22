@@ -25,7 +25,10 @@ export function funnelMeta(path:string):Metadata{
 export function graph(isHome:boolean,isAbout=false){
  const id=baseUrl+'/#organization';
  return {'@context':'https://schema.org','@graph':[
- {'@type':['ProfessionalService','Organization'],'@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,logo:baseUrl+'/logo.svg',image:baseUrl+'/osmu-logo-share-20261109.png',sameAs:[officialChannels.kakao,officialChannels.naver,officialChannels.instagram,officialChannels.tistory],areaServed:{'@type':'Country',name:'대한민국'},
+ {'@type':['ProfessionalService','Organization'],'@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,
+ priceRange:'업종과 작업 범위에 따라 별도 견적',
+ contactPoint:{'@type':'ContactPoint',contactType:'프로젝트 상담 및 견적 문의',url:officialChannels.kakao+'/chat',availableLanguage:'ko'},
+ logo:baseUrl+'/logo.svg',image:baseUrl+'/osmu-logo-share-20261109.png',sameAs:[officialChannels.kakao,officialChannels.naver,officialChannels.instagram,officialChannels.tistory],areaServed:{'@type':'Country',name:'대한민국'},
  address:{'@type':'PostalAddress',streetAddress:business.address.replace(/^천안시 /,''),addressLocality:'천안시',addressRegion:'충청남도',postalCode:'31163',addressCountry:'KR'},mainEntityOfPage:{'@id':baseUrl+'/about/#webpage'},
  knowsAbout:['AEO','GEO','SEO','On-page Optimization','Customer Search Journey Optimization','Conversion-Focused Web Development','Performance Marketing','Content Production','AX Automation'],
  hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:directory.map(({path,name})=>({'@type':'Offer',url:baseUrl+path+'/',itemOffered:{'@type':'Service','@id':baseUrl+path+'/#service',name,url:baseUrl+path+'/'}}))}},
