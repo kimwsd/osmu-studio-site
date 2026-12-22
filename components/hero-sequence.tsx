@@ -1,87 +1,81 @@
 'use client';
 
-import {useRef, useState, type CSSProperties} from 'react';
+import {useRef, useState} from 'react';
 import './hero-sequence.css';
 
-// Positions are in the same 1600 x 800 viewBox across the four graphic scenes.
-const descent = [-155, -70, -78, 2, -48, -125, 25, 83, 148, 54];
-const slices = [0, 24, 46, 82, 106, 134, 151, 175, 199, 209, 234, 242];
+// Project local radial and vertical axes into the screen. Each ellipse can
+// now rotate in its own cross-section without recalculating paths per frame.
+const count = 168;
+const {cos, sin, PI} = Math;
+const tilt = .66, roll = -.63;
 
-function RegistrationMarks(){
-  return <g stroke="currentColor" strokeWidth="1.6" fill="none" className="reel-marks">
-    <path d="M82 119h36m-18-18v36M1330 665h44m-22-22v44M1450 196h-130v-130h130zM357 701H240V584h117z"/>
-    <path strokeWidth="12" d="M1444 196h12M234 584h12"/>
-  </g>;
+function project(x:number, y:number, z:number){
+  const v = y*cos(tilt) - z*sin(tilt);
+  return [x*cos(roll)-v*sin(roll), x*sin(roll)+v*cos(roll)];
 }
 
-function BrandMask(){
-  // Reveal pieces of the actual SVG in different directions. No reset of its proportions.
-  return <svg width="0" height="0" aria-hidden="true" className="reel-mask">
-    <defs>
-      <clipPath id="osmu-brand-reveal" clipPathUnits="objectBoundingBox">
-        {slices.slice(0,-1).map((x,i)=>
-          <rect key={x} x={x/242} y="0" width={(slices[i+1]-x+.4)/242} height="1"
-            style={{animationDelay:(4.49+((i*7)%11)*.066)+'s',transformOrigin:'50% '+[65,26,85,47][i%4]+'%'}}/>
-        )}
-      </clipPath>
-    </defs>
-  </svg>;
-}
+const slices = Array.from({length:count}, (_,i)=>{
+  const angle = (i/count - .25)*2*PI;
+  const c = cos(angle), s = sin(angle);
+  const twist = angle*1.5 + .73;
+  const radius = 272 + 12*cos(3*angle-.3);
+  const [x,y] = project(radius*c, radius*s, 38*sin(3*angle+.9));
+  const u = project(c*cos(twist), s*cos(twist), sin(twist));
+  const v = project(-c*sin(twist), -s*sin(twist), cos(twist));
+  const matrix = [...u,...v,450+x,450+y].map(n=>Number(n.toFixed(4))).join(' ');
+  return {matrix, depth:Math.min(i,count-i)};
+}).sort((a,b)=>a.depth-b.depth);
 
 export function HeroSequence(){
-  const [finished,setFinished]=useState(false);
-  const skip=useRef<HTMLButtonElement>(null);
+  const [finished,setFinished] = useState(false);
+  const scroll = useRef<HTMLAnchorElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
+
   function finish(){
-    if(document.activeElement===skip.current){
-      skip.current?.parentElement?.querySelector<HTMLAnchorElement>('.os-scroll')?.focus({preventScroll:true});
-    }
+    if(document.activeElement===skip.current) scroll.current?.focus({preventScroll:true});
     setFinished(true);
   }
-  if(finished)return null;
-  return <>
-    <BrandMask/>
-    <div className="os-reel" aria-hidden="true" onAnimationEnd={event=>{
-      // ::before and ::after also report this div as their animation target.
-      if(event.animationName==="os-field" && event.target===event.currentTarget)finish();
-    }}>
-      <svg className="reel-shot reel-search" viewBox="0 0 1600 800">
-        <RegistrationMarks/>
-        <text x="800" y="549" textAnchor="middle" fontSize="417" textLength="1610" lengthAdjust="spacingAndGlyphs">SEARCH</text>
-      </svg>
-      <svg className="reel-shot reel-wave" viewBox="0 0 1600 800">
-        <path d="M1024 86V202H1480V86H1170" stroke="#777" fill="none"/>
-        <text x="1253" y="155" textAnchor="middle" fontSize="26">CONVERSION</text>
-        <path className="reel-points" d="M128 622h35v35h-35zM812 504h24v24h-24zM1474 80h12v12h-12z"/>
-        {Array.from('CONVERSION',(glyph,i)=>
-          <text key={i} x={94+i*156} y="477" fontSize="208" textAnchor="middle"
-            style={{'--to':descent[i]+'px',animationDelay:(1.41+(9-i)*.038)+'s'} as CSSProperties}
-            className="reel-letter">{glyph}</text>
+
+  return <section className="os-intro" aria-label="오스무 스튜디오" data-playing={!finished || undefined}>
+    <div className="os-signature">
+      <span className="os-disciplines" lang="en">SEO <i/> AEO <i/> GEO</span>
+      <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
+      <p>검색과 AI 답변에서<br/>브랜드가 발견되는 방식을 설계합니다.</p>
+    </div>
+    <div className="os-lens" aria-hidden="true">
+      <svg viewBox="0 0 900 900" focusable="false" fill="url(#os-glass)" stroke="url(#os-rim)" strokeWidth="2">
+        <defs>
+          <linearGradient id="os-glass" x1="0%" y1="70%" x2="100%" y2="30%">
+            <stop stopColor="#ff4722"/>
+            <stop offset=".09" stopColor="#ee1906"/>
+            <stop offset=".39" stopColor="#740305"/>
+            <stop offset=".68" stopColor="#200105"/>
+            <stop offset=".9" stopColor="#690000"/>
+            <stop offset="1" stopColor="#ff2409"/>
+          </linearGradient>
+          <linearGradient id="os-rim" x1="0%" y1="10%" x2="90%" y2="90%">
+            <stop stopColor="#ff2914"/>
+            <stop offset=".24" stopColor="#ffad83"/>
+            <stop offset=".56" stopColor="#ff2712"/>
+            <stop offset=".84" stopColor="#a70500"/>
+            <stop offset="1" stopColor="#ff5031"/>
+          </linearGradient>
+        </defs>
+        {slices.map(({matrix},index)=>
+          <g key={index} transform={`matrix(${matrix})`}>
+            <ellipse rx="157" ry="80" onAnimationEnd={index===0 ? finish : undefined}/>
+          </g>
         )}
       </svg>
-      <svg className="reel-shot reel-ai" viewBox="0 0 1600 800">
-        <g className="reel-drawing">
-          <path fill="none" stroke="#888" strokeWidth="1.4"
-            d="M93 254v-32h32M354 222h32v32M93 429v32h32M354 461h32v-32M890 426h635v180H890zM414 685h405M152 111h50m-25-25v50M1126 143h230v72h-230z"/>
-          <path className="reel-points" d="M93 91h21v21H93zM1515 416h20v20h-20zM1110 199h32v32h-32z"/>
-          <text x="1240" y="191" textAnchor="middle" fontSize="32">SEO · AEO · GEO</text>
-          <text fontSize="19" x="400" y="337">SEARCH<tspan x="400" dy="22">CONTENT</tspan><tspan x="400" dy="22">ANALYTICS</tspan></text>
-        </g>
-        <g className="reel-focus">
-          <text x="100" y="440" fontSize="294" letterSpacing="-19">AI</text>
-        </g>
-        <text className="reel-title" x="76" y="604" fontSize="182" textLength="1448" lengthAdjust="spacingAndGlyphs">OPTIMIZATION</text>
-      </svg>
-      <svg className="reel-shot reel-stack" viewBox="0 0 1600 800">
-        <RegistrationMarks/>
-        <g className="reel-type">
-          {[-1,0,1].map(i=><text key={i} x="800" y={600+i*579} fontSize="570"
-            textLength="1150" lengthAdjust="spacingAndGlyphs" textAnchor="middle">3EO</text>)}
-        </g>
-        <text transform="translate(47 755) rotate(-90)" fontSize="17" letterSpacing="2">SEARCH　 +　 CONTENT　 +　 ANALYTICS</text>
-        <text transform="translate(1552 82) rotate(90)" fontSize="17" letterSpacing="2">SEO　 /　 AEO　 /　 GEO</text>
-      </svg>
     </div>
-    <button type="button" className="os-skip-film" ref={skip} onClick={finish}
-      aria-label="인트로 건너뛰기">SKIP <span aria-hidden="true">⟶</span></button>
-  </>;
+    <div className="os-intro-controls">
+      <a ref={scroll} href="#vision" className="os-scroll" aria-label="다음 섹션으로 스크롤">
+        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
+          <path d="M9 1v19m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="1.5"/>
+        </svg>
+        SCROLL
+      </a>
+      {!finished && <button ref={skip} type="button" className="os-skip-film" aria-label="인트로 건너뛰기" onClick={finish}>SKIP ↘</button>}
+    </div>
+  </section>;
 }

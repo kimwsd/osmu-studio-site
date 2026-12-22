@@ -9,28 +9,22 @@ const home = read('home.html');
 const index = read('index.html');
 const css = read('osmu.css');
 
-const sectionPosition = (source, id) => source.indexOf(`<section id="${id}"`);
-
 test('keeps home and index synchronized', () => {
   assert.equal(home, index);
 });
 
-test('presents the approved narrative in reading order', () => {
-  const ids = [
-    'point-of-view',
-    'work',
-    'approach',
-    'capabilities',
-    'right-moment',
-    'studio',
-    'faq',
-    'contact',
-  ];
-  const positions = ids.map(id => sectionPosition(home, id));
-  positions.forEach((position, index) => {
-    assert.notEqual(position, -1, `${ids[index]} section is missing`);
-  });
-  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+test('archived home leads from the brand hero to work, services, FAQ and the footer inquiry', () => {
+  const selectors = ['section.hero', '#work', '#approach', '#capabilities', '#right-moment',
+    '#studio', '#faq', 'footer .osmu-footer-cta[href="contact.html"]'];
+  const doc = require('node-html-parser').parse(home);
+  let previous = -1;
+  for (const selector of selectors) {
+    const matches = doc.querySelectorAll(selector);
+    assert.equal(matches.length, 1, selector);
+    const position = matches[0].range[0];
+    assert.ok(position > previous, selector + ' out of order');
+    previous = position;
+  }
 });
 
 test('removes duplicated legacy arguments', () => {

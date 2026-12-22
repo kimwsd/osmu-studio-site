@@ -1,4 +1,5 @@
 import {DecisionAnswer} from './decision-answer';
+import {SearchBrief} from './search-choices';
 import {CheonanExample} from './cheonan-examples';
 import {AboutStudio} from './customer-journey';
 import {StudyHero,StudyReport} from './solution-study';
@@ -26,11 +27,14 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   const sector=workCases.find(s=>path==='/solutions/'+s.slug);
   const service=path.startsWith('/services/')?serviceExamples[slug]:undefined;
   const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>가상 프로젝트에서 실제로 검토할 정보와 고객사가 인계받는 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
-  if(path==='/solutions')return <article className="fn-section"><h1>우리 회사에 맞는 마케팅 솔루션 찾기</h1><p>“AI가 우리 가격을 잘못 알려줘요”처럼 막힌 일이 분명하면 업무별 솔루션부터 살펴보세요. 무엇이 문제인지 아직 모른다면 아래에서 우리 업종을 골라 고객이 비교하는 조건과 신청 과정을 확인할 수 있습니다.</p><h2>지금 해결할 업무로 찾기</h2>
+  if(path==='/solutions')return <article className="fn-section"><h1>검색부터 문의까지, 어디에서 고객을 놓치고 있나요?</h1>
+    <p>고객이 쓰는 검색어를 모르거나 AI가 잘못된 가격을 알려준다면 아래에서 해당 문제를 골라보세요. 업종을 선택하면 실제로 어떤 정보를 비교해야 하는지 예시를 볼 수 있습니다.</p>
+    <nav className="route-links" aria-label="솔루션 찾기"><a href="#by-task">해결할 문제 ↓</a><a href="#by-industry">우리 업종 ↓</a><a href="#by-example">업종별 예시 ↓</a></nav>
+    <h2 id="by-task">지금 해결할 문제</h2>
     <DirectoryCards paths={platformSolutions.map(([id])=>'/solutions/'+id)}/>
     <DecisionAnswer path={path}/>
-    <h2>업종과 사업 단계로 찾기</h2><DirectoryCards paths={solutions.map(s=>'/solutions/'+s.slug)}/>
-    <h2>업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
+    <h2 id="by-industry">업종과 사업 단계로 찾기</h2><DirectoryCards paths={solutions.map(s=>'/solutions/'+s.slug)}/>
+    <h2 id="by-example">업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
   </article>;
   const study=studyFor(path);
   if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug}/></>;
@@ -48,6 +52,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     const split=(product||service||path.startsWith('/services/'))&&introEnd>=0?introEnd+'</section>'.length:markup.length;
     return <><div className={'restored-page '+(product?'sp-page':'')}>
       <div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(0,split)}}/>
+      <SearchBrief path={path}/>
       <DecisionAnswer path={path}/>
       {split<markup.length&&<div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(split)}}/>}
      </div>

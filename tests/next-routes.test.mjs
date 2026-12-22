@@ -1,21 +1,165 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-const base=process.env.TEST_BASE_URL||'http://127.0.0.1:3000';
-const routes=['/','/work','/studio','/services','/process','/contact','/privacy','/terms','/services/branding','/services/ci-bi','/services/space-branding','/services/brand-film','/services/web-digital','/services/marketing','/services/packaging','/work/identity-system','/work/cafe-mono','/admin.html','/robots.txt','/sitemap.xml'];
+import {readFileSync} from 'node:fs';
+import {parse} from 'node-html-parser';
+import {page, read, request, styles} from './helpers/next-site.mjs';
 
-test('legacy packaging service opens the current graphic design service',async()=>{
-  const html=await(await fetch(base+'/services/packaging/')).text();
-  assert.match(html,/<h1>Graphic Design<\/h1>/);
-  assert.match(html,/rel="canonical" href="https:\/\/osmu-studio.com\/services\/space-branding\/"/);
+const canonical = 'https://www.osmu-studio.com';
+const inventory = JSON.parse(readFileSync('lib/funnel-routes.json','utf8'));
+const services = ['3eo','onpage','journey','website','content','performance','ax'].map(id=>'/services/'+id+'/');
+
+async function retired(path) {
+  const res = await request(path);
+  assert.equal(res.status,410,path);
+  assert.match(res.headers.get('x-robots-tag'),/noindex/,path);
+  await res.text();
+}
+
+test('removed packaging URLs stay explicitly retired, not aliases for unrelated services', async()=>{
+  for(const path of ['/services/packaging/','/service-packaging.html','/services/space-branding/']) await retired(path);
 });
-test('exported navigation CSS retains standard backdrop blur after optimization',async()=>{const html=await(await fetch(base+'/')).text();const styles=[...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m=>m[1]);assert.ok(styles.length);const css=(await Promise.all(styles.map(async href=>(await fetch(base+href)).text()))).join('\n');const rules=[...css.matchAll(/\.site-header\.is-compact\{([^}]+)\}/g)].map(m=>m[1]);assert.ok(rules.some(rule=>/(?:^|;)backdrop-filter:blur\(18px\)/.test(rule)),'Standard backdrop-filter must survive the production CSS optimizer for mobile Chromium and modern Safari');});
-test('sitemap lists canonical content pages instead of noindex redirect bridges',async()=>{const xml=await (await fetch(base+'/sitemap.xml')).text();const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);assert.ok(urls.length>0);for(const url of urls){const path=new URL(url).pathname;assert.ok(path.endsWith('/'),`${url}: missing canonical trailing slash`);const response=await fetch(base+path);assert.equal(response.status,200,url);const html=await response.text();assert.doesNotMatch(html,/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/,url);assert.match(html,/<h1[\s>]/,url);assert.ok(html.includes(`rel="canonical" href="${url}"`),url);}});
-test('Next.js pages and retained admin respond successfully',async()=>{for(const path of routes){const response=await fetch(base+path);assert.equal(response.status,200,path);}});
-test('legacy inbound URLs include static redirect bridges',async()=>{for(const [from,to]of [['/home.html','/'],['/work.html','/work/'],['/service-branding.html','/services/branding/'],['/project-cafe-mono.html','/work/cafe-mono/'],['/project.html?slug=identity-system','/project/']]){const response=await fetch(base+from);assert.equal(response.status,200,from);const html=await response.text();assert.ok(html.includes(`url=${to}`),from);assert.ok(html.includes('location.search'),from);}});
-test('unknown project and service pages return 404',async()=>{for(const path of ['/work/does-not-exist','/services/does-not-exist'])assert.equal((await fetch(base+path)).status,404,path)});
-test('static host does not expose a server inquiry endpoint',async()=>{assert.equal((await fetch(base+'/api/inquiries')).status,404);assert.equal((await fetch(base+'/api/inquiries',{method:'POST',body:'{}'})).status,405)});
-test('showreel supports byte-range playback',async()=>{const html=await(await fetch(base+'/studio/')).text();const src=html.match(/<video[^>]*src="([^"]+)"/)?.[1];assert.ok(src,'Studio must reference a showreel');const response=await fetch(base+src,{headers:{Range:'bytes=0-1023'}});assert.equal(response.status,206);assert.equal((await response.arrayBuffer()).byteLength,1024);assert.match(response.headers.get('content-range'),/^bytes 0-1023\/\d+$/)});
-test('homepage connects the hero directly to the portfolio without a showreel',async()=>{const html=await(await fetch(base+'/')).text();assert.match(html,/home-video-hero/);assert.match(html,/pollyanna-landscape\.mp4/);assert.doesNotMatch(html,/home-showreel|Moving Image/);assert.match(html,/home-portfolio-grid/);const [portfolio,grid]=await Promise.all(['components/home-portfolio.tsx','components/work-grid.tsx'].map(path=>readFile(path,'utf8')));assert.match(portfolio,/initialLimit=\{28\}/);assert.match(portfolio,/moreStep=\{28\}/);assert.match(grid,/current\+\(moreStep\?\?projects\.length\)/);});
-test('work page keeps every planned portfolio category visible',async()=>{const html=await(await fetch(base+'/work/')).text();for(const category of ['Brand Strategy','Branding','BI/CI','UX/UI','WEB/APP','Character','Package','Graphic Design','Motion Graphic','Film','Photograph','AI Visual Studio','Marketing'])assert.ok(html.includes(`>${category}<`),category);});
-test('exported pages provide current search and AI discovery signals',async()=>{const [home,process,project,legacy,robots,sitemap,llms]=await Promise.all(['/','/process/','/work/identity-system/','/work/cafe-mono/','/robots.txt','/sitemap.xml','/llms.txt'].map(path=>fetch(base+path)));const [homeHtml,processHtml,projectHtml,legacyHtml,robotsText,sitemapText,llmsText]=await Promise.all([home.text(),process.text(),project.text(),legacy.text(),robots.text(),sitemap.text(),llms.text()]);assert.match(homeHtml,/<meta[^>]+name="description"/);assert.match(homeHtml,/sameAs/);assert.match(processHtml,/FAQPage/);assert.match(projectHtml,/<meta[^>]+name="description"[^>]+content=".{80,}/);assert.match(legacyHtml,/noindex, follow/);assert.match(robotsText,/OAI-SearchBot/);assert.match(robotsText,/PerplexityBot/);assert.match(sitemapText,/<lastmod>/);assert.doesNotMatch(sitemapText,/cafe-mono/);assert.match(llmsText,/오스무 스튜디오/);});
+
+test('the fixed promo and single chat launcher remain in the header on public pages', async()=>{
+  const home=await page('/');
+  const contact=await page('/contact/');
+  for(const doc of [home,contact,await page('/services/geo/'),await page('/insights/')]){
+    assert.ok(doc.querySelector('header.os-head button.os-promo[aria-haspopup=dialog]'));
+    assert.ok(doc.querySelector('button.osmu-bar-mobile[aria-controls=osmu-navigation]'));
+    assert.equal(doc.querySelectorAll('header.os-head button.os-chat-toggle[aria-controls="os-chat"][aria-haspopup=dialog]').length,1);
+    assert.equal(doc.querySelectorAll('.os-quick,.os-consult,.osmu-bar-contact,.os-menu-contact').length,0);
+    const panel=doc.querySelector('dialog#os-chat');
+    assert.equal(panel.hasAttribute('open'),false);
+    assert.ok(panel.querySelector('button[aria-label="상담 창 닫기"]'));
+    assert.equal(panel.querySelector('a').getAttribute('href'),'https://jv737.channel.io');
+    assert.ok(panel.querySelector('a.os-chat-channel[target="_blank"][rel="noopener noreferrer"]'));
+    assert.ok(panel.querySelector('a[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"] svg'));
+    assert.equal(panel.querySelector('.os-chat-brief').getAttribute('href'),doc===contact?'#project-brief':'/contact/');
+  }
+  assert.ok(contact.querySelector('#project-brief'));
+  const css=await styles(home);
+  assert.match(css,/\.os-head\.fn-head\{position:fixed/);
+  assert.doesNotMatch(css,/\.os-head\[data-away\]|\.os-quick|\.os-consult-start/);
+  assert.match(css,/button\.os-chat-toggle\{[^}]*min-height:44px/);
+});
+
+test('all sitemap URLs are canonical, indexable HTML with one heading',async()=>{
+  const urls = parse(await read('/sitemap.xml')).querySelectorAll('loc').map(e=>e.text);
+  assert.equal(new Set(urls).size,urls.length);
+  for(const path of ['/','/work/','/insights/','/contact/',...services]) assert.ok(urls.includes(canonical+path),path);
+  for(const url of urls) {
+    const {pathname,origin} = new URL(url);
+    assert.equal(origin,canonical);
+    assert.ok(pathname.endsWith('/'),url);
+    const doc = await page(pathname);
+    assert.equal(doc.querySelectorAll('h1').length,1,url);
+    assert.match(doc.querySelector('meta[name=robots]')?.getAttribute('content')??'',/^index,\s*follow\b/,url);
+    assert.equal(doc.querySelector('link[rel=canonical]')?.getAttribute('href'),url,url);
+  }
+});
+
+test('public pages and admin respond, with slash normalization and admin excluded from search',async()=>{
+  for(const path of ['/','/about/','/work/','/services/','/process/','/contact/','/privacy/','/terms/',...services,'/robots.txt','/sitemap.xml']) {
+    assert.ok((await read(path)).length>0,path);
+  }
+  for(const path of ['/services','/work','/contact','/work/manufacturing']) {
+    const res=await request(path);
+    assert.equal(res.status,308,path);
+    assert.equal(new URL(res.headers.get('location'),canonical).pathname,path+'/');
+  }
+  assert.match((await page('/admin/')).querySelector('meta[name=robots]').getAttribute('content'),/noindex/);
+});
+
+test('legacy redirects preserve campaign parameters, retired routes return 410',async()=>{
+  assert.equal(inventory.redirect['/home.html'],'/');
+  assert.equal(inventory.redirect['/admin.html'],'/admin/');
+  assert.equal(inventory.redirect['/work.html'],'/work/');
+  assert.equal(inventory.redirect['/studio'],'/about/');
+  for(const [from,to] of Object.entries(inventory.redirect)) {
+    const res=await request(from+'?utm_source=qa');
+    assert.equal(res.status,301,from);
+    const url=new URL(res.headers.get('location'),canonical);
+    assert.equal(url.pathname+url.hash,to,from);
+    assert.equal(url.searchParams.get('utm_source'),'qa',from);
+    await res.text();
+  }
+  for(const path of ['/service-branding.html','/project-cafe-mono.html','/project.html?slug=identity-system',
+    '/work/identity-system/','/work/cafe-mono/','/work/odd-hours/','/work/mora/','/work/zest-club/','/work/dianas/','/work/bastet/']) await retired(path);
+});
+
+test('unknown project and service URLs return 404 after slash normalization',async()=>{
+  for(const path of ['/work/does-not-exist/','/services/does-not-exist/']) {
+    assert.equal((await request(path)).status,404,path);
+  }
+});
+
+test('retired inquiries API is absent and the live leads handler rejects foreign origins',async()=>{
+  for(const method of ['GET','POST']) assert.equal((await request('/api/inquiries',{method})).status,404);
+  assert.equal((await request('/api/leads')).status,405);
+  const response=await request('/api/leads',{method:'POST',headers:{origin:'https://example.invalid','content-type':'application/json'},body:'{}'});
+  assert.equal(response.status,403);
+  assert.match((await response.json()).error,/출처/);
+});
+
+test('the studio video referenced in the home guide supports byte ranges',async()=>{
+  const src=(await page('/')).querySelector('#studio video').getAttribute('src');
+  const res=await request(src,{headers:{Range:'bytes=0-1023'}});
+  assert.equal(res.status,206);
+  assert.equal((await res.arrayBuffer()).byteLength,1024);
+  assert.match(res.headers.get('content-range'),/^bytes 0-1023\/\d+$/);
+});
+
+test('renewed home presents insights after the platforms and keeps service, work and consultation links',async()=>{
+  const home=await page('/');
+  const selectors=['.os-intro','#vision','.os-services','.brand-marquee','#latest-insights','#studio','.os-platforms','footer.os-footer'];
+  let previous=-1;
+  for(const selector of selectors) {
+    const sections=home.querySelectorAll(selector);
+    assert.equal(sections.length,1,selector);
+    assert.ok(sections[0].range[0]>previous,selector);
+    previous=sections[0].range[0];
+  }
+  assert.deepEqual(home.querySelectorAll('.os-services > a').map(a=>a.getAttribute('href')),services);
+  assert.ok(home.querySelector('#studio .os-examples a[href="/work/"]'));
+  assert.ok(home.querySelector('#studio details video[preload=none]'));
+  assert.equal(home.querySelectorAll('.os-platforms img').length,9);
+  assert.ok(home.querySelector('footer img[src="/logo.svg"]'));
+  for(const dest of ['/contact/','/privacy/','/terms/']) assert.ok(home.querySelector('footer a[href="'+dest+'"]'));
+  assert.deepEqual(home.querySelectorAll('.os-social a').map(a=>a.getAttribute('aria-label')),['인스타그램','네이버 블로그']);
+  const css=await styles(home);
+  assert.ok(css.includes('.os-footer{background:var(--red)'));
+  assert.ok(css.includes('--red:#cf2222'));
+  assert.ok(css.includes('.os-footer{grid-template-columns:1fr}'));
+  assert.ok(css.includes('.os-footer{grid-template-columns:1fr 1.8fr;'));
+});
+
+test('Work exposes problem-based filters with accurate counts and accessible initial state',async()=>{
+  const work=await page('/work/');
+  const buttons=work.querySelectorAll('.wc-filters[role=group] button');
+  const labels=buttons.map(b=>b.text.replace(/\s*\d+$/,''));
+  assert.deepEqual(labels,['전체','상담·견적','검색·콘텐츠','신청·예약','고객 응대','광고·성과']);
+  const counts=buttons.map(b=>Number(b.querySelector('span').text));
+  assert.deepEqual(counts,[9,3,2,2,1,1]);
+  assert.equal(counts[0],work.querySelectorAll('a.work-card').length);
+  buttons.forEach((b,i)=>assert.equal(b.getAttribute('aria-pressed'),String(i===0)));
+  assert.ok(work.querySelector('.wc-count[role=status]'));
+});
+
+test('current pages expose search metadata, AI discovery and FAQ schema on pages with questions',async()=>{
+  const graph = doc => doc.querySelectorAll('script[type="application/ld+json"]').flatMap(tag=>{
+    const data=JSON.parse(tag.rawText);
+    return data['@graph']??data;
+  });
+  const home=await page('/');
+  assert.ok(home.querySelector('meta[name=description]').getAttribute('content').length>80);
+  assert.ok(graph(home).some(item=>item.sameAs?.length));
+  assert.ok(graph(await page('/process/')).some(item=>item['@type']==='WebPage'));
+  assert.ok(graph(await page('/faq/')).some(item=>item['@type']==='FAQPage' && item.mainEntity.length>0));
+  const project = await page('/work/manufacturing/');
+  assert.ok(project.querySelector('meta[name=description]').getAttribute('content').length>=80);
+  const robots=await read('/robots.txt');
+  for(const bot of ['OAI-SearchBot','PerplexityBot','Yeti']) assert.ok(robots.includes(bot));
+  const sitemap=await read('/sitemap.xml');
+  assert.match(sitemap,/<lastmod>/);
+  assert.doesNotMatch(sitemap,/cafe-mono|identity-system/);
+  assert.match(await read('/llms.txt'),/오스무\s*스튜디오/);
+});

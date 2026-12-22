@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {makeFragments, paintFragments} from './search-fragments';
 
 const clamp=(n:number)=>Math.min(1,Math.max(0,n));
@@ -60,44 +60,4 @@ export function SearchOrbit(){
     return ()=>{visible.disconnect();resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);reduce.removeEventListener('change',queue)};
   },[]);
   return <canvas ref={canvas} aria-hidden="true"/>;
-}
-
-export function WorkRail({children}:{children:ReactNode}){
-  const rail=useRef<HTMLElement>(null);
-  useEffect(()=>{
-    const section=rail.current!;
-    const viewport=section.firstElementChild as HTMLElement;
-    const strip=viewport.firstElementChild as HTMLElement;
-    const media=matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 500px)');
-    let frame=0;
-    function update(){
-      frame=0;
-      const travel=section.offsetHeight-viewport.offsetHeight;
-      const delta=strip.scrollWidth-viewport.clientWidth;
-      const y=section.getBoundingClientRect().top;
-      const active=media.matches && travel>0 && delta>0;
-      strip.style.transform=active?'translate3d('+(-delta*clamp(-y/travel))+'px,0,0)':'';
-    }
-    function queue(){if(!frame)frame=requestAnimationFrame(update)}
-    // Keep tab navigation aligned with the vertical scroll position.
-    function reveal(e:FocusEvent){
-      if(!media.matches||!(e.target instanceof HTMLElement)||!e.target.matches(':focus-visible'))return;
-      const item=e.target.closest('a');
-      const delta=strip.scrollWidth-viewport.clientWidth;
-      if(!item||delta<=0)return;
-      const ratio=clamp((item.offsetLeft+(item.offsetWidth-viewport.clientWidth)/2)/delta);
-      window.scrollTo({top:scrollY+section.getBoundingClientRect().top+ratio*(section.offsetHeight-viewport.offsetHeight),behavior:'instant'});
-      update();
-    }
-    section.dataset.enhanced='';
-    const resize=new ResizeObserver(queue);resize.observe(viewport);resize.observe(strip);
-    window.addEventListener('scroll',queue,{passive:true});
-    section.addEventListener('focusin',reveal);
-    media.addEventListener('change',queue);
-    queue();
-    return ()=>{delete section.dataset.enhanced;resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',queue);section.removeEventListener('focusin',reveal);media.removeEventListener('change',queue)};
-  },[]);
-  return <section ref={rail} className="os-rail" aria-label="업종별 작업 사례">
-    <div><div className="os-strip">{children}</div></div>
-  </section>;
 }

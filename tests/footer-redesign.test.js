@@ -22,14 +22,13 @@ test('uses the OSMU consultation footer on every public page that has a footer',
   });
 });
 
-test('maps the reference composition to the OSMU blue design system', () => {
-  assert.match(css, /--osmu-footer-blue:#78A4CB/);
-  assert.match(css, /\.osmu-footer\{/);
-  assert.match(css, /background:var\(--osmu-footer-blue\)/);
-  assert.match(css, /\.osmu-footer-main\{/);
-  assert.match(css, /grid-template-columns:1fr 1fr/);
+test('archived HTML footer uses its ink and paper palette and stacks on mobile', () => {
+  assert.match(css, /--osmu-footer-ink:#20363B/);
+  assert.match(css, /--osmu-footer-paper:#F4F6F2/);
+  assert.match(css, /\.osmu-footer\{[^}]*color:var\(--osmu-footer-paper\);[^}]*background:var\(--osmu-footer-ink\)/);
+  assert.match(css, /\.osmu-footer-main\{[^}]*grid-template-columns:1fr 1fr/);
   assert.match(css, /\.osmu-footer-logo img\{/);
-  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.osmu-footer-main/);
+  assert.match(css, /@media\(max-width:680px\)[\s\S]*?\.osmu-footer-main\{[^}]*grid-template-columns:1fr;/);
 });
 
 test('keeps the footer CTA and back-to-top control functional', () => {

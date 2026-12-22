@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {page} from './helpers/next-site.mjs';
+
+const core = ['/services/aeo/','/services/3eo/','/services/geo/'];
+const links = (doc,selector)=>doc.querySelectorAll(selector).map(a=>a.getAttribute('href'));
+
+test('search services are available before secondary services without opening a disclosure',async()=>{
+  for(const path of ['/','/services/']){
+    const doc=await page(path);
+    assert.deepEqual(links(doc,'.search-options a'),core);
+    assert.equal(doc.querySelectorAll('details .search-options').length,0);
+    assert.ok(doc.querySelector('.search-next a[href="/free-audit/"]'));
+    assert.ok(doc.querySelector('.search-choice').range[0]<doc.querySelector(path==='/'?'.os-services':'#compare').range[0]);
+    for(const href of core)assert.ok(doc.querySelector('footer a[href="'+href+'"]'));
+    if(path==='/'){
+      assert.deepEqual(links(doc,'#studio .os-guides a'),[
+        '/insights/service-page-answers/','/insights/seo-indexing-versus-ranking/','/insights/ai-citation-measurement/'
+      ]);
+      assert.ok(doc.querySelector('#studio > #faq'));
+    }else{
+      const rows=links(doc,'.service-answers a');
+      assert.deepEqual(rows.slice(0,3),core);
+      assert.equal(new Set(rows).size,11);
+    }
+  }
+});
+
+test('each primary service explains preparation, deliverables and verification before its example',async()=>{
+  for(const path of core){
+    const doc=await page(path);
+    const brief=doc.querySelector('.search-brief');
+    assert.equal(doc.querySelectorAll('#'+brief.getAttribute('aria-labelledby')).length,1);
+    assert.deepEqual(links(brief,'nav a'),core);
+    assert.deepEqual(links(brief,'a[aria-current="page"]'),[path]);
+    assert.deepEqual(brief.querySelectorAll('dt').map(dt=>dt.text),['준비할 자료','받는 결과물','확인 방법']);
+    assert.equal(brief.querySelectorAll('dd').filter(d=>d.text.trim()).length,3);
+    assert.ok(brief.querySelector('a[href^="/contact/"]'));
+    assert.ok(brief.querySelector('a[href^="/insights/"]'));
+    assert.ok(brief.range[0]<doc.querySelector('#decision-guide').range[0]);
+  }
+});
+
+test('search and advertising tools each appear once in the directory',async()=>{
+  const doc=await page('/tools/');
+  const grids=doc.querySelectorAll('main .fn-grid');
+  const tools=grids.flatMap(grid=>links(grid,'a'));
+  assert.equal(grids.length,2);
+  assert.equal(tools.length,9);
+  assert.equal(new Set(tools).size,9);
+  assert.ok(grids[0].querySelector('a[href="/tools/audit/"]'));
+  assert.ok(grids[1].querySelector('a[href="/tools/roas/"]'));
+});

@@ -2,6 +2,7 @@ import './home.css';
 import './interior.css';
 import './public-pages.css';
 import './decision-answer.css';
+import './search-first.css';
 import {headers} from 'next/headers';
 import type {Metadata} from 'next';
 import {baseUrl,JsonLd} from '@/lib/seo';

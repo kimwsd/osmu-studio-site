@@ -1,18 +1,33 @@
-const choices = [
-  ['/services/3eo/', 'SEO 대행', '제품명을 검색해도 우리 페이지가 안 보일 때'],
-  ['/services/aeo/', 'AEO 대행', '홈페이지를 읽고도 같은 질문을 다시 할 때'],
-  ['/services/geo/', 'GEO 대행', 'AI가 다른 회사의 자료를 출처로 소개할 때'],
-  ['/tools/audit/', '홈페이지 SEO 진단', '공개된 주소의 제목과 검색 설정을 바로 확인할 때'],
-  ['/solutions/brand-check/', '홈페이지 GEO 점검', 'AI가 설명한 가격과 실제 조건이 다를 때'],
-  ['/services/ax/', 'AX 대행', '문의 분류와 보고서 초안에 시간이 오래 걸릴 때']
-];
+import {searchServices} from '@/lib/search-services';
 
-export function SearchChoices(){
-  return <section className="fn-section home-search-choices" aria-labelledby="search-choice">
-    <h2 id="search-choice">어디에서 막히고 있나요?</h2>
-    <div>{choices.map(([href,label,problem])=><a key={href} href={href}>
-      <strong>{label} <span aria-hidden="true">↗</span></strong>{problem}
-    </a>)}</div>
-  </section>
+export function SearchComparison({home=false}:{home?:boolean}){
+ const Heading=home?'h1':'h2';
+ return <section className="search-choice" aria-labelledby="compare-search">
+  <Heading id="compare-search">{home?'고객이 검색할 때 우리 브랜드가 보이나요?':'어떤 서비스를 먼저 맡길까요?'}</Heading>
+  <div className="search-options">
+   {searchServices.map(item=><a href={item.href} key={item.key}>
+    <div><strong lang="en">{item.code}</strong><span>{item.name}</span></div>
+    <div><b>{item.question}</b><p>{item.action}</p></div>
+    <span>{item.output} <i aria-hidden="true">↗</i></span>
+   </a>)}
+  </div>
+  <div className="search-next">
+    <a href="/free-audit/">어디부터 시작할지 모른다면 무료 진단 신청 →</a>
+    <a href={home?'/services/':'/pricing/'}>{home?'전체 서비스 비교':'견적 기준 보기'} →</a>
+  </div>
+ </section>;
 }
 
+export function SearchBrief({path}:{path:string}){
+ const current=searchServices.find(item=>item.href===path+'/');
+ if(!current)return null;
+ return <section className="search-brief" aria-labelledby="search-brief-title">
+   <nav aria-label="검색 최적화 분야">{searchServices.map(item=>
+    <a key={item.key} href={item.href} aria-current={item===current?'page':undefined}>{item.code}</a>)}</nav>
+   <h2 id="search-brief-title">{current.question}</h2>
+   <dl>{[['준비할 자료',current.prepare],['받는 결과물',current.output],['확인 방법',current.check]].map(([term,text])=>
+    <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+   <div className="search-next"><a href="/contact/?service=3eo">{current.code} 상담 문의 →</a>
+   <a href={current.guide}>{current.read} ↗</a></div>
+ </section>;
+}

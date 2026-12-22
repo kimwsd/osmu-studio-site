@@ -3,7 +3,7 @@
 export const editions = {
  'cheonan-geo-agency-selection-guide':['target','천안 GEO 대행사 선택 기준: AI 검색 노출 진단부터 성과 측정까지','천안 GEO 대행사,','AI 검색 성과 검증법'],
  'modu-ai-website-checklist':['search','모두의 AI 시대, 홈페이지에서 확인할 10가지 조건','AI 검색을 위한','홈페이지 점검 10가지'],
- 'ai-brand-correction':['search','AI가 우리 회사를 잘못 소개한다면 어디부터 수정해야 할까?','AI가 잘못 소개한 우리 회사,','어디부터 고칠까?'],
+ 'ai-brand-correction':['bell','AI가 우리 회사를 잘못 소개한다면 어디부터 수정해야 할까?','AI가 잘못 소개한 우리 회사,','어디부터 고칠까?'],
  'toktok-doctor-chatgpt-comparison':['messages','톡톡박사와 ChatGPT의 업체 추천, 같은 질문으로 어떻게 비교할까?','톡톡박사와 ChatGPT,','같은 질문에 다른 추천?'],
  'adot-all-call-guide':['bell','에이닷올이 대신 전화하면 매장은 어떻게 응대해야 할까?','에이닷올의 대리 전화','매장 응대 가이드','series'],
  'local-ai-naver-place':['local','네이버 플레이스만 관리해도 충분할까? 지역 매장의 정보 점검법','우리 매장의 AI 검색,','네이버 플레이스면 될까?'],

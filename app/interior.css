@@ -6,7 +6,7 @@ body:has(.os-head){
 }
 body:has(.os-inner) .os-head{background:var(--black)}
 .os-inner{padding-top:var(--studio-header-h,calc(var(--osmu-bar-height) + var(--promo-height)));background:#fff;color:#1c1c1c;display:flow-root;word-break:keep-all;overflow-wrap:anywhere}
-.os-inner :focus-visible,.os-head :focus-visible,.os-consult>.osmu-kakao:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #111}
+.os-inner :focus-visible,.os-head :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #111}
 .os-inner :is(a,button,summary){text-underline-offset:.24em;scroll-margin-block:20px}
 .os-inner :is(input,select,textarea){scroll-margin-block:110px}
 .os-inner .os-mast{background:#070707;color:#fff;padding:5vw var(--edge) 3.2vw;font-size:min(8.5vw,190px);line-height:.9}
@@ -71,7 +71,6 @@ body:has(.os-head) .fn-form :is(input,select,textarea){border-color:#aaa}
 body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);color:#ac1515}
 .os-footer .os-check{grid-column:1/-1;justify-self:start;text-align:left;color:white;line-height:1.7;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:881px){body:has(.os-inner) .os-footer{padding-bottom:92px}}
-body:has(dialog[open],#osmu-navigation:not([hidden])) .os-consult>.osmu-kakao{display:none}
 @media(max-width:800px){
  .os-inner .os-mast,.os-inner[data-group=services][data-index] .os-mast{font-size:min(16vw,94px);padding:54px var(--edge) 28px}
  .os-inner[data-group=services][data-index] .os-mast{font-size:12vw}
@@ -146,7 +145,6 @@ body:has(dialog[open],#osmu-navigation:not([hidden])) .os-consult>.osmu-kakao{di
 }
 #insight-inquiry{padding:20px 32px 0;font-size:13px;line-height:1.55;color:#0c1d37;letter-spacing:0}
 .insight-options{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;justify-content:center}
-@media(min-width:881px){body:has(.os-article) .os-footer:not([data-visible])~.os-consult-end>:is(.os-contact,.osmu-kakao){visibility:hidden}}
 .os-inner #insight-inquiry:focus-visible{box-shadow:none;outline:0}
 #insight-inquiry:focus-visible .brief-title{text-decoration:underline;text-underline-offset:6px}
 #insight-inquiry a{text-decoration:underline}
@@ -301,6 +299,5 @@ body:has(.os-inner[data-group=services][data-index]) .os-head:not([data-scrolled
 .os-inner .rs-distribution li:nth-child(3) i{background:#999}
 .os-inner .sp-page :is(.sp-more a,.sp-results caption,.rs-process p){color:#ddd}
 .os-inner .sp-page .sp-plate small{color:#494949}
-.os-contact{border-color:#fff9}
 
 .os-inner .research-atlas .atlas-paper .atlas-sidebar :is(.eyebrow,p){color:#505050}

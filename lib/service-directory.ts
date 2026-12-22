@@ -13,11 +13,10 @@ const scope = {
   consulting:'우선순위와 실행 계획을 정합니다. 실제 콘텐츠 제작·개발·광고 집행은 별도 협의합니다.'
 };
 
-export const directory = [
+const supportingServices = [
   ...services.map(([key,name,description,output])=>({
     key,path:servicePaths[key],name,description,output,scope:scope[key]
   })),
-  ...searchOffers,
   {key:'analytics',path:'/services/analytics',name:'데이터 분석·측정',
    description:'방문 기록과 실제 문의 접수 건수가 왜 다른지 확인합니다.',
    output:'이벤트 명세, 접수 기록 대조표, 검수 결과',scope:scope.analytics},
@@ -25,3 +24,7 @@ export const directory = [
    description:'검색·콘텐츠·광고 중 먼저 개선할 일을 정합니다.',
    output:'담당자와 확인 기준을 담은 실행 계획',scope:scope.consulting}
 ];
+
+const [searchAudit, ...execution] = supportingServices;
+const [answers, citations] = searchOffers;
+export const directory = [answers, searchAudit, citations, ...execution];

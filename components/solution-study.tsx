@@ -70,6 +70,11 @@ export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
  return <article className="os-study os-report" id="worked-case" aria-labelledby="study-title">
   <div className="os-credit"><span>OSMU STUDIO · 진단 방법</span><time dateTime={studyDate}>2026.12.20 업데이트</time></div>
   <h2 id="study-title">{s.topic}</h2>
+  <nav className="route-links" aria-label="적용 예시 바로가기">
+    <a href="#comparison">비교 예시 ↓</a><a href="#verification">확인할 근거 ↓</a>
+    {industry&&<a href="#search-evidence">검색·AI 답변 점검 ↓</a>}
+    <a href={industry?'#industry-question':'#case-questions'}>실무 질문 ↓</a>
+  </nav>
   {platform&&<p className="os-intro">{s.answer}</p>}
   <figure id="comparison">
    <figcaption><span>가상 사례</span>{s.scenario}</figcaption>

@@ -174,7 +174,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   <div className="brief-bar"><strong>PROJECT BRIEF</strong><span>＊ 필수 항목</span></div>
   <div className="brief-heading">
    <h2>오스무에 문의하기</h2>
-   <p>현재 사이트와 희망 일정을 함께 알려주시면, 필요한 화면·자료·연동 범위를 확인해 견적에 필요한 사항을 답드립니다.</p>
+   <p>맡길 서비스가 정해지지 않아도 괜찮습니다. 지금 겪는 문제를 알려주시면 필요한 작업과 견적 범위를 안내합니다.</p>
   </div>
   <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
   <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>
@@ -199,8 +199,8 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   </div>):<label>{kind==='contact'?'진단 결과를 받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>}
  {material&&<label>웹사이트 URL (선택)<input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} name="site" placeholder="예: example.com 또는 www.example.com" maxLength={500}/></label>}
  {project&&!insight&&<>
-  <label>문의 내용 *<textarea aria-describedby="brief-example" required name="memo" maxLength={1350} placeholder="현재 어떤 어려움이 있고 무엇을 바꾸고 싶으신가요? 예: 제품 페이지 방문은 많지만 견적 문의가 적습니다."/></label>
-  <p id="brief-example">“제품을 본 구매 담당자가 도면을 첨부해 견적을 요청하면 좋겠어요”처럼 고객에게 기대하는 행동을 적어주세요.</p>
+  <label>문의 내용 *<textarea aria-describedby="brief-example" required name="memo" maxLength={1350} placeholder="예) 구글에서 제품명을 검색하면 이전 모델만 나옵니다. 새 제품 페이지가 검색되는지 확인하고 싶습니다."/></label>
+  <p id="brief-example">고객이 사용한 검색어나 AI에 물어본 질문을 적어주시면 진단 범위를 정하는 데 도움이 됩니다.</p>
  </>}
  {audit&&<fieldset className="fa-focus">
    <legend>어떤 조건으로 비교할까요? <span>선택</span></legend>

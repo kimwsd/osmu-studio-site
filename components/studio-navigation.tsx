@@ -3,20 +3,26 @@
 import {useEffect, useRef, useState} from 'react';
 import {BookOpen, BriefcaseBusiness, ChartNoAxesCombined, ChevronDown, FileText, Layers, Menu, Route, Search, SlidersHorizontal, Workflow, X, type LucideIcon} from 'lucide-react';
 import {ConsultationLinks} from './consultation-links';
+import {searchServices} from '@/lib/search-services';
 import {platformSolutions} from '@/lib/solution-links';
 import {auditLink, blueprints, servicePaths, services, solutionLinks, toolsList} from '@/lib/funnel-catalog';
 
 type Entry = readonly [string, string, string, LucideIcon];
 type Group = {label: string; title: string; href: string; entries: readonly Entry[]};
-const serviceIcons = [Search, FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Workflow];
+const serviceIcons = [FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Workflow];
 const groups: Group[] = [
+  {label:'Service', title:'서비스', href:'/services/', entries:[
+    ...searchServices.map(item=>[item.code+' '+item.name,item.output,item.href,Search] as const),
+    ['전체 서비스 비교','진단부터 제작·운영까지','/services/',Layers],
+    ...services.slice(1).map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),
+    ['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],
+    ['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
   {label:'About', title:'회사소개', href:'/about/', entries:[
     ['회사소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/process/',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
     ['자주 묻는 질문','자료 준비와 프로젝트 진행 안내','/faq/',BookOpen],
     ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
-  {label:'Service', title:'서비스', href:'/services/', entries:[['서비스 전체 보기','서비스별 작업 범위와 결과물','/services/',Layers],...services.map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
   {label:'Insights', title:'인사이트', href:'/insights/', entries:[
     ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
     ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},
@@ -64,14 +70,8 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
   useEffect(()=>{
     if(!home)return;
     const header=shell.current!.closest('header')!;
-    let previous=scrollY;
-    function scroll(){
-      if(Math.abs(scrollY-previous)<6&&scrollY>80)return;
-      header.toggleAttribute('data-scrolled',scrollY>80);
-      header.toggleAttribute('data-away',scrollY>80&&scrollY>previous);
-      previous=scrollY;
-    }
-    header.toggleAttribute('data-scrolled',scrollY>80);
+    const scroll=()=>header.toggleAttribute('data-scrolled',scrollY>0);
+    scroll();
     window.addEventListener('scroll',scroll,{passive:true});
     return ()=>window.removeEventListener('scroll',scroll);
   },[home]);
@@ -91,8 +91,7 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
         onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setPanel(g.label);setPinned(true);requestAnimationFrame(()=>shell.current?.querySelector<HTMLAnchorElement>('#osmu-navigation .osmu-nav-offer')?.focus())}}}>
         <ChevronDown aria-hidden="true"/></button></div>)}</div>
-      <a className="osmu-bar-contact" href="/contact/">CONTACT US</a>
-      {home&&<ConsultationLinks placement="bar" contact={contactPage} onNavigate={()=>close()}/>}
+      {home&&<ConsultationLinks contact={contactPage} onOpen={()=>close()}/>}
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>
     <nav id="osmu-navigation" hidden={!shown} data-view={mobile?'mobile':'desktop'} aria-label="하위 메뉴">
@@ -101,7 +100,6 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
       {mobile?groups.map(g=><details key={g.label} open={g.label===panel}>
         <summary onClick={e=>{e.preventDefault();setPanel(panel===g.label?null:g.label)}}>{home?<><span className="os-display">{g.label}</span><small>{g.title}</small></>:g.title}</summary>{links(g)}
       </details>):selected&&<div className="studio-panel-grid">{links(selected)}</div>}
-      {home&&mobile&&<a className="os-menu-contact os-display" href="/contact/">Contact</a>}
       {(mobile||selected?.label==='About')&&<div className="studio-panel-actions"><a className="fn-button" href={auditLink} onClick={()=>close()}>무료 1차 진단 신청</a>
         <button type="button" className="fn-button" onClick={()=>{close(true);onDeck()}}>소개서 받기</button></div>}
     </nav>

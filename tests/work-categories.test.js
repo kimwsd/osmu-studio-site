@@ -5,23 +5,28 @@ const {
   WORK_FILTERS,
   getWorkCategories,
   getPrimaryWorkCategory,
+  normalizeWorkCategoryId,
 } = require('../work-categories.js');
 
-test('exposes the requested Work filter order', () => {
-  assert.deepEqual(
-    WORK_FILTERS.map(({ id }) => id),
-    ['all', 'branding', 'package', 'space', 'video']
-  );
+test('the archived Work filter order and aliases remain consistent', () => {
+  const ids = WORK_FILTERS.map(({id}) => id);
+  assert.deepEqual(ids, ['all', 'brand-strategy', 'identity-package', 'space-branding', 'campaign-marketing', 'video']);
+  for (const [alias, id] of Object.entries({branding:ids[1], 'ci-bi':ids[2], package:ids[2], space:ids[3], marketing:ids[4]})) {
+    assert.equal(normalizeWorkCategoryId(alias), id);
+  }
 });
 
-test('keeps legacy Space + Branding projects visible in both relevant filters', () => {
-  assert.deepEqual(getWorkCategories('Space + Branding'), ['branding', 'space']);
+test('legacy Space + Branding projects remain in both corresponding filters', () => {
+  assert.deepEqual(getWorkCategories('Space + Branding'), ['brand-strategy', 'space-branding']);
 });
 
-test('maps legacy project categories to the new admin categories', () => {
-  assert.equal(getPrimaryWorkCategory('Brand Identity'), 'Branding');
-  assert.equal(getPrimaryWorkCategory('Packaging'), 'Package');
-  assert.equal(getPrimaryWorkCategory('Space Design'), 'Space');
-  assert.equal(getPrimaryWorkCategory('Marketing'), 'Branding');
-  assert.equal(getPrimaryWorkCategory('Video'), 'Brand Film');
+test('legacy project categories resolve to the current shared labels', () => {
+  for (const [value, label] of Object.entries({
+    'Brand Identity':'Identity & Package', Packaging:'Identity & Package',
+    'Space Design':'Space Branding', Marketing:'Campaign & Marketing', Video:'Brand Film',
+    Branding:'Brand Strategy', 'Space + Branding':'Brand Strategy'
+  })) {
+    assert.equal(getPrimaryWorkCategory(value), label, value);
+    assert.ok(WORK_FILTERS.some(item => item.label === label));
+  }
 });

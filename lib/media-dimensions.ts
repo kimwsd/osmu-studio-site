@@ -10,7 +10,7 @@ const sizes:Record<string,[number,number]> = {
  "/funnel-media/platforms/marks/claude.svg": [24, 24],
  "/funnel-media/platforms/marks/gemini.svg": [24, 24],
  "/funnel-media/platforms/marks/google.png": [32, 32],
- "/funnel-media/platforms/marks/kakao.svg": [24, 8],
+ "/funnel-media/platforms/marks/kakao-talk.svg": [44, 44],
  "/funnel-media/platforms/marks/naver.png": [32, 32],
  "/funnel-media/platforms/marks/perplexity.svg": [24, 24],
  "/funnel-media/platforms/meta.svg": [24, 24],

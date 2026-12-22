@@ -1,6 +1,7 @@
-import {DecisionAnswer,SearchComparison} from './decision-answer';
+import {DecisionAnswer} from './decision-answer';
+import {SearchComparison} from './search-choices';
 import {CheonanGuide} from './cheonan-guide';
-import {directory} from '@/lib/service-directory';
+import {searchServices} from '@/lib/search-services';
 import {business} from '@/lib/business';
 import {SearchOffer} from './search-services';
 import {searchOffers} from '@/lib/search-offers';
@@ -40,15 +41,19 @@ export function FunnelPage({path}:{path:string}){
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 가상 사례 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>우리 고객이 멈추는 곳에서 시작하는 서비스</h1><nav className="service-strip" aria-label="서비스 바로가기">{directory.map(item=><a key={item.key} href={item.path+'/'}>{item.name}</a>)}</nav><p>상담에서 같은 질문을 계속 받으면 콘텐츠 제작을, 답을 읽은 고객이 신청을 마치지 못하면 홈페이지 제작을 살펴보세요. 문의가 접수된 뒤 담당자 배정에서 자주 멈춘다면 업무 자동화부터 검토할 수 있습니다.</p><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
- if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>마케팅 대행 비용과 의뢰 범위</h1><p>어디가 문제인지 확인하고 싶다면 대표 페이지 한 곳부터 무료로 점검받으세요. 견적이 필요하다면 페이지 수, 제작할 자료, 연결할 업무와 운영 기간을 알려주세요. 같은 홈페이지 제작이라도 이 범위에 따라 금액이 달라집니다. 아래 정밀 진단과 구축·운영은 별도로 의뢰할 때 비용이 발생합니다.</p></header><DecisionAnswer path={path}/>{[
- ['유료 정밀 진단','3EO·고객검색여정 정밀 진단 스프린트','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 스프린트 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
- ['통합 구축','전환형 홈페이지 제작 + 3EO·온페이지 통합 세팅','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
- ['성장 운영','5대 매체 퍼포먼스 + 멀티포맷 콘텐츠 + AX 자동화 리테이너','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
- ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}<aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
+ if(path==='/services')return <div className="fn-section fn-page"><h1>검색 노출과 AI 답변을 개선하는 서비스</h1><p>검색 결과에 페이지가 나오는지, 질문에 맞는 답이 있는지, AI가 어느 자료를 인용하는지 나눠 봅니다. 가장 먼저 해결할 문제를 골라보세요.</p><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
+ if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>AEO·SEO·GEO 견적은 어떻게 정하나요?</h1>
+   <p>진단할 페이지와 질문 수, 비교할 AI 서비스, 실제 수정과 재점검 범위에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
+   <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 ↗</a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 ↗</a></nav>
+   </header><div id="paid-scope">{[
+ ['유료 정밀 진단','검색어와 AI 답변 정밀 진단','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 정밀 진단 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
+ ['통합 구축','홈페이지 제작과 검색 설정','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
+ ['성장 운영','광고·콘텐츠 운영과 업무 자동화','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
+ ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}</div><DecisionAnswer path={path}/><aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
  if(path==='/contact')return <div className="fn-section fn-contact project-contact">
   <div className="project-intro">
    <h1>프로젝트 문의</h1>
+   <p>검색에 보이고 싶은 페이지 주소와 고객이 자주 묻는 질문을 적어주세요. AI 답변이 부정확했다면 어떤 서비스에서 무엇을 물었는지도 알려주세요.</p>
    <p>상담 이메일 <a href={'mailto:'+business.email}>{business.email}</a></p>
    <a className="project-audit" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a>
    <details className="brief-help"><summary>견적 문의 작성 예시</summary><DecisionAnswer path={path}/></details>
@@ -56,8 +61,14 @@ export function FunnelPage({path}:{path:string}){
   <div id="project-brief"><LeadForm kind="project_inquiry"/></div>
  </div>;
  if(path==='/free-audit')return <div className="fn-section fn-contact fa-page"><FreeAuditIntro/><div id="audit-request"><LeadForm kind="contact"/></div></div>;
- if(path==='/insights')return <div className="fn-section"><h1>오스무스튜디오 인사이트</h1><DecisionAnswer path={path}/><p>브랜드가 검색 결과에서 보이지 않으면 SEO부터, AI 답변의 설명이 부정확하면 AEO · GEO부터 읽어보세요. 광고 클릭과 실제 문의 건수가 다를 때 확인할 내용은 데이터 분석에 모았습니다.</p><nav className="fn-actions" aria-label="고민별 시작 가이드"><a href="/insights/seo-indexing-versus-ranking/">구글에 페이지가 안 보일 때 →</a><a href="/insights/ai-citation-measurement/">AI 인용을 확인할 때 →</a><a href="/insights/ga4-lead-not-click/">클릭과 문의가 다를 때 →</a></nav><InsightCards items={cards}/></div>;
- if(path==='/tools')return <div className="fn-section"><h1>무료 마케팅 진단 도구</h1><p>노출이 고민이면 웹사이트 자가진단기로 대표 페이지를 확인하세요. 예산을 정하는 중이라면 손익분기 ROAS와 광고 예산 계산기를, 광고를 막 집행한다면 캠페인 링크를 구분하는 UTM 빌더를 사용할 수 있습니다.</p><ToolLinks/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
+ if(path==='/insights')return <div className="fn-section"><h1>검색과 AI 답변을 이해하는 실무 가이드</h1>
+   <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} ↗</a>)}
+    <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 ↗</a></nav>
+   <InsightCards items={cards}/><DecisionAnswer path={path}/></div>;
+ if(path==='/tools')return <div className="fn-section"><h1>내 홈페이지를 직접 점검해 보세요</h1>
+    <p>페이지 주소를 입력해 구글·네이버 검색에 필요한 기본 설정을 확인하세요. AI가 인용한 출처는 실제 답변과 공식 페이지를 따로 대조해야 합니다.</p>
+    <nav className="route-links" aria-label="검색 진단 방법"><a href="/tools/audit/">SEO 설정 바로 검사 ↗</a><a href="/solutions/brand-check/">AI 답변 대조 방법 ↗</a><a href="/free-audit/">오스무에 진단 요청 ↗</a></nav>
+    <h2>검색·홈페이지 점검</h2><ToolLinks group="search"/><h2>광고비와 유입 측정</h2><ToolLinks group="ads"/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
  if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><h2>뉴스레터와 광고에서 온 방문을 어떻게 구분하나요?</h2><p>같은 이벤트 페이지를 안내해도 뉴스레터에는 출처 newsletter, 매체 email을 입력하고 인스타그램 광고에는 출처 instagram, 매체 paid_social을 입력하세요. 두 링크의 캠페인 이름은 spring_sale처럼 통일합니다.</p><p>외부 채널에 링크를 배포한 뒤 GA4 트래픽 획득 보고서에서 세션 소스/매체와 세션 캠페인을 확인하세요. 사이트 내부 이동에는 UTM을 붙이지 말고 이메일 주소 등 개인정보도 넣지 마세요.</p><p><a href="/insights/utm-campaign-naming/">UTM 이름을 정하는 기준과 예시 →</a></p><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;
  if(path==='/tools/roas')return <article className="fn-section fn-page">

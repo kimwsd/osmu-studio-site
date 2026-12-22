@@ -16,8 +16,7 @@ const services: Record<string, string> = {
 export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   return <section className="fn-section work-index"><header><h1>작업 사례</h1>
-    <p>견적을 내기 전에 같은 질문을 반복하시나요? 광고를 늘려도 실제 상담이 늘지 않나요? 비슷한 고민을 골라 오스무스튜디오가 제안하는 작업과 담당자가 받을 결과물 예시를 확인하세요.</p></header>
-    <DecisionAnswer path="/work"/>
+    <p>고객이 어떤 말로 검색하는지, 비교할 때 어떤 답이 필요한지, 어디에서 문의를 멈추는지 살펴보세요. 업종별 예시에서 바꿀 페이지와 인계받을 결과물을 확인할 수 있습니다.</p></header>
     <h2 id="blueprints">어떤 문제를 해결하고 싶으세요?</h2>
     <CasePicker groups={rows.map(row=>guideFor(row)?.group||'')}>{rows.map(row => {
       const {slug,document:doc}=row;
@@ -29,6 +28,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
         {guide&&<span className="wc-card-link">{guide.label} 보기 ↗</span>}
       </a>
     )})}</CasePicker>
+    <DecisionAnswer path="/work"/>
     <section className="wc-common"><h2>프로젝트를 맡기기 전에</h2>
      <details open><summary>소개된 수치는 실제 고객의 성과인가요?</summary><p>‘가상 사례’ 표시는 작업 과정을 설명하기 위한 예시입니다. 처리 건수와 시간은 비교를 위해 정한 가정입니다. 각 사례의 계산기에서 우리 팀의 업무량으로 바꿔 볼 수 있습니다.</p></details>
      <details><summary>홈페이지를 새로 만들지 않고 한 부분만 맡길 수 있나요?</summary><p>현재 페이지와 운영 도구를 먼저 확인합니다. 기존 화면에서 바꿀 수 있는 문구와 양식, 개발이나 시스템 연결이 필요한 항목을 나눠 필요한 범위만 협의합니다. <a href="/services/#compare">서비스별 결과물 비교하기 →</a></p></details>

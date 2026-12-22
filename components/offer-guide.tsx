@@ -36,6 +36,12 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       {!offer.path.startsWith('/solutions/')&&<a className="fn-intake-switch" href={offer.overview}>← {offer.backLabel}</a>}
       {!hasHero&&!onpage&&<h1>{offer.title}</h1>}
       {hasHero&&!offer.path.startsWith('/solutions/')?<h2>의뢰 준비부터 결과물 인계까지</h2>:<><h2>{guide.question}</h2><p>{guide.answer}</p></>}
+      <nav className="route-links" aria-label="의뢰 안내 바로가기">
+        <a href="#offer-prepare">준비할 자료 ↓</a>
+        <a href="#offer-output">인계받을 결과물 ↓</a>
+        {offer.path.startsWith('/services/')&&<a href="#quote-scope">견적 기준 ↓</a>}
+        <a href="#offer-questions">자주 묻는 질문 ↓</a>
+      </nav>
     </header>
     {offer.path==='/services/3eo'&&<section className="fn-row" id="agent-search">
       <h2>AI가 업체를 비교할 때 어떤 정보를 확인할까요?</h2>
@@ -50,13 +56,13 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       </div>
     </section>}
     {offer.path==='/solutions/commerce'&&<CommerceOptions/>}
-    <section className="fn-row"><h2>상담 전에 무엇을 준비하나요?</h2><p>{guide.prepare}</p></section>
+    <section id="offer-prepare" className="fn-row"><h2>상담 전에 무엇을 준비하나요?</h2><p>{guide.prepare}</p></section>
     <section className="fn-row"><h2>어떤 순서로 진행하나요?</h2>
       <ol className="fn-offer-steps">{guide.steps.map(([title, body]) =>
         <li key={title}><h3>{title}</h3><p>{body}</p></li>
       )}</ol>
     </section>
-    <section className="fn-row" id={onpage?'project-scope':undefined}><h2>무엇을 받고 어떻게 쓰나요?</h2><p>{guide.takeaway}</p></section>
+    <section className="fn-row" id={onpage?'project-scope':undefined}><h2 id="offer-output">무엇을 받고 어떻게 쓰나요?</h2><p>{guide.takeaway}</p></section>
     {(!hasHero||offer.path.startsWith('/solutions/'))&&<section className="fn-row"><h2>가상 적용 예시</h2><p>{guide.example}</p></section>}
     {offer.related.length > 0 && <section className="fn-row"><h2>어떤 서비스를 함께 쓰나요?</h2>
       <ul>{offer.related.map(id => {
@@ -69,7 +75,7 @@ export function OfferGuide({offer, hasHero=false}: {offer: typeof offerGuides[nu
       <p>서비스 조건이 바뀌었다면 <a href="/solutions/brand-check/">홈페이지 GEO 점검</a>으로 공식 안내와 AI 답변이 같은 조건을 설명하는지 살펴보세요.</p></div>
     </section>}
     <ServiceScope path={offer.path}/>
-    <section className="fn-row"><h2>의뢰 전에 자주 묻는 질문</h2><div>
+    <section className="fn-row"><h2 id="offer-questions">의뢰 전에 자주 묻는 질문</h2><div>
       {guide.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </div></section>
     <footer><p>의뢰할 범위와 견적은 프로젝트 문의에서 상담할 수 있습니다. 무료 1차 진단에서는 지역·검색어별 경쟁사 노출과 AI 인용 출처를 비교하고 홈페이지 개선 방향을 알려드립니다.</p>
