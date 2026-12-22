@@ -4,7 +4,7 @@
   "category": "AEO · GEO",
   "summary": "천안 GEO 대행사의 제안서를 10점 기준으로 비교하고, AI 답변 12회 중 공식 출처와 구매 조건이 일치하는 사례를 가려내는 계산법을 예시로 설명합니다.",
   "date": "2026-12-22",
-  "modified": "2026-12-22",
+  "modified": "2026-12-23",
   "service": "3eo",
   "read": "12분",
   "author": "OSMU STUDIO",
@@ -303,12 +303,12 @@
     {
       "id": "geo-local-31",
       "type": "paragraph",
-      "text": "업체를 선택하기 전에 GEO 서비스 범위와 기존 연구 방법을 확인한 뒤, 검색하고 싶은 실제 고객 질문을 준비해 무료 1차 진단을 신청하세요."
+      "text": "오스무 스튜디오는 업종과 작업 범위에 따라 별도 견적을 안내합니다. 진단할 페이지 수와 콘텐츠 수정, 개발 포함 여부에 따라 작업량이 달라집니다. 홈페이지 주소와 고객 질문을 카카오톡으로 보내주세요."
     },
     {
       "id": "geo-local-32",
       "type": "links",
-      "text": "AI 브랜드 언급·추천·인용 구분 | https://www.osmu-studio.com/insights/ai-citation-measurement/\n한국어 AI 인용 현장 연구 | https://www.osmu-studio.com/insights/korean-ai-citation-field-study/\nSEO 대행 견적 기준 | https://www.osmu-studio.com/insights/seo-agency-cost-quote-checklist/\nSEO·AEO·GEO 차이 | https://www.osmu-studio.com/insights/seo-aeo-geo-difference/\nOSMU GEO 서비스 | https://www.osmu-studio.com/services/geo/\nOSMU 통합 검색 최적화 | https://www.osmu-studio.com/services/3eo/\n무료 1차 진단 | https://www.osmu-studio.com/free-audit/"
+      "text": "네이버 일반 검색과 AI 브리핑의 출처 비교 | https://www.osmu-studio.com/insights/naver-briefing-source-overlap/\n오스무 스튜디오 카카오톡 견적 상담 | https://pf.kakao.com/_axoxhxmX/chat\nAI 브랜드 언급·추천·인용 구분 | https://www.osmu-studio.com/insights/ai-citation-measurement/\n한국어 AI 인용 현장 연구 | https://www.osmu-studio.com/insights/korean-ai-citation-field-study/\nSEO 대행 견적 기준 | https://www.osmu-studio.com/insights/seo-agency-cost-quote-checklist/\nSEO·AEO·GEO 차이 | https://www.osmu-studio.com/insights/seo-aeo-geo-difference/\nOSMU GEO 서비스 | https://www.osmu-studio.com/services/geo/\nOSMU 통합 검색 최적화 | https://www.osmu-studio.com/services/3eo/\n무료 1차 진단 | https://www.osmu-studio.com/free-audit/"
     }
   ],
   "sections": [],
