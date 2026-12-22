@@ -86,7 +86,7 @@ export function AdminWork({readonly,onDirty,saveRef}:Props){
     {!editing?<div className="admin-card">{!ready?<button className="admin-btn" onClick={()=>setReload(n=>n+1)}>목록 다시 불러오기</button>:rows.map(row=><button key={row.slug} className="case-list-row" onClick={()=>open(row)}><strong>{row.document.title||'제목 없는 초안'}</strong><span>{row.document.sector} · {status(row)}</span></button>)}</div>:
     <><fieldset className="admin-card case-form" disabled={readonly||busy}>
       <label>페이지 주소<input value={editing.slug} disabled={!newEntry} placeholder="예: manufacturing-renewal" onChange={e=>{setEditing({...editing,slug:e.target.value.toLowerCase()});setDirty(true);}}/><small>/work/{editing.slug}/</small></label>
-      <label>사례 유형<select value={editing.document.kind} onChange={e=>patch({kind:e.target.value as CaseDocument['kind']})}><option value="example">가상 설계 사례</option><option value="project">프로젝트 사례</option></select></label>
+      <label>사례 유형<select value={editing.document.kind} onChange={e=>patch({kind:e.target.value as CaseDocument['kind']})}><option value="example">설계 예시</option><option value="project">프로젝트 사례</option></select></label>
       {fields.map(([key,label])=><label key={key}>{label}{key==='context'?' (선택)':' *'}
         {key==='title'||key==='sector'?<input value={editing.document[key]} onChange={e=>patch({[key]:e.target.value})}/>:<textarea rows={key==='summary'?2:4} value={editing.document[key]} onChange={e=>patch({[key]:e.target.value})}/>}
       </label>)}

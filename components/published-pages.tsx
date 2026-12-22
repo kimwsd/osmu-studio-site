@@ -26,7 +26,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   const slug=path.split('/').pop()!;
   const sector=workCases.find(s=>path==='/solutions/'+s.slug);
   const service=path.startsWith('/services/')?serviceExamples[slug]:undefined;
-  const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>가상 프로젝트에서 실제로 검토할 정보와 고객사가 인계받는 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
+  const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>업종별 예시를 통해 검토할 정보와 인계받을 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
   if(path==='/solutions')return <article className="fn-section"><h1>검색부터 문의까지, 어디에서 고객을 놓치고 있나요?</h1>
     <p>고객이 쓰는 검색어를 모르거나 AI가 잘못된 가격을 알려준다면 아래에서 해당 문제를 골라보세요. 업종을 선택하면 실제로 어떤 정보를 비교해야 하는지 예시를 볼 수 있습니다.</p>
     <nav className="route-links" aria-label="솔루션 찾기"><a href="#by-task">해결할 문제 ↓</a><a href="#by-industry">우리 업종 ↓</a><a href="#by-example">업종별 예시 ↓</a></nav>
@@ -38,7 +38,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   </article>;
   const study=studyFor(path);
   if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug}/></>;
-  if(study&&offer)return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>가상 프로젝트의 작업 범위 보기 →</a></aside>}</>;
+  if(study&&offer)return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>작업 범위 예시 보기 →</a></aside>}</>;
   if(bodies[path]){
     if(path.startsWith('/tools/'))return <ArchiveCalculator html={bodies[path]}/>;
     const product=platformSolutions.some(([id])=>path==='/solutions/'+id);
@@ -67,5 +67,5 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
       {offer&&<OfferGuide offer={offer} hasHero/>}{reference}</>;
   }
   return <>{path==='/services/consulting'&&offer?<><PageContent path={path}/><OfferGuide offer={offer} hasHero/></>:offer?<OfferGuide offer={offer}/>:<PageContent path={path}/>}
-    {sector&&<aside className="fn-section buyer-example"><h2>이 과정을 우리 팀에 적용하면 무엇이 달라질까요?</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>{sector.title} · 가상 사례 읽기 →</a></aside>}{reference}</>;
+    {sector&&<aside className="fn-section buyer-example"><h2>이 과정을 우리 팀에 적용하면 무엇이 달라질까요?</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>{sector.title} · 적용 예시 보기 →</a></aside>}{reference}</>;
 }

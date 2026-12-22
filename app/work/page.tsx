@@ -12,7 +12,7 @@ export default async function Page(){
   <JsonLd data={{'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',
     url,name:'작업 사례',isPartOf:{'@id':baseUrl+'/#website'},
     mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:rows.map(({slug,document:doc},i)=>({
-      '@type':'ListItem',position:i+1,url:url+slug+'/',name:(doc.kind==='example'?'가상 사례 · ':'프로젝트 사례 · ')+doc.title
+      '@type':'ListItem',position:i+1,url:url+slug+'/',name:(doc.kind==='example'?'업종별 예시 · ':'프로젝트 사례 · ')+doc.title
     }))}}}/>
   <WorkIndex rows={rows}/>
  </>;

@@ -38,7 +38,7 @@ export const searchTitle:Record<string,string> = {
   '/tools/checklist': '홈페이지 자가 점검 체크리스트 · 검색 노출부터 문의 접수까지 8가지 질문',
   '/tools/share-preview': '검색 결과와 SNS 공유 미리보기 · 제목과 OG 이미지',
   '/tools/utm-builder': 'UTM 링크 만들기 · GA4 캠페인 URL 빌더',
-  '/work': '업종별 마케팅 작업 사례 · 검색부터 견적 문의와 예약까지 살펴보는 가상 프로젝트',
+  '/work': '업종별 마케팅 작업 예시 · 검색부터 견적 문의와 예약까지',
 };
 
 export const searchDescription:Record<string,string> = {
@@ -85,7 +85,7 @@ export const searchDescription:Record<string,string> = {
   '/tools/roas': '네이버와 카카오, 구글, 메타, 유튜브 광고 중 어디에서 광고비 대비 매출이 높았을까요? 같은 기간의 광고비와 각 매체가 기록한 매출을 입력해 광고수익률을 비교하세요. ROAS 계산 공식과 예시를 살펴보고 상품 원가를 반영한 손익분기 ROAS와 어떤 차이가 있는지 확인하세요.',
   '/tools/share-preview': '홈페이지를 검색하거나 메신저에 링크를 보냈을 때 제목과 대표 이미지가 어떻게 보일지 미리 살펴보세요. 페이지 주소와 제목, 설명, 이미지 URL을 입력해 검색 결과와 SNS 공유 카드 예시를 비교하고, 실제 화면이 다를 때 확인할 항목을 알아보세요.',
   '/tools/utm-builder': '캠페인 URL에 utm_source, utm_medium, utm_campaign을 붙여 광고와 뉴스레터 유입을 구분하세요. 입력 예시와 GA4 확인 방법을 제공합니다.',
-  '/work': '광고를 보고 온 고객이 견적을 요청하지 않는 이유는 무엇일까요? 제조업의 도면 접수, SaaS 데모 신청, 매장 예약 등 업종별 가상 사례 9개를 살펴보세요. 상담에 필요한 자료와 오스무가 제안하는 작업, 담당자가 받을 견적 검토표와 광고 비교표 예시를 문제별로 찾아볼 수 있습니다.',
+  '/work': '광고를 보고 온 고객이 견적을 요청하지 않는 이유는 무엇일까요? 제조업의 도면 접수, SaaS 데모 신청, 매장 예약 등 업종별 작업 예시 9개를 살펴보세요. 상담에 필요한 자료와 오스무가 제안하는 작업, 담당자가 받을 견적 검토표와 광고 비교표 예시를 문제별로 찾아볼 수 있습니다.',
 };
 
 // Apply editorial revisions only to the reviewed text. Later CMS edits take precedence.

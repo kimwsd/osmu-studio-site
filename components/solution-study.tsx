@@ -77,7 +77,7 @@ export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
   </nav>
   {platform&&<p className="os-intro">{s.answer}</p>}
   <figure id="comparison">
-   <figcaption><span>가상 사례</span>{s.scenario}</figcaption>
+   <figcaption><span>적용 예시</span>{s.scenario}</figcaption>
    <h3>{s.prompt}</h3>
    <table aria-label={s.scenario}><thead><tr><th scope="col">비교 항목</th><th scope="col">확인한 내용</th><th scope="col">판단과 적용</th></tr></thead>
     <tbody>{s.rows.map(([key,obs,change])=><tr key={key}><th scope="row">{key}</th><td data-label="확인한 내용">{obs}</td><td data-label="판단과 적용">{change}</td></tr>)}</tbody>
@@ -93,7 +93,7 @@ export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
     <p>네이버와 구글에서 ‘{evidence[slug][0]}’로 검색한 결과와 위 질문을 ChatGPT와 Gemini에 입력한 답변을 비교합니다. {evidence[slug][1]}</p>
     <p>비교표에는 확인일과 질문, 언급된 업체와 실제 인용 주소를 나눠 적습니다. AI가 링크 없이 업체 이름만 언급했다면 ‘출처 확인 불가’로 남깁니다.</p>
     <h3>오스무스튜디오가 맡는 작업</h3><p>{industry[3]}</p>
-    <a href={'/work/'+s.next[1]+'/'}>비슷한 과제의 가상 프로젝트 보기 ↗</a>
+    <a href={'/work/'+s.next[1]+'/'}>비슷한 과제의 작업 예시 보기 ↗</a>
    </section>}
   <section className="os-qa" id={industry?'industry-question':'case-questions'}><h2>실무에서 자주 묻는 질문</h2>
    {s.faq.map(([q,a])=><div key={q}><h3>{q}</h3><p>{a}</p></div>)}

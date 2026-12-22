@@ -24,7 +24,7 @@ export function TimeEstimate({volume,before,after,monthly}:{volume:number;before
  const net=Math.round(hours*rate-cost);
  return <details className="wc-estimate">
   <summary>우리 팀의 처리 시간과 비용으로 계산하기</summary>
-  <p>가상 사례의 값이 들어 있습니다. 숫자를 바꾸면 이 화면에서만 계산됩니다.</p>
+  <p>예시 값을 우리 팀의 업무량으로 바꿔 보세요. 계산 결과는 이 화면에서만 표시됩니다.</p>
   <div>{values.map((value,i)=><label key={i}>{labels[i]}<input type="text" inputMode="numeric" maxLength={8} value={value} onChange={e=>set(values.map((v,j)=>i===j?e.target.value:v))}/></label>)}
    <button type="button" onClick={()=>set(start)}>예시로 초기화</button>
   </div>

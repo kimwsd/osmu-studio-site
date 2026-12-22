@@ -41,11 +41,12 @@ test('the collapsed industry index keeps nine text links to the case details and
     assert.equal(card.getAttribute('href'),path);
     assert.equal(card.querySelector('strong').text,sector);
     assert.equal(card.querySelector('span').text,title);
-    assert.doesNotMatch(card.text,/가상 사례/);
+    assert.doesNotMatch(card.text,/가상\s*사례/);
     const detail=await page(path);
     assert.equal(detail.querySelector('link[rel=canonical]').getAttribute('href'),'https://www.osmu-studio.com'+path);
     assert.equal(detail.querySelector('.work-article h1').text,title);
-    assert.match(detail.querySelector('.work-article header').text,/가상 설계 사례/);
+    assert.equal(detail.querySelector('.work-article header small').text,sector);
+    assert.match(detail.querySelector('.work-article header').text,/설명하기 위해 구성한 예시/);
     assert.ok(detail.querySelector('#sample'));
     assert.ok(detail.querySelector('#comparison'));
   }

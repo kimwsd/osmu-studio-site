@@ -229,7 +229,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
  </fieldset>
  <div className="fn-material-action">
-   {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 가상 작업 사례 살펴보기</a>}
+   {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 업종별 작업 예시 보기</a>}
    {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
    <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
  </div></>}{error&&<p role="alert">{error}</p>}</form>

@@ -49,7 +49,9 @@ const landingDescriptions = new Set();
 for(const path of paths){
  const response=await request(path);
  assert.equal(response.status,200,path);
- const doc=parse(await response.text());
+ const html=await response.text();
+ assert.doesNotMatch(html,/가상\s*(?:(?:설계|작업|콘텐츠|응대|제조업|마케팅)\s*)?(?:사례|프로젝트)/,path);
+ const doc=parse(html);
  assert.equal(doc.querySelectorAll('h1').length,1,path);
  assert.ok(doc.querySelector('link[rel=canonical]'),path);
  assert.match(doc.querySelector('meta[name=robots]')?.getAttribute('content') || '', /^index,\s*follow\b/, path);
@@ -122,7 +124,7 @@ for(const path of paths){
   for(const q of faq)assert.ok(copy.includes(q.name)&&copy.includes(q.acceptedAnswer.text),path+' '+q.name);
   assert.ok(copy.includes(byType('Service')[0].description),path);
   assert.equal(doc.querySelectorAll('#comparison tbody tr').length,3,path);
-  assert.match(doc.querySelector('#comparison figcaption').text,/가상 사례/,path);
+  assert.match(doc.querySelector('#comparison figcaption').text,/적용 예시/,path);
   assert.ok(doc.querySelector('#verification'),path);
  }
  if(path.startsWith('/work/')&&path!=='/work/')assert.ok(doc.querySelectorAll('.buyer-journey li').length>=3,path);
@@ -131,7 +133,7 @@ for(const path of paths){
   assert.equal(doc.querySelectorAll('.wc-common summary').length,4);
  }
  if(doc.querySelector('.work-article #sample')){
-  assert.match(doc.querySelector('#sample').text,/가상 결과물 예시/);
+  assert.match(doc.querySelector('#sample').text,/결과물 예시/);
   assert.equal(doc.querySelectorAll('#sample dt').length,3,path);
   assert.ok(doc.querySelector('#measurement .wc-estimate output'),path);
   const faq=doc.querySelectorAll('script[type="application/ld+json"]').map(node=>JSON.parse(node.rawText)).find(x=>x['@type']==='FAQPage');

@@ -22,7 +22,7 @@ export function FreeAuditIntro(){
   <details className="fa-sample">
    <summary>진단 예시 보기 · 소량 포장 박스 제작사 <ChevronDown size={18} aria-hidden="true"/></summary>
    <div>
-    <p>설명을 위한 가상 사례입니다. 실제 진단에는 확인 날짜와 검색어, AI에 입력한 질문, 확인 가능한 출처 주소를 함께 적습니다.</p>
+    <p>진단서 작성 예시입니다. 실제 진단에는 확인 날짜와 검색어, AI에 입력한 질문, 확인 가능한 출처 주소를 함께 적습니다.</p>
     <dl>
      <dt>지역을 바꿔 검색하면</dt>
      <dd>‘천안 소량 박스 제작’에서는 자사 상품 페이지가 보이지만, ‘아산 소량 박스 제작’에서는 경쟁사 납품 사례만 보입니다.</dd>

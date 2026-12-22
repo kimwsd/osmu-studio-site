@@ -61,7 +61,14 @@ export function canonicalContentHref(value:string){
  const normalized=!path?'/':/^\/(?:about|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit)(?:\/[a-z0-9-]+)*$/.test(path)?path+'/':path;
  return (match?'https://www.osmu-studio.com':'')+normalized+suffix;
 }
-const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]):seedArticles;
+// Keep the public casebooks consistent when the CMS snapshot is refreshed.
+function casebookCopy(article:Article):Article {
+ if(article.slug!=='search-to-content-casebook'&&article.slug!=='industry-ai-search-casebook')return article;
+ const revise=(text:string)=>text.replace(/가상\s*사례/g,'예시');
+ return {...article,summary:revise(article.summary),seoDescription:article.seoDescription&&revise(article.seoDescription),
+  blocks:article.blocks?.map(block=>block.text?{...block,text:revise(block.text)}:block)};
+}
+const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]).map(casebookCopy):seedArticles;
 const launchArticle=moduAiLaunch as Article;
 const missingEditorial=[launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
 export const articles:Article[]=(missingEditorial.length?[...missingEditorial,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)):publishedArticles).map(a=>({

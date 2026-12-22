@@ -13,7 +13,7 @@ export async function generateMetadata({params}:Props){
   const doc=row.document,title=doc.title+' | '+doc.sector+' 작업 사례 | 오스무스튜디오';
   const url=baseUrl+'/work/'+slug+'/';
   const guide=doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
-  const description=guide?'가상 사례로 '+guide.label+' 예시와 검수 방법, 의뢰 전 질문을 살펴보세요. '+doc.summary:doc.summary;
+  const description=guide?guide.label+' 예시와 검수 방법, 의뢰 전 질문을 살펴보세요. '+doc.summary:doc.summary;
   const images=[safeMediaUrl(doc.cover.url)||'/osmu-logo-share-20261109.png'];
   const topic=doc.kind==='example'&&searchIntents['/work/'+slug]?.[0];
   return {title:{absolute:title},description,...(topic?{keywords:[topic]}:{}),alternates:{canonical:url},robots:{index:isPublic,follow:true},openGraph:{type:'article',title,description,url,images},twitter:{card:'summary_large_image',title,description,images}};
@@ -23,7 +23,7 @@ export default async function Page({params}:Props){
   const url=baseUrl+'/work/'+row.slug+'/';
   const doc=row.document;
   const guide=doc.kind==='example'&&doc.includeGuide?workGuides[row.slug]:undefined;
-  const label=doc.kind==='example'?'가상 설계 사례':'프로젝트 사례';
+  const label=doc.kind==='example'?'설계 예시':'프로젝트 사례';
   return <>
     <JsonLd data={{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',
       ...(guide?{hasPart:{'@id':url+'#questions'},dateModified:('published_at' in row&&typeof row.published_at==='string'&&row.published_at>workGuideDate)?row.published_at:workGuideDate}:{}),
