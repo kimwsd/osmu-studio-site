@@ -33,7 +33,13 @@ html:has(.os-home){scroll-padding-bottom:16px}
 @media(max-width:375px){.os-promo strong span:first-child{display:none}}
 .os-head #osmu-sitebar,.os-head #osmu-sitebar .osmu-bar-row{background:none}
 .os-head #osmu-sitebar .osmu-bar-row{padding-inline:var(--edge);gap:20px;font:600 13px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.os-head #osmu-sitebar .osmu-bar-items{margin-left:auto;gap:8px}
+.os-head #osmu-sitebar .osmu-bar-items{gap:8px}
+@media(min-width:881px){
+ .os-head #osmu-sitebar .osmu-bar-row{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)}
+ .os-head #osmu-sitebar .osmu-bar-brand{justify-self:start;max-width:100%}
+ .os-head #osmu-sitebar .osmu-bar-brand img{max-width:100%}
+ .os-head #osmu-sitebar .os-direct{justify-self:end}
+}
 .os-head #osmu-sitebar .osmu-bar-row :is(a,button):is(:hover,:focus-visible){color:#ff5757;background:none}
 .os-head #osmu-sitebar .osmu-bar-items button svg{width:12px;height:12px;color:#aaa}
 .os-head #osmu-navigation{
