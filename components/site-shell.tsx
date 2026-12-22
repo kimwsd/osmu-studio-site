@@ -3,6 +3,7 @@ import {usePathname} from 'next/navigation';
 import {AttributionConsent} from './attribution-consent';
 import {ChecklistButton,DeckButton,FunnelHeader} from './funnel-controls';
 import {PlatformBand} from './platform-band';
+import {KakaoContact} from './consultation-links';
 import {MotionMain} from './motion-main';
 import {business,officialChannels} from '@/lib/business';
 const headings:Record<string,string>={
@@ -20,6 +21,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
    {home&&<a className="os-skip" href="#studio">회사 소개와 무료 진단으로 건너뛰기</a>}
    {!home&&<a className="os-skip" href="#main">본문으로 건너뛰기</a>}
    <FunnelHeader/>
+   <KakaoContact key={path}/>
    <MotionMain key={path}>{home?children:<div className="os-inner" data-group={group} data-index={index&&title?'true':undefined}>
      {title&&<div className="os-mast os-display" lang="en" aria-hidden="true"><span>{title}</span></div>}
      {children}

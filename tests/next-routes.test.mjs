@@ -19,7 +19,7 @@ test('removed packaging URLs stay explicitly retired, not aliases for unrelated 
   for(const path of ['/services/packaging/','/service-packaging.html','/services/space-branding/']) await retired(path);
 });
 
-test('the fixed promo and direct contact and Kakao links remain in the header on public pages', async()=>{
+test('public pages keep the promo and contact in the header with one separate round Kakao link', async()=>{
   const home=await page('/');
   const contact=await page('/contact/');
   for(const doc of [home,contact,await page('/services/geo/'),await page('/insights/')]){
@@ -27,14 +27,17 @@ test('the fixed promo and direct contact and Kakao links remain in the header on
     assert.ok(doc.querySelector('button.osmu-bar-mobile[aria-controls=osmu-navigation]'));
     assert.equal(doc.querySelectorAll('#os-chat,.os-chat-toggle,a[href*="channel.io"]').length,0);
     const direct=doc.querySelector('header.os-head .osmu-bar-row .os-direct');
-    assert.equal(direct.querySelectorAll('a').length,2);
+    assert.equal(direct.querySelectorAll('a').length,1);
     assert.equal(direct.querySelector('a.os-contact').getAttribute('href'),doc===contact?'#project-brief':'/contact/');
-    assert.ok(direct.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
+    assert.equal(doc.querySelectorAll('header .os-kakao,main .os-kakao').length,0);
+    assert.equal(doc.querySelectorAll('a.os-kakao').length,1);
+    assert.ok(doc.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
   }
   assert.ok(contact.querySelector('#project-brief'));
   const css=await styles(home);
   assert.match(css,/\.os-head\.fn-head\{position:fixed/);
   assert.doesNotMatch(css,/\.os-head\[data-away\]|\.os-quick|\.os-consult-start/);
+  assert.match(css,/\.os-kakao\{[^}]*position:fixed[^}]*border-radius:50%/);
   assert.match(css,/\.os-direct a\{[^}]*min-height:44px/);
 });
 

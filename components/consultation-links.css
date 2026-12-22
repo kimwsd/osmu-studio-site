@@ -1,17 +1,11 @@
-/* Both links stay in the fixed navigation row, including on short screens. */
-.os-direct {display:flex;align-items:center;gap:8px;flex:none}
+.os-direct {display:flex;align-items:center;flex:none}
 .os-head #osmu-sitebar .os-direct a {
   min-height:44px;min-width:44px;padding-inline:16px;border-radius:24px;
   font:700 13px/1.2 Paperlogy,system-ui,sans-serif;letter-spacing:-.025em;
 }
 .os-head #osmu-sitebar .os-direct a.os-contact {background:#ce2222;color:white;letter-spacing:.01em}
-.os-head #osmu-sitebar .os-direct a.os-kakao {background:#fee500;color:#351e1c;padding-inline:10px 15px}
 .os-direct .os-contact span:last-child {display:none}
 .os-head #osmu-sitebar .os-direct a:is(:hover,:focus-visible) {box-shadow:0 0 0 2px #070707,0 0 0 4px white}
-@media(max-width:1199px){
-  .os-head #osmu-sitebar .os-direct a.os-kakao {padding:0;width:44px}
-  .os-direct .os-kakao span {display:none}
-}
 @media(min-width:881px) and (max-width:1150px){
   .os-head #osmu-sitebar .osmu-bar-row {gap:12px;padding-inline:16px;letter-spacing:.07em}
   .os-head #osmu-sitebar .osmu-bar-items {gap:4px}
@@ -23,8 +17,39 @@
   .os-head #osmu-sitebar .os-direct a.os-contact {padding-inline:12px}
 }
 @media(max-width:880px){
-  .os-direct {margin-left:auto;gap:6px}
+  .os-direct {margin-left:auto}
   .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile {flex:0 0 44px}
   .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-brand {flex:0 1 auto;min-width:0}
   .os-head #osmu-sitebar .osmu-bar-brand img {max-width:100%}
 }
+
+/* Keep the button outside the menu and clear of device safe areas. */
+.os-kakao {
+  position:fixed;z-index:44;display:grid;place-items:center;
+  width:60px;height:60px;border-radius:50%;
+  right:calc(18px + env(safe-area-inset-right,0px));
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  background:#fee500;color:#351e1c;text-decoration:none;
+  box-shadow:0 4px 18px #0003,inset 0 0 0 1px #351e1c0c;
+  touch-action:manipulation;
+}
+.os-kakao svg {width:68%;height:auto;display:block}
+.os-kakao:hover {box-shadow:0 5px 20px #0004,inset 0 0 0 2px #351e1c29}
+.os-kakao:focus-visible {outline:3px solid #151515;outline-offset:2px;box-shadow:0 0 0 7px white}
+.os-kakao[data-covered]:not(:focus-visible) {opacity:0;pointer-events:none}
+body:has(dialog[open],#osmu-navigation:not([hidden])) .os-kakao {visibility:hidden}
+@media(min-width:1151px){
+  /* Leave room beside the main columns for the shortcut. */
+  .os-inner {--edge:84px}
+}
+body .os-footer {padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media(max-width:880px){
+  .os-kakao {
+    width:50px;height:50px;
+    right:calc(12px + env(safe-area-inset-right,0px));
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  }
+  body:has(main :is(input,textarea,select,[contenteditable=true]):focus) .os-kakao {visibility:hidden}
+  body .os-footer {padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.os-kakao{display:none}}

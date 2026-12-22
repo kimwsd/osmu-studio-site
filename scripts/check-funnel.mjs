@@ -101,8 +101,9 @@ for(const path of paths){
   assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),[primaryLinks[1],primaryLinks[0],...primaryLinks.slice(2)]);
   assert.equal(doc.querySelectorAll('.os-chat-toggle,#os-chat,a[href*="channel.io"]').length,0);
   assert.deepEqual(doc.querySelectorAll('header .os-direct a').map(link=>link.getAttribute('href')),[
-    '/contact/','https://pf.kakao.com/_axoxhxmX/chat'
+    '/contact/'
   ]);
+  assert.equal(doc.querySelector('a.os-kakao')?.getAttribute('href'),'https://pf.kakao.com/_axoxhxmX/chat');
   for(const [target] of primaryLinks)assert.ok(paths.includes(target),target);
   for(const target of ['/about/','/services/','/solutions/','/work/','/insights/','/tools/']){
    assert.ok(doc.querySelector('header nav a[href="'+target+'"]')?.text.trim(),target);
