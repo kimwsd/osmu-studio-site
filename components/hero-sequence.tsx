@@ -38,7 +38,6 @@ export function HeroSequence(){
 
   return <section className="os-intro" aria-label="오스무 스튜디오" data-playing={!finished || undefined}>
     <div className="os-signature">
-      <span className="os-disciplines" lang="en">SEO <i/> AEO <i/> GEO</span>
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <p>검색과 AI 답변에서<br/>브랜드가 발견되는 방식을 설계합니다.</p>
     </div>

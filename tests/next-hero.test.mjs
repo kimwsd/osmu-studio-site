@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {page, read, request, styles} from './helpers/next-site.mjs';
 
-test('one hero shows the official wordmark, search services, Skip and the vision link', async () => {
+test('one hero shows the official wordmark without a service label, Skip and the vision link', async () => {
   const home = await page('/');
   assert.equal(home.querySelectorAll('section.os-intro').length, 1);
   const hero = home.querySelector('.os-intro');
@@ -11,7 +11,7 @@ test('one hero shows the official wordmark, search services, Skip and the vision
   assert.equal(logo.getAttribute('src'), '/logo.svg');
   assert.equal(logo.getAttribute('alt'), 'OSMU STUDIO');
   assert.match(await read('/logo.svg'), /viewBox="0 0 241\.98 32\.88"/);
-  assert.match(hero.querySelector('.os-disciplines').text, /SEO\s+AEO\s+GEO/);
+  assert.equal(hero.querySelector('.os-disciplines'),null);
   assert.match(hero.querySelector('.os-signature p').text, /검색과 AI 답변에서/);
   const lens = hero.querySelector('.os-lens[aria-hidden=true] svg');
   assert.equal(lens.getAttribute('viewBox'), '0 0 900 900');

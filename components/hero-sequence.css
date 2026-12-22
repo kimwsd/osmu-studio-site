@@ -16,7 +16,7 @@
   position: relative;
   z-index: 1;
 }
-.os-disciplines, .os-intro-controls :is(a,button) {
+.os-intro-controls :is(a,button) {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -24,24 +24,12 @@
   letter-spacing: .16em;
   color: #f6f4f2;
 }
-.os-disciplines::before {
-  content: "";
-  width: .75em;
-  height: .75em;
-  border-radius: 50%;
-  background: #ff3822;
-}
-.os-disciplines i {
-  height: .9em;
-  border-left: 1px solid #96918e;
-  transform: skew(-22deg);
-}
 .os-wordmark {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 241.98/32.88;
-  margin-block: clamp(24px, 2.45vw, 60px);
+  margin-block-end: clamp(24px, 2.45vw, 60px);
   filter: brightness(0) invert(1);
 }
 .os-intro .os-signature p {
@@ -111,14 +99,14 @@
     padding-top: calc(var(--promo-height) + var(--osmu-bar-height) + 3svh);
   }
   .os-signature {padding-right: var(--gutter)}
-  .os-wordmark {max-width: 62svh; margin-block: clamp(12px, 2.2svh, 30px)}
+  .os-wordmark {max-width: 62svh; margin-block-end: clamp(12px, 2.2svh, 30px)}
   .os-intro .os-signature p {font-size: clamp(14px, 4.1vw, 22px)}
   .os-lens {position: relative}
   .os-lens svg {width: min(97vw, 100svh); height: 105%}
   .os-intro-controls {flex-direction: column-reverse; gap: 4px}
 }
 @media(max-height:520px) {
-  .os-wordmark {margin-block: 12px}
+  .os-wordmark {margin-block-end: 12px}
   .os-intro .os-signature p {font-size: 14px}
   .os-intro-controls {bottom: 6px}
 }
