@@ -45,16 +45,17 @@ body:has(.os-inner) .os-head{background:var(--black)}
 .os-inner .os-report> :not(footer) :is(h2,h3,strong),.os-inner .work-article :is(h2,h3){color:#161616}
 
 /* Directories, portfolio, lead forms */
-.os-inner[data-index]:is([data-group=insights],[data-group=work],[data-group=services],[data-group=contact],[data-group=free-audit],[data-group=tools],[data-group=solutions]){
+.os-inner[data-index]:is([data-group=services],[data-group=contact],[data-group=free-audit]){
  background:#080808;color:white;--fn-ink:#fff;--fn-paper:#080808;--fn-line:#383838;--muted:#bcbcbc;--fn-lav:#272727
 }
-.os-inner[data-index]>.fn-section:is(.work-index,:has(>.fn-grid),.fn-contact){border-top:1px solid #333}
-.os-inner[data-index]:is([data-group=insights],[data-group=work],[data-group=services],[data-group=contact],[data-group=free-audit],[data-group=tools],[data-group=solutions]) :is(.fn-card,.fn-section h1,.fn-section h2,.fn-section h3){color:white}
-.os-inner[data-index] .fn-card :is(p,span),.os-inner[data-index] .work-index header p,.os-inner .fn-contact>div>p{color:#bbb}
-.os-inner[data-index] .fn-card small,.os-inner .work-index .wc-count,.os-inner .work-index .wc-common a,.os-inner .result-prefix{color:#ff6161}
+.os-inner[data-index]>.fn-section:is(.work-index,:has(>.fn-grid),.fn-contact){border-top:1px solid var(--fn-line)}
+.os-inner[data-index]:is([data-group=services],[data-group=contact],[data-group=free-audit]) :is(.fn-card,.fn-section h1,.fn-section h2,.fn-section h3){color:white}
+.os-inner .fn-contact>div>p{color:#ccc}
+.os-inner[data-index] .fn-card small,.os-inner .work-index .wc-count,.os-inner .work-index .wc-common a,.os-inner .result-prefix{color:var(--accent)}
 .os-inner[data-index] .fn-card{min-height:180px}
 .os-inner[data-index] .fn-card::after{content:"↗";display:block;font:24px/1 Arial;margin-top:24px}
 .os-inner[data-index] .fn-actions a:not(.fn-button){color:#ddd}
+.os-inner[data-index] .local-guide .fn-actions a:not(.fn-button){color:#a61313;text-decoration:underline;text-underline-offset:4px}
 .os-inner .fn-tabs,.os-inner .wc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0}
 .os-inner :is(.fn-tabs a,.wc-filters button){background:transparent;color:#eee;border:1px solid #545454;border-radius:32px;padding:12px 20px;min-height:44px}
 .os-inner :is(.fn-tabs a,.wc-filters button):is(:hover,[aria-current=page],[aria-pressed=true]){background:var(--red);color:white;border-color:var(--red)}
@@ -140,7 +141,7 @@ body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);col
 .insight-next a:hover,.insight-submit:hover{background:#111}
 .insight-rail{min-width:0;width:100%}
 @media(min-width:921px){
- .insight-rail{position:sticky;top:min(100px,100svh - var(--rail-height,3000px) - 28px)}
+ .insight-rail[data-fits]{position:sticky;top:calc(var(--studio-header-h,96px) + 20px)}
  .insight-rail:has(#insight-inquiry:focus-within){position:static}
 }
 #insight-inquiry{padding:20px 32px 0;font-size:13px;line-height:1.55;color:#0c1d37;letter-spacing:0}
@@ -251,8 +252,8 @@ body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);col
 .os-inner .policy-requests thead th{background:#141414;color:white}
 .os-inner .casebook-widget{position:relative;right:auto;bottom:auto;margin:0 var(--edge) 32px}
 .os-inner .casebook-copy{padding-top:48px}
+.os-inner .casebook-widget .casebook-copy p{color:#e0e0e0}
 .os-inner[data-group=services][data-index]>.fn-page>h1{animation:none;margin-bottom:42px}
-body:has(.os-inner[data-group=services][data-index]) .os-head:not([data-scrolled],:has([aria-expanded=true])){background:linear-gradient(#090909c9,transparent),var(--red)}
 .os-inner .fa-page .fa-intro :is(p,.fa-time,.fa-note){color:#ddd}
 .os-inner .fa-page .fa-intro .fa-lead{color:#fff}
 .os-inner .fa-intro :is(.fa-jump,.fa-scope li>span){background:var(--red);color:white}

@@ -67,14 +67,6 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
     document.addEventListener('keydown',escape);
     return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside);document.removeEventListener('keydown',escape)};
   },[shown,mobile,panel]);
-  useEffect(()=>{
-    if(!home)return;
-    const header=shell.current!.closest('header')!;
-    const scroll=()=>header.toggleAttribute('data-scrolled',scrollY>0);
-    scroll();
-    window.addEventListener('scroll',scroll,{passive:true});
-    return ()=>window.removeEventListener('scroll',scroll);
-  },[home]);
   function links(group:Group) {
     return <ul>{group.entries.map(([title,desc,href,Icon])=><li key={href}><a className="osmu-nav-offer" href={href} onClick={()=>close()}>
       <span className="osmu-nav-icon"><Icon size={20} aria-hidden="true"/></span><span className="osmu-nav-copy"><strong>{title}</strong><small>{desc}</small></span>
@@ -82,7 +74,7 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
   }
   return <div ref={shell} id="osmu-sitebar" onPointerLeave={e=>{if(e.pointerType==='mouse'&&!pinned&&!mobile)close()}}>
     <nav className="osmu-bar-row" aria-label="주 메뉴">
-      <a href="/" className="osmu-bar-brand"><img src="/logo.svg" alt="오스무스튜디오 홈" width="166" height="29"/></a>
+      <a href="/" className="osmu-bar-brand" onFocus={()=>close()}><img src="/logo.svg" alt="오스무스튜디오 홈" width="166" height="29"/></a>
       <div className="osmu-bar-items">{groups.map(g=><div className="studio-nav-item" key={g.label}
         onPointerEnter={e=>{if(e.pointerType==='mouse'&&!pinned)setPanel(g.label)}}>
         <a href={g.href} aria-label={home?g.label+' · '+g.title:undefined} data-label={home?g.label:undefined}><span>{g.title}</span></a>
@@ -91,7 +83,7 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
         onClick={()=>{if(panel===g.label&&pinned)close();else{setPanel(g.label);setPinned(true)}}}
         onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setPanel(g.label);setPinned(true);requestAnimationFrame(()=>shell.current?.querySelector<HTMLAnchorElement>('#osmu-navigation .osmu-nav-offer')?.focus())}}}>
         <ChevronDown aria-hidden="true"/></button></div>)}</div>
-      {home&&<ConsultationLinks contact={contactPage} onOpen={()=>close()}/>}
+      {home&&<ConsultationLinks contact={contactPage} onNavigate={()=>close()}/>}
       <button className="osmu-bar-mobile" type="button" ref={mobileTrigger} aria-expanded={mobile} aria-controls="osmu-navigation" aria-label={mobile?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setMobile(!mobile);setPanel(null);setPinned(false)}}>{mobile?<X/>:<Menu/>}</button>
     </nav>
     <nav id="osmu-navigation" hidden={!shown} data-view={mobile?'mobile':'desktop'} aria-label="하위 메뉴">

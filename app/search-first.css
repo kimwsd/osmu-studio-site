@@ -102,7 +102,7 @@
   font-size:clamp(42px,6vw,108px);
   line-height:1;
 }
-.os-inner[data-group=services][data-index] .os-mast {background:#c91f1f}
+.os-inner[data-group=services][data-index] .os-mast {background:#bd1e21}
 .os-inner[data-group=services][data-index] .search-choice {color:white}
 .os-inner[data-group=services][data-index] .service-comparison {margin-top:0}
 .os-head #osmu-navigation[data-view=desktop] {overflow-y:auto}
@@ -121,5 +121,42 @@
   .os-home .os-services i {grid-column:2;grid-row:1/3}
   :is(.os-home,.os-inner) .search-next a:first-child {font-size:14px;padding:12px 14px}
   .os-inner[data-index]:not([data-group=privacy],[data-group=terms]) .os-mast {font-size:min(11vw,60px)}
-  .os-inner .route-links {flex-direction:column;align-items:flex-start}
+  .os-inner[data-index][data-group=contact] .os-mast {font-size:min(9.5vw,60px)}
+  .os-inner .route-links {gap:4px 18px}
+}
+
+/* Keep section boundaries and in-page links visible beneath the fixed header. */
+.os-inner[data-index]:is([data-group=solutions],[data-group=tools],[data-group=insights]) .route-links {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+  column-gap:26px;row-gap:0;margin:28px 0;align-items:stretch
+}
+.os-inner[data-index]:is([data-group=solutions],[data-group=tools],[data-group=insights]) .route-links a {
+  border-top:2px solid #242424;min-height:52px;padding:13px 0;text-decoration:none;font-size:15px
+}
+.os-inner[data-index]:is([data-group=solutions],[data-group=tools],[data-group=insights]) .route-links a:is(:hover,:focus-visible) {
+  color:var(--accent);border-color:var(--accent);text-decoration:underline
+}
+.os-inner .route-links a,.os-home .os-services h2,.os-home .search-choice h1,.os-inner .fn-row h2 {
+  text-wrap:balance
+}
+.os-inner .fn-row {padding-block:clamp(32px,4vw,66px);border-color:#c9c9c9}
+.os-inner .fn-row>div p {line-height:1.82}
+.os-inner .fn-row>h2 {font-size:clamp(22px,2vw,32px);letter-spacing:-.045em}
+.os-inner .search-brief {padding-block:clamp(36px,5vw,72px)}
+.os-inner .search-brief nav {gap:26px;border-bottom:1px solid #ddd}
+.os-inner .search-brief nav a[aria-current] {color:#b21616}
+.os-inner .search-brief dl {gap:12px}
+.os-inner .search-brief dl div {background:#f5f5f3;padding:clamp(20px,2.2vw,32px);border:0;border-radius:8px}
+.os-inner .search-brief dt {color:#b01616}
+.os-inner .search-brief dd {color:#252525}
+.os-inner[data-index] .service-list summary .os-display {line-height:1.06}
+.os-inner[data-index] .service-list details {padding-inline:0}
+.os-inner[data-index] .service-list summary {padding-block:clamp(24px,3vw,46px)}
+.os-inner .service-list details[open] summary {color:#ff645c}
+.os-inner #project-brief,.os-inner .fn-section details,.os-home section[id],.os-inner .fn-row[id] {scroll-margin-top:8px}
+@media(max-width:640px) {
+ .os-inner[data-index] .service-list summary {gap:6px 12px}
+ .os-inner[data-index] .service-list summary i {width:44px}
+ .os-inner .fn-row {gap:12px}
+ .os-inner .fn-row>h2 {margin-bottom:4px}
 }

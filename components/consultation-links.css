@@ -1,71 +1,30 @@
-/* The same trigger stays in the header at every scroll position. */
-.os-head #osmu-sitebar .osmu-bar-row button.os-chat-toggle {
-  min-height:44px;
-  padding:0 15px;
-  border-radius:24px;
-  background:#fff;
-  color:#141414;
-  font:700 14px/1 Paperlogy,system-ui,sans-serif;
-  letter-spacing:-.035em;
+/* Both links stay in the fixed navigation row, including on short screens. */
+.os-direct {display:flex;align-items:center;gap:8px;flex:none}
+.os-head #osmu-sitebar .os-direct a {
+  min-height:44px;min-width:44px;padding-inline:16px;border-radius:24px;
+  font:700 13px/1.2 Paperlogy,system-ui,sans-serif;letter-spacing:-.025em;
 }
-.os-head #osmu-sitebar .osmu-bar-row button.os-chat-toggle:is(:hover,:focus-visible) {
-  background:#f0f0f0;
-  color:#a51919;
+.os-head #osmu-sitebar .os-direct a.os-contact {background:#ce2222;color:white;letter-spacing:.01em}
+.os-head #osmu-sitebar .os-direct a.os-kakao {background:#fee500;color:#351e1c;padding-inline:10px 15px}
+.os-direct .os-contact span:last-child {display:none}
+.os-head #osmu-sitebar .os-direct a:is(:hover,:focus-visible) {box-shadow:0 0 0 2px #070707,0 0 0 4px white}
+@media(max-width:1199px){
+  .os-head #osmu-sitebar .os-direct a.os-kakao {padding:0;width:44px}
+  .os-direct .os-kakao span {display:none}
 }
-.os-head #osmu-sitebar .osmu-bar-row button.os-chat-toggle svg {
-  color:inherit;width:20px;height:20px;stroke-width:2;
+@media(min-width:881px) and (max-width:1150px){
+  .os-head #osmu-sitebar .osmu-bar-row {gap:12px;padding-inline:16px;letter-spacing:.07em}
+  .os-head #osmu-sitebar .osmu-bar-items {gap:4px}
+  .os-head #osmu-sitebar .osmu-bar-brand img {width:128px}
 }
-@media(min-width:881px) and (max-width:1060px) {
-  .os-head #osmu-sitebar .osmu-bar-row {gap:12px;padding-inline:18px;letter-spacing:.07em}
-  .os-head #osmu-sitebar .osmu-bar-items {gap:5px}
-  .os-head #osmu-sitebar .osmu-bar-brand img {width:134px}
+@media(max-width:1000px){
+  .os-direct .os-contact span:first-child {display:none}
+  .os-direct .os-contact span:last-child {display:inline}
+  .os-head #osmu-sitebar .os-direct a.os-contact {padding-inline:12px}
 }
-@media(max-width:880px) {
-  .os-head #osmu-sitebar .osmu-bar-row button.os-chat-toggle {margin-left:auto;padding:0 12px}
-}
-
-html:has(#os-chat[open]) {overflow:hidden}
-#os-chat {
-  position:fixed;
-  inset:calc(var(--studio-header-h,124px) + 8px) max(16px,var(--edge)) auto auto;
-  margin:0;
-  padding:0;
-  width:min(360px,100vw - 2 * max(16px,var(--edge)));
-  max-height:calc(100dvh - var(--studio-header-h,124px) - 24px - env(safe-area-inset-bottom));
-  overflow:auto;
-  overscroll-behavior:contain;
-  border:0;
-  border-radius:20px;
-  background:#fff;
-  color:#181818;
-  letter-spacing:-.03em;
-  box-shadow:0 16px 50px #0004;
-}
-#os-chat::backdrop {background:rgb(0 0 0 / .4)}
-#os-chat .os-chat-panel {padding:16px;display:grid;gap:10px}
-#os-chat .os-chat-heading {
-  display:flex;align-items:center;justify-content:space-between;
-  font:700 17px/1.4 Paperlogy,system-ui,sans-serif;
-}
-#osmu-sitebar #os-chat .os-chat-heading button {width:44px;height:44px;color:#141414;background:none}
-#osmu-sitebar #os-chat .os-chat-heading svg {color:inherit;stroke-width:1.8}
-#osmu-sitebar #os-chat a {
-  min-height:54px;padding:12px 15px;
-  gap:10px;border-radius:10px;white-space:normal;
-  font:700 15px/1.5 Paperlogy,system-ui,sans-serif;
-  letter-spacing:-.035em;text-transform:none;
-}
-#osmu-sitebar #os-chat a svg {flex:none}
-#osmu-sitebar #os-chat a svg:last-child {margin-left:auto;width:18px;height:18px}
-#osmu-sitebar #os-chat .os-chat-channel {background:#151515;color:#fff}
-#osmu-sitebar #os-chat .os-chat-kakao {background:#fee500;color:#351e1c}
-#osmu-sitebar #os-chat .os-chat-brief {background:#f5f5f5;color:#292929;font-size:14px}
-#osmu-sitebar #os-chat a:hover {text-decoration:underline}
-#osmu-sitebar #os-chat :focus-visible {outline:2px solid #111;outline-offset:2px;box-shadow:none}
-@media(max-height:440px) {
-  #os-chat {inset:12px 16px;margin:auto;max-height:calc(100dvh - 24px);width:min(360px,100vw - 32px)}
-}
-@media(max-width:360px){
-  #os-chat {inset-inline:12px;width:calc(100vw - 24px)}
-  #osmu-sitebar #os-chat a {padding-inline:10px;font-size:14px}
+@media(max-width:880px){
+  .os-direct {margin-left:auto;gap:6px}
+  .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile {flex:0 0 44px}
+  .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-brand {flex:0 1 auto;min-width:0}
+  .os-head #osmu-sitebar .osmu-bar-brand img {max-width:100%}
 }

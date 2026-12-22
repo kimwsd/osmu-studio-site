@@ -97,9 +97,9 @@ for(const path of paths){
   const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
   assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),[...primaryLinks.slice(0,2),['/services/aeo/','AEO 답변 개선'],['/services/3eo/','SEO·통합 진단'],['/services/geo/','GEO 출처 분석'],['/process/','진행 과정'],['/pricing/','비용 안내'],...primaryLinks.slice(2),['/resources/','자료실']]);
   assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),[primaryLinks[1],primaryLinks[0],...primaryLinks.slice(2)]);
-  assert.equal(doc.querySelectorAll('header .os-chat-toggle').length,1);
-  assert.deepEqual(doc.querySelectorAll('#os-chat a').map(link=>link.getAttribute('href')),[
-    'https://jv737.channel.io','https://pf.kakao.com/_axoxhxmX/chat','/contact/'
+  assert.equal(doc.querySelectorAll('.os-chat-toggle,#os-chat,a[href*="channel.io"]').length,0);
+  assert.deepEqual(doc.querySelectorAll('header .os-direct a').map(link=>link.getAttribute('href')),[
+    '/contact/','https://pf.kakao.com/_axoxhxmX/chat'
   ]);
   for(const [target] of primaryLinks)assert.ok(paths.includes(target),target);
   for(const target of ['/about/','/services/','/solutions/','/work/','/insights/','/tools/']){

@@ -19,27 +19,23 @@ test('removed packaging URLs stay explicitly retired, not aliases for unrelated 
   for(const path of ['/services/packaging/','/service-packaging.html','/services/space-branding/']) await retired(path);
 });
 
-test('the fixed promo and single chat launcher remain in the header on public pages', async()=>{
+test('the fixed promo and direct contact and Kakao links remain in the header on public pages', async()=>{
   const home=await page('/');
   const contact=await page('/contact/');
   for(const doc of [home,contact,await page('/services/geo/'),await page('/insights/')]){
     assert.ok(doc.querySelector('header.os-head button.os-promo[aria-haspopup=dialog]'));
     assert.ok(doc.querySelector('button.osmu-bar-mobile[aria-controls=osmu-navigation]'));
-    assert.equal(doc.querySelectorAll('header.os-head button.os-chat-toggle[aria-controls="os-chat"][aria-haspopup=dialog]').length,1);
-    assert.equal(doc.querySelectorAll('.os-quick,.os-consult,.osmu-bar-contact,.os-menu-contact').length,0);
-    const panel=doc.querySelector('dialog#os-chat');
-    assert.equal(panel.hasAttribute('open'),false);
-    assert.ok(panel.querySelector('button[aria-label="상담 창 닫기"]'));
-    assert.equal(panel.querySelector('a').getAttribute('href'),'https://jv737.channel.io');
-    assert.ok(panel.querySelector('a.os-chat-channel[target="_blank"][rel="noopener noreferrer"]'));
-    assert.ok(panel.querySelector('a[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"] svg'));
-    assert.equal(panel.querySelector('.os-chat-brief').getAttribute('href'),doc===contact?'#project-brief':'/contact/');
+    assert.equal(doc.querySelectorAll('#os-chat,.os-chat-toggle,a[href*="channel.io"]').length,0);
+    const direct=doc.querySelector('header.os-head .osmu-bar-row .os-direct');
+    assert.equal(direct.querySelectorAll('a').length,2);
+    assert.equal(direct.querySelector('a.os-contact').getAttribute('href'),doc===contact?'#project-brief':'/contact/');
+    assert.ok(direct.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
   }
   assert.ok(contact.querySelector('#project-brief'));
   const css=await styles(home);
   assert.match(css,/\.os-head\.fn-head\{position:fixed/);
   assert.doesNotMatch(css,/\.os-head\[data-away\]|\.os-quick|\.os-consult-start/);
-  assert.match(css,/button\.os-chat-toggle\{[^}]*min-height:44px/);
+  assert.match(css,/\.os-direct a\{[^}]*min-height:44px/);
 });
 
 test('all sitemap URLs are canonical, indexable HTML with one heading',async()=>{

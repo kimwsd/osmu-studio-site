@@ -17,15 +17,19 @@ export function ReadingIndex({items}:{items:{id:string;title:string}[]}){
  </nav>;
 }
 
-// A tall rail scrolls with the story until the last recommendation is visible.
+// Keep the form and recommendations reachable when the viewport is short.
 export function InsightRail({children}:{children:ReactNode}){
  const rail=useRef<HTMLElement>(null);
  useEffect(()=>{
   const el=rail.current;
   if(!el||typeof ResizeObserver==='undefined')return;
-  const observer=new ResizeObserver(()=>el.style.setProperty('--rail-height',el.offsetHeight+'px'));
+  const header=document.querySelector('header.os-head');
+  const measure=()=>el.toggleAttribute('data-fits',el.offsetHeight+(header?.clientHeight??96)+40<=window.innerHeight);
+  const observer=new ResizeObserver(measure);
   observer.observe(el);
-  return ()=>observer.disconnect();
+  if(header)observer.observe(header);
+  window.addEventListener('resize',measure);
+  return ()=>{observer.disconnect();window.removeEventListener('resize',measure)};
  },[]);
  return <aside className="insight-rail" ref={rail} aria-label="문의와 추천 아티클">{children}</aside>;
 }
