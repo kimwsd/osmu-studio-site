@@ -124,6 +124,22 @@ async function backgrounds(art){
 export async function renderCard(article,dir){
  const {slug,category,title}=article;
  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))throw Error('Invalid insight slug');
+ // This article uses its approved 16:9 series artwork instead of an auto-generated card.
+ if(slug==='modu-ai-website-checklist'){
+  const cover='public/images/insight-series/modu-ai-website-checklist-cover.png';
+  const crop=(left,top,width,height,scale)=>sharp(cover).extract({left,top,width,height}).resize({width:scale}).png().toBuffer();
+  const portrait=await sharp({create:{width:736,height:920,channels:3,background:'#e2ddf1'}}).composite([
+   {input:await crop(60,45,1080,60,656),left:40,top:36},
+   {input:await crop(60,140,470,315,656),left:40,top:150},
+   {input:await crop(895,352,259,265,270),left:426,top:605},
+   {input:await crop(60,590,244,40,244),left:40,top:852}
+  ]).webp({lossless:true}).toBuffer();
+  await Promise.all([
+   sharp(cover).webp({lossless:true}).toFile(dir+'/'+slug+'.wide.webp'),
+   sharp(portrait).webp({lossless:true}).toFile(dir+'/'+slug+'.webp')
+  ]);
+  return;
+ }
  const {art,lines=headline(title),notes}=selectArt(article);
  const {portrait,wide}=await backgrounds(art);
  const topic=category||'인사이트';
