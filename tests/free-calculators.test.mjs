@@ -18,7 +18,7 @@ test('advertising metrics use each metric’s own denominator', () => {
   assert.deepEqual(calculate('ad-metrics',{cost:100,views:1000,clicks:0,actions:0}),['산출 불가','0%','산출 불가','100원','산출 불가']);
 });
 
-import {diagnoseCalculator, estimateRevenue, validCalculatorValues, readComparison} from '../lib/calculator-diagnosis.ts';
+import {diagnoseCalculator, estimateRevenue, validCalculatorValues, readComparison, saveCalculatorBrief, takeCalculatorBrief} from '../lib/calculator-diagnosis.ts';
 test('new diagnostic compares actual budget instead of using universal thresholds',()=>{
  const v={goals:30,cpc:800,rate:2,days:20};
  assert.equal(diagnoseCalculator('ad-budget',v,{budget:600000}).type,'budget_gap');
@@ -44,4 +44,18 @@ test('CPM, CTR and CVR interpretations distinguish measurements and zero denomin
  assert.equal(readComparison(''),undefined);
  assert.equal(readComparison('0'),0);
  assert.equal(readComparison('-5'),undefined);
+});
+
+test('opt-in calculator brief survives client navigation when storage is unavailable and is consumed once',()=>{
+ const v={goals:31,cpc:800,rate:2,days:20}, c={budget:500000};
+ const d=diagnoseCalculator('ad-budget',v,c);
+ assert.equal(saveCalculatorBrief('ad-budget',v,c,d),true);
+ const b=takeCalculatorBrief();
+ assert.equal(b.tool,'ad-budget');assert.equal(b.service,'performance');assert.match(b.summary,/740,000원/);
+ assert.equal(takeCalculatorBrief(),null);
+});
+
+test('all four calculators build summaries from their own inputs only',()=>{
+ const cases=[['ad-budget',{goals:30,cpc:800,rate:2,days:20},{budget:500000}],['roas',{cost:100,revenue:300},{breakEven:400}],['ad-metrics',{cost:300000,views:100000,clicks:1500,actions:30},{targetCpa:9000}],['break-even-roas',{price:50000,cost:25000,shipping:3500,fee:3},{actualCpa:21000}]];
+ for(const [tool,v,c] of cases){const d=diagnoseCalculator(tool,v,c);saveCalculatorBrief(tool,v,c,d);const b=takeCalculatorBrief();assert.equal(b.tool,tool);assert.ok(b.summary.includes(d.title));assert.doesNotMatch(b.summary,/undefined|NaN/)}
 });

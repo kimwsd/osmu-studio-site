@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import Link from 'next/link';
 import {diagnoseCalculator,estimateRevenue,readComparison,saveCalculatorBrief,serviceNames,validCalculatorValues,type CalculatorTool,type CalculatorValues} from '@/lib/calculator-diagnosis';
 import {initializeMeasurement,measurementAllowed,trackEvent} from '@/lib/tracking';
 import './calculator-diagnosis.css';
@@ -73,7 +74,7 @@ export function CalculatorDiagnosis({tool,values,edited,resetCount=0}:{tool:Calc
    <p className="diagnosis-service">추천 작업 · {serviceNames[d.service]}</p>
    <h3>{d.title}</h3><p>{d.description}</p>
    <div className="diagnosis-actions">
-    <a className="diagnosis-primary" href="/contact/#project-brief" onClick={()=>{saveCalculatorBrief(tool,values!,comparison,d);click('calculator_cta_click','/contact/','consultation')}}>{d.cta}</a>
+    <Link className="diagnosis-primary" href="/contact/#project-brief" onClick={()=>{saveCalculatorBrief(tool,values!,comparison,d);click('calculator_cta_click','/contact/','consultation')}}>{d.cta}</Link>
     <a className="diagnosis-secondary" href={'/services/'+d.service+'/'} onClick={()=>click('calculator_service_click','/services/'+d.service+'/','service')}>추천 서비스 범위 보기</a>
    </div>
    {related&&<p><a href={related[0]} onClick={()=>click('calculator_service_click',related[0],'solution')}>{related[1]}</a></p>}

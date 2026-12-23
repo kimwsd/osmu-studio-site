@@ -57,22 +57,26 @@ export function diagnoseCalculator(tool:CalculatorTool,v:CalculatorValues,c:Part
  return diagnosis('metrics_unknown','비교 기준을 입력하면 우선 점검 영역을 확인할 수 있습니다.','업종 평균으로 성과를 단정하지 않습니다. 동일한 매체·캠페인 목적의 이전 기간 지표 또는 목표 CPA를 비교하세요.','analytics','광고 성과 측정 상담');
 }
 export function calculatorSummary(tool:CalculatorTool,v:CalculatorValues,c:Partial<CalculatorValues>,d:Diagnosis){
- const rows:Record<CalculatorTool,[string,string][]>={
-  'ad-budget':[['목표 전환',v.goals+'건'],['예상 CPC',money(v.cpc)],['예상 CVR',percent(v.rate)],['예상 총광고비',money(Math.ceil(v.goals*100/v.rate)*v.cpc)],['기간',v.days+'일']],
-  'roas':[['합산 광고비',money(v.cost)],['합산 광고 기여 매출',money(v.revenue)],['ROAS',percent(v.revenue/v.cost*100)]],
-  'break-even-roas':[['주문당 판매가',money(v.price)],['원가',money(v.cost)],['배송·포장비',money(v.shipping)],['수수료율',percent(v.fee)]],
-  'ad-metrics':[['광고비',money(v.cost)],['노출',v.views+'회'],['클릭',v.clicks+'회'],['전환',v.actions+'건']]
+ const rows:Record<CalculatorTool,()=>[string,string][]>={
+  'ad-budget':()=>[['목표 전환',v.goals+'건'],['예상 CPC',money(v.cpc)],['예상 CVR',percent(v.rate)],['예상 총광고비',money(Math.ceil(v.goals*100/v.rate)*v.cpc)],['기간',v.days+'일']],
+  'roas':()=>[['합산 광고비',money(v.cost)],['합산 광고 기여 매출',money(v.revenue)],['ROAS',percent(v.revenue/v.cost*100)]],
+  'break-even-roas':()=>[['주문당 판매가',money(v.price)],['원가',money(v.cost)],['배송·포장비',money(v.shipping)],['수수료율',percent(v.fee)]],
+  'ad-metrics':()=>[['광고비',money(v.cost)],['노출',v.views+'회'],['클릭',v.clicks+'회'],['전환',v.actions+'건']]
  };
  const labels:Record<string,string>={budget:'가용 예산',breakEven:'손익분기 ROAS(%)',targetRoas:'목표 ROAS(%)',actualCpa:'실제 구매 CPA',previousCpm:'이전 CPM',previousCtr:'이전 CTR(%)',previousCvr:'이전 CVR(%)',targetCpa:'목표 CPA',aov:'객단가'};
- return ['[무료 계산기 결과 · '+toolNames[tool]+']',...rows[tool].map(([k,val])=>k+': '+val),...Object.entries(c).filter(([k,val])=>labels[k]&&val!==undefined).map(([k,val])=>labels[k]+': '+val!.toLocaleString('ko-KR')),'추천 작업: '+serviceNames[d.service],d.title,'계산값은 사용자 입력에 따른 추정·비교입니다.'].join('\n');
+ return ['[무료 계산기 결과 · '+toolNames[tool]+']',...rows[tool]().map(([k,val])=>k+': '+val),...Object.entries(c).filter(([k,val])=>labels[k]&&val!==undefined).map(([k,val])=>labels[k]+': '+val!.toLocaleString('ko-KR')),'추천 작업: '+serviceNames[d.service],d.title,'계산값은 사용자 입력에 따른 추정·비교입니다.'].join('\n');
 }
 export type CalculatorBrief={tool:CalculatorTool;result:string;service:Service;summary:string;expires:number};
 const briefKey='osmu-calculator-brief-v1';
+// In-memory handoff covers client navigation in browsers that disallow session storage.
+let pendingBrief:CalculatorBrief|null=null;
 export function saveCalculatorBrief(tool:CalculatorTool,v:CalculatorValues,c:Partial<CalculatorValues>,d:Diagnosis){
- try{sessionStorage.setItem(briefKey,JSON.stringify({tool,result:d.type,service:d.service,summary:calculatorSummary(tool,v,c,d),expires:Date.now()+15*60*1000}));return true}catch{return false}
+ pendingBrief={tool,result:d.type,service:d.service,summary:calculatorSummary(tool,v,c,d),expires:Date.now()+15*60*1000};
+ try{sessionStorage.setItem(briefKey,JSON.stringify(pendingBrief))}catch{}
+ return true;
 }
 export function takeCalculatorBrief():CalculatorBrief|null{
- try{const raw=sessionStorage.getItem(briefKey);sessionStorage.removeItem(briefKey);if(!raw)return null;const brief=JSON.parse(raw) as CalculatorBrief;
-  return tools.includes(brief.tool)&&Object.hasOwn(serviceNames,brief.service)&&/^[a-z_]{1,50}$/.test(brief.result)&&typeof brief.summary==='string'&&brief.summary.length<=1050&&Number.isFinite(brief.expires)&&brief.expires>Date.now()?brief:null;
- }catch{return null}
+ let brief=pendingBrief;pendingBrief=null;
+ try{const raw=sessionStorage.getItem(briefKey);sessionStorage.removeItem(briefKey);if(!brief&&raw)brief=JSON.parse(raw) as CalculatorBrief}catch{}
+ return brief&&tools.includes(brief.tool)&&Object.hasOwn(serviceNames,brief.service)&&/^[a-z_]{1,50}$/.test(brief.result)&&typeof brief.summary==='string'&&brief.summary.length<=1050&&Number.isFinite(brief.expires)&&brief.expires>Date.now()?brief:null;
 }
