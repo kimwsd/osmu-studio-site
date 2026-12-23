@@ -1,4 +1,5 @@
 'use client';
+import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {cmsClient} from '@/lib/cms-client';
 import {blankCase,caseError,mergeCases,originalCases,type CaseDocument,type WorkRow} from '@/lib/work-cms';
@@ -99,7 +100,7 @@ export function AdminWork({readonly,onDirty,saveRef}:Props){
     <div className="actions case-controls"><button className="admin-btn" aria-expanded={preview} onClick={()=>setPreview(!preview)}>{preview?'미리보기 닫기':'미리보기'}</button>
       <button className="admin-btn" disabled={readonly||busy} onClick={()=>save(false).catch(e=>setMessage(e.message))}>초안 저장</button>
       <button className="admin-btn primary" disabled={readonly||busy} onClick={()=>save(true).catch(e=>setMessage(e.message))}>사례 발행</button>
-      {!newEntry&&(released[editing.slug]||originalCases.some(row=>row.slug===editing.slug))?<a href={'/work/'+editing.slug+'/'} target="_blank" rel="noreferrer">공개 페이지 보기 ↗</a>:null}
+      {!newEntry&&(released[editing.slug]||originalCases.some(row=>row.slug===editing.slug))?<a href={'/work/'+editing.slug+'/'} target="_blank" rel="noreferrer">공개 페이지 보기 <LinkArrow/></a>:null}
     </div>{preview&&<WorkArticle row={editing}/>}</>}
   </section>;
 }

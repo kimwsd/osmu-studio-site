@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState} from 'react';
+import {useState} from 'react';
 import './hero-sequence.css';
 
 // Project local radial and vertical axes into the screen. Each ellipse can
@@ -27,16 +27,9 @@ const slices = Array.from({length:count}, (_,i)=>{
 }).sort((a,b)=>a.depth-b.depth);
 
 export function HeroSequence(){
-  const [finished,setFinished] = useState(false);
-  const scroll = useRef<HTMLAnchorElement>(null);
-  const skip = useRef<HTMLButtonElement>(null);
+  const [paused,setPaused] = useState(false);
 
-  function finish(){
-    if(document.activeElement===skip.current) scroll.current?.focus({preventScroll:true});
-    setFinished(true);
-  }
-
-  return <section className="os-intro" aria-label="오스무 스튜디오" data-playing={!finished || undefined}>
+  return <section className="os-intro" aria-label="오스무 스튜디오" data-paused={paused || undefined}>
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <p>검색과 AI 답변에서<br/>브랜드가 발견되는 방식을 설계합니다.</p>
@@ -62,19 +55,19 @@ export function HeroSequence(){
         </defs>
         {slices.map(({matrix},index)=>
           <g key={index} transform={`matrix(${matrix})`}>
-            <ellipse rx="157" ry="80" onAnimationEnd={index===0 ? finish : undefined}/>
+            <ellipse rx="157" ry="80"/>
           </g>
         )}
       </svg>
     </div>
     <div className="os-intro-controls">
-      <a ref={scroll} href="#vision" className="os-scroll" aria-label="다음 섹션으로 스크롤">
+      <a href="#vision" className="os-scroll" aria-label="다음 섹션으로 스크롤">
         <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
           <path d="M9 1v19m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
         SCROLL
       </a>
-      {!finished && <button ref={skip} type="button" className="os-skip-film" aria-label="인트로 건너뛰기" onClick={finish}>SKIP ↘</button>}
+      <button type="button" className="os-skip-film" aria-label={paused?"그래픽 재생":"그래픽 일시정지"} onClick={()=>setPaused(value=>!value)}>{paused?"PLAY":"PAUSE"}</button>
     </div>
   </section>;
 }

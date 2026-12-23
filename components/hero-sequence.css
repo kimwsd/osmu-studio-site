@@ -73,9 +73,11 @@
 .os-intro-controls :is(a,button):is(:hover,:focus-visible) {color: #ff634d}
 
 @media screen and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
-  .os-intro[data-playing] .os-skip-film {display: flex}
-  .os-intro[data-playing] .os-lens ellipse {animation: os-turn 3s cubic-bezier(.23,.68,.18,1) both}
-  .os-intro[data-playing] .os-wordmark {animation: os-imprint .95s .18s cubic-bezier(.2,.7,.25,1) backwards}
+  .os-intro .os-skip-film {display: flex}
+  .os-intro .os-lens ellipse {animation: os-turn 3s cubic-bezier(.23,.68,.6,.88) backwards, os-loop 9s 3s linear infinite}
+  .os-intro .os-wordmark {animation: os-imprint .95s .18s cubic-bezier(.2,.7,.25,1) backwards}
+  .os-intro[data-paused] .os-lens ellipse {animation-play-state: paused}
+  @keyframes os-loop {from {transform:rotate(0deg)} to {transform:rotate(180deg)}}
   @keyframes os-turn {
     from {transform: rotate(-200deg) scale(.42)}
     to {transform: rotate(0) scale(1)}

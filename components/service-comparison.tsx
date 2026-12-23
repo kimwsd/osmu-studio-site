@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {serviceLabels} from '@/lib/service-labels';
 import {directory} from '@/lib/service-directory';
 import {baseUrl,JsonLd} from '@/lib/seo';
@@ -17,7 +18,7 @@ export function ServiceComparison(){
       <div className="service-answers">
        <div><strong>해결할 문제</strong><p>{item.description}</p></div>
        <div><strong>받는 결과물</strong><p>{item.output}</p></div>
-       <a href={item.path+'/'}>{item.name} 자세히 보기 ↗</a>
+       <a href={item.path+'/'}>{item.name} 자세히 보기 <LinkArrow/></a>
       </div>
      </details>)}
     </div>

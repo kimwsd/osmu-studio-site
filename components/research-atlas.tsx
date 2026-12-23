@@ -1,5 +1,6 @@
 'use client';
 
+import {LinkArrow} from './link-arrow';
 import {useId,useState} from 'react';
 import Link from 'next/link';
 import {QuestionNetwork,ContentFlow} from './research-graphs';
@@ -20,12 +21,12 @@ export function ResearchAtlas(){
    </div></div>
    <div className="atlas-topics" role="group" aria-label="고객 질문 주제 선택">{topics.map((t,i)=><button key={t.name} aria-pressed={selected===i} data-analytics-action={'research_topic_'+i} onClick={()=>setSelected(i)}><span style={{background:t.color}}/>{t.name}</button>)}</div>
    <div className="atlas-detail" aria-live="polite"><div><span className="eyebrow">{topic.stage}</span><h3>{topic.question}</h3><p>검색어 예시 · {topic.keywords.join(' / ')}</p></div><dl><dt>제작할 페이지</dt><dd>{topic.page}</dd><dt>확인할 근거</dt><dd>{topic.proof}</dd><dt>받게 될 결과물</dt><dd>{topic.output}</dd></dl></div>
-   <Link className="text-link atlas-solution-link" href={'/solutions/'+industry.solution+'/'}>{industry.label}에 적용할 솔루션 범위 보기 ↗</Link>
+   <Link className="text-link atlas-solution-link" href={'/solutions/'+industry.solution+'/'}>{industry.label}에 적용할 솔루션 범위 보기 <LinkArrow/></Link>
    <a className="text-link atlas-solution-link" href={'#industry-notes-'+industry.id}>선택 업종의 질문·결과물 전체 보기 ↓</a>
   </div>
-  <div className="atlas-indexable" id="industry-research-notes"><div className="desk-section-heading"><span className="eyebrow">INDUSTRY QUESTIONS & DELIVERABLES</span><h3>업종별로 무엇을 확인하고, 무엇을 만들까요?</h3><p>지도에 담긴 질문과 제작 범위를 글로도 확인할 수 있습니다. 아래 검색어는 분석 방향을 설명하는 예시이며 실제 검색량·순위를 나타내지 않습니다.</p></div>{researchIndustries.map(item=><details key={item.id} id={'industry-notes-'+item.id}><summary>{item.label}<span>질문 {item.topics.length}개 · 결과물 보기</span></summary><div className="atlas-industry-body"><p>{item.title}. {item.audience}을 정리해 페이지와 콘텐츠의 역할을 구체화합니다.</p><div className="atlas-question-grid">{item.topics.map(t=><article key={t.name}><span className="eyebrow">{t.stage} / {t.name}</span><h4>{t.question}</h4><p><strong>제작 방향</strong> {t.page}에서 이 질문에 답합니다. {t.proof}를 확인한 뒤 {t.output}로 정리합니다.</p><p className="atlas-query-examples">검색어 예시: {t.keywords.join(' · ')}</p></article>)}</div><Link className="text-link" href={'/solutions/'+item.solution+'/'}>관련 솔루션의 업무 범위 확인하기 ↗</Link></div></details>)}</div>
+  <div className="atlas-indexable" id="industry-research-notes"><div className="desk-section-heading"><span className="eyebrow">INDUSTRY QUESTIONS & DELIVERABLES</span><h3>업종별로 무엇을 확인하고, 무엇을 만들까요?</h3><p>지도에 담긴 질문과 제작 범위를 글로도 확인할 수 있습니다. 아래 검색어는 분석 방향을 설명하는 예시이며 실제 검색량·순위를 나타내지 않습니다.</p></div>{researchIndustries.map(item=><details key={item.id} id={'industry-notes-'+item.id}><summary>{item.label}<span>질문 {item.topics.length}개 · 결과물 보기</span></summary><div className="atlas-industry-body"><p>{item.title}. {item.audience}을 정리해 페이지와 콘텐츠의 역할을 구체화합니다.</p><div className="atlas-question-grid">{item.topics.map(t=><article key={t.name}><span className="eyebrow">{t.stage} / {t.name}</span><h4>{t.question}</h4><p><strong>제작 방향</strong> {t.page}에서 이 질문에 답합니다. {t.proof}를 확인한 뒤 {t.output}로 정리합니다.</p><p className="atlas-query-examples">검색어 예시: {t.keywords.join(' · ')}</p></article>)}</div><Link className="text-link" href={'/solutions/'+item.solution+'/'}>관련 솔루션의 업무 범위 확인하기 <LinkArrow/></Link></div></details>)}</div>
   <div className="atlas-next"><article><span className="eyebrow">SEO / 발견될 접점</span><h3>어떤 결과가 질문에 답하고 있는가</h3><p>검색결과의 페이지·영상·지도·질문 영역과 경쟁사의 설명 범위를 확인합니다. 주제별 검색 수요와 우리 사업의 적합성을 함께 보고 제작 우선순위를 정합니다.</p><strong>결과물 · 주제별 페이지 목록 · 검색결과 비교표</strong></article><article><span className="eyebrow">AEO / 답할 내용</span><h3>고객이 결정하는 데 빠진 답은 무엇인가</h3><p>대상·비용 조건·비교 기준·이용 절차를 질문별로 정리합니다. 이해하기 쉬운 답변, 비교표, 실제 확인 가능한 근거를 페이지에 배치합니다.</p><strong>결과물 · 질문·답변 원고 · 근거 자료 체크리스트</strong></article><article><span className="eyebrow">GEO / 확인할 출처</span><h3>AI 답변은 어떤 정보를 근거로 삼는가</h3><p>합의한 질문과 모델·검색 모드·관측일을 고정해 브랜드 언급과 출처 URL을 따로 기록합니다. 답변 원문을 확인한 뒤 공식 페이지와 외부 근거의 보완 작업을 정합니다.</p><strong>결과물 · AI 응답 관측표 · 출처 점검 · 개선 작업 목록</strong></article></div>
   <p className="atlas-note">위 지도는 작업 방식을 설명하는 예시입니다. 실제 분석에서는 출처·조회 조건·분류 기준을 기록하고, 미수집 값과 검색량 0을 구분합니다. 실제 검색 수요 샘플은 아래 월별 그래프에서 확인할 수 있습니다.</p>
-  <Link href="/services/consulting/" className="text-link">우리 사업의 검색 질문과 제작 우선순위 정하기 ↗</Link>
+  <Link href="/services/consulting/" className="text-link">우리 사업의 검색 질문과 제작 우선순위 정하기 <LinkArrow/></Link>
  </section>
 }

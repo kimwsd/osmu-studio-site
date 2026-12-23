@@ -1,4 +1,5 @@
 'use client';
+import {LinkArrow} from './link-arrow';
 import {useRef,useState,type FormEvent} from 'react';
 import {type Answers} from '@/lib/journey-checklist';
 
@@ -40,7 +41,7 @@ export function ChecklistSubmit({answers,email,onEmail,onSent,busy,onBusy,receip
   <p>자료를 신청한 이메일과 같으면 최근 신청 건에 연결됩니다. 답변과 이메일은 접수일부터 최대 1년 보관하며, 동의하지 않아도 결과를 볼 수 있습니다.</p>
   <label><input type="checkbox" name="consent" required disabled={busy}/>이메일과 18개 답변의 수집·이용에 동의합니다.</label>
   <label><input type="checkbox" name="transfer" required disabled={busy}/>접수 정보의 국외 이전·보관에 동의합니다.</label>
-  <p><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집·이용 안내 ↗</a>　<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 상세 안내 ↗</a></p>
+  <p><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집·이용 안내 <LinkArrow/></a>　<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 상세 안내 <LinkArrow/></a></p>
   {error&&<p role="alert" className="jc-warning">{error}</p>}
   <button className="jc-primary" disabled={busy} type="submit">{busy?'제출 중…':'완료 · 18개 답변 제출하기'}</button>
  </form>;

@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import Link from 'next/link';
 
 const options = [
@@ -6,7 +7,7 @@ const options = [
   {name:'월간 운영',label:'발행 이후의 변화를 보고 개선할 때',body:'검색과 AI 답변, 콘텐츠별 유입과 문의를 나누어 살펴보고 다음 실행을 정합니다.',outputs:['월간 콘텐츠·개선 작업 목록','출처·기간·분모를 적은 성과 보고서','다음 달 우선순위와 실험 계획'],scope:'월별 제작량, 수정 범위, 관측 질문·엔진, 보고·미팅 주기를 합의합니다. 광고비와 유료 도구는 구분합니다.',check:'같은 조건의 전후 변화와 작업 이력을 대조합니다. 관측되지 않은 값은 0으로 대신하지 않습니다.'},
 ];
 
-export function EngagementOptions(){return <section className="section soft" id="engagement-options"><div className="container"><div className="desk-section-heading"><span className="eyebrow">CHOOSE YOUR SCOPE</span><h2>진단부터 시작해도,<br/>실행까지 맡겨도 됩니다.</h2><p>OSMU STUDIO의 핵심 서비스 3EO는 SEO·AEO·GEO를 함께 다룹니다. 의뢰 방식에 따라 수행 범위와 전달 결과물을 구분합니다.</p></div><div className="engagement-grid">{options.map((o,i)=><article key={o.name}><span className="eyebrow">0{i+1} / {o.label}</span><h3>{o.name}</h3><p>{o.body}</p><h4>받는 결과물</h4><ul>{o.outputs.map(x=><li key={x}>{x}</li>)}</ul><dl><dt>범위 합의</dt><dd>{o.scope}</dd><dt>완료 확인</dt><dd>{o.check}</dd></dl><Link className="text-link" href="/contact/">{o.name} 상담하기 ↗</Link></article>)}</div><p className="note">각 단계는 독립적으로 의뢰할 수 있습니다. 일정과 비용은 자료 준비 상태와 합의한 작업량을 기준으로 안내합니다.</p></div></section>}
+export function EngagementOptions(){return <section className="section soft" id="engagement-options"><div className="container"><div className="desk-section-heading"><span className="eyebrow">CHOOSE YOUR SCOPE</span><h2>진단부터 시작해도,<br/>실행까지 맡겨도 됩니다.</h2><p>OSMU STUDIO의 핵심 서비스 3EO는 SEO·AEO·GEO를 함께 다룹니다. 의뢰 방식에 따라 수행 범위와 전달 결과물을 구분합니다.</p></div><div className="engagement-grid">{options.map((o,i)=><article key={o.name}><span className="eyebrow">0{i+1} / {o.label}</span><h3>{o.name}</h3><p>{o.body}</p><h4>받는 결과물</h4><ul>{o.outputs.map(x=><li key={x}>{x}</li>)}</ul><dl><dt>범위 합의</dt><dd>{o.scope}</dd><dt>완료 확인</dt><dd>{o.check}</dd></dl><Link className="text-link" href="/contact/">{o.name} 상담하기 <LinkArrow/></Link></article>)}</div><p className="note">각 단계는 독립적으로 의뢰할 수 있습니다. 일정과 비용은 자료 준비 상태와 합의한 작업량을 기준으로 안내합니다.</p></div></section>}
 
 export function WebsiteMethod(){return <section className="section container website-method"><div className="desk-section-heading"><span className="eyebrow">SEARCH-READY FROM THE START</span><h2>검색과 AI를 고려한 홈페이지,<br/>기획부터 측정까지 만듭니다.</h2><p>고객이 찾는 질문을 페이지로 만들고, 검색엔진이 읽을 수 있는 구조로 개발합니다. 공개 이후에는 어떤 콘텐츠가 방문과 문의에 연결되는지 확인할 기준을 남깁니다.</p></div><div className="website-method-grid">{[
  ['01','기획','고객 질문을 사이트 구조로','검색량·연관 검색어·검색결과와 실제 상담 질문을 대조합니다. 탐색·비교·도입 단계에 맞춰 서비스, 업종, 사례, FAQ와 인사이트를 연결합니다.','검색 의도별 사이트맵 · URL 이관표 · 페이지별 기획서'],

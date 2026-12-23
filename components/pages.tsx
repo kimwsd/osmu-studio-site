@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {insightThumb} from '@/lib/insight-cards';
 import {searchIntents} from '@/lib/search-intents';
 import {DecisionAnswer} from './decision-answer';
@@ -93,7 +94,7 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
    </header>
    <div className="os-columns">
     <div className="os-copy">
-     <p className="reading-time"><span aria-hidden="true">📖</span> 읽는 시간 약 {a.read}</p>
+     <p className="reading-time"><span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span> 읽는 시간 약 {a.read}</p>
      <p className="os-summary">{a.summary}</p>
      <div className="os-byline">
       <div><Link href="/about/" rel="author">{author}</Link>
@@ -134,7 +135,7 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
       <LeadForm kind="project_inquiry" insight/>
      </section>
      <section className="insight-picks" aria-label="추천 아티클">
-      <h2>추천 아티클 <span aria-hidden="true">↘</span></h2>
+      <h2>추천 아티클 <span aria-hidden="true"><LinkArrow down/></span></h2>
       {related.map(item=>{
        const info=insightDetails(item);
        return <Link key={item.slug} href={'/insights/'+item.slug+'/'} prefetch={false}>

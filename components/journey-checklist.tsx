@@ -1,4 +1,5 @@
 'use client';
+import {LinkArrow} from './link-arrow';
 import {useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, Copy, Printer, RotateCcw, Search, MessageCircle, Sparkles, Columns2, Send, Inbox} from 'lucide-react';
 import {assess, items, options, parseAnswers, stages, storageKey, type Answers, type Choice} from '@/lib/journey-checklist';
@@ -151,7 +152,7 @@ export function JourneyChecklist({title}:{title:string}){
      <div className="jc-review" inert={busy}>
       <h3>단계별 답변</h3>
       {stages.map((s,i)=><div key={s.name}>
-        <button onClick={()=>go(i)} aria-label={s.name+' 답변 수정'}><strong>{s.name}</strong><span>{s.items.filter(q=>answers[q.id]==='yes').length} / {s.items.length} 양호　 수정 ↗</span></button>
+        <button onClick={()=>go(i)} aria-label={s.name+' 답변 수정'}><strong>{s.name}</strong><span>{s.items.filter(q=>answers[q.id]==='yes').length} / {s.items.length} 양호　 수정 <LinkArrow/></span></button>
         <div className="jc-print">{s.items.map(q=><p key={q.id}>{options[answers[q.id]!]} · {q.question}</p>)}</div>
       </div>)}
      </div>
@@ -162,7 +163,7 @@ export function JourneyChecklist({title}:{title:string}){
      </div>
      <p role="status">{copied==='done'?'진단 결과를 복사했습니다.':copied==='manual'?'아래 내용을 선택해 복사하세요.':''}</p>
      {copied==='manual'&&<textarea aria-label="진단 결과 복사용" rows={6} readOnly value={summary} onFocus={e=>e.currentTarget.select()}/>}
-     <a className="jc-audit" href="/free-audit/">오스무스튜디오에 무료 1차 진단 신청하기 ↗</a>
+     <a className="jc-audit" href="/free-audit/">오스무스튜디오에 무료 1차 진단 신청하기 <LinkArrow/></a>
     </section>}
    </div>
    <div className="jc-note" inert={busy}>

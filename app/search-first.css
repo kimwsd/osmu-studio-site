@@ -167,3 +167,5 @@ a:focus-visible svg.os-link-arrow {color:#ff5144}
 @media (hover:hover) {
   a:hover svg.os-link-arrow {color:#ff5144}
 }
+
+button:is(:hover,:focus-visible) svg.os-link-arrow {color:#ff5144}

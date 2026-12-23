@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {SearchComparison} from './search-choices';
 import {CheonanGuide} from './cheonan-guide';
@@ -44,7 +45,7 @@ export function FunnelPage({path}:{path:string}){
  if(path==='/services')return <div className="fn-section fn-page"><h1>검색 노출과 AI 답변을 개선하는 서비스</h1><p>검색 결과에 페이지가 나오는지, 질문에 맞는 답이 있는지, AI가 어느 자료를 인용하는지 나눠 봅니다. 가장 먼저 해결할 문제를 골라보세요.</p><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
  if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>AEO·SEO·GEO 견적은 어떻게 정하나요?</h1>
    <p>진단할 페이지와 질문 수, 비교할 AI 서비스, 실제 수정과 재점검 범위에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
-   <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 ↗</a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 ↗</a></nav>
+   <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 <LinkArrow/></a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 <LinkArrow/></a></nav>
    </header><div id="paid-scope">{[
  ['유료 정밀 진단','검색어와 AI 답변 정밀 진단','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 정밀 진단 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
  ['통합 구축','홈페이지 제작과 검색 설정','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
@@ -62,12 +63,12 @@ export function FunnelPage({path}:{path:string}){
  </div>;
  if(path==='/free-audit')return <div className="fn-section fn-contact fa-page"><FreeAuditIntro/><div id="audit-request"><LeadForm kind="contact"/></div></div>;
  if(path==='/insights')return <div className="fn-section"><h1>검색과 AI 답변을 이해하는 실무 가이드</h1>
-   <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} ↗</a>)}
-    <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 ↗</a></nav>
+   <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} <LinkArrow/></a>)}
+    <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 <LinkArrow/></a></nav>
    <InsightCards items={cards}/><DecisionAnswer path={path}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>내 홈페이지를 직접 점검해 보세요</h1>
     <p>페이지 주소를 입력해 구글·네이버 검색에 필요한 기본 설정을 확인하세요. AI가 인용한 출처는 실제 답변과 공식 페이지를 따로 대조해야 합니다.</p>
-    <nav className="route-links" aria-label="검색 진단 방법"><a href="/tools/audit/">SEO 설정 바로 검사 ↗</a><a href="/solutions/brand-check/">AI 답변 대조 방법 ↗</a><a href="/free-audit/">오스무에 진단 요청 ↗</a></nav>
+    <nav className="route-links" aria-label="검색 진단 방법"><a href="/tools/audit/">SEO 설정 바로 검사 <LinkArrow/></a><a href="/solutions/brand-check/">AI 답변 대조 방법 <LinkArrow/></a><a href="/free-audit/">오스무에 진단 요청 <LinkArrow/></a></nav>
     <h2>검색·홈페이지 점검</h2><ToolLinks group="search"/><h2>광고비와 유입 측정</h2><ToolLinks group="ads"/><p><a href="/resources/">실무 자료와 가이드 보기 →</a></p></div>;
  if(path.startsWith('/guides/')){const doc=resources[slug as keyof typeof resources];return <div className="fn-section"><h1>{doc.title}</h1>{doc.rows.map(([t,d])=><section className="fn-row" key={t}><h2>{t}</h2><p>{d}</p></section>)}<Bottom/></div>}
  if(path==='/tools/utm-builder')return <><DeskTool kind="utm"/><aside className="fn-section"><h2>뉴스레터와 광고에서 온 방문을 어떻게 구분하나요?</h2><p>같은 이벤트 페이지를 안내해도 뉴스레터에는 출처 newsletter, 매체 email을 입력하고 인스타그램 광고에는 출처 instagram, 매체 paid_social을 입력하세요. 두 링크의 캠페인 이름은 spring_sale처럼 통일합니다.</p><p>외부 채널에 링크를 배포한 뒤 GA4 트래픽 획득 보고서에서 세션 소스/매체와 세션 캠페인을 확인하세요. 사이트 내부 이동에는 UTM을 붙이지 말고 이메일 주소 등 개인정보도 넣지 마세요.</p><p><a href="/insights/utm-campaign-naming/">UTM 이름을 정하는 기준과 예시 →</a></p><a className="fn-button" href="/work/">캠페인 유입이 문의로 이어지는 설계 보기 →</a></aside></>;

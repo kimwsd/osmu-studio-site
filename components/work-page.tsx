@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {publishedMeta, workCases} from '@/lib/published-pages';
 import {solutionDetails} from '@/lib/solution-details';
@@ -25,7 +26,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
       <a key={slug} href={'/work/' + slug + '/'} className="fn-card fn-story work-card">
         <small>{doc.sector}{doc.kind==='project'&&' · 프로젝트 사례'}</small>
         <h3>{doc.title}</h3><p>{doc.before}</p>
-        {guide&&<span className="wc-card-link">{guide.label} 보기 ↗</span>}
+        {guide&&<span className="wc-card-link">{guide.label} 보기 <LinkArrow/></span>}
       </a>
     )})}</CasePicker>
     <DecisionAnswer path="/work"/>

@@ -1,4 +1,5 @@
 "use client";
+import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight,CheckCircle2} from 'lucide-react';
@@ -108,7 +109,7 @@ export function ContactForm(){
  <div className="contact-honeypot" aria-hidden="true"><label>팩스<input name="fax" autoComplete="off" tabIndex={-1}/></label></div>
  <div className="inquiry-consents">
    <div><label><input required type="checkbox" name="consent"/><span><RequiredMark/> 개인정보 수집·이용에 동의합니다.</span></label>
-     <details><summary>수집·이용 안내</summary><p>이름·회사·이메일·문의 내용과 선택한 서비스를 상담 접수와 회신에 사용합니다. 전화번호, 웹사이트 주소와 첨부파일은 선택이며 첨부자료는 문의 검토에 사용합니다. 접수일로부터 최대 1년간 보관하며, 목적 달성 또는 삭제 요청 시 관련 법령에 따라 삭제합니다.</p><Link href="/privacy/" target="_blank">개인정보처리방침 보기 ↗</Link></details></div>
+     <details><summary>수집·이용 안내</summary><p>이름·회사·이메일·문의 내용과 선택한 서비스를 상담 접수와 회신에 사용합니다. 전화번호, 웹사이트 주소와 첨부파일은 선택이며 첨부자료는 문의 검토에 사용합니다. 접수일로부터 최대 1년간 보관하며, 목적 달성 또는 삭제 요청 시 관련 법령에 따라 삭제합니다.</p><Link href="/privacy/" target="_blank">개인정보처리방침 보기 <LinkArrow/></Link></details></div>
    <div><label><input required type="checkbox" name="transferConsent"/><span><RequiredMark/> 문의 정보의 국외 이전·보관에 동의합니다.</span></label>
      <details><summary>국외 이전 안내</summary><p>문의는 Supabase의 싱가포르 저장공간으로 접수 시 암호화 전송되어 위 기간 동안 보관됩니다. 동의를 거부하면 온라인 접수가 제한되며 이메일로 상담할 수 있습니다.</p></details></div>
  </div>

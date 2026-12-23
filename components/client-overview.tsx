@@ -1,4 +1,5 @@
 'use client';
+import {LinkArrow} from './link-arrow';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight, CalendarDays, Layers, MapPin, RefreshCw, Users} from 'lucide-react';
 import {cmsClient} from '@/lib/cms-client';
@@ -32,13 +33,13 @@ export function ClientOverview({readonly,openClient,go}:Props){
   <header className="client-title"><div><p>OSMU STUDIO</p><h1>클라이언트 현황</h1></div><button aria-label="고객 현황 새로고침" className="admin-btn icon" disabled={busy||readonly} onClick={()=>setRevision(n=>n+1)}><RefreshCw size={17}/></button></header>
   {error&&<p role="alert">{error}</p>}
   <div className="client-layout">
-   <section className="client-panel"><div className="client-heading"><h2>관리 중인 클라이언트</h2><button onClick={()=>openClient()}>전체 보기 ↗</button></div>
+   <section className="client-panel"><div className="client-heading"><h2>관리 중인 클라이언트</h2><button onClick={()=>openClient()}>전체 보기 <LinkArrow/></button></div>
     <div className="client-filters">{filters.map(f=><button aria-pressed={f===filter} key={f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
     <div className="client-cards">{visible.slice(0,3).map(l=><button className="client-tile" key={l.id} onClick={()=>openClient(l.id)}>
      <span>{l.stage}</span><strong>{l.company||l.name}</strong><small>{l.name}{l.owner?' · 담당 '+l.owner:''}</small><small><MapPin size={14}/>{l.address||'주소 미등록'}</small><ArrowUpRight size={19}/></button>)}</div>
     {!visible.length&&<p className="client-empty"><Users/>{empty('해당 단계에 등록된 고객이 없습니다.')}</p>}
    </section>
-   <section className="client-panel"><div className="client-heading"><h2>연락 일정</h2><button onClick={()=>go('tasks')}>일정 관리 ↗</button></div><p className="client-date"><CalendarDays size={16}/>오늘 {today.replaceAll('-','.')}</p>
+   <section className="client-panel"><div className="client-heading"><h2>연락 일정</h2><button onClick={()=>go('tasks')}>일정 관리 <LinkArrow/></button></div><p className="client-date"><CalendarDays size={16}/>오늘 {today.replaceAll('-','.')}</p>
     {schedule.slice(0,4).map(l=><button className="client-line" key={l.id} onClick={()=>openClient(l.id)}><time>{l.next_contact}</time><strong>{l.company||l.name}</strong><small>{l.next_contact!<today?'기한 지남':l.next_contact===today?'오늘 연락':l.stage}</small></button>)}
     {!schedule.length&&<p className="client-empty">{empty('예정된 연락이 없습니다.')}</p>}
    </section>

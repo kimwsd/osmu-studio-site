@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {business, officialChannels} from '@/lib/business';
 import {ArrowUpRight} from 'lucide-react';
 import './company.css';
@@ -41,12 +42,12 @@ export function Company() {
       <dl><dt>검색과 AI 답변</dt><dd>네이버와 Google에서 질문별 노출 페이지를 비교합니다. AI 답변은 질문, 관측 날짜, 브랜드 언급, 인용 URL을 함께 기록합니다.</dd>
       <dt>광고와 유입</dt><dd>네이버·Google·Meta 광고, Instagram·YouTube 콘텐츠의 역할을 살핍니다. UTM으로 유입 경로를 구분하고 같은 기간의 캠페인과 소재를 비교합니다.</dd>
       <dt>전환과 실제 접수</dt><dd>GA4와 Google 태그 관리자(GTM)로 이벤트를 정의하고 접수 기록과 대조합니다. Meta 픽셀과 전환 API(CAPI)는 프로젝트의 동의 범위와 연동 환경에 맞춰 설정합니다.</dd></dl>
-      <a href="/services/analytics/">데이터 분석·측정 업무 보기 ↗</a>
+      <a href="/services/analytics/">데이터 분석·측정 업무 보기 <LinkArrow/></a>
     </section>
     <section className="about-section about-profile" id="company-info"><div><h2>회사 정보와 프로젝트 문의</h2><p>현재 운영 중인 사이트 주소, 고객이 자주 묻는 질문, 해결하고 싶은 과제를 알려주세요. 상담에서 필요한 자료와 접근 권한, 제공할 결과물, 검수 기준과 일정을 함께 정합니다.</p>
-      <a className="about-contact" href="/contact/">프로젝트 문의하기 ↗</a></div>
+      <a className="about-contact" href="/contact/">프로젝트 문의하기 <LinkArrow/></a></div>
       <dl>{[['상호',business.name+' ('+business.englishName+')'],['대표자',business.representative],['사업자등록번호',business.registration],['소재지',business.address]].map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
-      <div><dt>이메일</dt><dd><a href={'mailto:'+business.email}>{business.email}</a></dd></div><div><dt>카카오톡</dt><dd><a href={officialChannels.kakao}>공식 채널 ↗</a></dd></div></dl>
+      <div><dt>이메일</dt><dd><a href={'mailto:'+business.email}>{business.email}</a></dd></div><div><dt>카카오톡</dt><dd><a href={officialChannels.kakao}>공식 채널 <LinkArrow/></a></dd></div></dl>
     </section>
   </article>;
 }

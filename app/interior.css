@@ -53,7 +53,7 @@ body:has(.os-inner) .os-head{background:var(--black)}
 .os-inner .fn-contact>div>p{color:#ccc}
 .os-inner[data-index] .fn-card small,.os-inner .work-index .wc-count,.os-inner .work-index .wc-common a,.os-inner .result-prefix{color:var(--accent)}
 .os-inner[data-index] .fn-card{min-height:180px}
-.os-inner[data-index] .fn-card::after{content:"↗";display:block;font:24px/1 Arial;margin-top:24px}
+.os-inner[data-index] .fn-card::after{content:"";display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M5 5h14v14' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M5 5h14v14' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;display:block;font:24px/1 Arial;margin-top:24px}
 .os-inner[data-index] .fn-actions a:not(.fn-button){color:#ddd}
 .os-inner[data-index] .local-guide .fn-actions a:not(.fn-button){color:#a61313;text-decoration:underline;text-underline-offset:4px}
 .os-inner .fn-tabs,.os-inner .wc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0}
@@ -302,3 +302,5 @@ body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);col
 .os-inner .sp-page .sp-plate small{color:#494949}
 
 .os-inner .research-atlas .atlas-paper .atlas-sidebar :is(.eyebrow,p){color:#505050}
+
+.os-inner[data-index] .fn-card:is(:hover,:focus-visible)::after{color:#ff5144}
