@@ -35,7 +35,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
      <div className="fn-platform-logos" role="group" aria-label="검색·AI 서비스">
        {heroPlatforms.map(([name,src])=><img key={src} loading="lazy" decoding="async" src={src} width={32} height={32} alt={name} title={name}/>)}
      </div>
-     <p>오스무 스튜디오(OSMU STUDIO)는 천안에서 전국 기업의 검색 노출을 돕습니다. 구글·네이버 검색부터 AI 답변과 홈페이지, 문의 접수까지 고객이 어디에서 막히는지 확인하고 고칩니다.</p>
+     <p>오스무스튜디오(OSMU STUDIO)는 천안에서 전국 기업의 검색 노출을 돕습니다. 구글·네이버 검색부터 AI 답변과 홈페이지, 문의 접수까지 고객이 어디에서 막히는지 확인하고 고칩니다.</p>
      <ChecklistButton/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
    </div>
  </section>

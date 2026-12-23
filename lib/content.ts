@@ -1,3 +1,5 @@
+import adBudgetScenario from './editorial/ad-budget-conversion-scenario.json';
+import adRevenueScenario from './editorial/ad-impressions-ctr-cvr-revenue.json';
 import {withReaderEdition} from './editorial/reader-edition';
 import {withDecisionExample} from './editorial/decision-examples';
 import {ga4LeadEditorial,insightArticles,originalGa4LeadSummary,originalGa4LeadTitle} from './insight-guides';
@@ -13,8 +15,6 @@ import naverBriefing from './editorial/naver-briefing-source-overlap.json';
 import cheonanGeoGuide from './editorial/cheonan-geo-agency-selection-guide.json';
 import moduAiWebsiteChecklist from './editorial/modu-ai-website-checklist.json';
 import type {ContentBlock} from './cms-types';
-import adBudgetScenario from './editorial/ad-budget-conversion-scenario.json';
-import adRevenueScenario from './editorial/ad-impressions-ctr-cvr-revenue.json';
 export const services = [
  {"slug": "3eo", "name": "3EO 검색 최적화", "en": "SEO · AEO · GEO", "tag": "검색과 AI를 잇는 기반", "intro": "SEO·AEO·GEO를 함께 설계해 검색엔진이 읽는 페이지, 질문에 답하는 콘텐츠, AI가 참조할 브랜드 근거를 정리합니다.", "audience": "검색과 AI 답변에서 서비스가 정확하게 발견되고 설명될 기반을 만들려는 기업", "problem": "검색 페이지와 AI 답변의 정보가 따로 관리되면 같은 브랜드가 서로 다른 내용으로 설명됩니다.", "deliverables": ["기술·콘텐츠·브랜드 정보 통합 진단표", "검색 의도와 고객 질문별 페이지 설계", "본문·메타·내부 링크·구조화 데이터 개선안", "검색 실적과 AI 언급·인용 관측표"], "included": ["SEO: 접근·색인·정규 URL과 검색 의도 점검", "AEO: 질문에 직접 답하는 문단과 FAQ 설계", "GEO: 공식 정보·출처·브랜드 설명의 일관성 정비", "합의한 페이지 개선과 동일 조건의 재검사"], "excluded": "검색 순위·특정 AI 추천이나 인용 보장은 제공하지 않습니다. 광고 매체비, 별도 웹사이트 재구축과 대량 콘텐츠 제작은 범위를 나누어 협의합니다.", "input": "도메인, 우선 서비스, 공식 자료와 실제 고객 질문, 접근 가능한 검색·분석 자료", "cost": "고객 질문을 몇 개의 검색·AI 서비스에서 확인할지 정합니다. 점검한 페이지의 글이나 기능을 직접 수정하고 다시 확인하는 일까지 맡길지도 비용에 영향을 줍니다.", "measure": "검색 노출·클릭·색인, AI의 브랜드 언급·공식 URL 인용·추천, 실제 문의를 구분해 기록합니다."},
  {"slug": "consulting", "name": "마케팅 컨설팅", "en": "Diagnosis & strategy", "tag": "실행 전에 방향부터", "intro": "현재의 검색·웹사이트·콘텐츠·마케팅을 진단하고, 목표와 자원에 맞는 전략과 실행 우선순위를 함께 정합니다.", "audience": "무엇부터 개선할지 결정하거나 내부 실행팀의 방향과 판단 기준이 필요한 기업", "problem": "채널과 도구는 늘어나는데 지금 해결할 문제와 먼저 투자할 일이 분명하지 않습니다.", "deliverables": ["현재 상황과 근거를 담은 진단 보고서", "목표·고객 질문·채널 역할 정리", "우선순위별 실행 로드맵", "실행 담당자용 가이드와 측정 기준"], "included": ["목표·고객·보유 자산과 운영 제약 확인", "공개 자료와 승인된 자사 데이터 분석", "영향·근거·투입 자원에 따른 개선 순서 설계", "전략 설명과 실행팀 전달을 위한 검토 세션"], "excluded": "콘텐츠 제작·웹 개발·광고 운영 대행은 컨설팅과 별도 범위로 정합니다. 확정되지 않은 성과나 기간을 보장하지 않습니다.", "input": "사업·서비스 소개, 현재 고민, 기존 홈페이지와 운영 채널, 공유 가능한 검색·광고·분석 자료", "cost": "고객이 어디에서 우리를 찾는지 살펴볼 채널과 서비스 수, 확인할 기록, 담당자 인터뷰와 후속 상담 범위를 정합니다.", "measure": "진단 근거, 의사결정 기준, 실행 담당자·우선순위·측정 방법이 명확하게 전달됐는지 확인합니다."},
@@ -40,7 +40,7 @@ export const solutions=[
  {slug:'growth',name:'다음 성장을 준비하는 기업',label:'쌓인 자산의 다음 단계',desc:'기존 유입과 콘텐츠를 검토하고 개선 효과를 확인할 수 있는 순서로 실행합니다.',questions:['어떤 페이지가 유효 문의에 기여하나요?','사이트 변경으로 유입이 줄었나요?','무엇을 유지하고 무엇을 개선하나요?'],plan:['기존 URL·검색·전환 기준선 보존','영향과 근거에 따라 개선 순서 지정','같은 조건으로 재검사와 변화 관측'],service:['3eo','performance','analytics']}
 ];
 export const faqs=[
- {q:'OSMU STUDIO와 3EO는 어떤 관계인가요?',a:'OSMU STUDIO(오스무 스튜디오)는 서비스를 제공하는 회사명입니다. 3EO는 SEO·AEO·GEO를 함께 다루는 OSMU STUDIO의 핵심 서비스입니다. 웹사이트, 콘텐츠와 측정을 이 기준으로 연결해 진단, 구축·개선, 월간 운영을 제공합니다.'},
+ {q:'OSMU STUDIO와 3EO는 어떤 관계인가요?',a:'OSMU STUDIO(오스무스튜디오)는 서비스를 제공하는 회사명입니다. 3EO는 SEO·AEO·GEO를 함께 다루는 OSMU STUDIO의 핵심 서비스입니다. 웹사이트, 콘텐츠와 측정을 이 기준으로 연결해 진단, 구축·개선, 월간 운영을 제공합니다.'},
  {q:'3EO 검색 최적화는 무엇을 제공하나요?',a:'3EO 검색 최적화는 SEO·AEO·GEO를 통합한 서비스입니다. 검색엔진의 접근·색인 조건, 질문에 직접 답하는 콘텐츠, AI가 참조할 공식 정보와 근거를 함께 점검하고 개선합니다. 검색 순위나 AI 인용을 보장하는 상품은 아닙니다.'},
  {q:'컨설팅과 실행 서비스는 어떻게 다른가요?',a:'컨설팅은 현황을 진단하고 전략·우선순위·실행 가이드를 정리하는 업무입니다. 실제 페이지 수정, 콘텐츠 제작, 광고 운영은 각 실행 서비스의 범위를 별도로 정합니다. 내부 팀이 실행할 수 있도록 컨설팅만 의뢰할 수도 있습니다.'},
  {q:'SEO, AEO, GEO는 어떻게 다른가요?',a:'SEO는 검색엔진이 콘텐츠를 발견하고 이해할 수 있는 기반을 다룹니다. AEO는 질문에 직접 답하는 정보 구조, GEO는 생성형 검색에서 이해·참조할 수 있는 브랜드 정보와 근거를 다룹니다. 세 영역은 웹사이트와 콘텐츠라는 공통 기반에서 함께 설계합니다.'},
