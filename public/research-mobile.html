@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><title>Editorial QA</title><pre></pre><script>
+let q=["cheonan-geo-agency-selection-guide","modu-ai-website-checklist","ai-brand-correction","toktok-doctor-chatgpt-comparison","adot-all-call-guide","local-ai-naver-place","modu-ai-source-check","toktok-doctor-local-business","modu-ai-korea-marketing","seo-agency-cost-quote-checklist","saramin-seo-case-study-search-growth","ecommerce-cart-abandonment-checkout-ux","local-seo-reviews-booking-conversion","google-ai-search-performance-2026","search-to-content-casebook","skincare-refill-price-ai-report","industry-ai-search-casebook","product-variant-price-stock-audit","ai-referral-qualified-leads-ga4","manufacturing-rfq-search-questions","korean-ai-citation-field-study","website-renewal-url-checklist","service-page-answers","ga4-lead-not-click","seo-indexing-versus-ranking","seo-aeo-geo-difference","ai-citation-measurement","utm-campaign-naming","content-update-not-date"],done=0,errors=[],log=document.querySelector('pre')
+async function run(){
+let f=document.createElement('iframe');f.height=800;f.width=390;document.body.append(f)
+while(q.length){
+let s=q.shift();try{
+await new Promise(r=>{f.onload=r;f.src='/insights/'+s+'/'})
+let d=f.contentDocument,imgs=[...d.images].filter(i=>i.src.includes('insight-research'))
+if(imgs.length!==2)errors.push([s,'img',imgs.length])
+for(let i of imgs)i.loading='eager'
+await Promise.all(imgs.map(i=>i.decode()));await d.fonts.ready
+for(let w of [320,360,375,390,412,430]){
+ f.width=w;await new Promise(r=>setTimeout(r,40))
+ let a=d.documentElement
+ if(a.scrollWidth>a.clientWidth+1||a.clientWidth>w||imgs.some(i=>i.getBoundingClientRect().right>w+1||i.offsetWidth<190))errors.push([s,w,a.scrollWidth,a.clientWidth])
+}
+}catch(e){errors.push([s,String(e)])}
+log.textContent=JSON.stringify({done:++done,errors})
+}}
+for(let n=0;n<4;n++)run()
+</script>
