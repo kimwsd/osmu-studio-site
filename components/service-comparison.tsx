@@ -24,7 +24,7 @@ export function ServiceComparison(){
     </div>
     <p>진단만 필요한지, 실제 제작과 운영까지 맡길지에 따라 견적이 달라집니다. <a href="/pricing/">비용과 의뢰 범위 확인하기</a></p>
     <JsonLd data={{'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,
-      name:'오스무 스튜디오 서비스 비교',isPartOf:{'@id':baseUrl+'/#website'},
+      name:'오스무스튜디오 서비스 비교',isPartOf:{'@id':baseUrl+'/#website'},
       mainEntity:{'@type':'ItemList',numberOfItems:directory.length,itemListElement:directory.map(({name,path},index)=>({
         '@type':'ListItem',position:index+1,name,url:baseUrl+path+'/',item:{'@id':baseUrl+path+'/#service'}
       }))}}}/>
