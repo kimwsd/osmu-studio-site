@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {searchServices} from '@/lib/search-services';
 
 export function SearchComparison({home=false}:{home?:boolean}){
@@ -8,7 +9,7 @@ export function SearchComparison({home=false}:{home?:boolean}){
    {searchServices.map(item=><a href={item.href} key={item.key}>
     <div><strong lang="en">{item.code}</strong><span>{item.name}</span></div>
     <div><b>{item.question}</b><p>{item.action}</p></div>
-    <span>{item.output} <i aria-hidden="true">↗</i></span>
+    <span>{item.output} <i aria-hidden="true"><LinkArrow/></i></span>
    </a>)}
   </div>
   <div className="search-next">
@@ -28,6 +29,6 @@ export function SearchBrief({path}:{path:string}){
    <dl>{[['준비할 자료',current.prepare],['받는 결과물',current.output],['확인 방법',current.check]].map(([term,text])=>
     <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
    <div className="search-next"><a href="/contact/?service=3eo">{current.code} 상담 문의 →</a>
-   <a href={current.guide}>{current.read} ↗</a></div>
+   <a href={current.guide}>{current.read} <LinkArrow/></a></div>
  </section>;
 }

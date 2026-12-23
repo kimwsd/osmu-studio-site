@@ -160,3 +160,10 @@
  .os-inner .fn-row {gap:12px}
  .os-inner .fn-row>h2 {margin-bottom:4px}
 }
+
+svg.os-link-arrow {display:inline-block;vertical-align:-.12em;flex:none;background:none;transition:color .16s}
+.os-home :is(.search-options,.os-services) a i {display:inline-flex;color:#fff;flex:none}
+a:focus-visible svg.os-link-arrow {color:#ff5144}
+@media (hover:hover) {
+  a:hover svg.os-link-arrow {color:#ff5144}
+}

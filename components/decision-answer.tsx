@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {searchIntents} from '@/lib/search-intents';
 
 export function DecisionAnswer({path}:{path:string}){
@@ -11,8 +12,8 @@ export function DecisionAnswer({path}:{path:string}){
   </div>
   <div>
    <p>{answer}</p>
-   <a href={href}>{label} <span aria-hidden="true">↗</span></a>
-   {path==='/'&&<a href="/cheonan/">천안 기업의 마케팅 대행사 선택 기준 ↗</a>}
+   <a href={href}>{label} <span aria-hidden="true"><LinkArrow/></span></a>
+   {path==='/'&&<a href="/cheonan/">천안 기업의 마케팅 대행사 선택 기준 <LinkArrow/></a>}
   </div>
  </section>;
 }

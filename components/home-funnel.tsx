@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {StudioFilm} from './home-motion';
 import hero from '@/lib/hero-poster.generated.json';
@@ -20,7 +21,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
  {latestInsights.length>0&&<section id="latest-insights" aria-labelledby="latest-heading">
   <header>
    <h2 id="latest-heading" lang="en" className="os-display">Insights</h2>
-   <a href="/insights/" aria-label="인사이트 전체 보기">전체 보기 <span aria-hidden="true">↗</span></a>
+   <a href="/insights/" aria-label="인사이트 전체 보기">전체 보기 <span aria-hidden="true"><LinkArrow/></span></a>
   </header>
   <InsightCards items={latestInsights} compact/>
  </section>}
@@ -52,7 +53,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
  <section className="fn-section"><h2>지금 우리 사업에는 어디부터 손대야 할까요?</h2><SituationTabs/><p>여러 문제가 겹친다면 <a className="fn-intake-switch" href="/services/consulting/">마케팅 컨설팅</a>에서 먼저 바꿀 일을 정하거나 <a className="fn-intake-switch" href="/solutions/growth/">기존 사이트의 유입과 문의 실적을 비교</a>해 보세요.</p></section>
  <section className="fn-section"><h2>먼저 직접 점검해 보세요</h2><ToolLinks/></section>
  <nav className="os-guides" aria-label="검색과 AI 답변을 직접 확인하는 법">
-  {searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} ↗</a>)}
+  {searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} <LinkArrow/></a>)}
  </nav>
  </details>
  <details className="os-panel os-examples">
@@ -60,7 +61,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
   <nav aria-label="업종별 적용 예시">
    {originalCases.map(({slug,document:doc})=>
     <a key={slug} href={'/work/'+slug+'/'}>
-     <strong>{doc.sector}</strong><span>{doc.title}</span><i aria-hidden="true">↗</i>
+     <strong>{doc.sector}</strong><span>{doc.title}</span><i aria-hidden="true"><LinkArrow/></i>
     </a>)}
   </nav>
   <p><a href="/work/">작업 사례 전체 보기</a><a href="/solutions/industries/beauty/">미용실·네일 예약 안내</a><a href="/solutions/industries/fashion/">패션 상품 사이즈 비교</a></p>

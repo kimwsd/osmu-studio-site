@@ -1,3 +1,4 @@
+import {LinkArrow} from './link-arrow';
 import {HeroSequence} from './hero-sequence';
 import {services,servicePaths} from '@/lib/funnel-catalog';
 import {PlatformMarquee} from './platform-marquee';
@@ -16,7 +17,7 @@ export function HomeShowcase(){
       <h2>진단한 뒤에는 무엇을 바꿀까요?</h2>
       {services.map(([id,name,,output])=><a key={id} href={servicePaths[id]+'/'}>
         <strong>{id==='3eo'?'검색·AI 통합 진단':name}</strong>
-        <span>{output}</span><i aria-hidden="true">↗</i>
+        <span>{output}</span><i aria-hidden="true"><LinkArrow/></i>
       </a>)}
     </nav>
     <PlatformMarquee/>

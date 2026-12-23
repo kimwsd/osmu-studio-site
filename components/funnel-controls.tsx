@@ -1,4 +1,5 @@
 'use client';
+import {LinkArrow} from './link-arrow';
 import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {auditAddressHint,auditUrl} from '@/lib/audit-url';
@@ -95,10 +96,10 @@ function InsightBrief(){
    <label>운영 사이트·채널<input name="channel" maxLength={400}/></label>
    <label>예상 예산<select name="budget"><option value="">선택 사항</option>{budgets.map(v=><option key={v}>{v}</option>)}</select></label>
    <label>희망 착수 시점<select name="timeline"><option value="">선택 사항</option>{timelines.map(v=><option key={v}>{v}</option>)}</select></label>
-   <div className="insight-options"><a href="/contact/">전체 문의 페이지</a><a href={officialChannels.kakao+'/chat'} target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a></div>
+   <div className="insight-options"><a href="/contact/">전체 문의 페이지</a><a href={officialChannels.kakao+'/chat'} target="_blank" rel="noopener noreferrer">카카오톡 상담 <LinkArrow/></a></div>
   </details>
   <fieldset className="insight-consent">
-   <legend><a href="/privacy/#collection" target="_blank" rel="noreferrer">개인정보 수집·이용 동의 ↗</a> <span aria-label="필수">*</span></legend>
+   <legend><a href="/privacy/#collection" target="_blank" rel="noreferrer">개인정보 수집·이용 동의 <LinkArrow/></a> <span aria-label="필수">*</span></legend>
    <p>문의 검토와 회신에 사용하며 접수일부터 최대 1년간 보관합니다.</p>
    <div><label><input type="radio" name="consent" value="agree" required/>동의합니다</label>
    <label><input type="radio" name="consent" value="decline"/>동의하지 않습니다</label></div>
@@ -215,7 +216,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   <dialog ref={confirmTransfer} aria-labelledby="inquiry-confirm-title" className="insight-confirm">
    <h3 id="inquiry-confirm-title">문의 제출 전 확인</h3>
    <p>입력하신 정보는 Vercel을 거쳐 싱가포르의 Supabase에 최대 1년간 보관되며, 미국의 Resend가 이메일 발송을 처리합니다.</p>
-   <p><a href="/privacy/transfer/" target="_blank" rel="noreferrer">처리 업체와 이전 항목·보관 기간 확인 ↗</a></p>
+   <p><a href="/privacy/transfer/" target="_blank" rel="noreferrer">처리 업체와 이전 항목·보관 기간 확인 <LinkArrow/></a></p>
    <p>국외 이전에 동의하지 않으시면 취소 후 <a href={'mailto:'+business.email}>{business.email}</a>으로 직접 문의하실 수 있습니다.</p>
    <div>
     <button type="button" onClick={()=>confirmTransfer.current?.close()}>취소</button>
@@ -226,11 +227,11 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
-   <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} ↗</a></div>
+   <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
  <div className="fn-material-action">
    {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 업종별 작업 예시 보기</a>}
-   {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 ↗</a>}
+   {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 <LinkArrow/></a>}
    <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
  </div></>}{error&&<p role="alert">{error}</p>}</form>
 }
