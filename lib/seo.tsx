@@ -42,6 +42,7 @@ export function insightDetails(a:Article){
 export function insightSchema(a:Article){
  const {url,primary,author,published,modified,minutes,tags}=insightDetails(a);
  const example=articleExample(a);
+ const figures=a.blocks?.filter(b=>b.type==='image'&&b.url?.startsWith('/images/insight-research/')).map(b=>({'@type':'ImageObject',contentUrl:baseUrl+b.url,caption:b.alt,inLanguage:'ko-KR',width:760,height:680}));
  const page={'@id':url+'#webpage'};
  return {
   '@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',
@@ -51,6 +52,7 @@ export function insightSchema(a:Article){
   author:{'@type':'Organization',name:author,url:baseUrl+'/about/'},
   publisher:{'@type':'Organization','@id':baseUrl+'/#organization',...brand,url:baseUrl+'/',logo:{'@type':'ImageObject',url:baseUrl+'/logo.svg'}},
   isPartOf:page,mainEntityOfPage:page,image:primary,thumbnailUrl:baseUrl+insightThumb(a.slug),
+  ...(figures?.length?{associatedMedia:figures}:{}),
   ...(example?{associatedMedia:{'@type':'ImageObject',contentUrl:baseUrl+exampleUrl(a.slug),caption:example.caption,inLanguage:'ko-KR'}}:{}),
   citation:[...new Set(a.sources.map(x=>new URL(x.url,baseUrl).href))]
  };

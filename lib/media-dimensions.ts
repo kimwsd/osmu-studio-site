@@ -59,6 +59,7 @@ const sizes:Record<string,[number,number]> = {
  "/images/skincare-refill-price-ai-report/unit-price.png": [1280, 792]
 };
 export function mediaDimensions(src:string) {
+ if(src.startsWith('/images/insight-research/'))return {width:760,height:680};
  const pair=sizes[src];
  return Array.isArray(pair)?{width:pair[0],height:pair[1]}:{};
 }

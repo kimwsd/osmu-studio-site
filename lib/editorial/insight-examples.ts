@@ -64,6 +64,7 @@ export function articleExample(article:Pick<Article,'slug'|'blocks'|'sections'>)
  // This article already opens with an illustrated comparison and a linked TOC.
  if(article.slug==='naver-briefing-source-overlap')return;
  const blocks=article.blocks||[];
+ if(blocks.some(b=>b.id==='research-map'))return;
  const custom=Object.hasOwn(examples,article.slug)?examples[article.slug]:undefined;
  if(custom&&blocks.some(b=>b.id===custom[0])){
   const [after,heading,context,question,options,selected,caption]=custom;
