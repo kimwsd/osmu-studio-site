@@ -20,7 +20,7 @@ export function proxy(request:NextRequest){
   return NextResponse.redirect(url,301);
  }
  if(gone.has(path)||path.startsWith('/project/'))return new NextResponse('Gone',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow'}});
- if(request.nextUrl.pathname.endsWith('/index.html')){const url=request.nextUrl.clone();url.pathname=path==='/'?'/':path+'/';return NextResponse.redirect(url,301)}
+ if(request.nextUrl.pathname.endsWith('/index.html')){const url=new URL(request.url);url.pathname=path==='/'?'/':path+'/';return NextResponse.redirect(url,301)}
  // Use the same trailing slash as the canonical tag and sitemap on public pages.
  const pathname=request.nextUrl.pathname;
  if((request.method==='GET'||request.method==='HEAD') && publicPageWithoutSlash.test(pathname)){

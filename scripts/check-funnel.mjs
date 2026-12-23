@@ -21,6 +21,13 @@ for(const path of ['/cheonan','/privacy','/privacy/transfer','/terms']){
  assert.equal(response.status,308,path);
  assert.equal(new URL(response.headers.get('location'),origin).pathname,path+'/');
 }
+for(const [path,target] of [['/cheonan/index.html','/cheonan/'],['/services/3eo/index.html','/services/3eo/']]){
+ const response=await request(path+'?utm_source=qa');
+ assert.equal(response.status,301,path);
+ const url=new URL(response.headers.get('location'),origin);
+ assert.equal(url.pathname,target,path);
+ assert.equal(url.searchParams.get('utm_source'),'qa');
+}
 const sitemap=parse(await (await request('/sitemap.xml')).text());
 const paths=sitemap.querySelectorAll('loc').map(x=>new URL(x.text).pathname);
 const oldAudit=await request('/contact/?type=audit&utm_source=qa');

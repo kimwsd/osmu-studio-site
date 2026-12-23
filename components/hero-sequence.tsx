@@ -29,7 +29,7 @@ const slices = Array.from({length:count}, (_,i)=>{
 export function HeroSequence(){
   const [paused,setPaused] = useState(false);
 
-  return <section className="os-intro" aria-label="오스무 스튜디오" data-paused={paused || undefined}>
+  return <section className="os-intro" aria-label="오스무스튜디오" data-paused={paused || undefined}>
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <p>검색과 AI 답변에서<br/>브랜드가 발견되는 방식을 설계합니다.</p>
