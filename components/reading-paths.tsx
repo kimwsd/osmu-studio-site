@@ -53,7 +53,8 @@ const guides:Record<string,Guide>={
  '/services/content':['콘텐츠의 역할은 어떻게 정할까요?','첫 구매 전 비교와 구매 후 사용법은 필요한 설명이 다릅니다. 고객이 해결하려는 문제와 글을 읽은 뒤 할 행동을 먼저 정하세요.',[
  ['/insights/category/content/','고객 질문을 콘텐츠로 바꾸는 기준'],['/insights/search-to-content-casebook/','제품·서비스·미디어의 콘텐츠 기획 사례'],['/insights/service-page-answers/','서비스 소개에 필요한 답변']]],
  '/services/analytics':['유입 경로가 사라질 때 무엇을 대조하나요?','외부 링크에 붙인 캠페인 이름이 최종 방문 주소까지 유지되는지 확인하고, 같은 기간의 분석 도구와 실제 접수 내역을 비교합니다.',[
- ['/insights/category/analytics/','측정 오류를 발견하는 데이터 분석 가이드'],['/insights/ai-referral-qualified-leads-ga4/','AI 추천 방문과 유효 문의 구분하기'],['/insights/utm-campaign-naming/','캠페인 이름 표준화하기']]],
+ ['/tools/ad-budget/','목표 문의 수와 가용 예산 비교하기'],
+ ['/tools/ad-metrics/','CPM·CTR·전환율과 목표 CPA 비교하기'],['/insights/category/analytics/','측정 오류를 발견하는 데이터 분석 가이드'],['/insights/ai-referral-qualified-leads-ga4/','AI 추천 방문과 유효 문의 구분하기'],['/insights/utm-campaign-naming/','캠페인 이름 표준화하기']]],
  '/services/onpage':['검색 제목과 공유 이미지도 함께 점검할까요?','대표 주소, 검색 결과의 제목, SNS 공유에 사용하는 설명과 이미지는 각각 확인해야 합니다.',[
  ['/tools/share-preview/','검색 결과와 SNS 공유 카드 미리 보기'],['/tools/audit/','페이지의 대표 주소와 메타 정보 점검하기']]],
  '/solutions/local':['업종별로 어떤 지역 검색 정보를 공개해야 할까요?','업종에 따라 고객이 확인할 이용 조건과 예약 방식이 다릅니다. 실제 지점 정보와 홈페이지를 맞춰 검토하세요.',[

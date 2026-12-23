@@ -1,0 +1,104 @@
+{
+  "slug": "ad-impressions-ctr-cvr-revenue",
+  "title": "노출·클릭·전환율·객단가로 예상 광고 매출을 계산하는 방법",
+  "category": "퍼포먼스",
+  "summary": "광고 노출에서 구매까지 이어지는 예상 매출을 계산하고 CPM이 달라졌을 때 어떤 지표를 함께 봐야 하는지 정리합니다. 매출 예측과 실제 순이익·유효 전환을 분리하는 방법도 소개합니다.",
+  "date": "2026-12-23",
+  "modified": "2026-12-23",
+  "service": "performance",
+  "read": "5분",
+  "author": "OSMU STUDIO",
+  "seoTitle": "예상 광고 매출 계산법 · 노출·CTR·CVR·객단가와 CPM",
+  "seoDescription": "노출수에 클릭률·구매 전환율·객단가를 곱해 예상 매출을 추정하세요. CPM과 전환율을 함께 비교하고 광고비·손익분기 ROAS를 확인하는 무료 도구를 안내합니다.",
+  "related": [
+    "ad-budget-conversion-scenario",
+    "ga4-lead-not-click",
+    "ecommerce-cart-abandonment-checkout-ux"
+  ],
+  "sections": [
+    {
+      "title": "노출에서 매출까지 어떻게 계산할까요?",
+      "body": "예상 광고 매출 = 노출 수 × 클릭률 × 구매 전환율 × 구매 객단가입니다. 클릭률과 전환율은 소수로 변환합니다. 예를 들어 노출 10만 회, CTR 1.5%, 구매 CVR 2%, 객단가 5만원을 가정하면 클릭 1,500회, 구매 30건, 예상 매출 150만원입니다. 문의·장바구니 전환을 구매로 가정하면 안 됩니다.",
+      "links": [
+        {
+          "name": "광고 성과와 예상 매출 계산하기",
+          "url": "/tools/ad-metrics/"
+        }
+      ]
+    },
+    {
+      "title": "CPM이 오르면 무조건 매출이 줄어들까요?",
+      "body": "같은 광고비에서는 CPM이 오르면 확보 가능한 노출 수가 줄어듭니다. 그러나 CTR과 구매 전환율이 충분히 개선되면 예상 매출이 오를 수도 있습니다. 실제 영향을 알아보려면 동일한 기간과 매체에서 노출 단가와 전환 효율을 함께 비교하세요.",
+      "table": {
+        "caption": "광고비 30만원 및 객단가 5만원 고정, 다른 CTR·CVR을 가정한 설명용 비교",
+        "headers": [
+          "조건",
+          "CPM",
+          "CTR",
+          "구매 CVR",
+          "예상 매출"
+        ],
+        "rows": [
+          [
+            "기준",
+            "3,000원",
+            "1.5%",
+            "2%",
+            "150만원"
+          ],
+          [
+            "노출 비용 상승",
+            "5,000원",
+            "1.5%",
+            "2%",
+            "90만원"
+          ],
+          [
+            "클릭·구매 개선 가정",
+            "5,000원",
+            "2%",
+            "4%",
+            "240만원"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "매출과 ROAS가 좋아도 이익이 남는지 확인하세요",
+      "body": "광고비 30만원과 예상 매출 150만원을 가정하면 ROAS는 500%입니다. 이 수치는 광고 기여 매출과 광고비의 비율이며 이익률이 아닙니다. 원가·배송비·수수료·할인·반품을 반영한 주문당 허용 광고비를 구한 뒤 실제 구매 CPA와 비교하세요.",
+      "links": [
+        {
+          "name": "매체별 ROAS 계산기",
+          "url": "/tools/roas/"
+        },
+        {
+          "name": "손익분기 ROAS 계산기",
+          "url": "/tools/break-even-roas/"
+        }
+      ]
+    },
+    {
+      "title": "예상값을 실제 성과로 검증하는 방법",
+      "body": "동일한 광고 기간의 광고비·노출·클릭과 구매 완료 이벤트, 자사몰 주문번호를 비교합니다. 취소·환불과 중복 귀속을 따로 기록하고, 추적 누락이 있는지 확인한 뒤 예측과 실측 차이를 정리하세요. 단일 기간의 지표 변화만으로 광고 소재나 페이지가 원인이라고 단정하지 않습니다.",
+      "links": [
+        {
+          "name": "데이터 분석 및 측정 작업 범위",
+          "url": "/services/analytics/"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Google Ads 고객센터 · 클릭률(CTR)의 정의",
+      "url": "https://support.google.com/google-ads/answer/2615875?hl=ko"
+    },
+    {
+      "name": "OSMU STUDIO 광고 성과 지표 계산기",
+      "url": "/tools/ad-metrics/"
+    }
+  ],
+  "cover": "/images/insight-cards/ad-impressions-ctr-cvr-revenue.wide.webp",
+  "coverAlt": "노출·클릭·전환율·객단가로 예상 광고 매출을 계산하는 방법 표지",
+  "ogImage": "/images/insight-cards/ad-impressions-ctr-cvr-revenue.wide.webp"
+}
