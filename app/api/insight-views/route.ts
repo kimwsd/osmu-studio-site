@@ -1,10 +1,21 @@
+import config from '@/lib/cms-public.json';
 import {articles} from '@/lib/content';
 
 export const dynamic='force-dynamic';
 const published=new Set(articles.map(a=>a.slug));
 const unavailable=()=>new Response(null,{status:503,headers:{'Cache-Control':'no-store'}});
 
-async function store(path:string,body?:string){
+async function store(slug:string|null=null){
+  if(process.env.LEAD_EDGE_TOKEN){
+    const response=await fetch(config.url+'/functions/v1/insight-views',{
+      method:'POST',headers:{Authorization:'Bearer '+process.env.LEAD_EDGE_TOKEN,'Content-Type':'application/json'},
+      body:JSON.stringify({slug}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(9000)
+    });
+    if(!response.ok)throw Error('counter unavailable');
+    return response.json();
+  }
+  const path=slug?'rpc/record_insight_view':'insight_views?select=slug,views';
+  const body=slug?JSON.stringify({article_slug:slug}):undefined;
   const url=process.env.SUPABASE_URL;
   const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!url||!key)throw Error('unconfigured');
@@ -18,7 +29,7 @@ async function store(path:string,body?:string){
 
 export async function GET(){
   try{
-    const rows=await store('insight_views?select=slug,views');
+    const rows=await store();
     const counts:Record<string,number>=Object.fromEntries([...published].map(slug=>[slug,0]));
     for(const {slug,views} of rows){
       if(published.has(slug)&&Number.isSafeInteger(views)&&views>=0)counts[slug]=views;
@@ -37,7 +48,7 @@ export async function POST(req:Request){
   if(!host||req.headers.get('origin')!==origin||req.headers.get('x-insight-view')!=='1'
     ||/bot|crawler|spider|preview/i.test(req.headers.get('user-agent')||''))return new Response(null,{status:403});
   try{
-    const views=await store('rpc/record_insight_view',JSON.stringify({article_slug:slug}));
+    const views=await store(slug);
     if(!Number.isSafeInteger(views)||views<1)return unavailable();
     return Response.json({slug,views},{headers:{'Cache-Control':'no-store'}});
   }catch{return unavailable()}
