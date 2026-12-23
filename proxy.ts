@@ -4,6 +4,17 @@ const gone=new Set(inventory.gone);
 const publicPageWithoutSlash=/^\/(?:about|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit)(?:\/[a-z0-9-]+)*$/;
 export function proxy(request:NextRequest){
  const path=request.nextUrl.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'')||'/';
+ // The production Vercel alias must not compete with the canonical public host.
+ // Keep preview deployments, admin sessions, API calls and non-GET requests intact.
+ if((request.method==='GET'||request.method==='HEAD') &&
+    request.headers.get('host')==='osmu-studio-site.vercel.app' &&
+    !gone.has(path) &&
+    (path==='/'||publicPageWithoutSlash.test(path)||['/cheonan','/cases','/privacy','/privacy/transfer','/terms'].includes(path))){
+  const url=new URL('https://www.osmu-studio.com');
+  url.pathname=path==='/'?'/':path+'/';
+  url.search=request.nextUrl.search;
+  return NextResponse.redirect(url,308);
+ }
  if(path==='/contact' && request.nextUrl.searchParams.get('type')==='audit'){
   const url=request.nextUrl.clone();url.pathname='/free-audit/';url.searchParams.delete('type');
   return NextResponse.redirect(url,301);

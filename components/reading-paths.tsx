@@ -14,13 +14,20 @@ const guides:Record<string,Guide>={
  '/insights/category/aeo-geo':['AI가 업체 이름을 말하면 출처로 인용된 걸까요?','답변에 브랜드가 등장해도 연결된 자료는 다른 회사의 글일 수 있습니다. 답변 문장과 링크를 같이 저장하고 원문이 그 설명을 뒷받침하는지 확인하세요.',[
  ['/insights/ai-citation-measurement/','브랜드 언급과 자사 URL 인용을 구분하는 기록법'],
  ['/insights/korean-ai-citation-field-study/','한국어 질문 12개 응답의 출처 표시 관측'],
- ['/insights/industry-ai-search-casebook/','업종별 구매 질문에 맞춰 어떤 자료를 공개할지 고르기']]],
+ ['/insights/industry-ai-search-casebook/','업종별 구매 질문에 맞춰 어떤 자료를 공개할지 고르기'],
+ ['/insights/search-to-content-casebook/','발견 단계의 질문을 실제 콘텐츠로 바꾸는 방법'],
+ ['/services/3eo/','검색 색인과 AI 답변 인용을 함께 검증하는 3EO 진단'],
+ ['/services/consulting/','검색·콘텐츠·광고 중 먼저 해결할 일을 정하는 컨설팅']]],
  '/insights/category/analytics':['문의 버튼 클릭과 실제 상담이 다르면 어디부터 볼까요?','먼저 같은 기간을 정해 접수 성공 건수와 중복을 제외한 문의 기록을 비교하세요. 이후 유입 채널별로 나눠야 특정 광고나 AI 검색의 기여를 과대평가하지 않습니다.',[
  ['/insights/utm-campaign-naming/','채널별 캠페인 링크를 구분하는 규칙'],
- ['/solutions/ad-leads/','광고 클릭부터 상담 접수까지 대조하는 방법']]],
+ ['/solutions/ad-leads/','광고 클릭부터 상담 접수까지 대조하는 방법'],
+ ['/services/performance/','유효 상담과 광고비를 함께 판단하는 퍼포먼스 마케팅']]],
  '/insights/category/content':['고객이 같은 질문을 반복하면 새 글을 써야 할까요?','이미 서비스 소개를 본 고객도 묻는 질문이라면 해당 페이지에서 먼저 답하세요. 여러 제품을 비교하거나 실제 적용 과정을 찾는 질문에는 별도 사례가 유용합니다.',[
  ['/insights/search-to-content-casebook/','질문에 맞춰 글과 영상의 형식을 선택한 12가지 예시'],
- ['/insights/skincare-refill-price-ai-report/','용량이 다른 제품을 같은 기준으로 비교한 자료']]],
+ ['/insights/skincare-refill-price-ai-report/','용량이 다른 제품을 같은 기준으로 비교한 자료'],
+ ['/insights/service-page-answers/','상담 전에 고객이 비교하는 다섯 가지 답변을 서비스 페이지에 담기'],
+ ['/insights/industry-ai-search-casebook/','업종별 구매 질문과 공개할 자료를 비교하기'],
+ ['/services/journey/','구매 단계별 질문을 찾고 홈페이지의 답변과 연결하는 방법']]],
  '/services/journey':['고객의 질문을 어떤 페이지로 연결할까요?','견적을 문의하는 고객에게는 최소 수량과 납기 조건이, 서비스 비교 단계에는 포함 범위와 결과물 예시가 먼저 필요합니다.',[
  ['/insights/service-page-answers/','서비스 소개에서 먼저 답할 다섯 질문'],
  ['/insights/manufacturing-rfq-search-questions/','소량 생산과 견적 질문을 정리한 제조업 예시'],
@@ -38,6 +45,10 @@ const guides:Record<string,Guide>={
  ['/insights/skincare-refill-price-ai-report/','상품 구성에 따라 달라지는 단위 가격 비교 사례']]],
  '/tools/roas':['광고 매출이 늘었는데 이익은 왜 줄었을까요?','광고 수익률이 같아도 할인과 배송비로 주문당 남는 금액이 줄면 이익이 줄 수 있습니다. 실제 판매가와 주문당 비용으로 가능한 광고비를 다시 계산해 보세요.',[
  ['/tools/break-even-roas/','손익분기 ROAS 계산하기'],['/services/performance/','매출과 이익을 함께 보는 광고 운영 범위']]],
+ '/tools/break-even-roas':['손익분기 ROAS를 계산한 다음 무엇을 확인할까요?','계산값은 목표 설정의 출발점입니다. 실제 광고에서 어떤 방문이 주문이나 유효 상담으로 이어졌는지 확인하고 매출·변동비·광고 지출을 같은 기준으로 대조하세요.',[
+ ['/services/performance/','수익성 기준에 맞춰 광고를 운영하고 검증하는 방법'],
+ ['/services/consulting/','광고 효율과 판매 구조를 함께 점검해야 할 때의 컨설팅'],
+ ['/insights/category/analytics/','전환과 유입 측정을 검증하는 실무 가이드']]],
  '/services/content':['콘텐츠의 역할은 어떻게 정할까요?','첫 구매 전 비교와 구매 후 사용법은 필요한 설명이 다릅니다. 고객이 해결하려는 문제와 글을 읽은 뒤 할 행동을 먼저 정하세요.',[
  ['/insights/category/content/','고객 질문을 콘텐츠로 바꾸는 기준'],['/insights/search-to-content-casebook/','제품·서비스·미디어의 콘텐츠 기획 사례'],['/insights/service-page-answers/','서비스 소개에 필요한 답변']]],
  '/services/analytics':['유입 경로가 사라질 때 무엇을 대조하나요?','외부 링크에 붙인 캠페인 이름이 최종 방문 주소까지 유지되는지 확인하고, 같은 기간의 분석 도구와 실제 접수 내역을 비교합니다.',[
