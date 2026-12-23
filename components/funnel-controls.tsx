@@ -5,6 +5,8 @@ import type {FormEvent} from 'react';
 import {auditAddressHint,auditUrl} from '@/lib/audit-url';
 import {readAttribution} from '@/lib/attribution';
 import {trackEvent,trackLead} from '@/lib/tracking';
+import {CalculatorDiagnosis} from './calculator-diagnosis';
+import {takeCalculatorBrief,type CalculatorBrief} from '@/lib/calculator-diagnosis';
 import {usePathname} from 'next/navigation';
 import {business,officialChannels} from '@/lib/business';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
@@ -117,6 +119,9 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   trackEvent('contact_start',{page_path:location.pathname,contact_method:kind==='contact'?'free_audit':'project_inquiry'});
  }
  const project=kind==='project_inquiry';
+ const [calculatorBrief,setCalculatorBrief]=useState<CalculatorBrief|null>(null),[briefAttached,setBriefAttached]=useState(false);
+ const briefRead=useRef(false);
+ useEffect(()=>{if(project&&!insight&&!briefRead.current){briefRead.current=true;setCalculatorBrief(takeCalculatorBrief())}},[project,insight]);
  const audit=kind==='contact';
  const needsApplicant=kind==='deck'||audit;
  const noticeId=useId();
@@ -163,7 +168,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   }
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:insight?form.get('consent')==='agree':form.has('consent'),transfer_consent:form.get('transfer')==='agree'};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
-  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id,project&&briefAttached&&calculatorBrief&&String(form.get('memo')||'').includes(calculatorBrief.summary)?{tool_id:calculatorBrief.tool,result_type:calculatorBrief.result,recommended_service:calculatorBrief.service}:undefined);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
@@ -200,6 +205,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   </div>):<label>{kind==='contact'?'진단 결과를 받을 이메일':'이메일 주소'} *<input required name="contact" maxLength={254} type="email" autoComplete="email" placeholder="hello@company.com"/></label>}
  {material&&<label>웹사이트 URL (선택)<input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} name="site" placeholder="예: example.com 또는 www.example.com" maxLength={500}/></label>}
  {project&&!insight&&<>
+  {calculatorBrief&&<section className="calculator-brief"><strong>계산 결과를 문의에 추가할까요?</strong><p>원하는 경우에만 추가한 뒤 직접 수정하거나 삭제할 수 있습니다.</p><pre>{calculatorBrief.summary}</pre><button type="button" onClick={()=>{const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name="memo"]');if(!memo)return;const next=[memo.value.trim(),calculatorBrief.summary].filter(Boolean).join('\n\n');if(next.length>memo.maxLength){setError('문의 내용을 줄인 다음 계산 결과를 추가해 주세요.');return;}memo.value=next;memo.dispatchEvent(new Event('input',{bubbles:true}));setBriefAttached(true);setError('')}} disabled={briefAttached}>{briefAttached?'문의 내용에 추가됨':'문의 내용에 추가'}</button><button type="button" onClick={()=>{const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name="memo"]');if(briefAttached&&memo){memo.value=memo.value.replace(calculatorBrief.summary,'').trim();memo.dispatchEvent(new Event('input',{bubbles:true}))}setBriefAttached(false);setCalculatorBrief(null)}}>요약 닫기</button></section>}
   <label>문의 내용 *<textarea aria-describedby="brief-example" required name="memo" maxLength={1350} placeholder="예) 구글에서 제품명을 검색하면 이전 모델만 나옵니다. 새 제품 페이지가 검색되는지 확인하고 싶습니다."/></label>
   <p id="brief-example">고객이 사용한 검색어나 AI에 물어본 질문을 적어주시면 진단 범위를 정하는 데 도움이 됩니다.</p>
  </>}
@@ -281,7 +287,7 @@ export function AuditTool(){
 }
 export function Roas(){
  const [rows,setRows]=useState(()=>['네이버','카카오','구글','메타','유튜브'].map(name=>({name,cost:'',sales:''})));
- const complete=(r:typeof rows[number])=>r.sales!==''&&Number.isFinite(Number(r.sales))&&Number.isFinite(Number(r.cost))&&Number(r.cost)>0;
+ const complete=(r:typeof rows[number])=>r.sales!==''&&Number.isFinite(Number(r.sales))&&Number(r.sales)>=0&&Number.isFinite(Number(r.cost))&&Number(r.cost)>0;
  const included=rows.filter(complete);
  const cost=included.reduce((v,r)=>v+Number(r.cost),0),sales=included.reduce((v,r)=>v+Number(r.sales),0);
  return <div className="fn-roas">
@@ -292,5 +298,6 @@ export function Roas(){
   </fieldset>)}
   <p><strong>합산 ROAS</strong> <output aria-label="합산 ROAS">{cost>0?(100*sales/cost).toFixed(1)+'%':'—'}</output></p>
   <p>두 값을 모두 입력하고 광고비가 0원보다 큰 매체만 합산합니다.</p>
+  <CalculatorDiagnosis tool="roas" edited={rows.some(row=>row.cost!==''||row.sales!=='')} values={cost>0?{cost,revenue:sales}:null}/>
  </div>
 }

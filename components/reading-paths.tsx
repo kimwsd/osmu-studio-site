@@ -38,6 +38,7 @@ const guides:Record<string,Guide>={
  ['/insights/category/analytics/','상담 접수와 채널별 유입 비교하기']]],
  '/services/performance':['광고를 늘리기 전에 어떤 숫자를 확인하나요?','제품 판매가 목적이면 원가와 배송비를 제외한 공헌이익을, 문의가 목적이면 중복을 제외한 유효 상담당 비용을 먼저 확인하세요.',[
  ['/tools/break-even-roas/','광고비를 회수할 수 있는 매출 기준 계산하기'],
+ ['/tools/ad-budget/','목표 문의 수와 가용 예산 비교하기'],
  ['/insights/utm-campaign-naming/','광고 소재별 유입을 구분하는 UTM 작성법'],
  ['/solutions/ad-leads/','클릭과 실제 문의를 연결하는 방법']]],
  '/solutions/industries/fashion':['상품 사진을 본 뒤 구매를 망설이는 이유는 무엇일까요?','착용 사진 속 색상과 구매 화면의 기본 옵션이 다르면 같은 상품인지 확인하기 어렵습니다. 사진에 연결한 옵션의 재고와 가격, 모델 착용 사이즈와 제품 실측을 함께 확인하세요.',[
@@ -52,7 +53,7 @@ const guides:Record<string,Guide>={
  '/services/content':['콘텐츠의 역할은 어떻게 정할까요?','첫 구매 전 비교와 구매 후 사용법은 필요한 설명이 다릅니다. 고객이 해결하려는 문제와 글을 읽은 뒤 할 행동을 먼저 정하세요.',[
  ['/insights/category/content/','고객 질문을 콘텐츠로 바꾸는 기준'],['/insights/search-to-content-casebook/','제품·서비스·미디어의 콘텐츠 기획 사례'],['/insights/service-page-answers/','서비스 소개에 필요한 답변']]],
  '/services/analytics':['유입 경로가 사라질 때 무엇을 대조하나요?','외부 링크에 붙인 캠페인 이름이 최종 방문 주소까지 유지되는지 확인하고, 같은 기간의 분석 도구와 실제 접수 내역을 비교합니다.',[
- ['/insights/category/analytics/','측정 오류를 발견하는 데이터 분석 가이드'],['/insights/ai-referral-qualified-leads-ga4/','AI 추천 방문과 유효 문의 구분하기'],['/insights/utm-campaign-naming/','캠페인 이름 표준화하기']]],
+ ['/tools/ad-metrics/','CPM·CTR·전환율과 목표 CPA 비교하기'],['/insights/category/analytics/','측정 오류를 발견하는 데이터 분석 가이드'],['/insights/ai-referral-qualified-leads-ga4/','AI 추천 방문과 유효 문의 구분하기'],['/insights/utm-campaign-naming/','캠페인 이름 표준화하기']]],
  '/solutions/brand-check':['AI 답변의 어느 부분부터 검증하나요?','가격과 제공 지역처럼 구매에 영향을 주는 문장을 먼저 고릅니다. 답변이 링크한 페이지에서 같은 옵션과 조건을 설명하는지 확인하세요.',[
  ['/insights/category/aeo-geo/','AI 검색과 출처 확인 방법'],['/insights/ai-citation-measurement/','반복 측정할 때 보관할 항목']]]
 };

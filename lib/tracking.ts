@@ -22,7 +22,7 @@ export function initializeMeasurement(){
  }
  if(measurementAllowed('marketing')&&/^\d+$/.test(tracking.metaPixelId)&&!window.fbq){const f:TagFunction=function(...args:unknown[]){if(f.callMethod)f.callMethod(...args);else f.queue!.push(args)};f.push=f;f.loaded=true;f.version='2.0';f.queue=[];window.fbq=window._fbq=f;f('consent','grant');f('set','autoConfig',false,tracking.metaPixelId);f('init',tracking.metaPixelId);appendScript('osmu-meta-pixel','https://connect.facebook.net/en_US/fbevents.js')}
 }
-const allowedEvents=new Set(['page_view','view_service','view_work','view_solution','view_insight','select_service','contact_start','generate_lead','contact_click','consultation_click','navigation_click','interface_click','scroll_depth_25','scroll_depth_50','scroll_depth_75','scroll_depth_90']);
+const allowedEvents=new Set(['page_view','view_service','view_work','view_solution','view_insight','select_service','contact_start','generate_lead','contact_click','consultation_click','navigation_click','interface_click','scroll_depth_25','scroll_depth_50','scroll_depth_75','scroll_depth_90','calculator_view','calculator_start','calculator_complete','calculator_recommendation_view','calculator_cta_click','calculator_service_click','calculator_insight_click']);
 const areas=new Set(['header','menu','search','main','footer']);
 export function safeClickId(value:string){return /^(header|menu|search|main|footer)(?:_(?:link|button)_\d{1,4})?$/.test(value)?value:''}
 export function clickLabel(value:string,fallback:string){const short=value.replace(/\s+/g,' ').trim().slice(0,80);return safeLabel(short)||fallback}
@@ -50,6 +50,11 @@ function referralFields():Record<string,string>{
 export function trackEvent(name:string,parameters:Record<string,string|number>={}){
  if(!allowedEvents.has(name)||!measurementAllowed('analytics')||!window.gtag)return;
  const clean:Record<string,string|number>={};for(const key of ['service','content_group','content_slug','contact_method','page_path']){const value=parameters[key];if(typeof value==='string'&&(key==='page_path'?publicPage(value):safeLabel(value)))clean[key]=value}
+ // Calculator analytics use only bounded enums; never send amounts or free text.
+ if(typeof parameters.tool_id==='string'&&/^(roas|ad-budget|ad-metrics|break-even-roas)$/.test(parameters.tool_id))clean.tool_id=parameters.tool_id;
+ if(typeof parameters.result_type==='string'&&/^(budget_(unknown|gap|ready)|roas_(below_break_even|below_target|at_target|break_even_met|unknown)|margin_nonpositive|cpa_(unknown|above_limit|within_limit|above_target|target_met)|zero_conversion|creative_review|landing_review|metrics_unknown)$/.test(parameters.result_type))clean.result_type=parameters.result_type;
+ if(typeof parameters.recommended_service==='string'&&/^(analytics|performance|website|consulting)$/.test(parameters.recommended_service))clean.recommended_service=parameters.recommended_service;
+ if(typeof parameters.cta_type==='string'&&/^(consultation|service|solution|insight)$/.test(parameters.cta_type))clean.cta_type=parameters.cta_type;
  if(typeof parameters.link_url==='string'){const destination=safeTrackedDestination(parameters.link_url);if(destination)clean.link_url=destination}
  if(typeof parameters.link_text==='string'&&safeLabel(parameters.link_text))clean.link_text=parameters.link_text;
  if(typeof parameters.link_id==='string'&&safeClickId(parameters.link_id))clean.link_id=parameters.link_id;
@@ -64,5 +69,5 @@ export function trackPage(path:string){
  }
  if(measurementAllowed('marketing')&&window.fbq&&pixelPage!==path){pixelPage=path;window.fbq('track','PageView',{}, {eventID:crypto.randomUUID()})}
 }
-export function trackLead(reference:string){if(!/^[a-f0-9-]{36}$/i.test(reference)||leads.has(reference))return;leads.add(reference);trackEvent('generate_lead',{content_group:'contact',page_path:location.pathname,contact_method:location.pathname.startsWith('/free-audit')?'free_audit':'project_inquiry'});try{if(measurementAllowed('marketing')&&window.fbq)window.fbq('track','Lead',{}, {eventID:'lead-'+reference})}catch{}}
+export function trackLead(reference:string,calculator?:{tool_id:string;result_type:string;recommended_service:string}){if(!/^[a-f0-9-]{36}$/i.test(reference)||leads.has(reference))return;leads.add(reference);trackEvent('generate_lead',{content_group:'contact',page_path:location.pathname,contact_method:location.pathname.startsWith('/free-audit')?'free_audit':'project_inquiry',...calculator});try{if(measurementAllowed('marketing')&&window.fbq)window.fbq('track','Lead',{}, {eventID:'lead-'+reference})}catch{}}
 export function clearMeasurementCookies(){for(const entry of document.cookie.split(';')){const name=entry.split('=')[0].trim();if(!/^(_ga($|_)|_gid$|_gat|_fbp$|_fbc$)/.test(name))continue;for(const domain of ['',location.hostname,'.'+location.hostname])document.cookie=name+'=;Max-Age=0;path=/;'+(domain?'domain='+domain+';':'')+'SameSite=Lax;Secure'}}

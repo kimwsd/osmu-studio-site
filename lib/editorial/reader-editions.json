@@ -718,8 +718,8 @@
    "id": "research-review",
    "type": "image",
    "url": "/images/insight-research/ai-referral-qualified-leads-ga4-review.svg",
-   "alt": "접수 5건 중 유효 상담은 3건. 유효 3건, 중복 1건, 보류 1건. 가상 사례 · 접수 번호 5개 기준",
-   "caption": "가상 사례 · 접수 번호 5개 기준. 세부 기준은 본문에서 확인하세요."
+   "alt": "접수 5건 중 유효 상담은 3건. 유효 3건, 중복 1건, 보류 1건. 설명용 가정 예시 · 접수 번호 5개 기준",
+   "caption": "설명용 가정 예시 · 접수 번호 5개 기준. 세부 기준은 본문에서 확인하세요."
   },
   "main": [
    "section-1",
