@@ -1,4 +1,6 @@
 import {LinkArrow} from './link-arrow';
+import {ViewCount,NewInsight} from './insight-stats';
+import stats from './insight-stats.module.css';
 import {insightThumb} from '@/lib/insight-cards';
 import {searchIntents} from '@/lib/search-intents';
 import {DecisionAnswer} from './decision-answer';
@@ -88,9 +90,9 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
     <img className="insight-cover" src={cover} alt={primary.caption} width={primary.width} height={primary.height} fetchPriority="high"/>
     <div className="os-date">
      <Link href={category?'/insights/category/'+category+'/':'/insights/'}>{a.category}</Link>
-     <time dateTime={published}>{displayDate(published)}</time>
+     <div className={stats.dates}><time dateTime={published}>{displayDate(published)}</time><ViewCount slug={slug}/></div>
     </div>
-    <h1>{a.title}</h1>
+    <h1>{a.title}<NewInsight date={a.date}/></h1>
    </header>
    <div className="os-columns">
     <div className="os-copy">
@@ -140,8 +142,8 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
        const info=insightDetails(item);
        return <Link key={item.slug} href={'/insights/'+item.slug+'/'} prefetch={false}>
         <img src={insightThumb(item.slug)} width="736" height="920" loading="lazy" decoding="async" alt=""/>
-        <div className="os-date"><span>{item.category}</span><time dateTime={info.published}>{displayDate(info.published)}</time></div>
-        <h3>{item.title}</h3>
+        <div className="os-date"><span>{item.category}</span><div className={stats.dates}><time dateTime={info.published}>{displayDate(info.published)}</time><ViewCount slug={item.slug}/></div></div>
+        <h3>{item.title}<NewInsight date={item.date}/></h3>
        </Link>;
       })}
      </section>

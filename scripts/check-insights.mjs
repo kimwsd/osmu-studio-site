@@ -63,7 +63,7 @@ for(const {pathname,href} of pages){
  assert.match(meta('robots'),/^index, follow/);
  titles.add(one('title').text);
  descriptions.add(meta('description'));
- const org=entity('Organization'),site=entity('WebSite');
+ const org=entity('LocalBusiness'),site=entity('WebSite');
  assert.equal(site.publisher['@id'],org['@id']);
  if(!urls.has(href)){
   const collection=entity('CollectionPage');
@@ -98,7 +98,10 @@ for(const {pathname,href} of pages){
  assert.equal(post.author.name,meta('author'));
  assert.equal(post.author.name,meta('article:author'));
  assert.equal(post.publisher['@id'],org['@id']);
- assert.equal(post.publisher.logo.url,org.logo);
+ assert.equal(org.logo['@type'],'ImageObject');
+ assert.equal(org.logo['@id'],new URL(href).origin+'/#logo');
+ assert.equal(post.publisher.logo['@id'],org.logo['@id']);
+ assert.ok(org.logo.url.startsWith(new URL(href).origin+'/'));
  assert.equal(post.articleSection,meta('article:section'));
  categories.set(href,post.articleSection);
  assert.equal(post.datePublished,one('.os-article>header time').getAttribute('datetime'));
@@ -132,7 +135,16 @@ for(const {pathname,href} of pages){
  for(const card of doc.querySelectorAll('.insight-picks>a'))await checkCard(card);
  const body=one('.os-copy');
  const example=body.querySelector('.insight-example img');
- if(post.associatedMedia){
+ if(Array.isArray(post.associatedMedia)){
+  assert.ok(post.associatedMedia.length);
+  for(const figure of post.associatedMedia){
+   assert.equal(figure['@type'],'ImageObject');
+   const img=body.querySelectorAll('img').find(el=>new URL(el.getAttribute('src'),href).href===figure.contentUrl);
+   assert.ok(img,figure.contentUrl);
+   assert.equal(img.getAttribute('alt'),figure.caption);
+   figures.examples++;
+  }
+ }else if(post.associatedMedia){
   assert.equal(new URL(example.getAttribute('src'),href).href,post.associatedMedia.contentUrl);
   assert.ok(body.querySelector('.insight-example details'));
   figures.examples++;

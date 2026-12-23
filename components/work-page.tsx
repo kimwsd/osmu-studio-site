@@ -1,4 +1,6 @@
 import {LinkArrow} from './link-arrow';
+import {EvidenceReport} from './evidence-report';
+import {TargetChart} from './case-visual';
 import {DecisionAnswer} from './decision-answer';
 import {publishedMeta, workCases} from '@/lib/published-pages';
 import {solutionDetails} from '@/lib/solution-details';
@@ -18,12 +20,15 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   return <section className="fn-section work-index"><header><h1>작업 사례</h1>
     <p>고객이 어떤 말로 검색하는지, 비교할 때 어떤 답이 필요한지, 어디에서 문의를 멈추는지 살펴보세요. 업종별 예시에서 바꿀 페이지와 인계받을 결과물을 확인할 수 있습니다.</p></header>
+    <EvidenceReport/>
     <h2 id="blueprints">어떤 문제를 해결하고 싶으세요?</h2>
     <CasePicker groups={rows.map(row=>guideFor(row)?.group||'')}>{rows.map(row => {
       const {slug,document:doc}=row;
       const guide=guideFor(row);
+      const scenario=guide&&workCases.find(entry=>entry.slug===slug);
       return (
       <a key={slug} href={'/work/' + slug + '/'} className="fn-card fn-story work-card">
+        {scenario&&<TargetChart item={scenario} compact/>}
         <small>{doc.sector}{doc.kind==='project'&&' · 프로젝트 사례'}</small>
         <h3>{doc.title}</h3><p>{doc.before}</p>
         {guide&&<span className="wc-card-link">{guide.label} 보기 <LinkArrow/></span>}
@@ -84,7 +89,7 @@ export function WorkArticle({row}: {row: WorkRow}) {
     </section>
     <section id="measurement"><h2>{doc.kind==='example'?'어떤 변화를 목표로 하나요?':'작업 후 어떤 결과가 있었나요?'}</h2>
       {(!item||doc.result!==originalCases.find(entry=>entry.slug===slug)?.document.result)&&<p>{doc.result}</p>}
-      {item&&<><p><strong>집계 기준</strong>　{item.definition}</p>
+      {item&&<><TargetChart item={item}/><EvidenceReport profile={item}/><p><strong>집계 기준</strong>　{item.definition}</p>
       <table><caption>같은 월 처리량 {item.volume}건 기준</caption><thead><tr><th scope="col">측정 항목</th><th scope="col">가정한 기준</th><th scope="col">설계 목표</th></tr></thead>
         <tbody><tr><th scope="row">{item.kpi}</th><td>{item.baseline}건</td><td>{item.target}건</td></tr>
         <tr><th scope="row">전체 중 비율</th><td>{Number((item.baseline/item.volume*100).toFixed(1))}%</td><td>{Number((item.target/item.volume*100).toFixed(1))}%</td></tr>

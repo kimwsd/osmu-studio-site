@@ -1,3 +1,4 @@
+import {MarketingPaths} from './marketing-paths';
 import {DecisionAnswer} from './decision-answer';
 import {SearchBrief} from './search-choices';
 import {CheonanExample} from './cheonan-examples';
@@ -27,9 +28,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   const sector=workCases.find(s=>path==='/solutions/'+s.slug);
   const service=path.startsWith('/services/')?serviceExamples[slug]:undefined;
   const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>업종별 예시를 통해 검토할 정보와 인계받을 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
-  if(path==='/solutions')return <article className="fn-section"><h1>검색부터 문의까지, 어디에서 고객을 놓치고 있나요?</h1>
-    <p>고객이 쓰는 검색어를 모르거나 AI가 잘못된 가격을 알려준다면 아래에서 해당 문제를 골라보세요. 업종을 선택하면 실제로 어떤 정보를 비교해야 하는지 예시를 볼 수 있습니다.</p>
-    <nav className="route-links" aria-label="솔루션 찾기"><a href="#by-task">해결할 문제 ↓</a><a href="#by-industry">우리 업종 ↓</a><a href="#by-example">업종별 예시 ↓</a></nav>
+  if(path==='/solutions')return <article className="fn-section"><MarketingPaths/>
     <h2 id="by-task">지금 해결할 문제</h2>
     <DirectoryCards paths={platformSolutions.map(([id])=>'/solutions/'+id)}/>
     <DecisionAnswer path={path}/>

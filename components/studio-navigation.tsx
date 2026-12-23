@@ -27,7 +27,7 @@ const groups: Group[] = [
     ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
     ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},
   {label:'Tool', title:'무료도구', href:'/tools/', entries:[['무료도구 전체 보기','마케팅 진단과 계산 도구 모음','/tools/',SlidersHorizontal],...toolsList.map(([id,title,desc])=>[title,desc,'/tools/'+id+'/',SlidersHorizontal] as const)]},
-  {label:'Solution', title:'솔루션', href:'/solutions/', entries:[['솔루션 전체 보기','업무별·업종별 솔루션 찾기','/solutions/',Layers],...platformSolutions.map(([id,title,desc])=>[title,desc,'/solutions/'+id+'/',Workflow] as const),...solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)]},
+  {label:'Solution', title:'솔루션', href:'/solutions/', entries:[['솔루션 전체 보기','업무별·업종별 솔루션 찾기','/solutions/',Layers],['분야별 마케팅','법률 · 병의원 · B2B & B2C','/solutions/#marketing',BriefcaseBusiness],...platformSolutions.map(([id,title,desc])=>[title,desc,'/solutions/'+id+'/',Workflow] as const),...solutionLinks.map(([,path,desc],i)=>[blueprints[i][0],desc,path+'/',[Layers,BriefcaseBusiness,ChartNoAxesCombined][i]] as const)]},
   {label:'Work', title:'작업 사례', href:'/work/', entries:[
     ['작업 사례 전체 보기','업종별 적용 서비스와 결과물','/work/',BookOpen],
     ['제조 · 산업','제품 검색에서 견적 접수까지','/work/manufacturing/',Workflow],

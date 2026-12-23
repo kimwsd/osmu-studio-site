@@ -65,6 +65,14 @@ export function trackPage(path:string){
  if(!publicPage(path))return;initializeMeasurement();
  if(measurementAllowed('analytics')&&window.gtag&&analyticsPage!==path){const prior=analyticsPage;analyticsPage=path;let referrer='';try{const r=new URL(document.referrer);referrer=r.origin===location.origin?location.origin+(publicPage(r.pathname)||'/'):r.origin+'/'}catch{}
   window.gtag('set',{page_location:location.origin+path,page_referrer:prior?location.origin+prior:referrer,page_title:document.title,...campaignParameters(location.search)});trackEvent('page_view',{page_path:path,content_group:pageGroup(path)});
+  const article=path.match(/^\/insights\/([^/]+)\/?$/);
+  if(article&&article[1]!=='category'){
+    void fetch('/api/insight-views/?slug='+encodeURIComponent(article[1]),{
+      method:'POST',credentials:'omit',referrerPolicy:'origin',headers:{'X-Insight-View':'1'}
+    }).then(async response=>{
+      if(response.ok)window.dispatchEvent(new CustomEvent('osmu-insight-view',{detail:await response.json()}));
+    }).catch(()=>{});
+  }
   const group=pageGroup(path),slug=path.startsWith('/solutions/industries/')?path.split('/')[3]:path.split('/').filter(Boolean)[1];if(slug&&slug!=='category'&&['work','services','solutions','insights'].includes(group))trackEvent(group==='work'?'view_work':group==='services'?'view_service':group==='solutions'?'view_solution':'view_insight',{content_group:group,content_slug:slug});
  }
  if(measurementAllowed('marketing')&&window.fbq&&pixelPage!==path){pixelPage=path;window.fbq('track','PageView',{}, {eventID:crypto.randomUUID()})}

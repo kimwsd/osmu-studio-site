@@ -1,4 +1,6 @@
 import {LinkArrow} from './link-arrow';
+import {EvidenceReport} from './evidence-report';
+import {SearchAudit} from './case-visual';
 import {searchServices} from '@/lib/search-services';
 
 export function SearchComparison({home=false}:{home?:boolean}){
@@ -26,6 +28,8 @@ export function SearchBrief({path}:{path:string}){
    <nav aria-label="검색 최적화 분야">{searchServices.map(item=>
     <a key={item.key} href={item.href} aria-current={item===current?'page':undefined}>{item.code}</a>)}</nav>
    <h2 id="search-brief-title">{current.question}</h2>
+   <SearchAudit service={current.key}/>
+   <EvidenceReport service={current.key} fold/>
    <dl>{[['준비할 자료',current.prepare],['받는 결과물',current.output],['확인 방법',current.check]].map(([term,text])=>
     <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
    <div className="search-next"><a href="/contact/?service=3eo">{current.code} 상담 문의 →</a>

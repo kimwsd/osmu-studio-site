@@ -31,3 +31,13 @@ test('calculator events are consent-gated and send only bounded labels; lead sta
  lead.run('trackPage(location.pathname);const id="12345678-1234-4234-8234-123456789abc";trackLead(id,{tool_id:"ad-budget",result_type:"budget_gap",recommended_service:"performance"});trackLead(id)');
  const receipts=lead.events().filter(x=>x[1]==='generate_lead');assert.equal(receipts.length,1);assert.equal(receipts[0][2].tool_id,'ad-budget');
 });
+
+test('only consented insight detail navigations record a public view',()=>{
+  for(const analytics of [false,true]){
+    const {c,run}=environment({analytics,marketing:false,attribution:false},'www.osmu-studio.com','/insights/ai-brand-correction/');
+    const urls=[];
+    c.fetch=async(url,init)=>{urls.push([url,init.method]);return {ok:false}};
+    run("trackPage('/insights/');trackPage('/insights/category/seo/');trackPage('/insights/ai-brand-correction/');trackPage('/insights/ai-brand-correction/')");
+    assert.deepEqual(urls,analytics?[['/api/insight-views/?slug=ai-brand-correction','POST']]:[]);
+  }
+});

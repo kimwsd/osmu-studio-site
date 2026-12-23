@@ -1,3 +1,5 @@
+import {ViewCount,NewInsight} from './insight-stats';
+import stats from './insight-stats.module.css';
 import {insightCategories} from '@/lib/published-pages';
 import {insightThumb} from '@/lib/insight-cards';
 import type {Article} from '@/lib/content';
@@ -14,10 +16,10 @@ export function InsightCards({items,compact=false,filter='전체'}:{items:Card[]
   <div className="fn-grid" id={compact?undefined:"insight-cards"}>
    {items.filter(a=>filter==='전체'||a.category===filter).map((a,index)=>{
     const date=a.date.slice(0,10);
-    return <a className="fn-card fn-story" href={'/insights/'+a.slug+'/'} key={a.slug} aria-label={a.title}>
+    return <a className="fn-card fn-story" href={'/insights/'+a.slug+'/'} key={a.slug}>
      <img src={insightThumb(a.slug)} alt={a.title+" 표지"} loading={!compact&&index===0?"eager":"lazy"} decoding="async" width="736" height="920"/>
-     <small>{compact?<><span>{a.category}</span><time dateTime={date}>{date.replaceAll('-','.')}</time></>:<>{a.category} · {date}</>}</small>
-     <Heading>{a.title}</Heading>
+     <small className={stats.meta}><span>{a.category}</span><time dateTime={date}>{compact?date.replaceAll('-','.'):date}</time><ViewCount slug={a.slug}/></small>
+     <Heading>{a.title}<NewInsight date={a.date}/></Heading>
      {!compact&&a.summary&&<p className="story-summary">{a.summary}</p>}
     </a>;
    })}

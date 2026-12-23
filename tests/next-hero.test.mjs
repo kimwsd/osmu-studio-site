@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {page, read, request, styles} from './helpers/next-site.mjs';
 
-test('one hero shows the official wordmark without a service label, Skip and the vision link', async () => {
+test('one hero shows the official wordmark without a service label, Pause and the vision link', async () => {
   const home = await page('/');
   assert.equal(home.querySelectorAll('section.os-intro').length, 1);
   const hero = home.querySelector('.os-intro');
@@ -27,7 +27,7 @@ test('one hero shows the official wordmark without a service label, Skip and the
     assert.ok(slice.querySelector('ellipse'));
     assert.match(slice.getAttribute('transform'), /^matrix\(-?[\d.]+( -?[\d.]+){5}\)$/);
   }
-  assert.ok(hero.querySelector('button.os-skip-film[aria-label="인트로 건너뛰기"]'));
+  assert.ok(hero.querySelector('button.os-skip-film[aria-label="그래픽 일시정지"]'));
   assert.ok(hero.querySelector('a.os-scroll[href="#vision"]'));
   assert.ok(home.querySelector('#vision canvas[aria-hidden=true]'));
 });
@@ -38,10 +38,10 @@ test('the static O and wordmark are enhanced only with scripting and motion enab
   const guard = css.match(/@media screen and \(prefers-reduced-motion:no-preference\) and \(scripting:enabled\)\{[^@]+/);
   assert.ok(guard);
   assert.match(css,/\.os-intro-controls \.os-skip-film\{display:none/);
-  assert.match(guard[0],/\.os-intro\[data-playing\] \.os-skip-film\{display:flex/);
-  assert.match(guard[0],/\.os-lens ellipse\{animation:os-turn 3s [^}]+ both\}/);
+  assert.match(guard[0],/\.os-intro \.os-skip-film\{display:flex/);
+  assert.match(guard[0],/\.os-lens ellipse\{animation:os-turn 3s [^}]+ backwards, ?os-loop 9s linear 3s infinite\}/);
   assert.match(guard[0],/\.os-wordmark\{animation:os-imprint [^}]+ backwards\}/);
-  assert.doesNotMatch(guard[0],/infinite/);
+  assert.match(guard[0],/\.os-intro\[data-paused\] \.os-lens ellipse\{animation-play-state:paused/);
   assert.match(css,/\.os-home \.os-intro\{[^}]*safe-area-inset-bottom[^}]*grid-template-columns:46% 54%/);
   assert.match(css,/\.os-home \.os-intro\{grid-template-columns:100%;grid-template-rows:auto minmax\(0,1fr\)/);
   assert.match(css,/\.os-intro-controls\{bottom:calc\(16px \+ env\(safe-area-inset-bottom\)\)/);

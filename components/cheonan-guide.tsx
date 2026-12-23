@@ -11,7 +11,7 @@ export function CheonanGuide(){
   </header>
   <DecisionAnswer path="/cheonan"/>
   <h2>제조사와 매장의 검색 경로는 어떻게 다를까요?</h2>
-  <p>아래 두 가지는 작업 범위를 설명하는 가상 예시입니다.</p>
+  <p>아래 두 가지는 작업 범위를 설명하는 설계 예시입니다.</p>
   <div className="local-pair">
    <section><h3>제조사 · 도면 견적</h3>
     <p>“천안에서 알루미늄 시제품을 소량 가공할 수 있나요?”</p>

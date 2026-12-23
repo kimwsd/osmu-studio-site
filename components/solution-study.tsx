@@ -1,4 +1,7 @@
 import {LinkArrow} from './link-arrow';
+import {workCases} from '@/lib/published-pages';
+import {EvidenceReport} from './evidence-report';
+import {CheckFlow} from './case-visual';
 import {ArrowDown,ArrowUpRight,Search,FileText,ListChecks} from 'lucide-react';
 import {industryDecisions} from '@/lib/buyer-decisions';
 import {JsonLd,baseUrl} from '@/lib/seo';
@@ -80,11 +83,13 @@ export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
   <figure id="comparison">
    <figcaption><span>적용 예시</span>{s.scenario}</figcaption>
    <h3>{s.prompt}</h3>
+   <CheckFlow items={s.rows.map(([name,,action])=>({name,action}))}/>
    <table aria-label={s.scenario}><thead><tr><th scope="col">비교 항목</th><th scope="col">확인한 내용</th><th scope="col">판단과 적용</th></tr></thead>
     <tbody>{s.rows.map(([key,obs,change])=><tr key={key}><th scope="row">{key}</th><td data-label="확인한 내용">{obs}</td><td data-label="판단과 적용">{change}</td></tr>)}</tbody>
    </table>
    <div className="os-finding"><ListChecks size={23} aria-hidden="true"/><div><strong>먼저 할 일</strong><p>{s.action}</p></div></div>
   </figure>
+  <EvidenceReport profile={workCases.find(item=>item.slug===(s.next.length===3?s.next[1]:slug==='inquiry-ai'?'local':slug==='inquiry-path'?'b2b-saas':slug))} fold/>
   <section className="os-check" id="verification"><h2>무엇을 근거로 판단하나요?</h2>
    <div><h3><FileText size={18} aria-hidden="true"/>대조할 원본 자료</h3><p>{s.record}</p></div>
    <div><h3><ListChecks size={18} aria-hidden="true"/>결과를 읽는 기준</h3><p>{s.measure}</p></div>
