@@ -61,6 +61,8 @@ export const examples:Record<string,Example>={
 import type {Article} from '../content';
 
 export function articleExample(article:Pick<Article,'slug'|'blocks'|'sections'>){
+ // This article already opens with an illustrated comparison and a linked TOC.
+ if(article.slug==='naver-briefing-source-overlap')return;
  const blocks=article.blocks||[];
  const custom=Object.hasOwn(examples,article.slug)?examples[article.slug]:undefined;
  if(custom&&blocks.some(b=>b.id===custom[0])){
