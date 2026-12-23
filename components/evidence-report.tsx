@@ -75,7 +75,7 @@ function Charts({p}:{p?:Profile}) {
     <div className={s.intro}><b>{p?.kpi??'광고에 기록된 구매와 확정 주문은 왜 다를까요?'}</b>
     <span>예시 데이터 · {p?'4주를 한 달로 환산한 목표 시나리오':'52주간의 광고 집계와 주문 대조 연습'}</span></div>
     <div className={s.grid}>
-      <Card id="01" title="시계열 그래프" note={p?'주별 충족 건수 · 52주':'주별 매출 · 52주 / 만원'}
+      <Card id="01" title={p?'주별 기준 충족 건수':'주별 매출 추이'} note={p?'52주 · 단위 건':'52주 · 단위 만원'}
         foot={<label>{week}주 · {n(values[week-1])}{p?'건':'만원'} {week>=8&&' / 8주 평균 '+n(avg[week-1],1)}
           <input aria-label="주차별 수치 확인" type="range" min="1" max="52" value={week} onChange={e=>setWeek(+e.target.value)}/></label>}>
         <svg viewBox="0 0 440 190" role="img" aria-label="회색 주별 수치와 빨간색 8주 이동 평균">
@@ -88,25 +88,25 @@ function Charts({p}:{p?:Profile}) {
           <text x="416" y="14" textAnchor="end" fill="#bd1832">━ 8주 이동 평균</text>
         </svg>
       </Card>
-      <Card id="02" title="전후 변화율" note="41–44주 → 49–52주 · 각 4주 합산 기준" foot="이전 값 대비 증감률 · 왼쪽은 감소, 오른쪽은 증가">
+      <Card id="02" title="주요 지표 증감률" note="41–44주 → 49–52주 · 각 4주 합산 기준" foot="이전 값 대비 증감률 · 왼쪽은 감소, 오른쪽은 증가">
         {metrics.map(([name,k,u])=>{
           const d=delta(before[k],after[k]);
           return <div key={k} className={s.compare}><div><b>{name}</b><div>{n(before[k],1)} → {n(after[k],1)}{u}</div></div>
           <div className={s.axis}><i style={{width:Math.abs(d??0)/scale*48+'%',...((d??0)<0?{right:'50%'}:{left:'50%',background:'#ee415a'})}}/></div><b>{signed(d)}</b></div>
         })}
       </Card>
-      <Card id="03" title="주별 스냅샷" note={label+' (%) · 41–52주'} foot={pivot+41+'주에 전주 대비 '+n(Math.abs(changes[pivot-1]),1)+'%p '+(changes[pivot-1]>0?'상승':'하락')}>
+      <Card id="03" title={p?'주별 기준 충족률':'주별 광고비 대비 매출'} note={label+' (%) · 41–52주'} foot={pivot+41+'주에 전주 대비 '+n(Math.abs(changes[pivot-1]),1)+'%p '+(changes[pivot-1]>0?'상승':'하락')}>
         <div className={s.bars}>
           {bars.map((v,i)=><div key={i} style={{height:v/max*79+'%',background:i===pivot?'#ef435c':'#d5d1c7'}}><b>{n(v)}</b><span>{41+i}</span></div>)}
           <div className={s.mean} style={{bottom:mean/max*79+'%'}}/>
         </div><div className={s.legend}>┄ 12주 통합 {label} {n(mean,1)}%</div>
       </Card>
-      <Card id="04" title={p?'항목별 비교':'캠페인별 비교'} note={label+' (%) · 앞 6주와 뒤 6주'} foot={standout.name+'의 상대 변화 폭이 가장 큽니다.'}>
+      <Card id="04" title={p?'항목별 충족률 비교':'캠페인별 ROAS 비교'} note={label+' (%) · 앞 6주와 뒤 6주'} foot={standout.name+'의 상대 변화 폭이 가장 큽니다.'}>
         <table><thead><tr>{['구분','41–46주','47–52주','증감률'].map(t=><th key={t}>{t}</th>)}</tr></thead>
         <tbody>{split.map(r=><tr key={r.name} className={r===standout?s.tint:''}><th scope="row">{r.name}</th><td>{n(r.a,1)}</td><td>{n(r.b,1)}</td>
         <td><i style={{width:Math.abs(r.d??0)/Math.max(1,Math.abs(standout.d??0))*32+'%'}}/>{signed(r.d)}</td></tr>)}</tbody></table>
       </Card>
-      <Card id="05" title="원본 데이터" note={p?'건수와 총 소요 시간(분)':'비용·매출 단위 · 표는 만원, CSV는 원'} foot={<div className={s.actions}>
+      <Card id="05" title="주별 집계 내역" note={p?'건수와 총 소요 시간(분)':'비용·매출 단위 · 표는 만원, CSV는 원'} foot={<div className={s.actions}>
         <button type="button" onClick={download}>CSV 저장 ↓</button>
         <button type="button" disabled={!page} onClick={()=>setPage(page-1)}>이전</button><span aria-live="polite">{page+1} / {pages}</span>
         <button type="button" disabled={page===pages-1} onClick={()=>setPage(page+1)}>다음</button></div>}>
@@ -116,7 +116,7 @@ function Charts({p}:{p?:Profile}) {
           {cells(r).map((v,i)=><td key={i}>{typeof v==='string'?v:!p&&(i===3||i===6)?n(v/10000,2):n(v)}</td>)}
         </tr>)}</tbody></table>
       </Card>
-      <Card id="06" title={p?'기록 대조':'주문·매출 대조'} note={'49–52주 · 중복 포함 로그와 '+(p?'충족 건수':'확정 주문')+' 비교'} foot={p?'같은 건이 여러 번 기록되면 로그가 늘어납니다.':'확정 주문 기준 매출 '+n(after.revenue)+'원'}>
+      <Card id="06" title={p?'기록과 충족 건수 비교':'구매 기록과 확정 주문'} note={'49–52주 · 중복 포함 로그와 '+(p?'충족 건수':'확정 주문')+' 비교'} foot={p?'같은 건이 여러 번 기록되면 로그가 늘어납니다.':'확정 주문 기준 매출 '+n(after.revenue)+'원'}>
         <div className={s.match}>
           <div><b>{n(after.logged)}</b>{groups.map(g=>{
             const v=summarize(recent.slice(-12).filter(r=>r.group===g)).logged;

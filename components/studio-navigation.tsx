@@ -11,18 +11,18 @@ type Entry = readonly [string, string, string, LucideIcon];
 type Group = {label: string; title: string; href: string; entries: readonly Entry[]};
 const serviceIcons = [FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Workflow];
 const groups: Group[] = [
-  {label:'Service', title:'서비스', href:'/services/', entries:[
-    ...searchServices.map(item=>[item.code+' '+item.name,item.output,item.href,Search] as const),
-    ['전체 서비스 비교','진단부터 제작·운영까지','/services/',Layers],
-    ...services.slice(1).map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),
-    ['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],
-    ['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
   {label:'About', title:'회사소개', href:'/about/', entries:[
     ['회사소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/process/',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
     ['자주 묻는 질문','자료 준비와 프로젝트 진행 안내','/faq/',BookOpen],
     ['프로젝트 문의','예정된 프로젝트의 범위와 일정 문의','/contact/',FileText]]},
+  {label:'Service', title:'서비스', href:'/services/', entries:[
+    ...searchServices.map(item=>[item.code+' '+item.name,item.output,item.href,Search] as const),
+    ['전체 서비스 비교','진단부터 제작·운영까지','/services/',Layers],
+    ...services.slice(1).map(([id,name,,output],i)=>[name,output,servicePaths[id]+'/',serviceIcons[i]] as const),
+    ['데이터 분석·측정','광고와 실제 문의 기록 대조','/services/analytics/',ChartNoAxesCombined],
+    ['마케팅 컨설팅','운영 우선순위와 실행 계획','/services/consulting/',BriefcaseBusiness]]},
   {label:'Insights', title:'인사이트', href:'/insights/', entries:[
     ['전체 인사이트','검색·콘텐츠·측정 실무 가이드','/insights/',BookOpen],
     ['업종별 AI 검색 사례집','12개 업종의 구매 질문 살펴보기','/insights/industry-ai-search-casebook/',Search]]},
