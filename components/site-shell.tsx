@@ -28,7 +28,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
    </div>}</MotionMain>
    {!home&&<PlatformBand/>}
    <footer className="os-footer">
-     <address><strong>{business.name}</strong><br/>{business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a></address>
+     <address><strong>{business.name} ({business.englishName})</strong><br/>{business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a><br/><a href={officialChannels.place}>네이버 플레이스 · 위치 확인</a></address>
      <img src="/logo.svg" alt="오스무스튜디오" width="180" height="30"/>
      <nav aria-label="주요 페이지">
        <a href="/about/">회사소개</a>
@@ -40,7 +40,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
        <a href="/pricing/">비용 안내</a>
        <a href="/insights/">인사이트</a>
        <a href="/tools/">무료도구</a>
-       <a href="/resources/">자료실</a>
+       <a href="/resources/">자료실</a><a href="/faq/">자주 묻는 질문</a>
      </nav>
      <div><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div>
      <div className="os-social">

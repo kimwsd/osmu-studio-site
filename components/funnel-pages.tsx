@@ -3,7 +3,7 @@ import {DecisionAnswer} from './decision-answer';
 import {SearchComparison} from './search-choices';
 import {CheonanGuide} from './cheonan-guide';
 import {searchServices} from '@/lib/search-services';
-import {business} from '@/lib/business';
+import {business,officialChannels} from '@/lib/business';
 import {SearchOffer} from './search-services';
 import {searchOffers} from '@/lib/search-offers';
 import {CheonanExample} from './cheonan-examples';
@@ -55,7 +55,7 @@ export function FunnelPage({path}:{path:string}){
   <div className="project-intro">
    <h1>프로젝트 문의</h1>
    <p>검색에 보이고 싶은 페이지 주소와 고객이 자주 묻는 질문을 적어주세요. AI 답변이 부정확했다면 어떤 서비스에서 무엇을 물었는지도 알려주세요.</p>
-   <p>상담 이메일 <a href={'mailto:'+business.email}>{business.email}</a></p>
+   <p><strong>{business.name} ({business.englishName})</strong><br/>{business.address}</p><p>상담 이메일 <a href={'mailto:'+business.email}>{business.email}</a> · <a href={officialChannels.kakao}>카카오톡 공식 채널</a></p><p><a href={officialChannels.place}>네이버 플레이스에서 위치 확인</a> · <a href="/about/#company-info">회사 정보</a><br/>{business.consultation}</p>
    <a className="project-audit" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a>
    <details className="brief-help"><summary>견적 문의 작성 예시</summary><DecisionAnswer path={path}/></details>
   </div>

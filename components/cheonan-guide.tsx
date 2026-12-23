@@ -1,13 +1,13 @@
 import {LinkArrow} from './link-arrow';
-import {business} from '@/lib/business';
+import {business,officialChannels} from '@/lib/business';
 import {DecisionAnswer} from './decision-answer';
 
 export function CheonanGuide(){
  return <article className="fn-section local-guide">
   <header>
-   <nav aria-label="현재 위치"><a href="/">홈</a> / <a href="/about/">오스무 스튜디오 소개</a> / <span aria-current="page">천안 가이드</span></nav>
+   <nav aria-label="현재 위치"><a href="/">홈</a> / <a href="/about/">오스무스튜디오 소개</a> / <span aria-current="page">천안 가이드</span></nav>
    <h1>천안 마케팅 대행사 선택 가이드</h1>
-   <p>오스무 스튜디오는 충남 천안시 서북구 불당동에서 홈페이지 제작과 구글·네이버 검색 최적화, AI 답변 검수, 문의 분석을 진행합니다. 의뢰 전에는 고객이 검색한 뒤 완료해야 할 행동부터 정해 보세요.</p>
+   <p>{business.name} ({business.englishName})는 충남 천안시 서북구 불당동에 소재한 SEO·AEO·GEO 마케팅 대행사입니다. 홈페이지 제작과 구글·네이버 검색 최적화, AI 답변 검수, 문의 분석을 진행합니다. 의뢰 전에는 고객이 검색한 뒤 완료해야 할 행동부터 정해 보세요.</p>
   </header>
   <DecisionAnswer path="/cheonan"/>
   <h2>제조사와 매장의 검색 경로는 어떻게 다를까요?</h2>
@@ -35,7 +35,7 @@ export function CheonanGuide(){
   </dl>
   <h2>천안 홈페이지 제작 상담 준비</h2>
   <p>현재 홈페이지 주소, 실제 납품·방문 가능 지역, 자주 받는 질문을 알려주세요. 신규 제작은 제품 자료를, 리뉴얼은 유지할 기존 주소와 신청 경로를 함께 확인합니다. 미팅 방식과 일정은 문의 후 조율합니다.</p>
-  <address>{business.name} · {business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a></address>
+  <address>{business.name} ({business.englishName}) · {business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a><br/><a href={officialChannels.place}>네이버 플레이스에서 위치 확인</a> · <a href={officialChannels.kakao}>카카오톡 상담</a></address><p>{business.consultation}</p>
   <div className="fn-actions"><a href="/contact/" className="fn-button">프로젝트 문의하기 <LinkArrow/></a><a href="/free-audit/">무료 검색 진단 신청 <LinkArrow/></a></div>
  </article>;
 }

@@ -6,17 +6,18 @@ import {WorkArticle} from '@/components/work-page';
 import {publicCase} from '@/lib/work-public';
 import {baseUrl,isPublic,JsonLd} from '@/lib/seo';
 import {safeMediaUrl} from '@/lib/cms-types';
+import {business} from '@/lib/business';
 type Props={params:Promise<{slug:string}>};
 export const dynamic='force-dynamic';
 export async function generateMetadata({params}:Props){
   const {slug}=await params;const row=await publicCase(slug);if(!row)notFound();
-  const doc=row.document,title=doc.title+' | '+doc.sector+' 작업 사례 | 오스무스튜디오';
+  const doc=row.document,title=doc.title+' | '+doc.sector+' 작업 사례 | '+business.name;
   const url=baseUrl+'/work/'+slug+'/';
   const guide=doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   const description=guide?guide.label+' 예시와 검수 방법, 의뢰 전 질문을 살펴보세요. '+doc.summary:doc.summary;
   const images=[safeMediaUrl(doc.cover.url)||'/osmu-logo-share-20261109.png'];
   const topic=doc.kind==='example'&&searchIntents['/work/'+slug]?.[0];
-  return {title:{absolute:title},description,...(topic?{keywords:[topic]}:{}),alternates:{canonical:url},robots:{index:isPublic,follow:true},openGraph:{type:'article',title,description,url,images},twitter:{card:'summary_large_image',title,description,images}};
+  return {title:{absolute:title},description,...(topic?{keywords:[topic]}:{}),alternates:{canonical:url},robots:{index:isPublic,follow:true},openGraph:{type:'article',title,description,url,siteName:business.name,locale:'ko_KR',images},twitter:{card:'summary_large_image',title,description,images}};
 }
 export default async function Page({params}:Props){
   const row=await publicCase((await params).slug);if(!row)notFound();

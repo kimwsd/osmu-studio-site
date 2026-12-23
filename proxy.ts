@@ -1,7 +1,7 @@
 import {NextResponse,type NextRequest} from 'next/server';
 import inventory from './lib/funnel-routes.json';
 const gone=new Set(inventory.gone);
-const publicPageWithoutSlash=/^\/(?:about|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit)(?:\/[a-z0-9-]+)*$/;
+const publicPageWithoutSlash=/^\/(?:about|cheonan|services|solutions|work|insights|pricing|process|faq|resources|tools|contact|free-audit|privacy|terms)(?:\/[a-z0-9-]+)*$/;
 export function proxy(request:NextRequest){
  const path=request.nextUrl.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'')||'/';
  // The production Vercel alias must not compete with the canonical public host.

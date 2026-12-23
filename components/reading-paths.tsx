@@ -5,7 +5,8 @@ const guides:Record<string,Guide>={
  ['/insights/industry-ai-search-casebook/','제조·커머스·지역 서비스 등 12개 업종의 구매 질문 비교하기'],
  ['/insights/search-to-content-casebook/','고객의 질문을 제품 설명과 콘텐츠로 바꾸는 사례 보기'],
  ['/insights/utm-campaign-naming/','광고 링크의 출처와 캠페인 이름 통일하기'],
- ['/tools/break-even-roas/','광고비를 늘리기 전에 주문당 비용 계산하기']]],
+ ['/tools/break-even-roas/','광고비를 늘리기 전에 주문당 비용 계산하기'],
+ ['/tools/share-preview/','검색과 SNS에 표시되는 제목·이미지 미리 보기'],['/faq/','의뢰 전에 확인할 서비스 범위와 준비 자료']]],
  '/services':['의뢰 범위를 어떻게 정하나요?','원인을 아직 모른다면 상담 기록과 유입 경로부터 검토하세요. 원인이 명확하다면 해당 단계만 골라 의뢰할 수 있습니다.',[
  ['/services/consulting/','우선순위가 불분명할 때 받는 마케팅 컨설팅'],
  ['/services/journey/','고객이 브랜드를 알기 전에 하는 질문 찾기'],
@@ -53,6 +54,10 @@ const guides:Record<string,Guide>={
  ['/insights/category/content/','고객 질문을 콘텐츠로 바꾸는 기준'],['/insights/search-to-content-casebook/','제품·서비스·미디어의 콘텐츠 기획 사례'],['/insights/service-page-answers/','서비스 소개에 필요한 답변']]],
  '/services/analytics':['유입 경로가 사라질 때 무엇을 대조하나요?','외부 링크에 붙인 캠페인 이름이 최종 방문 주소까지 유지되는지 확인하고, 같은 기간의 분석 도구와 실제 접수 내역을 비교합니다.',[
  ['/insights/category/analytics/','측정 오류를 발견하는 데이터 분석 가이드'],['/insights/ai-referral-qualified-leads-ga4/','AI 추천 방문과 유효 문의 구분하기'],['/insights/utm-campaign-naming/','캠페인 이름 표준화하기']]],
+ '/services/onpage':['검색 제목과 공유 이미지도 함께 점검할까요?','대표 주소, 검색 결과의 제목, SNS 공유에 사용하는 설명과 이미지는 각각 확인해야 합니다.',[
+ ['/tools/share-preview/','검색 결과와 SNS 공유 카드 미리 보기'],['/tools/audit/','페이지의 대표 주소와 메타 정보 점검하기']]],
+ '/solutions/local':['업종별로 어떤 지역 검색 정보를 공개해야 할까요?','업종에 따라 고객이 확인할 이용 조건과 예약 방식이 다릅니다. 실제 지점 정보와 홈페이지를 맞춰 검토하세요.',[
+ ['/solutions/industries/dining/','카페와 음식점 검색·방문 안내'],['/solutions/industries/fitness/','필라테스·피트니스 수업과 예약 안내'],['/solutions/industries/hospitality/','숙박·공간 대여 조건 비교'],['/solutions/industries/wedding/','맞춤정장·웨딩 상담 및 피팅 일정'],['/solutions/industries/professional-care/','병의원·전문직 상담과 방문 안내'],['/insights/local-seo-reviews-booking-conversion/','지역 검색과 실제 예약 전환을 비교하는 방법']]],
  '/solutions/brand-check':['AI 답변의 어느 부분부터 검증하나요?','가격과 제공 지역처럼 구매에 영향을 주는 문장을 먼저 고릅니다. 답변이 링크한 페이지에서 같은 옵션과 조건을 설명하는지 확인하세요.',[
  ['/insights/category/aeo-geo/','AI 검색과 출처 확인 방법'],['/insights/ai-citation-measurement/','반복 측정할 때 보관할 항목']]]
 };

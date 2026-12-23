@@ -1,4 +1,5 @@
 import {searchIntents} from '@/lib/search-intents';
+import {identityRevisionDate,identityRevisionPaths} from '@/lib/page-updates';
 import {searchRevision} from '@/lib/search-offers';
 import {snippetRevision} from '@/lib/search-snippets';
 import type {MetadataRoute} from 'next';
@@ -64,6 +65,11 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   for(const path of Object.keys(searchIntents)){
     const entry=entries.get(baseUrl+(path==='/'?'/':path+'/'));
     if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse('2026-12-21')))entry.lastModified='2026-12-21';
+  }
+  // Record genuine changes to the company identity and related navigation only.
+  for(const path of identityRevisionPaths){
+    const entry=entries.get(baseUrl+(path==='/'?'/':path+'/'));
+    if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse(identityRevisionDate)))entry.lastModified=identityRevisionDate;
   }
   return Array.from(entries.values());
 }

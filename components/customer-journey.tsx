@@ -15,8 +15,8 @@ export function BuyerJourney(){
 
 export function AboutStudio(){
   return <article className="fn-section fn-page customer-about">
-    <header><p>오스무스튜디오 회사 소개</p><h1>검색 결과와 AI 답변을 개선하는<br/>오스무 스튜디오입니다.</h1>
-    <p>충남 천안을 기반으로 전국 기업의 AEO·SEO·GEO 프로젝트를 진행합니다. 고객이 실제로 묻는 질문에서 출발해 구글과 네이버의 검색 결과, AI 답변과 인용 출처를 비교합니다. 필요하면 홈페이지와 콘텐츠를 직접 고치고 광고 운영과 문의 자동화까지 연결합니다.</p><nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="/services/">주력 서비스 비교 <LinkArrow/></a><a href="#client-fit">우리 회사에 맞는지 보기 ↓</a><a href="#company-info">회사 정보와 연락처 ↓</a></nav></header>
+    <header><p>{business.name} ({business.englishName}) 회사 소개</p><h1>검색 결과와 AI 답변을 개선하는<br/>오스무스튜디오입니다.</h1>
+    <p>{business.name}는 충남 천안시 서북구 불당동에 소재한 SEO·AEO·GEO 마케팅 대행사입니다. 전국 기업의 검색 최적화 프로젝트를 진행합니다. 고객이 실제로 묻는 질문에서 출발해 구글과 네이버의 검색 결과, AI 답변과 인용 출처를 비교합니다. 필요하면 홈페이지와 콘텐츠를 직접 고치고 광고 운영과 문의 자동화까지 연결합니다.</p><nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="/services/">주력 서비스 비교 <LinkArrow/></a><a href="#client-fit">우리 회사에 맞는지 보기 ↓</a><a href="#company-info">회사 정보와 연락처 ↓</a></nav></header>
     <section id="client-fit" className="fn-row"><h2>우리 회사에는 어떤 도움이 될까요?</h2><div>
       <h3>제조사에서 도면 없는 견적 요청이 반복될 때</h3><p>구매 담당자가 재질·수량·납기를 먼저 확인할 수 있게 제품 안내와 견적 양식을 연결합니다. 영업팀은 어떤 조건이 빠졌는지 한 번에 확인할 수 있습니다.</p><a href="/work/manufacturing/">제조업 견적 흐름 예시 →</a>
       <h3>쇼핑몰에서 광고 클릭은 늘었는데 주문이 늘지 않을 때</h3><p>광고에서 본 구성과 실제 선택할 옵션의 차이를 살핍니다. 소재별 클릭, 결제, 취소를 같은 기간으로 맞춰 다음에 수정할 광고와 상품 설명을 정합니다.</p><a href="/work/commerce/">자사몰 구매 흐름 예시 →</a></div></section>
@@ -28,13 +28,13 @@ export function AboutStudio(){
        <p>어디가 문제인지 궁금하다면 대표 페이지 한 곳을 보내주세요. 지역·검색어별 경쟁사 노출과 AI 답변의 출처를 비교하고, 고객이 문의하기까지 먼저 고칠 부분을 안내합니다.</p><a href="/free-audit/">무료 1차 진단 신청 →</a>
        <p>홈페이지 제작, 광고 운영, 문의 자동화처럼 맡길 일이 정해졌다면 원하는 결과물과 일정을 알려주세요. 해당 범위의 견적에 필요한 사항을 회신합니다.</p><a href="/contact/">프로젝트 문의 →</a> · <a href="/pricing/">비용 산정 기준</a></div></section>
     <section className="fn-row"><h2>천안에서 전국 기업과 어떻게 일하나요?</h2>
-      <div><p>오스무의 사무실은 충남 천안시 서북구 불당동에 있습니다. 첫 상담에서는 사업장 소재지와 실제 고객이 검색하는 지역을 나눠 봅니다. 전국에 납품하는 제조사는 제품명과 규격을, 방문이 필요한 매장은 지역과 이용 조건을 먼저 확인합니다.</p>
+      <div><p>오스무스튜디오의 사무실은 충남 천안시 서북구 불당동 크리스탈프라자 8층에 있습니다. 첫 상담에서는 사업장 소재지와 실제 고객이 검색하는 지역을 나눠 봅니다. 전국에 납품하는 제조사는 제품명과 규격을, 방문이 필요한 매장은 지역과 이용 조건을 먼저 확인합니다.</p>
       <p>상담을 준비하실 때는 <a href="/free-audit/">무료 진단 신청서</a>에 홈페이지 주소와 고객이 실제로 쓰는 검색어를 남겨 주세요. 상담 방식과 일정은 문의 후 함께 정합니다.</p>
-      <p><a href={officialChannels.naver}>네이버 블로그</a> · <a href={officialChannels.instagram}>인스타그램</a></p></div>
+      <p>{business.consultation}</p><p><a href={officialChannels.place}>네이버 플레이스에서 사업장 위치 확인</a> · <a href={officialChannels.naver}>네이버 블로그</a> · <a href={officialChannels.instagram}>인스타그램</a></p></div>
     </section>
     <section id="company-info" className="fn-row"><h2>회사 정보와 연락처</h2><dl className="customer-profile">
       {Object.entries({'상호':business.name+' ('+business.englishName+')','대표자':business.representative,'사업자등록번호':business.registration,'소재지':business.address}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-      <div><dt>이메일</dt><dd><a href={'mailto:'+business.email}>{business.email}</a></dd></div><div><dt>카카오톡</dt><dd><a href={officialChannels.kakao}>오스무스튜디오 공식 채널</a></dd></div>
+      <div><dt>이메일</dt><dd><a href={'mailto:'+business.email}>{business.email}</a></dd></div><div><dt>카카오톡</dt><dd><a href={officialChannels.kakao}>{business.name} 공식 채널</a></dd></div><div><dt>공식 위치</dt><dd><a href={officialChannels.place}>네이버 플레이스</a></dd></div><div><dt>방문 상담</dt><dd>{business.consultation}</dd></div>
     </dl></section>
   </article>;
 }
