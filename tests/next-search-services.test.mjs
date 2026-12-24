@@ -18,7 +18,9 @@ test('search services are available before secondary services without opening a 
         '/insights/service-page-answers/','/insights/seo-indexing-versus-ranking/','/insights/ai-citation-measurement/'
       ]);
       assert.ok(doc.querySelector('#studio > #faq'));
-      assert.equal(doc.querySelectorAll('#vision .home-choices a').length,4);
+      assert.equal(doc.querySelectorAll('#vision .home-choices a').length,6);
+      assert.deepEqual(links(doc,'#vision .search-next a'),['/services/journey/','/services/analytics/','/free-audit/']);
+      assert.equal(doc.querySelectorAll('#vision .board-tabs button').length,3);
       assert.ok(doc.querySelector('#vision .home-choices .search-next a[href="/free-audit/"]'));
       assert.equal(doc.querySelectorAll('#vision .home-process li').length,3);
       assert.ok(doc.querySelector('#vision details.home-extra .os-services'));
