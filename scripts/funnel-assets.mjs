@@ -8,6 +8,12 @@ const dir='public/funnel-media';
 await mkdir(dir,{recursive:true});
 for(const file of ['columns-1080.mp4','columns-cover.webp'])await copyFile('studio-edition/assets/osmu-original/studio/toolkit/'+file,dir+'/'+file);
 for(const file of ['Paperlogy-4Regular.woff2','Paperlogy-7Bold.woff2','OFL.txt'])await copyFile('studio-edition/assets/brand/paperlogy/'+file,dir+'/'+file);
+// Pretendard faces already included in the studio assets, ordered from Regular to ExtraBold.
+const faces = ["2a58ae976e250f4b43","04e2339b197e138af4","9fa745bb2c36e6bd9f","8a33703438cbbc199c","b42f1777f88ef4f385"];
+for(const [index,id] of faces.entries()){
+  await copyFile('studio-edition/assets/reference/'+id+'.woff2',dir+'/pretendard-'+(400+index*100)+'.woff2');
+}
+await copyFile('studio-edition/assets/brand/Pretendard-LICENSE.txt',dir+'/Pretendard-LICENSE.txt');
 for(const [folder, files] of [
   ['services/sculptures',['search','website','journey','content','performance','analytics','ax','consulting','onpage']],
   ['solutions',['brand-check','query-map','inquiry-path','ad-leads','inquiry-ai'].map(id=>id+'-hero')],

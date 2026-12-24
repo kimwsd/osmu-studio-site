@@ -1,0 +1,49 @@
+@font-face {
+  font-family: "OSMU Pretendard";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/funnel-media/pretendard-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Pretendard";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/funnel-media/pretendard-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Pretendard";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/funnel-media/pretendard-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Pretendard";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/funnel-media/pretendard-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Pretendard";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/funnel-media/pretendard-800.woff2") format("woff2");
+}
+
+/* Keep the same family in menus, form controls and legacy section styles. */
+body#top, body#top :where(*):not(code,pre,kbd,samp) {
+  font-family: "OSMU Pretendard", system-ui, sans-serif !important;
+}
+body#top :is(input,textarea)::placeholder {font-family:inherit}
+body#top :is(.os-display,.stage-title,.rs-kicker,.search-options strong,#latest-heading) {
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+body#top .os-signature h2 {font-weight:700; letter-spacing:-.035em}
+body#top .os-head .studio-nav-item > button {font-weight:800;letter-spacing:.025em}
+body#top .os-inner .os-mast {line-height:1}
+body#top .os-inner[data-group=contact] .os-mast {font-size:min(7.6vw,60px)}
+body#top .os-inner[data-group=services][data-index] .os-mast {font-size:min(10vw,180px)}
+@media(max-width:880px){
+  body#top .os-inner:is([data-group=solutions],[data-group=resources]) .os-mast {font-size:14vw}
+  body#top .os-home .os-vision .os-display {font-size:12.5vw}
+}
