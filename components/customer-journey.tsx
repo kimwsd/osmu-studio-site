@@ -1,3 +1,4 @@
+import {StudioOrganization} from './studio-organization';
 import {SpecialtyLinks} from './specialty-links';
 import {CitationStudy} from './citation-study';
 import {LinkArrow} from './link-arrow';
@@ -20,8 +21,9 @@ export function AboutStudio(){
     <header className="studio-lead"><p>{business.name} · {business.englishName}</p>
      <h1>병의원·법률·B2C·B2B<br/><em>전문 마케팅 대행사</em></h1>
      <p>오스무스튜디오는 천안에서 전국의 병의원, 법률사무소, 소비자 브랜드와 기업을 대상으로 마케팅을 대행합니다. 고객이 검색하고 비교할 때 필요한 정보를 홈페이지와 콘텐츠에 담고, 광고를 보고 온 사람이 실제로 예약하거나 문의했는지 확인합니다.</p>
-     <nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#client-fit">어떤 일을 맡길 수 있나요? ↓</a><a href="/services/">서비스 비교 <LinkArrow/></a><a href="#company-info">회사 정보와 연락처 ↓</a></nav>
+     <nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#organization">조직도 ↓</a><a href="#client-fit">어떤 일을 맡길 수 있나요? ↓</a><a href="/services/">서비스 비교 <LinkArrow/></a><a href="#company-info">회사 정보와 연락처 ↓</a></nav>
     </header>
+    <StudioOrganization/>
     <div id="client-fit"><SpecialtyLinks/></div>
     <section className="studio-method">
      <h2>B2B 마케팅 예시 · 제품 검색부터 견적 요청까지</h2>

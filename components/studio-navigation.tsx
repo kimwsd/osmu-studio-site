@@ -13,6 +13,7 @@ const serviceIcons = [FileText, Route, Layers, BookOpen, ChartNoAxesCombined, Wo
 const groups: Group[] = [
   {label:'About', title:'회사소개', href:'/about/', entries:[
     ['회사소개','오스무스튜디오가 하는 일과 회사 정보','/about/',BriefcaseBusiness],
+    ['조직도','업무 분야별 역할과 서비스','/about/#organization',Workflow],
     ['일하는 방식','검색에서 문의까지 이어지는 네 단계','/process/',Route],
     ['비용 안내','진단·구축·운영의 의뢰 범위','/pricing/',BriefcaseBusiness],
     ['자주 묻는 질문','자료 준비와 프로젝트 진행 안내','/faq/',BookOpen],
