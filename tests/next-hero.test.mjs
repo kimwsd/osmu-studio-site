@@ -21,35 +21,35 @@ test('one hero shows the official wordmark without a service label, Pause and th
     assert.ok(item.querySelector('svg[aria-hidden=true]'));
     assert.equal(item.querySelector('span').text,'마케팅');
   }
-  const network = hero.querySelector('.os-network[aria-hidden=true] svg');
-  assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');
+  const network = hero.querySelector('.os-network[aria-hidden=true]');
+  assert.equal(network.querySelectorAll('.orbit-track').length,5);
   assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO 전문 스튜디오/);
-  assert.deepEqual(network.querySelectorAll('.os-service-card > text').map(el=>el.text),['SEO','AEO','GEO','DATA']);
-  assert.equal(network.querySelectorAll('[data-service=DATA] image').length,3);
-  const tiles = network.querySelectorAll('[data-platform]');
+  assert.deepEqual(hero.querySelectorAll('.signal-note b').map(el=>el.text),['SEO','AEO','GEO']);
+  assert.equal(hero.querySelectorAll('.orbit-data img').length,5);
+  const tiles = hero.querySelectorAll('[data-platform]');
   assert.equal(new Set(tiles.map(tile=>tile.getAttribute('data-platform'))).size,15);
-  for(const image of network.querySelectorAll('image')){
-    assert.match(image.getAttribute('href'),/^\/funnel-media\/platforms\/.+\.(svg|png)$/);
-    assert.equal((await request(image.getAttribute('href'))).status,200);
+  for(const image of hero.querySelectorAll('img[data-platform]')){
+    assert.match(image.getAttribute('src'),/^\/funnel-media\/platforms\/.+\.(svg|png)$/);
+    assert.equal((await request(image.getAttribute('src'))).status,200);
   }
-  assert.equal(network.querySelectorAll('.os-rotor').length,2);
-  assert.equal(network.querySelectorAll('.os-wire').length,4);
+  assert.equal(network.querySelectorAll('.orbit-flare').length,5);
+  assert.equal(network.querySelectorAll('.os-tile').length,10);
   assert.ok(hero.querySelector('button.os-skip-film[aria-label="그래픽 일시정지"]'));
   assert.ok(hero.querySelector('a.os-scroll[href="#vision"]'));
   assert.ok(home.querySelector('#vision canvas[aria-hidden=true]'));
 });
 
-test('the platform tiles and rotor are enhanced only with scripting and motion enabled',async()=>{
+test('the platform tiles and orbit highlights are enhanced only with scripting and motion enabled',async()=>{
   const doc = await page('/');
   const css = await styles(doc);
   const guard = css.match(/@media screen and \(prefers-reduced-motion:no-preference\) and \(scripting:enabled\)\{[^@]+/);
   assert.ok(guard);
   assert.match(css,/\.os-intro-controls \.os-skip-film\{display:none/);
   assert.match(guard[0],/\.os-intro \.os-skip-film\{display:flex/);
-  for(const name of ['os-spin','os-float','os-stream']) assert.ok(guard[0].includes('animation:'+name));
+  for(const name of ['os-spin','os-float','os-audit-glow']) assert.ok(guard[0].includes('animation:'+name));
   assert.match(guard[0],/\.os-intro\[data-paused\] \.os-network \*\{animation-play-state:paused/);
   assert.match(css,/\.os-home \.os-intro\{[^}]*safe-area-inset-bottom/);
-  assert.match(css,/\.os-network\{width:152%/);
+  assert.match(css,/\.os-network\{[^}]*height:0/);
   assert.match(css,/\.os-intro-controls\{[^}]*bottom:calc\(16px \+ env\(safe-area-inset-bottom\)\)/);
 });
 

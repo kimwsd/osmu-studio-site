@@ -15,84 +15,45 @@ const audiences = [
 ];
 
 const logos = Object.fromEntries(rows.flatMap(row=>row.items));
-const services = [
-  {label:'SEO', platforms:['Google','NAVER','네이버 블로그']},
-  {label:'AEO', platforms:['ChatGPT','Perplexity','Gemini']},
-  {label:'GEO', platforms:['Claude','Gemini','ChatGPT']},
-  {label:'DATA', platforms:['Google Analytics','BigQuery','Google Tag Manager']}
+const tracks = [
+  ['Meta','Perplexity', 26, 12],
+  ['ChatGPT','Claude', 32.5, -27],
+  ['Google','NAVER', 38.5, -4],
+  ['Instagram','Gemini', 44.5, 18],
+  ['YouTube','Kakao', 32.5, 36]
+] as const;
+const signals = [
+ ['Google','SEO','고객이 검색한 페이지가 보이나요?','제목과 검색 수집 설정 확인'],
+ ['ChatGPT','AEO','제품 조건이 답변에 담겼나요?','자주 묻는 질문과 본문 비교'],
+ ['Gemini','GEO','AI가 공식 자료를 인용하나요?','인용 주소와 최신 정보 대조']
 ];
-// Each route uses the same ordered platform group as the directory below.
-const routes = [
-  {path:'M0 74 L426 228 Q490 252 600 238', points:[[90,107],[200,146],[310,186],[420,226]]},
-  {path:'M0 224 L312 346 Q390 378 600 252', points:[[96,261],[204,304],[312,346]]},
-  {path:'M0 315 L338 403 Q440 430 600 267', points:[[114,345],[230,375],[346,405]]},
-  {path:'M0 146 L494 346 Q555 365 600 265', points:[[86,181],[188,222],[290,263],[392,305],[494,346]]}
-];
-const tiles=rows.flatMap(({items},i)=>items.map(([name],j)=>({name,point:routes[i].points[j]})));
 
-function Mark({name}:{name:string}){
-  return <image href={'/funnel-media/platforms/'+logos[name]} transform={name==='ChatGPT'?'scale(1.28)':undefined} preserveAspectRatio="xMidYMid meet" x="-21" y="-21" width="42" height="42"/>;
+function Logo({name}:{name:string}){
+ return <img data-platform={name} src={'/funnel-media/platforms/'+logos[name]} alt="" width="30" height="30"/>;
 }
 
 function Network(){
-  return <div className="os-network" aria-hidden="true">
-    <svg viewBox="0 0 1200 450" focusable="false">
-      <defs>
-        <linearGradient id="hub-base">
-          <stop stopColor="#416fff"/><stop offset=".28" stopColor="#071542"/><stop offset=".8" stopColor="#0d2260"/><stop offset="1" stopColor="#416fff"/>
-        </linearGradient>
-        <linearGradient id="hub-top" x2=".35" y2="1">
-          <stop stopColor="#88b3ff"/><stop offset="1" stopColor="white"/>
-        </linearGradient>
-        <radialGradient id="hub-light"><stop stopColor="#85acff" stopOpacity=".65"/><stop offset="1" stopColor="#c3dcff" stopOpacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="603" cy="222" rx="280" ry="142" fill="url(#hub-light)"/>
-      <g className="os-routes">{routes.map(({path:d})=><path className="os-wire" key={d} d={d} stroke="#799bdf" strokeWidth="1.6" strokeDasharray="3 5" fill="none"/>)}
-      </g>
-      <g className="os-panels">
-        {services.map(({label,platforms},i)=>{
-          const y=101+i*84;
-          const x=i===1||i===2?874:832;
-          return <g key={label} data-service={label}>
-            <path d={`M600 227 C746 227 720 ${y} ${x} ${y}`} fill="none" stroke="#95b5f9" strokeWidth="2.5" strokeDasharray="5 5" className="os-branch"/>
-            <g className="os-service-card" transform={`translate(${x} ${y}) scale(.9)`}>
-              <rect y="-29" className="os-card-base" width="254" height="74" rx="37" fill="#cedeFC"/>
-              <rect y="-37" className="os-card-base" width="254" height="74" rx="37" fill="white" stroke="#b6cdf9" strokeWidth="1.6"/>
-              <rect x="8" y="-29" width="100" height="58" rx="29" fill="#3359e8"/>
-              <text x="58" y="10" fontWeight="800" fontSize="29" textAnchor="middle" fill="white">{label}</text>
-              {platforms.map((name,k)=>
-                <g className="os-card-mark" key={name} transform={`translate(${136+k*43} 0) scale(.75)`}><Mark name={name}/></g>)}
-            </g>
-          </g>
-        })}
-      </g>
-      <g className="os-logos">{tiles.map(({name,point:[x,y]},i)=>
-        <g key={name} data-platform={name} transform={'translate('+x+' '+y+')'}>
-          <ellipse cy="13" rx="41" ry="20" fill="#6994e7" opacity=".16"/>
-          <g className="os-tile" style={{animationDelay:-i*.68+'s'}}>
-            <g transform="scale(1 .59) rotate(-45)">
-              <rect x="-36" y="-24" width="60" height="60" rx="12" fill="#bcd3fc" stroke="#80a4e4"/>
-              <rect x="-30" y="-30" width="60" height="60" rx="12" fill="#fff" stroke="#abc7f4" strokeWidth="1.5"/>
-            </g>
-            <g transform="scale(.94 .79)"><Mark name={name}/></g>
-          </g>
-        </g>)}
-      </g><g transform="translate(600 227) scale(.88)">
-        <ellipse cy="45" rx="113" ry="61" fill="#799af6" opacity=".22"/>
-        <path d="M-110 0H110V32A110 61 0 0 1 -110 32Z" fill="url(#hub-base)"/>
-        <ellipse cy="9" rx="110" ry="61" fill="white"/>
-        <ellipse rx="110" ry="61" fill="url(#hub-top)" stroke="#739eff"/>
-        <g transform="scale(1 .555)" fill="none" stroke="#315df1" strokeWidth="16" strokeLinecap="round">
-          <circle className="os-rotor" r="81" strokeDasharray="225 29"/>
-          <circle className="os-rotor" r="53" strokeDasharray="145 22" style={{animationDirection:'reverse'}}/>
-          <path fill="#254fea" stroke="none" d="M0 -33Q3 -3 33 0Q3 3 0 33Q-3 3 -33 0Q-3 -3 0 -33"/>
-        </g>
-      </g>
-    </svg>
-  </div>;
+ return <div className="os-network" aria-hidden="true">
+  {tracks.map(([left,right,r,a],i)=>
+   <div key={left} className="orbit-track" style={{width:r*2+'%'}}>
+    <div className="orbit-flare" style={{animationDelay:-i*6+'s'}}/>
+    {[left,right].map((name,j)=><div className="orbit-place" key={name} style={{transform:'rotate('+(j?a:180-a)+'deg)'}}>
+     <div style={{transform:'rotate('+(j?-a:a-180)+'deg)'}}><div className="os-tile" style={{animationDelay:-(i+j*2)*.82+'s'}}><Logo name={name}/></div></div>
+    </div>)}
+   </div>)}
+ </div>
+}
+
+function SignalStack(){
+ return <div className="signal-stack" aria-label="검색과 AI 진단 항목">
+   {signals.map(([name,code,question,detail])=><div className="signal-note" key={code}>
+    <Logo name={name}/><div><strong>{question}</strong><small>{detail}</small></div><b>{code}</b>
+   </div>)}
+ </div>
 }
 
 export function HeroSequence(){
+  const [expanded,setExpanded]=useState(false);
   const [paused,setPaused] = useState(false);
 
   return <section className="os-intro" aria-label="오스무스튜디오" data-paused={paused || undefined}>
@@ -100,7 +61,17 @@ export function HeroSequence(){
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h2>검색과 AI 답변에서<br/><span>브랜드가 발견되도록</span></h2>
       <p>오스무는 <strong>SEO·AEO·GEO 전문 스튜디오</strong>입니다.<br/>검색엔진과 AI가 이해하기 쉽게<br className="os-break"/> 웹사이트 구조와 콘텐츠를 개선합니다.</p>
-      <ul className="os-audiences" aria-label="업종별 마케팅">
+      <div className="orbit-actions">
+        <details onToggle={e=>{setExpanded(e.currentTarget.open);if(e.currentTarget.open)e.currentTarget.querySelector('input')?.focus({preventScroll:true})}}>
+          <summary><span>{expanded?'진단창 닫기':'무료 진단 시작'}</span></summary>
+          <AuditTool hero/>
+        </details>
+        <a href="/contact/">상담 문의</a>
+      </div>
+      <SignalStack/>
+      <div className="orbit-foot">
+       <a href="#vision">업종별 마케팅 서비스 살펴보기 ↓</a>
+       <ul className="os-audiences" aria-label="업종별 마케팅">
         {audiences.map(({name, Icon})=>
           <li key={name}>
             <Icon size={28} strokeWidth={1.8} aria-hidden="true"/>
@@ -109,8 +80,10 @@ export function HeroSequence(){
           </li>
         )}
       </ul>
-      <AuditTool hero/>
-      <div className="os-shortcuts"><a href="/contact/">상담 문의</a><a href="#vision">서비스 살펴보기 →</a></div>
+       <div className="orbit-data" aria-label="데이터 분석 및 콘텐츠 플랫폼">
+        {['Google Analytics','BigQuery','Google Tag Manager','Threads','네이버 블로그'].map(name=><span key={name}><Logo name={name}/>{name}</span>)}
+       </div>
+      </div>
     </div>
     <Network/>
     <div className="os-intro-controls">
