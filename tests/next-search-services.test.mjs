@@ -61,3 +61,18 @@ test('search and advertising tools each appear once in the directory',async()=>{
   assert.ok(grids[0].querySelector('a[href="/tools/audit/"]'));
   assert.ok(grids[1].querySelector('a[href="/tools/roas/"]'));
 });
+
+test('service overview connects each sector to its process, cases and diagnosis',async()=>{
+  const doc=await page('/services/');
+  const show=doc.querySelector('#marketing-showcase');
+  assert.ok(show.querySelector('h1'));
+  assert.ok(show.querySelector('a[href="/free-audit/"]'));
+  assert.equal(show.querySelectorAll('.mx-pick button[aria-pressed=true]').length,1);
+  const solutions=await page('/solutions/');
+  for(const id of ['clinic','legal','b2c','b2b']){
+    assert.ok(show.querySelector('button[aria-controls="flow-'+id+'"]'));
+    assert.ok(show.querySelector('#flow-'+id+' a[href="/solutions/#'+id+'"]'));
+    assert.ok(solutions.querySelector('#'+id),id);
+  }
+  for(const href of links(show,'.mx-cases a, .mx-cards a'))assert.ok((await page(href)).querySelector('h1'));
+});

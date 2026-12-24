@@ -1,4 +1,4 @@
-import {SpecialtyLinks} from './specialty-links';
+import {MarketingShowcase} from './marketing-showcase';
 import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {SearchComparison} from './search-choices';
@@ -43,7 +43,7 @@ export function FunnelPage({path}:{path:string}){
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>병의원·법률·B2C·B2B 마케팅 서비스</h1><p>진료 예약, 상담 신청, 구매, 견적 요청 중 어디에서 고객이 멈추나요? 검색과 AI 답변부터 광고, 홈페이지와 문의 접수까지 필요한 부분을 골라 맡길 수 있습니다.</p><SpecialtyLinks/><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
+ if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
  if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>업종별 마케팅 비용은 어떻게 정하나요?</h1>
    <p>병의원은 진료과와 지점, 법률은 업무 분야, B2C는 상품군, B2B는 제품과 영업 절차를 먼저 확인합니다. SEO·AEO·GEO 진단 범위, 광고 운영과 홈페이지 제작 여부에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
    <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 <LinkArrow/></a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 <LinkArrow/></a></nav>
