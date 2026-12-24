@@ -1,5 +1,5 @@
 /* Solution publication and its industry examples share OSMU's editorial palette. */
-.sp-page { --rs-accent:#c2adff; }
+.sp-page { --rs-accent:#afcdff; }
 .sp-page .sp-hero { overflow:hidden; grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr); gap:0; padding:0; background:#11121d; border-color:#3b3b50; border-radius:24px; }
 .sp-page .sp-intro { padding:clamp(26px,4.2vw,62px); }
 .sp-page .sp-intro h1 { font-size:clamp(35px,4.2vw,64px); text-wrap:balance; }
@@ -11,7 +11,7 @@
 .rs-report { scroll-margin-top:100px; padding:clamp(23px,4.3vw,58px); border-radius:22px; background:#eeeff8; color:#1c1d2c; }
 .rs-report header { position:static; width:auto; height:auto; display:block; background:none; }
 .rs-report header h2,.rs-process h2,.rs-case h2 { font-size:clamp(26px,3vw,43px); letter-spacing:-.055em; line-height:1.2; text-wrap:balance; margin:0; }
-.sp-page .rs-report .rs-kicker { color:#574c78; }
+.sp-page .rs-report .rs-kicker { color:#1e3fa9; }
 .rs-report header > p:last-child,.rs-report aside p,.rs-process p,.rs-case dd { font-size:clamp(15px,1.2vw,17px); line-height:1.7; }
 .rs-report header > p:last-child { max-width:690px; color:#4c4d63; margin:14px 0 0; }
 .rs-report-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,58px); margin-top:30px; }

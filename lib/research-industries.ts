@@ -2,7 +2,7 @@ export type ResearchTopic={name:string;question:string;keywords:string[];page:st
 export type ResearchIndustry={id:string;label:string;hub:string;title:string;audience:string;solution:string;situations:string[];topics:ResearchTopic[]};
 type Input={id:string;label:string;hub:string;title:string;audience:string;solution:string;situations:string[];rows:string[]};
 const stages=['필요 발견','조건 확인','대안 비교','근거 확인','상담·결정','이용·재검토'];
-function industry(input:Input):ResearchIndustry{const {rows,...base}=input;return {...base,topics:rows.map((row,i)=>{const [name,question,k1,k2,page,proof,output]=row.split('|');return {name,question,keywords:[k1,k2],page,proof,output,stage:stages[i],color:['#c7e9bc','#c7e9bc','#b6d6f0','#b6d6f0','#f2d4a5','#f2d4a5'][i]}})}}
+function industry(input:Input):ResearchIndustry{const {rows,...base}=input;return {...base,topics:rows.map((row,i)=>{const [name,question,k1,k2,page,proof,output]=row.split('|');return {name,question,keywords:[k1,k2],page,proof,output,stage:stages[i],color:['#afcdff','#afcdff','#b6d6f0','#b6d6f0','#d4e3ff','#d4e3ff'][i]}})}}
 
 // Original explanatory scenarios; these are not measured customer journeys.
 export const researchIndustries:ResearchIndustry[]=[

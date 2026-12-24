@@ -156,7 +156,8 @@ body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);col
 .insight-form>.brief-title+p{margin:-8px 0 4px}
 .insight-form :is(fieldset,legend){padding:0;border:none;margin:0;min-width:0;font-size:inherit}
 .insight-form label,.insight-form legend{font-weight:600;min-width:0}
-.insight-form :is(label,legend)>span,.insight-form [role=alert]{color:#c71725}
+.insight-form :is(label,legend)>span{color:#244cda}
+.insight-form [role=alert]{color:#c71725}
 .insight-pair,.insight-consent>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
 .insight-form :is(input:not([type=checkbox],[type=radio]),select,textarea,.insight-topics summary){
  box-sizing:border-box;background:#fff;width:100%;min-width:0;border:1px solid #a6b6d1;border-radius:4px;padding:6px 8px;color:#112645;min-height:36px;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;margin-top:6px
@@ -275,7 +276,7 @@ body:has(.os-head) .fn-form label:has(input:checked){border-color:var(--red);col
 .os-inner .desk-editor small,.os-inner .desk-section-heading p,.os-inner .demand-sample .demand-caveat{color:#555}
 .os-inner .search-journey .journey-toolbar .eyebrow,.os-inner .journey-board .example-badge{color:white}
 .os-inner .journey-board .journey-detail .eyebrow{color:#1e3fa9}
-.os-inner .journey-board .example-badge{background:#242424}
+.os-inner .journey-board .example-badge{background:#112349;border-color:#90afff}
 .os-inner .rs-case{background:#f2f5fc;border-color:#ddd}
 .os-inner .rs-case :is(h2,dd){color:#222}
 .os-inner .rs-case :is(a,dt,.rs-case-head p){color:#1e3fa9}

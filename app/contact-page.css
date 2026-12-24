@@ -31,13 +31,13 @@
 .inquiry-card .inquiry-consents { display:grid; gap:10px; padding-top:12px; border-top:1px solid #e0dfeb; }
 .inquiry-consents > div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:3px 8px; }
 .inquiry-card .inquiry-consents label { display:flex; align-items:baseline; gap:7px; cursor:pointer; font-size:13px; }
-.inquiry-consents input { flex:none; align-self:flex-start; margin:3px 0 0; accent-color:#554a7c; width:16px; height:16px; }
+.inquiry-consents input { flex:none; align-self:flex-start; margin:3px 0 0; accent-color:#475d80; width:16px; height:16px; }
 .inquiry-consents summary,.inquiry-consents a { color:#5a5077; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .inquiry-consents details[open] { grid-column:1/-1; }
 .inquiry-consents details p { margin:6px 0; padding:10px; font-size:13px; line-height:1.55; background:#f4f3f9; border-radius:6px; }
 .inquiry-card .contact-form button[type=submit] { width:100%; min-height:48px; justify-content:center; margin:0; color:#fff; background:#302c46; border-color:#302c46; border-radius:8px; }
 .inquiry-card .contact-form button[type=submit]:hover:not(:disabled) { background:#4a4266; }
-.inquiry-page :focus-visible,.inquiry-card .choice-list input:focus-visible + span { outline:2px solid #7163a6; outline-offset:2px; }
+.inquiry-page :focus-visible,.inquiry-card .choice-list input:focus-visible + span { outline:2px solid #1e3fa9; outline-offset:2px; }
 .inquiry-card .contact-status:empty { display:none; }
 .inquiry-card .contact-success { border:0; padding:0; }
 @media(max-width:780px){
@@ -52,13 +52,13 @@
   .inquiry-consents details { margin-left:23px; }
 }
 
-.inquiry-card .required-mark { color:#a13551; font-weight:750; }
+.inquiry-card .required-mark { color:#244cda; font-weight:750; }
 .inquiry-card .required-key { margin:0; color:#625e75; font-size:12px; }
 .inquiry-attachment input { display:block; box-sizing:border-box; width:100%; max-width:100%; margin:6px 0; padding:8px; border:1px dashed #aaa6bf; border-radius:8px; background:#f7f6fb; font:inherit; }
 .inquiry-attachment input::file-selector-button { border:0; border-radius:5px; background:#e8e5f4; color:#322b4d; padding:7px 10px; margin-right:8px; cursor:pointer; }
 .inquiry-attachment p { margin:4px 0 0; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
 .inquiry-attachment a,.inquiry-attachment .remove-file { text-decoration:underline; text-underline-offset:2px; }
-.inquiry-attachment .remove-file { background:transparent; border:0; padding:4px 0; color:#4e426b; font:inherit; cursor:pointer; }
+.inquiry-attachment .remove-file { background:transparent; border:0; padding:4px 0; color:#475d80; font:inherit; cursor:pointer; }
 .inquiry-attachment #file-error { color:#a13551; }
 .inquiry-attachment #file-error:empty { display:none; }
 

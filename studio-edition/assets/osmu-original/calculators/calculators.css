@@ -3,12 +3,12 @@
 :is(.calc-directory,.calc-page) h2 {margin:0 0 16px;font-size:clamp(21px,2.2vw,29px);line-height:1.3;letter-spacing:-.045em}
 .calc-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .calc-links a {display:block;padding:clamp(17px,2vw,26px);background:#fcfcff;border:1px solid #cccede;border-radius:12px;color:#28223b;text-decoration:none;transition:border-color .16s,background .16s}
-.calc-links a:is(:hover,:focus-visible) {border-color:#8274ad;background:#f5f2ff}
+.calc-links a:is(:hover,:focus-visible) {border-color:#475d80;background:#f5f2ff}
 .calc-links strong {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(17px,1.7vw,23px)}
-.calc-links strong span {color:#6a5c91;font-size:18px}
+.calc-links strong span {color:#1e3fa9;font-size:18px}
 .calc-links p,.calc-intro,.calc-guide p {margin:8px 0 0;color:#50506a;font-size:16px;line-height:1.65}
 [data-osmu-collection] .calc-page {max-width:1050px}
-.calc-back {display:inline-block;color:#574977;font-weight:600;margin-bottom:18px;text-decoration:none}
+.calc-back {display:inline-block;color:#1e3fa9;font-weight:600;margin-bottom:18px;text-decoration:none}
 [data-osmu-collection] .calc-page .oc-title {margin-bottom:8px;color:#1f2034}
 .calc-board {display:grid;grid-template-columns:1.1fr 1fr;margin:28px 0 36px;border:1px solid #c8cada;border-radius:18px;overflow:hidden;background:#fff}
 .calc-board form,.calc-readout {padding:clamp(22px,3.7vw,48px);min-width:0}
@@ -16,7 +16,7 @@
 .calc-fields {display:grid;gap:15px;margin:20px 0}
 .calc-fields label {display:grid;gap:5px;font-weight:650;font-size:15px}
 .calc-input {display:flex;align-items:center;padding:0 12px;background:#f7f7fc;border:1px solid #c8c7da;border-radius:7px}
-.calc-input:focus-within {outline:2px solid #8771bd;outline-offset:1px}
+.calc-input:focus-within {outline:2px solid #244cda;outline-offset:1px}
 .calc-input:has([aria-invalid=true]) {border-color:#a64459}
 .calc-input input {width:100%;min-width:0;height:44px;border:0;background:transparent;color:#202034;font:inherit;font-size:17px;outline:none}
 .calc-input>span {color:#635c77;font-weight:500}
@@ -32,7 +32,7 @@
 .calc-guide,.calc-other {margin:34px 0}
 .calc-guide h3 {font-size:19px;margin:22px 0 4px}
 .calc-guide .equation {background:#e8e7f3;border-left:3px solid #8b7ab4;padding:13px 16px;border-radius:3px;color:#352e4b}
-.calc-guide a {display:inline-block;margin-top:12px;color:#564378;text-decoration:underline}
+.calc-guide a {display:inline-block;margin-top:12px;color:#1e3fa9;text-decoration:underline}
 @media(max-width:650px){.calc-board,.calc-links {grid-template-columns:minmax(0,1fr)}}
 [data-osmu-collection][data-calculator-page] {background:#eff1f8}
 [data-osmu-collection] .calc-directory>h2 {color:#f1f2fa}

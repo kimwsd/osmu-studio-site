@@ -39,4 +39,4 @@ body:has(> #studio-footer), body:has(> main#main):has(#studio-footer) {
 }
 body > #studio-footer { margin-top:auto; flex-shrink:0; }
 
-#studio-footer .sf-services a:is(:hover,:focus-visible)::after{color:#ff5144}
+#studio-footer .sf-services a:is(:hover,:focus-visible)::after{color:#3359e8}

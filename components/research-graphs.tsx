@@ -12,24 +12,24 @@ export function QuestionNetwork({hub,topics,selected,onSelect,id}:{hub:string;to
  return <svg className="atlas-network" viewBox="0 0 1000 710" role="group" aria-labelledby={id+'-network-title '+id+'-network-desc'}>
   <title id={id+'-network-title'}>고객의 고민에서 세부 검색어로 펼쳐지는 질문 지도</title>
   <desc id={id+'-network-desc'}>중앙은 {hub}, 중간 원은 여섯 가지 질문 주제, 바깥 원은 검색어 예시입니다. 주제를 선택하면 연결과 제작할 콘텐츠가 강조됩니다. 원의 크기는 정보 계층을 뜻하며 검색량이 아닙니다.</desc>
-  <defs><radialGradient id={id+'-halo'}><stop stopColor="#b8e8ca" stopOpacity=".65"/><stop offset="1" stopColor="#b8e8ca" stopOpacity="0"/></radialGradient></defs>
+  <defs><radialGradient id={id+'-halo'}><stop stopColor="#d4e3ff" stopOpacity=".65"/><stop offset="1" stopColor="#d4e3ff" stopOpacity="0"/></radialGradient></defs>
   <circle cx="500" cy="340" r="240" fill={'url(#'+id+'-halo)'}/>
-  <circle cx="500" cy="340" r="110" fill="none" stroke="#dcece3" strokeWidth="28"/>
-  <circle cx="500" cy="340" r="85" fill="#d6ebdd"/>
-  {centers.map(([x,y],i)=><g key={'connections-'+i} fill="none" stroke={i===selected?'#18805b':'#d3ded7'} strokeWidth={i===selected?2.5:1.5}>
+  <circle cx="500" cy="340" r="110" fill="none" stroke="#d4e3ff" strokeWidth="28"/>
+  <circle cx="500" cy="340" r="85" fill="#d4e3ff"/>
+  {centers.map(([x,y],i)=><g key={'connections-'+i} fill="none" stroke={i===selected?'#3359e8':'#c6d4ec'} strokeWidth={i===selected?2.5:1.5}>
    <line x1="500" y1="340" x2={x} y2={y}/>
    {leaves[i].map(([lx,ly],j)=><line key={j} x1={x} y1={y} x2={lx} y2={ly}/>)}
   </g>)}
-  <circle cx="500" cy="340" r="67" fill="#0c4935"/>
-  <text x="500" y="323" textAnchor="middle" fill="#bce9cd" fontSize="12" letterSpacing="2">SEARCH TOPIC</text>
+  <circle cx="500" cy="340" r="67" fill="#112349"/>
+  <text x="500" y="323" textAnchor="middle" fill="#afcdff" fontSize="12" letterSpacing="2">SEARCH TOPIC</text>
   <text x="500" y="350" textAnchor="middle" fill="#fff" fontSize="20" fontWeight="700">{hub}</text>
   {centers.map(([x,y],i)=><g key={topics[i].name} onClick={()=>onSelect(i)}><g role="button" tabIndex={0} aria-label={topics[i].name+' 질문 보기'} aria-pressed={selected===i} data-analytics-action={'research_topic_'+i} className="atlas-node" onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i)}}}>
-   <circle cx={x} cy={y} r="54" fill={selected===i?'#d1eddb':'transparent'}/>
-   <circle cx={x} cy={y} r="43" fill={selected===i?'#0c6043':'#d7eee1'} stroke={selected===i?'#0c6043':'#b9d5c5'} strokeWidth="2"/>
-   <text x={x} y={y+5} textAnchor="middle" fill={selected===i?'#fff':'#234d3c'} fontSize="16" fontWeight="650">{topics[i].name}</text></g>
+   <circle cx={x} cy={y} r="54" fill={selected===i?'#d4e3ff':'transparent'}/>
+   <circle cx={x} cy={y} r="43" fill={selected===i?'#1e3fa9':'#d4e3ff'} stroke={selected===i?'#1e3fa9':'#c6d4ec'} strokeWidth="2"/>
+   <text x={x} y={y+5} textAnchor="middle" fill={selected===i?'#fff':'#112349'} fontSize="16" fontWeight="650">{topics[i].name}</text></g>
    {leaves[i].map(([lx,ly],j)=><g style={{cursor:"pointer"}} key={j}>
-    <circle cx={lx} cy={ly} r="38" fill="#fff" stroke={selected===i?'#68a987':'#e2e9e4'} strokeWidth="1.5"/>
-    <text x={lx} y={ly-(labelLines(topics[i].keywords[j]).length-1)*8+4} textAnchor="middle" fill="#365344" fontSize="12">{labelLines(topics[i].keywords[j]).map((line,k)=><tspan key={k} x={lx} dy={k?16:0}>{line}</tspan>)}</text>
+    <circle cx={lx} cy={ly} r="38" fill="#fff" stroke={selected===i?'#86adff':'#c6d4ec'} strokeWidth="1.5"/>
+    <text x={lx} y={ly-(labelLines(topics[i].keywords[j]).length-1)*8+4} textAnchor="middle" fill="#112349" fontSize="12">{labelLines(topics[i].keywords[j]).map((line,k)=><tspan key={k} x={lx} dy={k?16:0}>{line}</tspan>)}</text>
    </g>)}
   </g>)}
  </svg>
@@ -49,14 +49,14 @@ export function ContentFlow({industry,selected,id}:{industry:ResearchIndustry;se
  return <svg className="atlas-flow" viewBox="0 0 1000 590" role="img" aria-labelledby={id+'-flow-title '+id+'-flow-desc'}>
   <title id={id+'-flow-title'}>{industry.label} · 질문, 근거, 콘텐츠로 연결하는 설계 흐름</title>
   <desc id={id+'-flow-desc'}>여러 고객 상황이 여섯 가지 검토 질문을 거쳐 필요한 근거와 제작 페이지로 이어집니다. 선택한 질문의 경로가 녹색으로 강조됩니다. 연결선의 폭은 동일하며 실제 방문자 수나 전환율을 나타내지 않습니다.</desc>
-  {flowColumns.map(c=><text key={c.title} x={c.x} y="20" textAnchor="middle" fill="#52665b" fontSize="14" fontWeight="600">{c.title}</text>)}
-  {routes.map((route,i)=><g key={i} stroke="#dbe4de" strokeWidth="2" fill="none">{[0,1,2].map(col=><path key={col} d={flowPath(route,col)}/>)}</g>)}
-  <g stroke="#14825c" strokeWidth="3" fill="none">{[0,1,2].map(col=><path key={col} d={flowPath(routes[selected],col)}/>)}</g>
+  {flowColumns.map(c=><text key={c.title} x={c.x} y="20" textAnchor="middle" fill="#475d80" fontSize="14" fontWeight="600">{c.title}</text>)}
+  {routes.map((route,i)=><g key={i} stroke="#c6d4ec" strokeWidth="2" fill="none">{[0,1,2].map(col=><path key={col} d={flowPath(route,col)}/>)}</g>)}
+  <g stroke="#3359e8" strokeWidth="3" fill="none">{[0,1,2].map(col=><path key={col} d={flowPath(routes[selected],col)}/>)}</g>
   {flowColumns.map((c,col)=>c.nodes.map((n,i)=>{const active=routes[selected][col]===i;return <g key={col+'-'+i}><title>{n.title+' · '+n.sub}</title>
-   <rect x={c.x-94} y={n.y-29} width="188" height="58" rx="9" fill={active?'#fff':'#f8faf8'} stroke={active?'#b1d8c1':'#e4eae5'}/>
-   <rect x={c.x-94} y={n.y-29} width="5" height="58" rx="2" fill={active?'#14825c':'#d9e2db'}/>
-   <text x={c.x-77} y={n.y-4} fill={active?'#134b34':'#52665b'} fontSize="14" fontWeight="650">{shorten(n.title,12)}</text>
-   <text x={c.x-77} y={n.y+17} fill="#62766a" fontSize="10.5">{shorten(n.sub,17)}</text>
+   <rect x={c.x-94} y={n.y-29} width="188" height="58" rx="9" fill={active?'#fff':'#f2f5fc'} stroke={active?'#c6d4ec':'#c6d4ec'}/>
+   <rect x={c.x-94} y={n.y-29} width="5" height="58" rx="2" fill={active?'#3359e8':'#c6d4ec'}/>
+   <text x={c.x-77} y={n.y-4} fill={active?'#112349':'#475d80'} fontSize="14" fontWeight="650">{shorten(n.title,12)}</text>
+   <text x={c.x-77} y={n.y+17} fill="#475d80" fontSize="10.5">{shorten(n.sub,17)}</text>
   </g>}))}
  </svg>
 }

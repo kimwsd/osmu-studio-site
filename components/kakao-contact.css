@@ -10,7 +10,7 @@
   -webkit-tap-highlight-color:transparent;
 }
 .osmu-kakao svg{display:block;flex:none}
-.osmu-kakao:focus-visible{outline:3px solid #42347c;outline-offset:4px}
+.osmu-kakao:focus-visible{outline:3px solid #1e3fa9;outline-offset:4px}
 .osmu-kakao:active{background:#f5dc00}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .osmu-kakao{transition:transform .18s,box-shadow .18s}
