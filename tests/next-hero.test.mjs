@@ -17,6 +17,8 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
   const network = hero.querySelector('.os-network[aria-hidden=true] svg');
   assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');
+  assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO 전문 스튜디오/);
+  assert.deepEqual(network.querySelectorAll('.os-service-card > text').map(el=>el.text),['SEO','AEO','GEO']);
   const tiles = network.querySelectorAll('[data-platform]');
   assert.equal(new Set(tiles.map(tile=>tile.getAttribute('data-platform'))).size,12);
   for(const image of network.querySelectorAll('image')){
