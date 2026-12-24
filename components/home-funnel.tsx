@@ -1,3 +1,4 @@
+import {Deliverables} from './deliverables';
 import {CitationStudy} from './citation-study';
 import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
@@ -18,6 +19,7 @@ const latestInsights=[...cards].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date
 
 export function HomeFunnel(){return <div className="fn-page os-home">
  <HomeShowcase/>
+ <Deliverables/>
  <CitationStudy/>
  {latestInsights.length>0&&<section id="latest-insights" aria-labelledby="latest-heading">
   <header>
