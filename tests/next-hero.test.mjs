@@ -13,7 +13,9 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.match(await read('/logo.svg'), /viewBox="0 0 241\.98 32\.88"/);
   assert.equal(hero.querySelector('.os-disciplines'),null);
   assert.match(hero.querySelector('.os-signature h1').text, /병의원·법률·B2C·B2B\s*전문 마케팅 대행사/);
-  assert.ok(hero.querySelector('input[name=url][required]'));
+  assert.ok(hero.querySelector('.orbit-actions > .page-audit input[name=url][required]'));
+  assert.equal(hero.querySelector('.orbit-actions details, .orbit-actions [autofocus]'),null);
+  assert.ok(hero.querySelector('.orbit-actions a[href="/contact/"]'));
   assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
   const audiences = hero.querySelectorAll('.os-audiences li');
   assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);

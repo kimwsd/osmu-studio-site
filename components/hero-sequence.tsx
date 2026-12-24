@@ -17,7 +17,7 @@ const spots = [
  ['Google Analytics',9,16,16,1], ['BigQuery',91,16,84,1],
  ['Google',16,34,8,13], ['NAVER',84,34,92,13],
  ['Meta',25,54,5,30], ['Perplexity',75,54,95,30],
- ['Instagram',6,60,4.5,58], ['Gemini',94,60,95.5,58],
+ ['Instagram',6,60,4.5,62], ['Gemini',94,60,95.5,62],
  ['YouTube',14,78,4.5,77], ['Kakao',86,78,95.5,77],
  ['Google Tag Manager',22,90,7,95], ['네이버 블로그',78,90,93,95],
  ['Threads',5,40,50,-10]
@@ -55,7 +55,6 @@ function SignalStack(){
 }
 
 export function HeroSequence(){
-  const [expanded,setExpanded]=useState(false);
   const [paused,setPaused] = useState(false);
 
   return <section className="os-intro" aria-label="오스무스튜디오" data-paused={paused || undefined}>
@@ -64,11 +63,8 @@ export function HeroSequence(){
       <h1>병의원·법률·B2C·B2B<br/><span>전문 마케팅 대행사</span></h1>
       <p>진료 예약과 법률 상담, 상품 구매와 기업 견적까지<br/> <strong>SEO·AEO·GEO</strong>와 광고, 홈페이지를 연결합니다.</p>
       <div className="orbit-actions">
-        <details onToggle={e=>{setExpanded(e.currentTarget.open);if(e.currentTarget.open)e.currentTarget.querySelector('input')?.focus({preventScroll:true})}}>
-          <summary><span>{expanded?'진단창 닫기':'무료 진단 시작'}</span></summary>
-          <AuditTool hero/>
-        </details>
-        <a href="/contact/">상담 문의</a>
+        <AuditTool hero/>
+        <a href="/contact/">상담 문의 ↗</a>
       </div>
       <SignalStack/>
       <Network/>
