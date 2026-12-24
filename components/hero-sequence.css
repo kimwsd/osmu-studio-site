@@ -12,6 +12,25 @@
 .os-home .os-signature>p{margin:17px auto 22px;font-size:clamp(15px,1.1vw,19px);color:#495978;line-height:1.55;letter-spacing:-.035em}
 .os-signature h2 span{color:#3359e8}
 .os-break{display:none}
+.os-signature .os-audiences {
+  display:grid; grid-template-columns:repeat(4,1fr); max-width:510px;
+  margin:0 auto 24px; padding:0; list-style:none;
+}
+.os-audiences li {
+  display:grid; grid-template-columns:auto auto; align-items:center; justify-content:center;
+  gap:3px 10px; line-height:1.25; text-align:left; letter-spacing:-.02em;
+}
+.os-audiences li+li {border-left:1px solid #d7e1f4}
+.os-audiences svg {grid-row:span 2; color:#3359e8}
+.os-audiences strong {font-size:16px; color:#132954}
+.os-audiences span {font-size:13px; color:#526482}
+@media(max-width:560px){
+  .os-signature .os-audiences {width:94%; margin-bottom:20px}
+  .os-audiences li {grid-template-columns:1fr; justify-items:center}
+  .os-audiences svg {grid-row:auto; width:24px; height:24px; margin-bottom:3px}
+  .os-audiences strong {font-size:14px}
+  .os-audiences span {font-size:12px}
+}
 .os-signature .page-audit{margin:0 auto;max-width:680px;text-align:left}
 .os-signature .page-audit>.fn-form{background:transparent;border:0;padding:0;margin:0;display:block}
 .os-signature .page-audit>.fn-form :is(label,#pa-tip){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}

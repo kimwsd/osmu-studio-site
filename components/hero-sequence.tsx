@@ -1,10 +1,18 @@
 'use client';
 
 import {useState} from 'react';
+import {Building2, Scale, ShoppingBag, Stethoscope} from 'lucide-react';
 import rows from '@/lib/platform-logos.json';
 import {AuditTool} from './funnel-controls';
 import './page-audit.css';
 import './hero-sequence.css';
+
+const audiences = [
+  {name:'병의원', goal:'진료 예약', Icon:Stethoscope},
+  {name:'법률', goal:'사건 상담', Icon:Scale},
+  {name:'B2C', goal:'제품 구매', Icon:ShoppingBag},
+  {name:'B2B', goal:'견적 문의', Icon:Building2}
+];
 
 const logos = Object.fromEntries(rows.flat());
 const services = [
@@ -97,6 +105,15 @@ export function HeroSequence(){
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h2>검색과 AI 답변에서<br/><span>브랜드가 발견되도록</span></h2>
       <p>오스무는 <strong>SEO·AEO·GEO 전문 스튜디오</strong>입니다.<br/>검색엔진과 AI가 이해하기 쉽게<br className="os-break"/> 웹사이트 구조와 콘텐츠를 개선합니다.</p>
+      <ul className="os-audiences" aria-label="업종별 마케팅 목표">
+        {audiences.map(({name, goal, Icon})=>
+          <li key={name}>
+            <Icon size={28} strokeWidth={1.8} aria-hidden="true"/>
+            <strong>{name}</strong>
+            <span>{goal}</span>
+          </li>
+        )}
+      </ul>
       <AuditTool hero/>
       <div className="os-shortcuts"><a href="/contact/">상담 문의</a><a href="#vision">서비스 살펴보기 →</a></div>
     </div>

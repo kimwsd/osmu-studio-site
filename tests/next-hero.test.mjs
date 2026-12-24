@@ -15,6 +15,12 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.match(hero.querySelector('.os-signature h2').text, /검색과 AI 답변에서/);
   assert.ok(hero.querySelector('input[name=url][required]'));
   assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
+  const audiences = hero.querySelectorAll('.os-audiences li');
+  assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);
+  for(const item of audiences){
+    assert.ok(item.querySelector('svg[aria-hidden=true]'));
+    assert.ok(item.querySelector('span').text);
+  }
   const network = hero.querySelector('.os-network[aria-hidden=true] svg');
   assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');
   assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO 전문 스튜디오/);
