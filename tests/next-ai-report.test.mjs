@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {page,read} from './helpers/next-site.mjs';
-import {models,questions,counts,prompts,file,total,hits} from '../lib/citation-study.ts';
+import {models,counts,prompts,file,total,hits} from '../lib/citation-study.ts';
 
-test('home comparison uses all twelve published observations and links to the free audit',async()=>{
+test('the original study retains its twelve published observations',async()=>{
  const csv=(await read(file)).trim().split(/\r?\n/).slice(1);
  assert.equal(csv.length,total);
  for(const model of models)prompts.forEach((q,i)=>{
@@ -11,13 +11,15 @@ test('home comparison uses all twelve published observations and links to the fr
  });
  assert.equal(hits,11);
  assert.deepEqual(counts,[4,3,4]);
+});
+
+test('home illustrates clinic visits without presenting study data as clinic results',async()=>{
  const panel=(await page('/')).querySelector('.ai-report');
- assert.equal(panel.querySelectorAll('.ar-play').length,2);
- assert.equal(panel.querySelector('.ar-original').text,prompts[1]);
+ assert.equal(panel.querySelectorAll('.ar-play').length,1);
+ assert.match(panel.querySelector('.ar-original').text,/토요일/);
  assert.ok(panel.querySelector('.ar-scan[aria-hidden=true]'));
- assert.equal(panel.querySelectorAll('.ar-models button').length,models.length);
- assert.equal(panel.querySelectorAll('.ar-questions button').length,questions.length);
- assert.equal(panel.querySelectorAll('.ar-stages button').length,4);
- assert.equal(panel.querySelector('.ar-source a[download]').getAttribute('href'),file);
+ assert.equal(panel.querySelectorAll('.ar-questions button').length,3);
+ assert.equal(panel.querySelectorAll('.ar-stages,.ar-source,.ar-analysis,a[download]').length,0);
+ assert.doesNotMatch(panel.text,/오스무 검색 기록 재생|2026.11.29|제조사|가격·재고/);
  assert.equal(panel.querySelector('.ar-cta').getAttribute('href'),'/free-audit/');
 });
