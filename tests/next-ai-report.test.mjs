@@ -16,7 +16,10 @@ test('the original study retains its twelve published observations',async()=>{
 test('home illustrates clinic visits without presenting study data as clinic results',async()=>{
  const panel=(await page('/')).querySelector('.ai-report');
  assert.equal(panel.querySelectorAll('.ar-play').length,1);
- assert.match(panel.querySelector('.ar-original').text,/토요일/);
+ assert.match(panel.querySelector('.ar-original').text,/오산시.*토요일.*오산세종병원/);
+ assert.equal(panel.querySelectorAll('.ar-answer li').length,3);
+ assert.equal(panel.querySelector('.ar-reference').getAttribute('href'),'https://osansejong.com/sub_01_6.php');
+ assert.match(panel.text,/초진 접수 마감/);
  assert.ok(panel.querySelector('.ar-scan[aria-hidden=true]'));
  assert.equal(panel.querySelectorAll('.ar-questions button').length,3);
  assert.equal(panel.querySelectorAll('.ar-stages,.ar-source,.ar-analysis,a[download]').length,0);

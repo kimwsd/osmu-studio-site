@@ -20,8 +20,8 @@
 .ai-report blockquote{margin:8px 0 24px auto;width:90%;background:#202631;border-radius:20px 4px 20px 20px;padding:15px 19px;font-size:16px;color:white;line-height:1.65}
 .ar-observed b,.ar-cta{display:flex;align-items:center;gap:8px}
 .ar-observed b{color:#bfd5ff;margin-bottom:6px}
-.ar-questions{display:grid;gap:4px;margin-top:20px}
-.os-home .ar-questions button{padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left}
+.ar-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:16px}
+.os-home .ar-questions button{padding:8px 4px;display:flex;align-items:center;justify-content:center}
 .ar-questions span{color:#a2b5d6}
 .ar-questions b{margin-left:auto;font-size:13px;color:#c0d6ff}
 .os-home .ar-summary h3{font-size:22px;color:white;margin:0;font-weight:650}
@@ -43,18 +43,21 @@
  .ar-body,.ar-summary{padding:16px}
  .ar-summary dl div{font-size:14px}
  .ai-report blockquote{width:97%;padding:14px}
- .os-home .ar-questions button{font-size:14px;padding:8px;gap:7px}
+ .os-home .ar-questions button{font-size:clamp(12px,3.4vw,14px);padding:6px 0}
 }
 
 .ar-playline,.ar-scan,.os-home .ar-playline .ar-play{display:flex;align-items:center;gap:8px}
 .ar-playline{justify-content:space-between;font-size:14px;color:#c1d5ff;margin:20px 0 12px}
 .os-home .ar-playline .ar-play{padding:0 16px;border:1px solid #5875bc;color:white;border-radius:40px;font-size:14px}
 .ar-original{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-.ar-replay{position:relative}
+.ar-replay{display:grid;grid-template-columns:minmax(0,1fr)}
+.ar-replay blockquote{grid-row:1}
+.ar-observed,.ar-scan{grid-column:1;grid-row:2}
+.ar-replay .ar-scan{position:relative;align-self:start}
 .ar-caret{display:inline-block;width:0;vertical-align:text-bottom;height:1em;box-shadow:1px 0 0 1px #fff}
-.ar-scan{position:absolute;bottom:0;left:0;right:0;height:62px;visibility:hidden;color:#bddaff;font-size:15px}
+.ar-scan{position:absolute;top:0;left:0;right:0;height:62px;visibility:hidden;color:#bddaff;font-size:15px}
 .ar-scan i{height:3px;width:40%;background:linear-gradient(90deg,transparent,#8ddfff,transparent);position:absolute;bottom:0}
-.ar-observed{min-height:98px}
+.ar-observed{min-height:350px}
 .os-home .ai-report blockquote{background:linear-gradient(112deg,#2344c5,#2d59de);color:white;word-break:normal;overflow-wrap:anywhere}
 .os-home .ai-report button[aria-pressed=true]{background:#244cda;color:white;box-shadow:none}
 .os-home .ai-report .ar-cta{color:white;background:#3158e7}
@@ -68,17 +71,27 @@
  .ar-pair[data-running] .ar-summary dl div dd{animation:ar-reveal .34s 3.2s both}
  .ar-pair[data-running] .ar-summary dl div:nth-child(2) dd{animation-delay:3.4s}
  .ar-pair[data-running] .ar-summary dl div:nth-child(3) dd{animation-delay:3.6s}
+ .ar-pair[data-running] .ar-summary dl div:nth-child(4) dd{animation-delay:3.8s}
  @keyframes ar-find{0%,100%{visibility:hidden;opacity:0}10%,90%{visibility:visible;opacity:1}}
  @keyframes ar-sweep{from{transform:translateX(0)}to{transform:translateX(150%)}}
- @keyframes ar-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ @keyframes ar-reveal{from{opacity:0;visibility:hidden;transform:translateY(8px)}to{opacity:1;visibility:visible;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.os-home .ar-playline .ar-play{display:none}}
 @media(max-width:560px){
  .ar-playline{font-size:12px}
  .os-home .ar-playline .ar-play{padding:0 10px;font-size:12px}
- .ar-observed{min-height:136px}
+ .ar-observed{min-height:0}
 }
 
 .ar-replay blockquote{min-height:82px}
 .ar-summary dt{flex:none}
 @media(max-width:560px){.ar-replay blockquote{min-height:103px}.ar-summary dl div:last-child dd{font-size:14px}}
+
+.os-home .ar-answer{margin:16px 0 6px;padding:0 0 0 22px;list-style:decimal;color:#d6e2fa;font-size:15px;line-height:1.75}
+.ar-answer li+li{margin-top:10px}
+.ar-answer li::marker{color:#9bbdff;font-weight:700}
+.ar-answer strong{color:#fff;margin-right:5px}
+.os-home .ar-reference{display:inline-flex;align-items:center;min-height:44px;color:#bad6ff;font-size:14px;gap:4px;text-decoration:underline;text-underline-offset:4px}
+.ar-reference svg,.ar-playline .ar-play{flex:none}
+.ar-pair[data-running] .ar-observed:focus-within{animation:none}
+@media(max-width:560px){.os-home .ar-answer{font-size:14px;padding-left:18px}.ar-playline{gap:4px}.ar-summary dd{max-width:65%}}
