@@ -33,7 +33,7 @@
 }
 .os-signature .page-audit{margin:0 auto;max-width:680px;text-align:left}
 .os-signature .page-audit>.fn-form{background:transparent;border:0;padding:0;margin:0;display:block}
-.os-signature .page-audit>.fn-form :is(label,#pa-tip){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.os-signature .page-audit>.fn-form label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .os-signature .page-audit .pa-entry{display:flex;flex-direction:row;align-items:center;gap:0;margin:auto;max-width:510px;background:white;color:#6583be;border:1px solid #d4e1fa;border-radius:60px;padding:6px 6px 6px 20px;box-shadow:0 12px 40px #426fea22}
 .os-signature .page-audit .pa-entry input:not([type=checkbox]){min-width:0;flex:1;background:none;color:#14244a;border:none;min-height:44px;padding:0 12px}
 .os-signature .pa-entry #page-audit-input:placeholder-shown{text-align:center}
@@ -177,3 +177,6 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg{co
  .os-intro .os-tile{--d:clamp(26px,7.8vw,36px)}
  .os-intro .signal-note img{width:20px;height:20px}
 }
+
+.os-signature .page-audit #pa-tip{font-size:13px;line-height:1.5;color:#485f83;text-align:center;margin:9px auto 0;max-width:90%;word-break:keep-all}
+@media(max-width:480px){.os-signature .page-audit #pa-tip{font-size:12px;max-width:85%}}

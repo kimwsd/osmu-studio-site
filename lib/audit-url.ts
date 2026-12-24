@@ -3,7 +3,7 @@ export const auditAddressHint='www.example.com 또는 example.com/page처럼 공
 // Parse on both sides. Public network checks still run on the server for every hop.
 export function auditUrl(raw:unknown):URL|null{
  if(typeof raw!=='string')return null;
- const input=raw.trim();
+ const input=raw.trim().replace(/^www[。．｡]/i,'www.');
  if(!input||input.length>500||/[\u0000-\u001f\u007f\\]/.test(input))return null;
  const absolute=/^https?:\/\//i.test(input);
  if(!absolute&&/^[a-z][\w+.-]*:/i.test(input))return null;
@@ -17,4 +17,14 @@ export function auditUrl(raw:unknown):URL|null{
   url.hash='';
   return url.href.length<=500?url:null;
  }catch{return null}
+}
+
+// Offer a separate, user-confirmed retry only when the original host could not connect.
+export function withoutWww(raw:unknown):URL|null{
+ const url=auditUrl(raw);
+ if(!url||!url.hostname.startsWith('www.'))return null;
+ const host=url.hostname.slice(4);
+ if(!host.includes('.')||/^\d+(?:\.\d+)*$/.test(host))return null;
+ url.hostname=host;
+ return url.hostname===host?auditUrl(url.href):null;
 }

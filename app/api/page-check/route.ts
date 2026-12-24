@@ -15,7 +15,9 @@ export async function POST(req:Request){
   const message=error instanceof PageReadError?error.message:
    error instanceof Error&&['AbortError','TimeoutError'].includes(error.name)?'사이트 응답이 늦어 점검을 중단했습니다. 잠시 후 다시 시도해 주세요.':
    '사이트에 연결하지 못했습니다. 주소를 확인해 주세요. HTTP로만 열리는 사이트라면 http://를 붙여 주세요.';
-  return Response.json({error:message},{status:422})
+  const connectionFailed=error instanceof Error&&'code' in error&&
+   ['ENOTFOUND','ENODATA','ECONNREFUSED','ERR_TLS_CERT_ALTNAME_INVALID'].includes(String(error.code));
+  return Response.json({error:message,connectionFailed},{status:422})
  }
  finally{concurrent--}
 }

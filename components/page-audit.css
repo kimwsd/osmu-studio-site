@@ -62,3 +62,5 @@
  .page-audit .pa-advice{padding:14px}
  .page-audit .pa-email .fn-material-action{display:grid;grid-template-columns:minmax(0,1fr)}
 }
+
+.page-audit .pa-retry{display:block;background:#254cda;color:white;border:0;border-radius:12px;min-height:46px;margin:10px auto;padding:10px 16px;max-width:100%;overflow-wrap:anywhere;font-weight:700;cursor:pointer}

@@ -2,7 +2,7 @@
 import {LinkArrow} from './link-arrow';
 import {useEffect,useId,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
-import {auditAddressHint,auditUrl} from '@/lib/audit-url';
+import {auditAddressHint,auditUrl,withoutWww} from '@/lib/audit-url';
 import {readAttribution} from '@/lib/attribution';
 import {trackEvent,trackLead} from '@/lib/tracking';
 import {CalculatorDiagnosis} from './calculator-diagnosis';
@@ -304,10 +304,12 @@ function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
 }
 
 export function AuditTool({hero=false}:{hero?:boolean}={}){
+ const [retry,setRetry]=useState<URL|null>(null);
  const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function check(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(busy)return;
+  setRetry(null);
   const url=auditUrl(new FormData(e.currentTarget).get('url'));
   setResult(null);setError('');
   if(!url){setError(auditAddressHint);address.current?.focus();return}
@@ -316,6 +318,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
    const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})});
    const data=await response.json().catch(()=>null);
    if(!response.ok||!data?.checks?.length){
+    if(data?.connectionFailed)setRetry(withoutWww(url.href));
     setError(data?.error||'점검을 마치지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');return
    }
    setResult(data);
@@ -334,13 +337,19 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
     <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
      required placeholder="www.example.com" maxLength={500} readOnly={busy} aria-describedby="pa-tip"
-     onChange={()=>{setResult(null);setError('')}}/>
+     onChange={()=>{setResult(null);setError('');setRetry(null)}}/>
     <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'✦ 무료 진단':'점검 시작'}</button>
    </div>
-   <p id="pa-tip">도메인만 입력하면 https://가 자동으로 붙습니다. www는 생략해도 됩니다.</p>
+   <p id="pa-tip">www로 시작해도 돼요. https://는 선택입니다.</p>
   </form>
   {error&&<p role="alert">{error}</p>}
-  {busy&&<p className="pa-loading" role="status">페이지 제목, 설명, 대표 주소, H1, 구조화 데이터를 확인하고 있습니다.</p>}
+  {retry&&<button type="button" className="pa-retry" onClick={()=>{
+    const input=address.current;
+    if(!input||busy)return;
+    input.value=retry.href;
+    input.form?.requestSubmit();
+   }}>{retry.hostname} 주소로 다시 진단하기 →</button>}
+   {busy&&<p className="pa-loading" role="status">페이지 제목, 설명, 대표 주소, H1, 구조화 데이터를 확인하고 있습니다.</p>}
   {result&&<AuditResult result={result} reset={reset}/>}
  </div>;
 }
