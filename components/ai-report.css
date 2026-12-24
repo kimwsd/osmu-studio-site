@@ -57,7 +57,7 @@
 .ar-scan{position:absolute;top:0;left:0;right:0;height:62px;visibility:hidden;color:#bddaff;font-size:15px}
 .ar-scan i{height:3px;width:40%;background:linear-gradient(90deg,transparent,#8ddfff,transparent);position:absolute;bottom:0}
 .ar-observed{min-height:350px}
-.os-home .ai-report blockquote{background:linear-gradient(112deg,#2344c5,#2d59de);color:white;word-break:normal;overflow-wrap:anywhere}
+.os-home .ai-report blockquote{background:linear-gradient(112deg,#2344c5,#2d59de);color:white;word-break:keep-all;overflow-wrap:anywhere}
 .os-home .ai-report button[aria-pressed=true]{background:#244cda;color:white;box-shadow:none}
 .os-home .ai-report .ar-cta{color:white;background:#3158e7}
 .os-home .ai-report .ar-cta:hover{background:#2247c5}
@@ -80,9 +80,9 @@
  .ar-observed{min-height:0}
 }
 
-.ar-replay blockquote{min-height:82px}
+.ar-replay blockquote{min-height:60px}
 .ar-summary dt{flex:none}
-@media(max-width:560px){.ar-replay blockquote{min-height:103px}.ar-summary dl div:last-child dd{font-size:14px}}
+@media(max-width:560px){.ar-replay blockquote{min-height:72px}.ar-summary dl div:last-child dd{font-size:14px}}
 
 .os-home .ar-answer{margin:16px 0 6px;padding:0 0 0 22px;list-style:decimal;color:#d6e2fa;font-size:15px;line-height:1.75}
 .ar-answer li+li{margin-top:10px}

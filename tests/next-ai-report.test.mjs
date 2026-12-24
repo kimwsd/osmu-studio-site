@@ -17,13 +17,14 @@ test('home illustrates clinic visits without presenting study data as clinic res
  const panel=(await page('/')).querySelector('.ai-report');
  assert.equal(panel.querySelector('.ar-play'),null);
  assert.doesNotMatch(panel.text,/일시정지|자동 재생/);
- assert.match(panel.querySelector('.ar-original').text,/오산시.*토요일.*오산세종병원/);
+ assert.match(panel.querySelector('.ar-original').text,/오산시 갈곶동에서 토요일에 진료하는 병원/);
  assert.equal(panel.querySelectorAll('.ar-answer li').length,3);
- assert.equal(panel.querySelector('.ar-reference').getAttribute('href'),'https://osansejong.com/sub_01_6.php');
+ assert.equal(panel.querySelector('.ar-reference').getAttribute('href'),'/solutions/clinic/');
  assert.match(panel.text,/초진 접수 마감/);
+ assert.match(panel.text,/법률 상담/);
  assert.ok(panel.querySelector('.ar-scan[aria-hidden=true]'));
  assert.equal(panel.querySelectorAll('.ar-questions button').length,3);
  assert.equal(panel.querySelectorAll('.ar-stages,.ar-source,.ar-analysis,a[download]').length,0);
- assert.doesNotMatch(panel.text,/오스무 검색 기록 재생|2026.11.29|제조사|가격·재고/);
+ assert.doesNotMatch(panel.text,/오산세종|1670-8971|오스무 검색 기록 재생|2026.11.29|제조사|가격·재고/);
  assert.equal(panel.querySelector('.ar-cta').getAttribute('href'),'/free-audit/');
 });

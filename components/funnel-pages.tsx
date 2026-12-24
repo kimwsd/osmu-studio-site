@@ -11,7 +11,7 @@ import {CheonanExample} from './cheonan-examples';
 import {ServiceComparison} from './service-comparison';
 import {JourneyChecklist} from './journey-checklist';
 import {FreeAuditIntro} from './free-audit-intro';
-import {serviceExamples} from '@/lib/buyer-decisions';
+import {serviceExamples,exampleHref} from '@/lib/buyer-decisions';
 import {PageContent} from './pages';
 import {DirectoryPage} from './published-pages';
 
@@ -41,7 +41,7 @@ export function FunnelPage({path}:{path:string}){
  }
  if(path==='/services/3eo')return <><DirectoryPage path={path} offer={offer}/><aside className="fn-section fn-row"><h2>SEO·AEO·GEO 대행을 맡기기 전에 무엇을 확인할까요?</h2><div><p>업체에 대표 페이지 한 곳의 수정 전 기록과 수정 후 검증 방법을 요청하세요. 검색은 색인 여부와 비브랜드 검색어 노출을, AI 답변은 같은 질문에서 실제로 연결된 출처와 설명의 정확성을 비교합니다.</p><p><a href="/insights/seo-agency-cost-quote-checklist/">SEO 견적에서 빠지기 쉬운 항목 →</a></p><p><a href="/insights/ai-citation-measurement/">AI 인용과 브랜드 언급을 구분하는 법 →</a></p><a href="/tools/audit/">내 홈페이지부터 점검하기 →</a></div></aside></>;
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
- if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
+ if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={exampleHref(example[1])}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
  if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
  if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>업종별 마케팅 비용은 어떻게 정하나요?</h1>

@@ -78,8 +78,8 @@ html:has(#os-consult[open]) {overflow:hidden}
 .oc-mine {margin-left:auto;background:#2951d9;color:white;border-radius:16px 16px 4px}
 #os-consult .oc-text a {display:block;background:transparent;color:#254ed1;border:none;text-decoration:underline;padding:6px 0 0}
 .oc-options {display:flex;gap:6px;flex-wrap:wrap}
-#os-consult .oc-options button {font-size:12px;min-height:32px;border-radius:20px;color:#334c76}
-#os-consult :is(.oc-options button,.oc-top button,.oc-actions a):hover {background:#edf3ff;border-color:#5675cf}
+#os-consult .oc-options :is(button,a) {font-size:12px;min-height:32px;border-radius:20px;color:#334c76}
+#os-consult :is(.oc-options :is(button,a),.oc-top button,.oc-actions a):hover {background:#edf3ff;border-color:#5675cf}
 .oc-end {border-top:1px solid #ebeff6;padding:11px 12px;text-align:center}
 .oc-end form,.oc-actions {display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px}
 #os-consult .oc-end input {width:100%;font-size:16px}

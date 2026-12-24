@@ -190,7 +190,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   <div className="brief-team">
    <label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>
    <label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50} placeholder="담당자 이름"/></label>
-   <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 산업용 부품 제조"/></label>
+   <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 정형외과, 법률사무소"/></label>
   </div>
  </>}
  {audit&&<><div className="fa-heading"><h2>진단받을 브랜드를 알려주세요</h2><p>* 표시한 항목만 입력해도 신청할 수 있습니다. 관리자 계정이나 결제 정보는 필요하지 않습니다.</p></div>
@@ -215,7 +215,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
    <legend>어떤 조건으로 비교할까요? <span>선택</span></legend>
    <p>여러 개라면 쉼표로 구분해 주세요. 비워 두시면 공개된 브랜드 정보를 바탕으로 비교할 대상을 정합니다.</p>
    <label>주요 고객 지역<input name="region" maxLength={120} placeholder="예: 천안, 아산 또는 전국"/></label>
-   <label>검색어 또는 고객이 AI에 묻는 질문<input name="keywords" maxLength={300} placeholder="예: 천안 소량 박스 제작"/></label>
+   <label>검색어 또는 고객이 AI에 묻는 질문<input name="keywords" maxLength={300} placeholder="예: 천안 상가 보증금 반환 변호사"/></label>
    <label>비교할 경쟁사 이름 또는 주소<input name="competitors" maxLength={350} placeholder="예: 업체명 또는 경쟁사 홈페이지 주소"/></label>
    <label>특히 궁금한 점<textarea name="memo" maxLength={2000} placeholder="예: 검색에는 나오는데 AI가 다른 업체만 추천하는 이유가 궁금합니다."/></label>
   </fieldset>}

@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import {ArrowRight, ArrowUpRight, Search, MousePointerClick, ChartNoAxesCombined, Check, Stethoscope, Scale, ShoppingBag, Building2} from 'lucide-react';
 import {specialties} from '@/lib/specialties';
-import {serviceExamples} from '@/lib/buyer-decisions';
+import {serviceExamples,exampleHref} from '@/lib/buyer-decisions';
 import {heroPlatforms} from './platform-band';
 import './marketing-showcase.css';
 
@@ -78,9 +78,9 @@ export function MarketingShowcase(){
    <IndustryWalkthrough/>
    <section className="mx-cases">
     <h2>작업 예시 <em>살펴보기</em></h2>
-    <div>{['content','journey','analytics'].map((key,i)=>{
+    <div>{['website','journey','analytics'].map((key,i)=>{
      const [title,slug]=serviceExamples[key];
-     return <a href={'/work/'+slug+'/'} key={key}><small>{['B2C · 상품 상세','B2B · 도입 상담','광고 · 성과 측정'][i]}</small><strong>{title}</strong><ArrowUpRight/></a>
+     return <a href={exampleHref(slug)} key={key}><small>{['병의원 · 초진 예약','법률 · 첫 상담','광고 · 성과 측정'][i]}</small><strong>{title}</strong><ArrowUpRight/></a>
     })}</div>
    </section>
   </div>

@@ -79,6 +79,10 @@ test('service overview connects each sector to its process, cases and diagnosis'
 });
 
 test('solutions directory prioritizes only the four specialty destinations',async()=>{
+ for(const path of ['/','/about/','/services/','/solutions/legal/','/solutions/clinic/']){
+   const current=await page(path);
+   assert.equal(current.querySelectorAll('a[href^="/work/clinic/"],a[href^="/work/legal/"]').length,0,path);
+ }
  const doc=await page('/solutions/');
  assert.deepEqual(links(doc,'#by-industry a'),['/solutions/clinic/','/solutions/legal/','/solutions/b2c/','/solutions/b2b/']);
  assert.equal(doc.querySelectorAll('main a[href^="/solutions/industries/"]').length,0);

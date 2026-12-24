@@ -4,46 +4,39 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,Link2,Search} from 'lucide-react';
 import './ai-report.css';
 
-const directions='https://osansejong.com/sub_01_6.php';
 const examples=[
  {
-  topic:'토요일 초진',
-  prompt:'오산시 갈곶동에서 토요일에 진료하는 병원을 찾고 있어요. 오산세종병원에 처음 가는데 낮 12시에 도착해도 접수할 수 있나요?',
-  answer:'토요일 낮 12시는 진료 시간 안이지만, 그때 초진 접수가 가능한지는 출발 전에 확인해야 합니다.',
+  topic:'토요일 진료',prompt:'오산시 갈곶동에서 토요일에 진료하는 병원',
+  answer:'갈곶동에서 토요일에 갈 병원을 찾으신다면 지도에서 진료과를 고른 뒤 이번 주 토요일 진료 여부와 접수 마감을 함께 확인해 보세요.',
   steps:[
-   ['토요일 진료 시간','오산세종병원은 토요일 오전 9시부터 오후 1시까지 진료한다고 안내합니다.'],
-   ['초진 접수 마감','공식 시간표에는 초진 접수 마감이 따로 표시돼 있지 않습니다. 오후 1시까지 접수할 수 있다는 뜻은 아닙니다.'],
-   ['방문 전 전화','대표번호 1670-8971로 원하는 진료과를 말씀하시고 “오늘 낮 12시에 도착하면 초진 접수가 가능한가요?”라고 물어보세요.']
+   ['진료과 찾기','내과를 찾는다면 ‘갈곶동 토요일 내과’로 검색해 가까운 곳부터 살펴보세요. 같은 병원도 진료과마다 토요일 일정이 다를 수 있어요.'],
+   ['초진 접수 마감','지도에 나온 진료 종료 시각보다 첫 방문 접수가 일찍 끝날 수 있어요. 병원 홈페이지의 토요일 시간표와 휴진 공지를 함께 보세요.'],
+   ['당일 방문','“오늘 처음 가는데 낮 12시쯤 도착해도 접수되나요?”라고 물어보세요. 예약 없이 갈 수 있는지도 같이 확인하면 됩니다.']
   ],
-  url:directions, label:'진료 시간과 대표번호',
-  keyword:'오산 토요일 진료 병원',source:'진료 시간표 · 초진 안내',gap:'진료 종료와 접수 마감 구분',action:'진료과별 접수 기준 표시',
-  note:'환자가 알고 싶은 건 몇 시까지 도착해야 하는지입니다. 토요일 진료 시간 옆에 초진 접수 기준과 당일 문의 버튼을 함께 배치합니다.'
+  url:'/solutions/clinic/',label:'병의원·법률 마케팅 살펴보기',keyword:'갈곶동 토요일 내과',source:'진료과별 시간표 · 휴진 공지',gap:'초진 접수와 진료 종료 구분',action:'요일별 접수 마감과 전화 연결',
+  note:'환자가 궁금한 건 지금 출발해도 접수가 되는지입니다. 지도와 홈페이지의 요일별 진료 시간을 대조하고, 초진 접수 안내 옆에 당일 문의 버튼을 둡니다.'
  },
  {
-  topic:'건강검진 예약',
-  prompt:'오산 건강검진센터를 알아보고 있어요. 오산세종병원 건강검진은 네이버로 예약할 수 있나요? 직접 가서 예약하려면 어디로 가야 하나요?',
-  answer:'오산세종병원 건강검진센터는 네이버 간편예약, 전화 예약, 방문 예약 세 가지 방법을 안내합니다.',
+  topic:'야간 진료',prompt:'오산역 근처 저녁 7시 이후 진료하는 치과',
+  answer:'퇴근 후 방문하려면 오늘 야간 진료를 하는 치과 중 저녁 7시 이후에 예약할 수 있는 곳을 찾아보세요. 늦게까지 여는 날과 실제 예약이 남은 날은 다를 수 있어요.',
   steps:[
-   ['네이버 예약','병원 홈페이지의 검진예약 메뉴에서 네이버 간편예약을 선택한 뒤 원하는 검진 항목과 날짜를 확인하세요.'],
-   ['전화 예약','검진 종류나 가능한 날짜를 먼저 상담하려면 1670-8971로 전화해 건강검진센터 예약을 요청하세요.'],
-   ['방문 예약','병원 1층 접수 창구에서 예약할 수 있습니다. 병원은 방문 예약 시 신분증 또는 건강보험증을 지참하도록 안내합니다.']
+   ['요일 확인','‘오산역 야간진료 치과’로 검색한 뒤 오늘 요일에 해당하는 진료 시간을 확인하세요.'],
+   ['예약 가능 시간','예약 화면에서 저녁 7시 이후를 선택해 보세요. 남은 시간이 보이지 않으면 전화로 당일 접수가 가능한지 물어보세요.'],
+   ['이동 시간','역에서 걸리는 시간을 더해 도착 예정 시각을 알려주세요. 처음 방문한다면 접수에 필요한 시간도 확인하세요.']
   ],
-  url:'https://osansejong.com/sub_03_2.php',label:'건강검진센터 예약 안내',
-  keyword:'오산 건강검진센터 예약',source:'검진센터 예약 페이지',gap:'검진과 일반 외래 예약 구분',action:'예약 방법별 바로가기 제공',
-  note:'건강검진을 검색한 사람이 일반 외래 접수 화면에서 헤매지 않도록 검진 전용 예약 링크와 전화번호, 방문 창구를 한 화면에 모읍니다.'
+  url:'/solutions/clinic/',label:'진료 예약 동선 살펴보기',keyword:'오산역 야간진료 치과',source:'요일별 시간표 · 예약 달력',gap:'야간 진료일과 예약 가능일',action:'저녁 예약 시간 바로 표시',
+  note:'야간 진료를 검색한 환자가 주간 시간표를 다시 읽지 않아도 되도록 야간 진료 요일과 예약 가능한 시간대를 나란히 보여줍니다.'
  },
  {
-  topic:'위치·주차',
-  prompt:'오산세종병원에 차로 가려는데 내비게이션에 어떤 주소를 찍으면 될까요? 병원 건물에 주차할 수 있는지, 주차비도 궁금해요.',
-  answer:'내비게이션에는 ‘오산세종병원’ 또는 ‘경기도 오산시 오산로 8’을 입력하세요. 병원 건물에 지상·지하 주차장이 있습니다.',
+  topic:'법률 상담',prompt:'수원 상가 보증금 반환 변호사',
+  answer:'수원에서 상가 임대차 상담을 찾는다면 사무소의 업무 분야에 임차인 보증금 반환이 있는지 확인해 보세요. 첫 연락 때는 계약 종료일과 아직 받지 못한 금액부터 설명하면 됩니다.',
   steps:[
-   ['주소 확인','지번으로 검색할 때는 오산시 갈곶동 190-3을 입력하세요.'],
-   ['차량 진입','병원 안내에 따르면 경기대로를 따라 갈곶리 삼거리에서 골목으로 들어가면 건물 주차장을 이용할 수 있습니다.'],
-   ['주차 요금','공식 주차 안내에는 요금과 무료 주차 시간이 명시돼 있지 않습니다. 방문 전 1670-8971로 외래 주차 할인과 차량 등록 방법을 확인하세요.']
+   ['상담 분야','‘수원 상가 임대차 변호사’로 검색한 뒤 상가를 빌린 사람의 보증금 반환 상담을 받는지 살펴보세요.'],
+   ['준비할 자료','계약서와 계약 종료를 알린 문자, 보증금 지급 내역을 날짜순으로 정리해 두세요. 서류를 보낼 곳은 사무소에 먼저 확인하세요.'],
+   ['비용과 일정','“첫 상담은 몇 분이고 비용은 얼마인가요? 방문 전에 전화로 상담할 수 있나요?”라고 물어보세요.']
   ],
-  url:directions,label:'오시는 길과 주차 안내',
-  keyword:'오산세종병원 주차장',source:'병원 약도 · 주차 안내',gap:'진입 경로와 주차 요금 구분',action:'예약 안내에 길찾기 연결',
-  note:'지도에서 찾은 주소와 실제 차량 진입로가 일치하는지 확인합니다. 주차 요금과 등록 절차는 병원에서 확인한 내용만 예약 안내에 반영합니다.'
+  url:'/solutions/legal/',label:'법률 마케팅 살펴보기',keyword:'수원 상가 임대차 변호사',source:'업무 분야 · 첫 상담 안내',gap:'임대인과 임차인 문의 구분',action:'준비 자료와 상담 신청 연결',
+  note:'의뢰인이 자기 상황에 맞는 글을 찾으면 바로 상담을 준비할 수 있게 합니다. 담당 변호사가 확인한 준비 자료와 비용 확인 방법을 신청 버튼 앞에 둡니다.'
  }
 ];
 
@@ -102,34 +95,34 @@ export function AiReport(){
   <div className="ar-width">
    <header>
     <small>OSMU STUDIO　/　병의원 마케팅</small>
-    <h2 id="ai-report-title">환자가 AI에 물어볼 때<br/><em>우리 병원 정보는 정확할까요?</em></h2>
-    <p>진료 시간과 예약 방법이 병원 홈페이지, 지도, AI 답변에서 일치하는지 살펴봅니다.</p>
+    <h2 id="ai-report-title">고객이 상호를 모를 때<br/><em>어떤 말로 검색할까요?</em></h2>
+    <p>지역과 상황을 담은 검색어로 홈페이지와 지도, AI 답변을 비교합니다.</p>
    </header>
-   <div className="ar-playline"><span>오산세종병원 · 공개 자료 기반 예시</span></div>
+   <div className="ar-playline"><span>병의원·법률 검색어와 답변 예시</span></div>
    <div className="ar-pair" ref={replay.ref} data-running={replay.playing||undefined}>
     <div className="ar-window">
      <div className="ar-body">
-      <div className="ar-questions" onFocus={()=>replay.setPaused(true)} role="group" aria-label="환자 질문 선택">
+      <div className="ar-questions" onFocus={()=>replay.setPaused(true)} role="group" aria-label="검색어 선택">
        {examples.map((q,i)=><button key={q.topic} type="button" aria-pressed={question===i} onClick={()=>{setQuestion(i);replay.setPaused(true)}}>
         {q.topic}
        </button>)}
       </div>
       <div className="ar-replay" key={current.topic+String(replay.playing)}>
        <RecordedQuery text={current.prompt} playing={replay.playing}/>
-       <div className="ar-scan" aria-hidden="true"><Search size={16}/>공식 안내 확인 예시<i/></div>
+       <div className="ar-scan" aria-hidden="true"><Search size={16}/>검색 결과 확인 예시<i/></div>
        <div className="ar-observed" aria-live={replay.playing?'off':'polite'}>
         <b><Link2 size={18}/>답변 예시</b>
         <p>{current.answer}</p>
         <ol className="ar-answer">{current.steps.map(([label,detail])=>
          <li key={label}><strong>{label}</strong> {detail}</li>
         )}</ol>
-        <a className="ar-reference" href={current.url} target="_blank" rel="noopener noreferrer" aria-label={'오산세종병원 공식 '+current.label+' (새 창)'}>오산세종병원 · {current.label} <ArrowUpRight size={16}/></a>
+        <a className="ar-reference" href={current.url}>{current.label} <ArrowUpRight size={16}/></a>
        </div>
       </div>
 
      </div>
     </div>
-    <aside className="ar-window ar-summary" aria-label="병의원 홈페이지 개선 예시">
+    <aside className="ar-window ar-summary" aria-label="업종별 홈페이지 개선 예시">
      <h3>{current.topic} · 오스무의 점검 방법</h3>
      <dl key={current.topic+String(replay.playing)}>
       <div><dt>검색어 예시</dt><dd>{current.keyword}</dd></div>
@@ -138,7 +131,7 @@ export function AiReport(){
       <div><dt>개선 제안</dt><dd>{current.action}</dd></div>
      </dl>
      <p>{current.note}</p>
-     <a className="ar-cta" href="/free-audit/">우리 병원 무료 진단 신청 <ArrowUpRight size={18}/></a>
+     <a className="ar-cta" href="/free-audit/">무료 진단 신청 <ArrowUpRight size={18}/></a>
     </aside>
    </div>
   </div>

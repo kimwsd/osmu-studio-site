@@ -71,7 +71,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
   <section className="fn-section">
    <h2>고객이 검색할 때 어떤 정보가 필요할까요?</h2>
    <p><a href="/insights/industry-ai-search-casebook/">12개 업종의 구매 질문</a>을 살펴보고 <a href="/insights/search-to-content-casebook/">질문을 콘텐츠로 바꾼 사례</a>와 비교해 보세요.</p>
-   <p>쇼핑몰이라면 <a href="/insights/skincare-refill-price-ai-report/">본품과 리필의 가격 비교</a>와 <a href="/insights/product-variant-price-stock-audit/">옵션별 가격·재고 표시</a>를, 제조사라면 <a href="/insights/manufacturing-rfq-search-questions/">소량 견적에 필요한 정보</a>를 확인하세요.</p>
+   <p>병의원은 <a href="/solutions/clinic/">토요일 초진 예약</a>, 법률사무소는 <a href="/solutions/legal/">임대차 상담 준비</a> 예시에서 고객의 검색어가 실제 신청으로 이어지는 과정을 살펴보세요.</p>
    <p>AI가 우리 글을 출처로 쓰는지 궁금하다면 <a href="/insights/korean-ai-citation-field-study/">한국어 AI 답변 12건의 출처 분석</a>을 읽어보세요.</p>
    <h2>광고 클릭이 실제 상담으로 이어졌나요?</h2>
    <p><a href="/insights/utm-campaign-naming/">UTM 이름 규칙</a>을 정한 뒤 <a href="/services/analytics/">GA4에서 문의 클릭과 접수를 비교</a>하고 <a href="/solutions/ad-leads/">광고비 대비 유효 문의</a>를 확인하세요.</p>

@@ -6,7 +6,7 @@ import {CheonanExample} from './cheonan-examples';
 import {AboutStudio} from './customer-journey';
 import {StudyHero,StudyReport} from './solution-study';
 import {studyFor} from '@/lib/solution-studies';
-import {solutionDecisions,serviceExamples} from '@/lib/buyer-decisions';
+import {solutionDecisions,serviceExamples,exampleHref} from '@/lib/buyer-decisions';
 import {ArchiveCalculator} from './archive-calculator';
 import edition from '@/lib/edition-bodies.json';
 import {publishedMeta,workCases} from '@/lib/published-pages';
@@ -30,7 +30,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   const slug=path.split('/').pop()!;
   const sector=workCases.find(s=>path==='/solutions/'+s.slug);
   const service=path.startsWith('/services/')?serviceExamples[slug]:undefined;
-  const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>업종별 예시를 통해 검토할 정보와 인계받을 결과물을 살펴보세요.</p><a href={'/work/'+service[1]+'/'}>{service[0]} →</a></aside>;
+  const reference=service&&<aside className="fn-section buyer-example"><h2>내 사업에 적용하면 어떤 모습일까요?</h2><p>업종별 예시를 통해 검토할 정보와 인계받을 결과물을 살펴보세요.</p><a href={exampleHref(service[1])}>{service[0]} →</a></aside>;
   if(path==='/solutions')return <article className="fn-section"><MarketingPaths/>
     <h2 id="by-task">지금 해결할 문제</h2>
     <DirectoryCards paths={platformSolutions.map(([id])=>'/solutions/'+id)}/>

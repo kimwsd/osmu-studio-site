@@ -19,9 +19,9 @@ export function TargetChart({item,compact=false}:{item:Scenario;compact?:boolean
 }
 
 const audits={
- aeo:{category:'조명 매장',question:'배송비에 설치비도 포함되나요?',steps:['질문별 답변','배송 조건 일치','설치비까지 일치'],counts:[10,8,6],metric:'두 조건을 모두 맞힌 답변',action:'배송만 맞힌 2건은 설치비가 별도라는 안내가 빠졌습니다. 배송비 안내 바로 옆에 설치 조건을 적습니다.'},
- '3eo':{category:'산업 부품 제조사',question:'어떤 제품 페이지부터 고칠까요?',steps:['제품 페이지','검색 로봇 수집','검색 색인 등록'],counts:[20,16,12],metric:'전체 제품 페이지의 색인율',action:'수집되지 않은 4개는 내부 링크와 접근 설정을 확인합니다. 수집 후 색인되지 않은 4개는 대표 주소와 중복 내용을 비교합니다.'},
- geo:{category:'기업용 소프트웨어',question:'AI가 공식 요금표까지 인용했나요?',steps:['수집한 답변','브랜드 언급','공식 요금표 인용'],counts:[12,7,3],metric:'전체 답변 중 공식 요금표 인용률',action:'이름은 언급했지만 공식 요금표를 인용하지 않은 4건에서 어떤 주소를 참고했는지 확인합니다.'}
+ aeo:{category:'법률사무소',question:'첫 상담 비용과 준비 서류가 함께 나오나요?',steps:['질문별 답변','상담 비용 일치','준비 서류까지 일치'],counts:[10,8,6],metric:'두 조건을 모두 맞힌 답변',action:'비용만 맞힌 2건은 준비 서류 안내가 빠졌습니다. 상담료 바로 아래에 사건별 준비 목록을 붙입니다.'},
+ '3eo':{category:'병의원',question:'어떤 진료 안내부터 고칠까요?',steps:['진료 안내 페이지','검색 로봇 수집','검색 색인 등록'],counts:[20,16,12],metric:'진료 안내 페이지 색인율',action:'수집되지 않은 4개는 메뉴 링크와 접근 설정을 확인합니다. 수집 후 색인되지 않은 4개는 대표 주소와 중복 내용을 비교합니다.'},
+ geo:{category:'법률사무소',question:'AI가 공식 상담 안내를 인용했나요?',steps:['수집한 답변','사무소 언급','공식 상담 안내 인용'],counts:[12,7,3],metric:'전체 답변 중 공식 상담 안내 인용률',action:'사무소는 언급했지만 상담 안내를 인용하지 않은 4건에서 어떤 주소를 참고했는지 확인합니다.'}
 };
 export function SearchAudit({service}:{service:keyof typeof audits}){
  const {category,question,steps,counts,metric,action}=audits[service];

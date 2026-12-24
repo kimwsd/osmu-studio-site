@@ -5,11 +5,11 @@ import {ArrowLeft,ArrowRight,Search,MessageSquareText,FileCheck2,ChartColumn,Che
 import './deliverables.css';
 
 const examples = [
- {slug:'clinic',sector:'병의원',query:'토요일 초진 접수 시간',title:'초진 예약 안내',
+ {slug:'clinic',sector:'병의원',query:'갈곶동 토요일 진료 내과',title:'초진 예약 안내',
   lead:'진료 시간과 접수 마감 시간을 구분할 수 있나요?',
   rows:[['방문 목적','토요일 첫 방문'],['방문 전 확인','초진 접수 마감과 예약 가능 여부'],['예약 상태','신청 후 병원에서 확정 안내']],
   steps:['지역과 진료과로 검색한 화면 확인','진료 시간과 접수 마감을 구분','첫 방문 안내와 예약 신청 연결','신청과 예약 확정 건수 비교']},
- {slug:'legal',sector:'법률',query:'임대차 계약 상담 준비 자료',title:'상담 준비 안내',
+ {slug:'legal',sector:'법률',query:'수원 보증금 반환 변호사 상담',title:'상담 준비 안내',
   lead:'어떤 자료를 준비해야 하는지 신청 전에 알 수 있나요?',
   rows:[['상담 분야','임대차 계약'],['준비 자료','상담 전 확인할 문서 목록'],['제출 방법','예약 후 별도 전달 경로 안내']],
   steps:['업무 분야별 상담 검색어 확인','첫 상담에서 다루는 범위 안내','상담 전 준비 목록과 연락 절차 작성','업무 분야에 맞는 상담 접수 확인']},
@@ -66,7 +66,7 @@ export function Deliverables(){
        const Icon=icons[j];
        return <div key={step}><b><Icon size={17}/>{actions[j]}</b>{step}</div>
       })}</div>
-      <a href={'/work/'+ex.slug+'/#sample'} onFocus={()=>go(i)}>{ex.title} 자세히 보기 <ArrowRight size={18}/></a>
+      <a href={ex.slug==='clinic'||ex.slug==='legal'?'/solutions/'+ex.slug+'/#comparison':'/work/'+ex.slug+'/#sample'} onFocus={()=>go(i)}>{ex.title} 자세히 보기 <ArrowRight size={18}/></a>
      </div>
     </article>)}
    </div>

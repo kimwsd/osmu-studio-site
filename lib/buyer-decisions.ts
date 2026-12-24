@@ -21,8 +21,12 @@ export const solutionDecisions:Record<string,[string,string,string,string]> = {
 
 export const serviceExamples: Record<string,[string,string]> = {
   '3eo':['전문 서비스의 설명과 상담 범위 맞추기','professional'],onpage:['기존 사이트의 유입을 지키며 페이지 정리하기','growth'],
-  journey:['도입 질문을 데모 신청으로 연결하기','b2b-saas'],website:['제품 사양에서 견적 요청까지 설계하기','manufacturing'],
-  content:['구매 전 옵션 질문에 답하는 상품 설명','commerce'],performance:['채널별 유효 문의를 비교하는 운영 방식','growth'],
-  ax:['예약 문의를 분류해 담당자에게 전달하기','local'],analytics:['광고 기록과 실제 접수를 대조하기','growth'],
+  journey:['보증금 반환 상담을 준비하는 의뢰인의 검색 경로','legal'],website:['진료 시간표에서 초진 예약까지 연결하기','clinic'],
+  content:['첫 상담 전 자주 묻는 질문과 준비 서류 정리','legal'],performance:['채널별 유효 문의를 비교하는 운영 방식','growth'],
+  ax:['사건별 상담 신청과 접수 절차 정리','legal'],analytics:['광고 기록과 실제 접수를 대조하기','growth'],
   consulting:['첫 사이트에서 우선 공개할 내용 정하기','new-business'],
 };
+
+export function exampleHref(slug:string){
+ return slug==='clinic'||slug==='legal'?'/solutions/'+slug+'/':'/work/'+slug+'/';
+}

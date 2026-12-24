@@ -32,7 +32,8 @@ test('public pages keep the promo and contact in the header with one FAQ dialog 
     assert.equal(doc.querySelectorAll('header .os-kakao,main .os-kakao').length,0);
     assert.ok(doc.querySelector('button.os-help[aria-haspopup=dialog][aria-controls=os-consult]'));
     assert.ok(doc.querySelector('dialog#os-consult a[href="/contact/#project-brief"]'));
-    assert.equal(doc.querySelectorAll('#os-consult .oc-options button').length,5);
+    assert.equal(doc.querySelectorAll('#os-consult .oc-options button').length,4);
+    assert.equal(doc.querySelector('#os-consult .oc-options a[href="/free-audit/"]')?.text,'무료 진단은 어떻게 받나요?');
     assert.equal(doc.querySelectorAll('#os-consult a.os-kakao').length,1);
     assert.ok(doc.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
   }
