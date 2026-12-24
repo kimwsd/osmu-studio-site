@@ -11,12 +11,16 @@ import {specialties} from '@/lib/specialties';
 const audiences = specialties.map((item,i)=>({...item,Icon:[Stethoscope,Scale,ShoppingBag,Building2][i]}));
 
 const logos = Object.fromEntries(rows.flatMap(row=>row.items));
-const tracks = [
-  ['Meta','Perplexity', 26, 12],
-  ['ChatGPT','Claude', 32.5, -27],
-  ['Google','NAVER', 38.5, -4],
-  ['Instagram','Gemini', 44.5, 18],
-  ['YouTube','Kakao', 32.5, 36]
+// Horizontal and vertical centres relative to the hero content, desktop then mobile.
+const spots = [
+ ['ChatGPT',22,5,29,-6], ['Claude',78,5,71,-6],
+ ['Google Analytics',9,16,16,1], ['BigQuery',91,16,84,1],
+ ['Google',16,34,8,13], ['NAVER',84,34,92,13],
+ ['Meta',25,54,5,30], ['Perplexity',75,54,95,30],
+ ['Instagram',6,60,4.5,58], ['Gemini',94,60,95.5,58],
+ ['YouTube',14,78,4.5,77], ['Kakao',86,78,95.5,77],
+ ['Google Tag Manager',22,90,7,95], ['네이버 블로그',78,90,93,95],
+ ['Threads',5,40,50,-10]
 ] as const;
 const signals = [
  ['Google','SEO','고객이 검색한 페이지가 보이나요?','제목과 검색 수집 설정 확인'],
@@ -30,12 +34,14 @@ function Logo({name}:{name:string}){
 
 function Network(){
  return <div className="os-network" aria-hidden="true">
-  {tracks.map(([left,right,r,a],i)=>
-   <div key={left} className="orbit-track" style={{width:r*2+'%'}}>
+  <div className="orbit-lines">
+   {[52,65,77,89,102].map((diameter,i)=><div className="orbit-track" key={diameter} style={{width:diameter+'%'}}>
     <div className="orbit-flare" style={{animationDelay:-i*6+'s'}}/>
-    {[left,right].map((name,j)=><div className="orbit-place" key={name} style={{transform:'rotate('+(j?a:180-a)+'deg)'}}>
-     <div style={{transform:'rotate('+(j?-a:a-180)+'deg)'}}><div className="os-tile" style={{animationDelay:-(i+j*2)*.82+'s'}}><Logo name={name}/></div></div>
-    </div>)}
+   </div>)}
+  </div>
+  {spots.map(([name,x,y,mx,my],i)=>
+   <div key={name} className="orbit-place" style={{'--x':x+'%','--y':y+'%','--mx':mx+'%','--my':my+'%'} as React.CSSProperties}>
+    <div className="os-tile" style={{animationDelay:-i*.82+'s'}}><Logo name={name}/></div>
    </div>)}
  </div>
 }
@@ -65,7 +71,9 @@ export function HeroSequence(){
         <a href="/contact/">상담 문의</a>
       </div>
       <SignalStack/>
-      <div className="orbit-foot">
+      <Network/>
+    </div>
+    <div className="orbit-foot">
        <a href="#vision">마케팅 서비스 살펴보기 ↓</a>
        <ul className="os-audiences" aria-label="업종별 마케팅">
         {audiences.map(({name, Icon,id,goal})=>
@@ -76,12 +84,7 @@ export function HeroSequence(){
           </li>
         )}
       </ul>
-       <div className="orbit-data" aria-label="데이터 분석 및 콘텐츠 플랫폼">
-        {['Google Analytics','BigQuery','Google Tag Manager','Threads','네이버 블로그'].map(name=><span key={name}><Logo name={name}/>{name}</span>)}
-       </div>
-      </div>
     </div>
-    <Network/>
     <div className="os-intro-controls">
       <a href="#vision" className="os-scroll" aria-label="다음 섹션으로 스크롤">
         <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
