@@ -244,7 +244,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
 }
-export function AuditTool(){
+export function AuditTool({hero=false}:{hero?:boolean}={}){
  const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function check(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
@@ -268,10 +268,11 @@ export function AuditTool(){
   <form className="fn-form" onSubmit={check} aria-busy={busy}>
    <label htmlFor="page-audit-input">점검할 웹사이트 주소</label>
    <div className="pa-entry">
+    {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
     <input id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
      required placeholder="www.example.com" maxLength={500} readOnly={busy} aria-describedby="pa-tip"
      onChange={()=>{setResult(null);setError('')}}/>
-    <button type="submit" className="fn-button" disabled={busy}>{busy?'페이지를 읽는 중…':'점검 시작'}</button>
+    <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'✦ 무료 진단':'점검 시작'}</button>
    </div>
    <p id="pa-tip">도메인만 입력하면 https://가 자동으로 붙습니다. www는 생략해도 됩니다.</p>
   </form>

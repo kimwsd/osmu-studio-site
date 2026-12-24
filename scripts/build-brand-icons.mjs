@@ -5,13 +5,15 @@ import sharp from 'sharp';
 // The approved mark has its own clear space. Keep the same proportions on every device.
 const publicDir = new URL('../public/', import.meta.url);
 const source = await fs.readFile(new URL('../assets/brand/favicon-source.png',import.meta.url));
-const mark = await sharp(source).resize(192,192,{fit:'contain',background:'#00000000'}).png().toBuffer();
+const alpha = await sharp(source).resize(192,192,{fit:'contain',background:'#00000000'}).extractChannel(3).raw().toBuffer();
+const mark = await sharp({create:{width:192,height:192,channels:3,background:"#3359e8"}})
+  .joinChannel(alpha,{raw:{width:192,height:192,channels:1}}).png().toBuffer();
 const icon = (radius) => Buffer.from(
   '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="192" viewBox="0 0 192 192">'+
   '<rect width="192" height="192" rx="'+radius+'" fill="white"/>'+
   '<image width="192" height="192" xlink:href="data:image/png;base64,'+mark.toString('base64')+'"/></svg>'
 );
-// A light tile keeps the black symbol visible on dark tabs.
+// A light tile keeps the blue symbol visible on dark tabs.
 const svg=icon(38);
 for(const name of ['favicon-logo.svg','favicon.svg']){
   await fs.writeFile(new URL(name, publicDir),svg);

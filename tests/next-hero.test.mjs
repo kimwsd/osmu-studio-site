@@ -12,39 +12,36 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.equal(logo.getAttribute('alt'), 'OSMU STUDIO');
   assert.match(await read('/logo.svg'), /viewBox="0 0 241\.98 32\.88"/);
   assert.equal(hero.querySelector('.os-disciplines'),null);
-  assert.match(hero.querySelector('.os-signature p').text, /검색과 AI 답변에서/);
-  const lens = hero.querySelector('.os-lens[aria-hidden=true] svg');
-  assert.equal(lens.getAttribute('viewBox'), '0 0 900 900');
-  for(const paint of ['fill','stroke']){
-    const id = lens.getAttribute(paint).match(/^url\(#([\w-]+)\)$/)[1];
-    assert.ok(lens.querySelector('defs #'+id+' stop'));
+  assert.match(hero.querySelector('.os-signature h2').text, /검색과 AI 답변에서/);
+  assert.ok(hero.querySelector('input[name=url][required]'));
+  assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
+  const network = hero.querySelector('.os-network[aria-hidden=true] svg');
+  assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');
+  const tiles = network.querySelectorAll('[data-platform]');
+  assert.equal(new Set(tiles.map(tile=>tile.getAttribute('data-platform'))).size,12);
+  for(const image of network.querySelectorAll('image')){
+    assert.match(image.getAttribute('href'),/^\/funnel-media\/platforms\/.+\.(svg|png)$/);
+    assert.equal((await request(image.getAttribute('href'))).status,200);
   }
-  const slices = lens.querySelectorAll('g');
-  const transforms = slices.map(slice=>slice.getAttribute('transform'));
-  assert.equal(slices.length,168);
-  assert.equal(new Set(transforms).size,slices.length);
-  for(const slice of slices){
-    assert.ok(slice.querySelector('ellipse'));
-    assert.match(slice.getAttribute('transform'), /^matrix\(-?[\d.]+( -?[\d.]+){5}\)$/);
-  }
+  assert.equal(network.querySelectorAll('.os-rotor').length,2);
+  assert.equal(network.querySelectorAll('.os-wire').length,4);
   assert.ok(hero.querySelector('button.os-skip-film[aria-label="그래픽 일시정지"]'));
   assert.ok(hero.querySelector('a.os-scroll[href="#vision"]'));
   assert.ok(home.querySelector('#vision canvas[aria-hidden=true]'));
 });
 
-test('the static O and wordmark are enhanced only with scripting and motion enabled',async()=>{
+test('the platform tiles and rotor are enhanced only with scripting and motion enabled',async()=>{
   const doc = await page('/');
   const css = await styles(doc);
   const guard = css.match(/@media screen and \(prefers-reduced-motion:no-preference\) and \(scripting:enabled\)\{[^@]+/);
   assert.ok(guard);
   assert.match(css,/\.os-intro-controls \.os-skip-film\{display:none/);
   assert.match(guard[0],/\.os-intro \.os-skip-film\{display:flex/);
-  assert.match(guard[0],/\.os-lens ellipse\{animation:os-turn 3s [^}]+ backwards, ?os-loop 9s linear 3s infinite\}/);
-  assert.match(guard[0],/\.os-wordmark\{animation:os-imprint [^}]+ backwards\}/);
-  assert.match(guard[0],/\.os-intro\[data-paused\] \.os-lens ellipse\{animation-play-state:paused/);
-  assert.match(css,/\.os-home \.os-intro\{[^}]*safe-area-inset-bottom[^}]*grid-template-columns:46% 54%/);
-  assert.match(css,/\.os-home \.os-intro\{grid-template-columns:100%;grid-template-rows:auto minmax\(0,1fr\)/);
-  assert.match(css,/\.os-intro-controls\{bottom:calc\(16px \+ env\(safe-area-inset-bottom\)\)/);
+  for(const name of ['os-spin','os-float','os-stream']) assert.ok(guard[0].includes('animation:'+name));
+  assert.match(guard[0],/\.os-intro\[data-paused\] \.os-network \*\{animation-play-state:paused/);
+  assert.match(css,/\.os-home \.os-intro\{[^}]*safe-area-inset-bottom/);
+  assert.match(css,/\.os-network\{width:152%/);
+  assert.match(css,/\.os-intro-controls\{[^}]*bottom:calc\(16px \+ env\(safe-area-inset-bottom\)\)/);
 });
 
 function boxes(buffer, start = 0, end = buffer.length) {
