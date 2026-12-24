@@ -12,7 +12,7 @@ export function ConsultationLinks({contact,onNavigate}:{contact:boolean;onNaviga
 }
 
 // Observe the shortcut footprint, including a small clearance for focus rings.
-const interactive='a,button,input,textarea,select,label,summary,[role="button"],table,img,.proof-chart,.case-measures,.od-grid>div,.od-note,.od-query';
+const interactive='a,button,input,textarea,select,label,summary,[role="button"],table,img,.ar-window,.ar-analysis figure,.proof-chart,.case-measures,.od-grid>div,.od-note,.od-query';
 const protectedContent=interactive+',h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,address,small,time,strong,span,legend,output,.os-platforms>div>div';
 
 export function KakaoContact(){
