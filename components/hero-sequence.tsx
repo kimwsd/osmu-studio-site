@@ -61,7 +61,7 @@ export function HeroSequence(){
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h1>병의원·법률·B2C·B2B<br/><span>전문 마케팅 대행사</span></h1>
-      <p>진료 예약과 법률 상담, 상품 구매와 기업 견적까지<br/> <strong>SEO·AEO·GEO</strong>와 광고, 홈페이지를 연결합니다.</p>
+      <p>검색과 AI 답변에서 브랜드가 발견되도록<br/><strong>SEO·AEO·GEO</strong>로 사이트와 콘텐츠를 개선합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
         <a href="/contact/">상담 문의 ↗</a>
