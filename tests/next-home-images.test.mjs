@@ -58,9 +58,10 @@ test('platform rows repeat seamlessly and expose each platform name once', async
   assert.ok(section.querySelector('input#pause-platforms[type=checkbox]'));
   assert.ok(section.querySelector('label[for=pause-platforms]'));
   const tracks=section.querySelectorAll('.brand-marquee-track');
-  assert.equal(tracks.length,3);
+  assert.equal(tracks.length,4);
   const names=new Set();
-  for(const track of tracks){
+  assert.deepEqual(section.querySelectorAll('.platform-row h3').map(h=>h.text),['AI 검색','웹 검색','데이터 분석','소셜 미디어']);
+  for(const [index,track] of tracks.entries()){
     const groups=track.querySelectorAll('.brand-marquee-group');
     assert.ok(groups.length>=2);
     assert.equal(groups[0].hasAttribute('aria-hidden'),false);
@@ -69,7 +70,7 @@ test('platform rows repeat seamlessly and expose each platform name once', async
       assert.equal(copy.innerHTML,groups[0].innerHTML);
     }
     const items=groups[0].querySelectorAll('li');
-    assert.equal(items.length,4);
+    assert.equal(items.length,[4,3,3,5][index]);
     for(const item of items){
       const name=item.querySelector('span').text.trim();
       const logo=item.querySelector('img');
@@ -85,7 +86,8 @@ test('platform rows repeat seamlessly and expose each platform name once', async
       assert.ok((await response.arrayBuffer()).byteLength>0,url);
     }
   }
-  assert.equal(names.size,12);
+  assert.equal(names.size,15);
+  assert.ok(names.has('Instagram')&&names.has('Threads'));
   const css=home.querySelectorAll('style').map(style=>style.innerHTML).join('');
   assert.match(css,/\.brand-marquee-group\{[^}]*gap:var\(--platform-gap\)[^}]*padding-inline-end:var\(--platform-gap\)/);
   assert.match(css,/@keyframes platform-slide\{to\{transform:translateX?\(-100%\)/);

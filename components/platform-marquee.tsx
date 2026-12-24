@@ -12,11 +12,13 @@ export function PlatformMarquee() {
         </label>
       </div>
       <div className="brand-marquee-window">
-        {rows.map(row => (
-          <div className="brand-marquee-track" key={row[0][0]}>
+        {rows.map(({title,items}) => (
+          <div className="platform-row" key={title}>
+          <h3>{title}</h3>
+          <div className="platform-scroll"><div className="brand-marquee-track">
             {[0, 1, 2, 3].map(copy => (
               <ul className="brand-marquee-group" key={copy} aria-hidden={copy > 0 || undefined}>
-                {row.map(([name, file]) => {
+                {items.map(([name, file]) => {
                   const src = '/funnel-media/platforms/' + file;
                   return <li key={name}>
                     <img src={src} alt="" {...mediaDimensions(src)} decoding="async" fetchPriority="low"/>
@@ -25,7 +27,7 @@ export function PlatformMarquee() {
                 })}
               </ul>
             ))}
-          </div>
+          </div></div></div>
         ))}
       </div>
     </section>

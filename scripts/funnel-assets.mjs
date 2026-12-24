@@ -35,7 +35,7 @@ for(const file of (await readdir('public'+series)).sort()){
 await writeFile('lib/insight-image-sizes.json',JSON.stringify(sizes,null,1)+'\n');
 
 const platforms = JSON.parse(await readFile(new URL('../lib/platform-logos.json', import.meta.url), 'utf8'));
-for (const [, file] of platforms.flat()) {
+for (const [, file] of platforms.flatMap(row=>row.items)) {
   const target = join(dir, 'platforms', file);
   await mkdir(dirname(target), {recursive: true});
   await copyFile(join('studio-edition/assets/osmu-original/measurement', file), target);

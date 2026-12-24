@@ -14,29 +14,23 @@ const audiences = [
   {name:'B2B', goal:'견적 문의', Icon:Building2}
 ];
 
-const logos = Object.fromEntries(rows.flat());
+const logos = Object.fromEntries(rows.flatMap(row=>row.items));
 const services = [
   {label:'SEO', platforms:['Google','NAVER','네이버 블로그']},
   {label:'AEO', platforms:['ChatGPT','Perplexity','Gemini']},
   {label:'GEO', platforms:['Claude','Gemini','ChatGPT']}
 ];
-const paths = [
-  'M-10 129 Q75 78 180 138 L390 240 Q435 263 600 258',
-  'M-5 212 L273 346 Q320 367 396 322 L600 228',
-  'M59 450 L222 366 Q289 332 289 279 T425 249',
-  'M515 466 L515 335 Q515 300 600 255'
+// Each route uses the same ordered platform group as the directory below.
+const routes = [
+  {path:'M0 74 L426 228 Q490 252 600 238', points:[[90,107],[200,146],[310,186],[420,226]]},
+  {path:'M0 224 L312 346 Q390 378 600 252', points:[[96,261],[204,304],[312,346]]},
+  {path:'M0 315 L338 403 Q440 430 600 267', points:[[114,345],[230,375],[346,405]]},
+  {path:'M0 146 L494 346 Q555 365 600 265', points:[[86,181],[188,222],[290,263],[392,305],[494,346]]}
 ];
-const tiles:[string,number,number][] = [
-  ['Meta',90,107],['YouTube',210,152],['Google',316,204],['ChatGPT',425,249],
-  ['Google Analytics',100,263],['Gemini',216,318],['Claude',329,349],
-  ['Perplexity',428,308],['BigQuery',515,415],['NAVER',515,357],
-  ['Kakao',289,279],['네이버 블로그',164,398]
-];
+const tiles=rows.flatMap(({items},i)=>items.map(([name],j)=>({name,point:routes[i].points[j]})));
 
 function Mark({name}:{name:string}){
-  return name==='네이버 블로그'
-    ? <g><path fill="#03c75a" d="M-25 -16Q-25 -22 -18 -22H18Q25 -22 25 -16V9Q25 16 18 16H5L0 23L-5 16H-18Q-25 16 -25 9Z"/><text y="4" fill="white" textAnchor="middle" fontFamily="Arial" fontSize="18" fontWeight="bold" letterSpacing="-1">blog</text></g>
-    : <image href={'/funnel-media/platforms/'+logos[name]} transform={name==='ChatGPT'?'scale(1.28)':undefined} preserveAspectRatio="xMidYMid meet" x="-21" y="-21" width="42" height="42"/>;
+  return <image href={'/funnel-media/platforms/'+logos[name]} transform={name==='ChatGPT'?'scale(1.28)':undefined} preserveAspectRatio="xMidYMid meet" x="-21" y="-21" width="42" height="42"/>;
 }
 
 function Network(){
@@ -52,7 +46,7 @@ function Network(){
         <radialGradient id="hub-light"><stop stopColor="#85acff" stopOpacity=".65"/><stop offset="1" stopColor="#c3dcff" stopOpacity="0"/></radialGradient>
       </defs>
       <ellipse cx="603" cy="222" rx="280" ry="142" fill="url(#hub-light)"/>
-      <g className="os-routes">{paths.map(d=><path className="os-wire" key={d} d={d} stroke="#799bdf" strokeWidth="1.6" strokeDasharray="3 5" fill="none"/>)}
+      <g className="os-routes">{routes.map(({path:d})=><path className="os-wire" key={d} d={d} stroke="#799bdf" strokeWidth="1.6" strokeDasharray="3 5" fill="none"/>)}
       </g>
       <g className="os-panels">
         {services.map(({label,platforms},i)=>{
@@ -71,7 +65,7 @@ function Network(){
           </g>
         })}
       </g>
-      <g className="os-logos">{tiles.map(([name,x,y],i)=>
+      <g className="os-logos">{tiles.map(({name,point:[x,y]},i)=>
         <g key={name} data-platform={name} transform={'translate('+x+' '+y+')'}>
           <ellipse cy="13" rx="41" ry="20" fill="#6994e7" opacity=".16"/>
           <g className="os-tile" style={{animationDelay:-i*.68+'s'}}>

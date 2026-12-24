@@ -42,7 +42,25 @@
   margin-top:14px;
   padding-bottom:12px;
   overflow:hidden;
+  width:min(1180px,100% - 2 * var(--edge));
+  margin-inline:auto;
+}
+.platform-row {
+  display:grid; grid-template-columns:clamp(120px,13vw,175px) minmax(0,1fr);
+  align-items:center; gap:16px; border-top:1px solid #ffffff26; padding-top:20px;
+}
+#measurement-tools .platform-row h3 {
+  margin:0; color:#abc6ff; font-size:clamp(16px,1.5vw,21px); font-weight:700; letter-spacing:-.025em
+}
+.platform-scroll {
+  overflow:hidden;
   mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
+}
+.brand-marquee-group img[src$="/threads.svg"] {
+  background:white; padding:.12em; border-radius:28%; box-sizing:border-box
+}
+@media(max-width:680px) {
+  .platform-row {grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
 }
 .brand-marquee-track {
   display:flex;
@@ -77,8 +95,8 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .brand-marquee-group {animation:platform-slide 22s linear infinite}
-  .brand-marquee-track:nth-child(2) .brand-marquee-group {animation-direction:reverse;animation-delay:-7s}
-  .brand-marquee-track:nth-child(3) .brand-marquee-group {animation-delay:-3s}
+  .platform-row:nth-child(even) .brand-marquee-group {animation-direction:reverse;animation-delay:-7s}
+  .platform-row:nth-child(3) .brand-marquee-group {animation-delay:-3s}
   .brand-marquee-toggle:checked ~ .brand-marquee-window .brand-marquee-group {animation-play-state:paused}
   @keyframes platform-slide {to {transform:translateX(-100%)}}
   @media(max-width:880px) {
@@ -86,7 +104,9 @@
   }
 }
 @media (prefers-reduced-motion:reduce), print {
-  .brand-marquee-window {mask-image:none;padding-inline:var(--edge)}
+  .brand-marquee-window {padding-inline:0}
+  .platform-scroll {mask-image:none}
+  .platform-row .brand-marquee-group {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
   .brand-marquee-track {width:100%;font-size:clamp(15px,1.65vw,24px)}
   .brand-marquee-group {width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;animation:none}
   .brand-marquee-group li {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
