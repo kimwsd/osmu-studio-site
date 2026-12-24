@@ -46,9 +46,8 @@
  .os-home .ar-questions button{font-size:clamp(12px,3.4vw,14px);padding:6px 0}
 }
 
-.ar-playline,.ar-scan,.os-home .ar-playline .ar-play{display:flex;align-items:center;gap:8px}
+.ar-playline,.ar-scan{display:flex;align-items:center;gap:8px}
 .ar-playline{justify-content:space-between;font-size:14px;color:#c1d5ff;margin:20px 0 12px}
-.os-home .ar-playline .ar-play{padding:0 16px;border:1px solid #5875bc;color:white;border-radius:40px;font-size:14px}
 .ar-original{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .ar-replay{display:grid;grid-template-columns:minmax(0,1fr)}
 .ar-replay blockquote{grid-row:1}
@@ -76,10 +75,8 @@
  @keyframes ar-sweep{from{transform:translateX(0)}to{transform:translateX(150%)}}
  @keyframes ar-reveal{from{opacity:0;visibility:hidden;transform:translateY(8px)}to{opacity:1;visibility:visible;transform:none}}
 }
-@media(prefers-reduced-motion:reduce){.os-home .ar-playline .ar-play{display:none}}
 @media(max-width:560px){
  .ar-playline{font-size:12px}
- .os-home .ar-playline .ar-play{padding:0 10px;font-size:12px}
  .ar-observed{min-height:0}
 }
 
@@ -92,6 +89,6 @@
 .ar-answer li::marker{color:#9bbdff;font-weight:700}
 .ar-answer strong{color:#fff;margin-right:5px}
 .os-home .ar-reference{display:inline-flex;align-items:center;min-height:44px;color:#bad6ff;font-size:14px;gap:4px;text-decoration:underline;text-underline-offset:4px}
-.ar-reference svg,.ar-playline .ar-play{flex:none}
+.ar-reference svg{flex:none}
 .ar-pair[data-running] .ar-observed:focus-within{animation:none}
 @media(max-width:560px){.os-home .ar-answer{font-size:14px;padding-left:18px}.ar-playline{gap:4px}.ar-summary dd{max-width:65%}}

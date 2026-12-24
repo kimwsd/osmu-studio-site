@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,Link2,Search,Pause,Play} from 'lucide-react';
+import {ArrowUpRight,Link2,Search} from 'lucide-react';
 import './ai-report.css';
 
 const directions='https://osansejong.com/sub_01_6.php';
@@ -69,13 +69,6 @@ function usePlayback(){
  return {ref,playing:visible&&motion&&!paused,paused,setPaused};
 }
 
-function ReplayButton({paused,setPaused}:ReturnType<typeof usePlayback>){
- const Icon=paused?Play:Pause;
- return <button type="button" className="ar-play" onClick={()=>setPaused(!paused)}>
-   <Icon size={14} aria-hidden="true"/>{paused?'자동 재생':'일시정지'}
- </button>
-}
-
 function RecordedQuery({text,playing}:{text:string;playing:boolean}){
  const [position,setPosition]=useState(playing?0:text.length);
  useEffect(()=>{
@@ -112,11 +105,11 @@ export function AiReport(){
     <h2 id="ai-report-title">환자가 AI에 물어볼 때<br/><em>우리 병원 정보는 정확할까요?</em></h2>
     <p>진료 시간과 예약 방법이 병원 홈페이지, 지도, AI 답변에서 일치하는지 살펴봅니다.</p>
    </header>
-   <div className="ar-playline"><span>오산세종병원 · 공개 자료 기반 예시</span><ReplayButton {...replay}/></div>
+   <div className="ar-playline"><span>오산세종병원 · 공개 자료 기반 예시</span></div>
    <div className="ar-pair" ref={replay.ref} data-running={replay.playing||undefined}>
     <div className="ar-window">
      <div className="ar-body">
-      <div className="ar-questions" role="group" aria-label="환자 질문 선택">
+      <div className="ar-questions" onFocus={()=>replay.setPaused(true)} role="group" aria-label="환자 질문 선택">
        {examples.map((q,i)=><button key={q.topic} type="button" aria-pressed={question===i} onClick={()=>{setQuestion(i);replay.setPaused(true)}}>
         {q.topic}
        </button>)}

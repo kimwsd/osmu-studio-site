@@ -15,7 +15,8 @@ test('the original study retains its twelve published observations',async()=>{
 
 test('home illustrates clinic visits without presenting study data as clinic results',async()=>{
  const panel=(await page('/')).querySelector('.ai-report');
- assert.equal(panel.querySelectorAll('.ar-play').length,1);
+ assert.equal(panel.querySelector('.ar-play'),null);
+ assert.doesNotMatch(panel.text,/일시정지|자동 재생/);
  assert.match(panel.querySelector('.ar-original').text,/오산시.*토요일.*오산세종병원/);
  assert.equal(panel.querySelectorAll('.ar-answer li').length,3);
  assert.equal(panel.querySelector('.ar-reference').getAttribute('href'),'https://osansejong.com/sub_01_6.php');
