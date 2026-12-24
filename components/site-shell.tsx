@@ -16,7 +16,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
  const [group,detail]=path.split('/').filter(Boolean);
  const index=!detail||detail==='category';
  const searchTitle=group==='services'&&['aeo','geo'].includes(detail)?detail.toUpperCase():undefined;
- const title=index?headings[group]:searchTitle??({tools:'Tools',work:'Works',guides:'Guides',privacy:'Privacy'} as Record<string,string>)[group];
+ const title=index?headings[group]:searchTitle??({tools:'Tools',guides:'Guides',privacy:'Privacy'} as Record<string,string>)[group];
  return <>
    {home&&<a className="os-skip" href="#studio">회사 소개와 무료 진단으로 건너뛰기</a>}
    {!home&&<a className="os-skip" href="#main">본문으로 건너뛰기</a>}

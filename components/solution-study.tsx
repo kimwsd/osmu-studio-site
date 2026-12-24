@@ -69,6 +69,7 @@ function StudySchema({slug,s,extra}:{slug:string;s:SolutionStudy;extra:string[][
 
 export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
  const s=studies[slug],industry=industryDecisions[slug],platform=isPlatform(slug);
+ const profile=workCases.find(item=>item.slug===slug);
  const service=s.next[0],next=s.next.at(-1)!;
  const [guide,label]=articles[slug]??(industry?['korean-ai-citation-field-study','한국어 AI 답변 12건의 출처 관측 기록']:['industry-ai-search-casebook','업종별 구매 질문과 공개 자료 비교']);
  return <article className="os-study os-report" id="worked-case" aria-labelledby="study-title">
@@ -81,15 +82,15 @@ export function StudyReport({slug,extra=[]}:{slug:string;extra?:string[][]}){
   </nav>
   {platform&&<p className="os-intro">{s.answer}</p>}
   <figure id="comparison">
-   <figcaption><span>적용 예시</span>{s.scenario}</figcaption>
+   <figcaption><span>적용 예시 · {s.rows.length}개 항목</span>{s.scenario}</figcaption>
    <h3>{s.prompt}</h3>
    <CheckFlow items={s.rows.map(([name,,action])=>({name,action}))}/>
-   <table aria-label={s.scenario}><thead><tr><th scope="col">비교 항목</th><th scope="col">확인한 내용</th><th scope="col">판단과 적용</th></tr></thead>
+   <details className="study-detail"><summary>항목별 관찰 내용과 판단 근거 보기</summary><table aria-label={s.scenario}><thead><tr><th scope="col">비교 항목</th><th scope="col">확인한 내용</th><th scope="col">판단과 적용</th></tr></thead>
     <tbody>{s.rows.map(([key,obs,change])=><tr key={key}><th scope="row">{key}</th><td data-label="확인한 내용">{obs}</td><td data-label="판단과 적용">{change}</td></tr>)}</tbody>
-   </table>
+   </table></details>
    <div className="os-finding"><ListChecks size={23} aria-hidden="true"/><div><strong>먼저 할 일</strong><p>{s.action}</p></div></div>
   </figure>
-  <EvidenceReport profile={workCases.find(item=>item.slug===(s.next.length===3?s.next[1]:slug==='inquiry-ai'?'local':slug==='inquiry-path'?'b2b-saas':slug))} fold/>
+  {profile&&<EvidenceReport profile={profile} fold/>}
   <section className="os-check" id="verification"><h2>무엇을 근거로 판단하나요?</h2>
    <div><h3><FileText size={18} aria-hidden="true"/>대조할 원본 자료</h3><p>{s.record}</p></div>
    <div><h3><ListChecks size={18} aria-hidden="true"/>결과를 읽는 기준</h3><p>{s.measure}</p></div>

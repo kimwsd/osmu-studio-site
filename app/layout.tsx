@@ -4,6 +4,7 @@ import './public-pages.css';
 import './decision-answer.css';
 import './search-first.css';
 import './typography.css';
+import './editorial.css';
 import {headers} from 'next/headers';
 import type {Metadata} from 'next';
 import {baseUrl,JsonLd} from '@/lib/seo';

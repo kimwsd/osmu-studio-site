@@ -36,8 +36,8 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     <h2 id="by-example">업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
   </article>;
   const study=studyFor(path);
-  if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug}/></>;
-  if(study&&offer)return <><StudyHero slug={slug}/><DecisionAnswer path={path}/><StudyReport slug={slug} extra={offer.guide.faq}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>작업 범위 예시 보기 →</a></aside>}</>;
+  if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><StudyReport slug={slug}/><DecisionAnswer path={path}/></>;
+  if(study&&offer)return <><StudyHero slug={slug}/><StudyReport slug={slug} extra={offer.guide.faq}/><DecisionAnswer path={path}/><OfferGuide offer={offer} hasHero/>{sector&&<aside className="fn-section buyer-example"><h2>{sector.title}</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>작업 범위 예시 보기 →</a></aside>}</>;
   if(bodies[path]){
     if(path.startsWith('/tools/'))return <ArchiveCalculator html={bodies[path]}/>;
     const product=platformSolutions.some(([id])=>path==='/solutions/'+id);
@@ -52,6 +52,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     return <><div className={'restored-page '+(product?'sp-page':'')}>
       <div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(0,split)}}/>
       <SearchBrief path={path}/>
+      {reference}
       <DecisionAnswer path={path}/>
       {split<markup.length&&<div className="edition-fragment" dangerouslySetInnerHTML={{__html:markup.slice(split)}}/>}
      </div>
@@ -63,7 +64,7 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
           <li><a href="/insights/skincare-refill-price-ai-report/">뷰티 상품의 AI 추천 링크와 실제 판매 옵션 비교</a></li>
         </ul>}
         <h3>결과를 받으면</h3><p>{decision[2]}</p><a href={canonicalContentHref(decision[3])}>관련 서비스의 작업 범위 보기 →</a></div></section>}
-      {offer&&<OfferGuide offer={offer} hasHero/>}{reference}</>;
+      {offer&&<OfferGuide offer={offer} hasHero/>}</>;
   }
   return <>{path==='/services/consulting'&&offer?<><PageContent path={path}/><OfferGuide offer={offer} hasHero/></>:offer?<OfferGuide offer={offer}/>:<PageContent path={path}/>}
     {sector&&<aside className="fn-section buyer-example"><h2>이 과정을 우리 팀에 적용하면 무엇이 달라질까요?</h2><p>{sector.before}</p><a href={'/work/'+sector.slug+'/'}>{sector.title} · 적용 예시 보기 →</a></aside>}{reference}</>;
