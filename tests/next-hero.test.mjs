@@ -24,7 +24,8 @@ test('one hero shows the official wordmark without a service label, Pause and th
   const network = hero.querySelector('.os-network[aria-hidden=true] svg');
   assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');
   assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO 전문 스튜디오/);
-  assert.deepEqual(network.querySelectorAll('.os-service-card > text').map(el=>el.text),['SEO','AEO','GEO']);
+  assert.deepEqual(network.querySelectorAll('.os-service-card > text').map(el=>el.text),['SEO','AEO','GEO','DATA']);
+  assert.equal(network.querySelectorAll('[data-service=DATA] image').length,3);
   const tiles = network.querySelectorAll('[data-platform]');
   assert.equal(new Set(tiles.map(tile=>tile.getAttribute('data-platform'))).size,15);
   for(const image of network.querySelectorAll('image')){

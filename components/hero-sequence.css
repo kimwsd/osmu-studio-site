@@ -75,6 +75,9 @@
 @keyframes os-stream{to{stroke-dashoffset:-40}}
 @keyframes os-spin{to{transform:rotate(360deg)}}
 @keyframes os-float{50%{transform:translateY(-8px)}}
+@media(min-width:961px) and (max-width:1399px){
+  .os-network{margin-top:-8vw}
+}
 @media(max-width:960px){
   .os-network{width:100%;margin:-4vw auto 0}
   .os-home .os-intro{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
@@ -90,8 +93,10 @@
   .os-network{width:152%;margin:-6vw 0 0 -26%}
   .os-routes,.os-logos{transform:translate(198px,0) scale(.65,1)}
 
-  .os-panels{transform:translate(120px,0) scale(.76,1)}
-  .os-service-card>text{font-size:33px}
+  .os-panels{transform:translate(132px,36px) scale(.78,.84)}
+  .os-service-card .os-card-base{width:208px}
+  .os-service-card .os-card-mark:last-child{display:none}
+  .os-service-card>text{font-size:32px}
   .os-logos .os-tile>g:last-child{transform:scale(1.14,.78)}
   .os-intro-controls{left:7%}
 }

@@ -18,7 +18,8 @@ const logos = Object.fromEntries(rows.flatMap(row=>row.items));
 const services = [
   {label:'SEO', platforms:['Google','NAVER','네이버 블로그']},
   {label:'AEO', platforms:['ChatGPT','Perplexity','Gemini']},
-  {label:'GEO', platforms:['Claude','Gemini','ChatGPT']}
+  {label:'GEO', platforms:['Claude','Gemini','ChatGPT']},
+  {label:'DATA', platforms:['Google Analytics','BigQuery','Google Tag Manager']}
 ];
 // Each route uses the same ordered platform group as the directory below.
 const routes = [
@@ -50,17 +51,17 @@ function Network(){
       </g>
       <g className="os-panels">
         {services.map(({label,platforms},i)=>{
-          const y=112+i*115;
-          const x=i===1?866:818;
+          const y=101+i*84;
+          const x=i===1||i===2?874:832;
           return <g key={label} data-service={label}>
             <path d={`M600 227 C746 227 720 ${y} ${x} ${y}`} fill="none" stroke="#95b5f9" strokeWidth="2.5" strokeDasharray="5 5" className="os-branch"/>
-            <g className="os-service-card" transform={`translate(${x} ${y})`}>
-              <rect y="-29" width="254" height="74" rx="37" fill="#cedeFC"/>
-              <rect y="-37" width="254" height="74" rx="37" fill="white" stroke="#b6cdf9" strokeWidth="1.6"/>
+            <g className="os-service-card" transform={`translate(${x} ${y}) scale(.9)`}>
+              <rect y="-29" className="os-card-base" width="254" height="74" rx="37" fill="#cedeFC"/>
+              <rect y="-37" className="os-card-base" width="254" height="74" rx="37" fill="white" stroke="#b6cdf9" strokeWidth="1.6"/>
               <rect x="8" y="-29" width="100" height="58" rx="29" fill="#3359e8"/>
               <text x="58" y="10" fontWeight="800" fontSize="29" textAnchor="middle" fill="white">{label}</text>
               {platforms.map((name,k)=>
-                <g key={name} transform={`translate(${136+k*43} 0) scale(.75)`}><Mark name={name}/></g>)}
+                <g className="os-card-mark" key={name} transform={`translate(${136+k*43} 0) scale(.75)`}><Mark name={name}/></g>)}
             </g>
           </g>
         })}
