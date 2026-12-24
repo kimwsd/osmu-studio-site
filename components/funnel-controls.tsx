@@ -1,5 +1,5 @@
 'use client';
-import {TransferConfirmation} from './transfer-confirmation';
+import {submissionFields,TransferSubmit} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
@@ -140,7 +140,7 @@ const [ready,setReady]=useState(false);
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
-  const form=new FormData(e.currentTarget);
+  const form=submissionFields(e);
   if(insight){
     if(form.get('consent')!=='agree'){
       setError('온라인 접수에는 개인정보 수집·이용 동의가 필요합니다. 이메일로도 문의하실 수 있습니다.');
@@ -207,19 +207,18 @@ const [ready,setReady]=useState(false);
    <label>비교할 경쟁사 이름 또는 주소<input name="competitors" maxLength={350} placeholder="예: 업체명 또는 경쟁사 홈페이지 주소"/></label>
    <label>특히 궁금한 점<textarea name="memo" maxLength={2000} placeholder="예: 검색에는 나오는데 AI가 다른 업체만 추천하는 이유가 궁금합니다."/></label>
   </fieldset>}
- {insight?<><TransferConfirmation/><div className="insight-action">
-  <button className="insight-submit" type="submit" disabled={busy}>{busy?'접수 중…':'제출하기'}</button>
+ {insight?<div className="insight-action">
+  <TransferSubmit className="insight-submit" disabled={busy}>{busy?'접수 중…':'제출하기'}</TransferSubmit>
 
- </div></>:<>
+ </div>:<>
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
- <TransferConfirmation/>
  <div className="fn-material-action">
    {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 업종별 작업 예시 보기</a>}
-   <button className="fn-button" type="submit" disabled={busy||(audit&&!ready)}>{busy?'접수 중…':action}</button>
+   <TransferSubmit className="fn-button" disabled={busy||(audit&&!ready)}>{busy?'접수 중…':action}</TransferSubmit>
  </div></>}{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
@@ -293,7 +292,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   e.preventDefault();
   if(busy||!target)return;
   const form=e.currentTarget;
-  const fields=new FormData(form);
+  const fields=submissionFields(e);
   const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.get('transfer')==='agree'};
   if(!applicant.transfer)return;
   if(!auditApplicant(applicant)){setGateError('업체명과 이메일, 업종, 연락처 형식과 필수 동의를 확인해 주세요.');return}
@@ -346,8 +345,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     <p>진단 및 회신을 위해 입력 정보와 점검 결과를 최대 1년 보관합니다. 필수 동의를 거부하면 진단이 어렵습니다.</p>
     <div><label><input required disabled={busy} type="checkbox" name="consent"/>개인정보 수집·이용 동의 (필수)</label><a href="/privacy/#collection" target="_blank" rel="noreferrer">상세</a></div>
     {gateError&&<p role="alert">{gateError}</p>}
-    <TransferConfirmation/>
-    <button type="submit" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
+    <TransferSubmit disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</TransferSubmit>
 
    </form>
   </dialog>

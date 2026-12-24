@@ -1,5 +1,5 @@
 'use client';
-import {TransferConfirmation} from './transfer-confirmation';
+import {submissionFields,TransferSubmit} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useRef,useState,type FormEvent} from 'react';
 import {type Answers} from '@/lib/journey-checklist';
@@ -14,7 +14,7 @@ export function ChecklistSubmit({answers,email,onEmail,onSent,busy,onBusy,receip
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(lock.current||busy)return;
-  const fields=new FormData(event.currentTarget);
+  const fields=submissionFields(event);
   const address=email.trim();
   if(!fields.has('consent')||fields.get('transfer')!=='agree')return;
   lock.current=true;onBusy(true);setError('');
@@ -43,8 +43,7 @@ export function ChecklistSubmit({answers,email,onEmail,onSent,busy,onBusy,receip
   <label><input type="checkbox" name="consent" required disabled={busy}/>이메일과 18개 답변의 수집·이용에 동의합니다.</label>
   <p><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집·이용 안내 <LinkArrow/></a></p>
   {error&&<p role="alert" className="jc-warning">{error}</p>}
-  <TransferConfirmation/>
-  <button className="jc-primary" disabled={busy} type="submit">{busy?'제출 중…':'완료 · 18개 답변 제출하기'}</button>
+  <TransferSubmit className="jc-primary" disabled={busy}>{busy?'제출 중…':'답변 제출하기'}</TransferSubmit>
 
  </form>;
 }

@@ -167,11 +167,11 @@ for(const path of paths){
  if(path==='/contact/'||path==='/free-audit/'){
   const form=doc.querySelector('form.fn-form');
   assert.ok(form,path);
-  assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,2,path);
+  assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,1,path);
   assert.ok(form.querySelector('input[name=consent][required]'),path);
-  assert.equal(form.querySelectorAll('input[type=checkbox][name=transfer][value=agree][required]').length,1,path);
-  assert.equal(form.querySelectorAll('dialog[data-transfer],input[name=transfer][checked]').length,0,path);
-  assert.doesNotMatch(form.querySelector('.fn-material-action').text,/국외 이전/);
+  assert.equal(form.querySelectorAll('button[type=submit][name=transfer][value=agree]').length,1,path);
+  assert.equal(form.querySelectorAll('dialog[data-transfer],input[name=transfer],a[href="/privacy/transfer/"]').length,0,path);
+  assert.match(form.querySelector('button[name=transfer]').text,/국외 이전에 동의하고/);
   assert.ok(!form.querySelector('.fn-material-action button[aria-haspopup=dialog]'),path);
   assert.equal(form.querySelector('button[type=submit]').hasAttribute('disabled'),path==='/free-audit/',path);
   if(path==='/contact/'){
@@ -179,10 +179,10 @@ for(const path of paths){
   }
   if(path==='/free-audit/'){
    const action=form.querySelector('.fn-material-action');
-   assert.equal(action.text.trim(),'무료 진단 신청하기',path);
+   assert.equal(action.text.trim(),'국외 이전에 동의하고 무료 진단 신청하기',path);
    assert.equal(action.querySelectorAll('a,small').length,0,path);
    assert.ok(form.querySelector('.fn-agreements a[href="/privacy/"]'),path);
-  }else assert.ok(form.querySelector('a[href="/privacy/transfer/"]'),path);
+  }else assert.ok(form.querySelector('a[href="/privacy/#collection"]'),path);
   assert.equal(form.querySelector('textarea[name=memo]').hasAttribute('required'),path==='/contact/',path);
  }
  if(path==='/'){

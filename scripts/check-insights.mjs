@@ -187,9 +187,9 @@ for(const {pathname,href} of pages){
  one('.article-cta a[href="/free-audit/"]');
  one('#insight-inquiry form');
  for(const key of ['site','contact','memo','consent'])one('.insight-form [name="'+key+'"][required]');
- one('.insight-form .insight-submit[type=submit]:not([name])');
- one('.insight-form input[type=checkbox][name=transfer][value=agree][required]');
- one('.insight-form .transfer-line a[href="/privacy/transfer/"]');
+ assert.equal(doc.querySelectorAll('.insight-form input[name=transfer],.insight-form a[href="/privacy/transfer/"],.insight-form dialog[data-transfer]').length,0);
+ one('.insight-form .insight-submit[type=submit][name=transfer][value=agree]');
+ assert.match(one('.insight-form button[name=transfer]').text,/국외 이전에 동의하고/);
  one('.insight-pair input[name=contact]');
  one('.insight-form input[type=radio][name=consent][value=decline]');
 }
