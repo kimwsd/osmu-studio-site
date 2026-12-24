@@ -1,4 +1,5 @@
-import {MarketingPaths} from './marketing-paths';
+import {industryFor} from '@/lib/industry-solutions';
+import {MarketingPaths,IndustrySolution} from './marketing-paths';
 import {DecisionAnswer} from './decision-answer';
 import {SearchBrief} from './search-choices';
 import {CheonanExample} from './cheonan-examples';
@@ -24,6 +25,8 @@ function DirectoryCards({paths}:{paths:string[]}){
 }
 export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
   if(path==='/about')return <AboutStudio/>;
+  const industry=industryFor(path);
+  if(industry)return <IndustrySolution id={industry}/>;
   const slug=path.split('/').pop()!;
   const sector=workCases.find(s=>path==='/solutions/'+s.slug);
   const service=path.startsWith('/services/')?serviceExamples[slug]:undefined;

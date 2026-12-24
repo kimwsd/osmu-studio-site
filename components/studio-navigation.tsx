@@ -30,7 +30,7 @@ const groups: Group[] = [
   {label:'Tool', title:'무료도구', href:'/tools/', entries:[['무료도구 전체 보기','마케팅 진단과 계산 도구 모음','/tools/',SlidersHorizontal],...toolsList.map(([id,title,desc])=>[title,desc,'/tools/'+id+'/',SlidersHorizontal] as const)]},
   {label:'Solution', title:'솔루션', href:'/solutions/', entries:[
     ['솔루션 전체 보기','네 분야의 마케팅 전략과 전환 분석','/solutions/',Layers],
-    ...specialties.map(({id,name,goal})=>[name+' 마케팅',goal+' 전환 분석','/solutions/#'+id,ChartNoAxesCombined] as const),
+    ...specialties.map(({id,name,goal})=>[name+' 마케팅',goal+' 전환 분석','/solutions/'+id+'/',ChartNoAxesCombined] as const),
     ['문제별 솔루션','검색 노출부터 문의 접수까지','/solutions/#by-task',Workflow]]},
   {label:'Work', title:'작업 사례', href:'/work/', entries:[
     ['작업 사례 전체 보기','업종별 적용 서비스와 결과물','/work/',BookOpen],

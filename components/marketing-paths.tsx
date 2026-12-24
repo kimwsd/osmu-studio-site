@@ -1,3 +1,4 @@
+import {industries,type Industry} from '@/lib/industry-solutions';
 import {specialties} from '@/lib/specialties';
 import {Reveal, Trend} from './marketing-trend';
 import {Building2, Scale, ShoppingBag, Stethoscope, Search, MessagesSquare, ScanSearch} from 'lucide-react';
@@ -163,7 +164,7 @@ export function MarketingPaths(){
         <div><h2>우리 고객은 어디에서 멈출까요?</h2>
         <p>환자는 초진 시간, 법률 상담을 원하는 분은 사건 유형, 소비자는 배송일, 기업 구매자는 도입 조건을 먼저 확인합니다. 오스무는 고객이 검색한 질문과 실제 접수 기록을 함께 살펴보고, 결정에 필요한 정보가 빠진 곳을 찾습니다.</p>
         <nav id="by-industry" aria-label="솔루션 찾기">{specialties.map(({id,name,goal})=>
-          <a key={id} href={'#'+id}><strong>{name} 마케팅 ↓</strong><span>{goal}</span></a>
+          <a key={id} id={id} href={'/solutions/'+id+'/'}><strong>{name} 마케팅 ↗</strong><span>{goal}</span></a>
         )}</nav><a className={s.tasks} href="#by-task">문제별 솔루션 보기 ↓</a></div>
         <ArrowGraphic/>
       </div>
@@ -172,22 +173,40 @@ export function MarketingPaths(){
       <h2 data-enter="">검색에서 AI 답변까지<br/>세 가지 전략</h2>
       {benefits.map(([Icon,term,copy])=><div key={term} data-enter=""><Icon size={38} aria-hidden="true"/><h3>{term}</h3><p>{copy}</p></div>)}
     </div>
-    <div className={s.heading} id="field-examples" data-enter="">
-      <div className={s.tag}>OSMU MARKETING CASES</div>
-      <h2 id="by-example">업종별 <em>마케팅 실행 예시</em></h2>
-      <p>고객의 첫 검색부터 예약·상담·구매까지, 오스무가 어떤 화면을 바꾸고 무엇을 측정하는지 살펴보세요.</p>
+    <div className={s.process} data-enter="">
+      <div className={s.tag}>OSMU MARKETING PROCESS</div>
+      <h2>분야별 마케팅 <em>진행 절차</em></h2>
+      <ol>{['목표와 문의 경로 확인','검색과 AI 답변 점검','페이지와 안내 문구 개선','접수 기록과 결과 대조'].map((step,i)=><li key={step}><b>0{i+1}</b>{step}</li>)}</ol>
+      <a className={s.more} href="/insights/category/aeo-geo/">AI 검색·AEO·GEO 인사이트 더 보기 →</a>
+      <a className={s.cta} href="/contact/?service=3eo">분야별 마케팅 문의 ↗</a>
     </div>
-    {specialties.map(({id,name})=>{
-      const t=paths.flatMap(path=>path.tracks).find(track=>track.id===id)!;
-      const counts=samples[id];
-      const rate=(j:number)=>Math.round(counts[j][0]/counts[j][1]*1000)/10;
-      const demo=scenarios[id];
-      const Icon=demo.icon;
-      return <div key={id} id={id} className={s.example}>
+  </div>
+}
+
+export function IndustrySolution({id}:{id:Industry}){
+ const sector=industries[id];
+ const {name}=specialties.find(item=>item.id===id)!;
+ const t=paths.flatMap(path=>path.tracks).find(track=>track.id===id)!;
+ const counts=samples[id];
+ const rate=(j:number)=>Math.round(counts[j][0]/counts[j][1]*1000)/10;
+ const demo=scenarios[id];
+ const Icon=demo.icon;
+ return <article className="fn-section">
+  <div className={s.wrap} id="marketing">
+    <Reveal/>
+    <div className={s.hero}>
+      <a className={s.tag} href="/solutions/">← 업종별 솔루션</a>
+      <h1>{name} 마케팅<br/><em>{sector.headline}</em></h1>
+      <p>{sector.description}</p>
+      <nav className={s.jump} aria-label="페이지 바로가기">
+        <a href="#example">고객 검색 예시 ↓</a><a href="#comparison">개선 전후 ↓</a><a href="#verification">{t.metric} ↓</a><a href="/free-audit/">무료 진단 신청 ↗</a>
+      </nav>
+    </div>
+    <div id="example" className={s.example}>
         <div className={s.story}>
           <div>
             <strong><Icon size={24} aria-hidden="true"/>{name} 마케팅</strong>
-            <h3>{demo.title}</h3>
+            <h2>{demo.title}</h2>
             <p>{demo.lead}</p>
           </div>
           <div className={s.preview}>
@@ -204,6 +223,15 @@ export function MarketingPaths(){
             <p>{copy}</p>
           </li>)}
         </ol>
+        <figure className={s.compare} id="comparison">
+          <figcaption>{name} 마케팅 적용 예시</figcaption>
+          <table>
+            <thead><tr><th scope="col">단계</th><th scope="col">개선 전</th><th scope="col">오스무의 개선안</th></tr></thead>
+            <tbody>{sector.table.map(([step,before,after])=><tr key={step}><th scope="row">{step}</th><td>{before}</td><td>{after}</td></tr>)}</tbody>
+          </table>
+        </figure>
+        <h2 id="verification">{t.stages[2]}, <em>어떻게 확인할까요?</em></h2>
+        <p className={s.explain}>아래는 6주간의 계산 예시입니다. 그래프에서 주차를 선택하면 건수와 비율을 확인할 수 있습니다.</p>
         <div className={s.caseGrid} data-enter="">
           <div className={s.stat}><span>{name} 마케팅 · 6주 계산 예시</span>
             <h3>{t.metric}</h3>
@@ -216,24 +244,20 @@ export function MarketingPaths(){
         <details className={s.row}>
           <summary>오스무 칼럼 · {t.column.heading}</summary>
           <div className={s.column}>
-            <p>{t.search}</p>
-            <p>{t.column.answer}</p>
+
+            <p>{t.search}</p><p>{t.column.answer}</p>
             <div><b>수정 전</b><span>{t.column.before}</span></div>
             <div><b>수정 예시</b><span>{t.column.example}</span></div>
             <p><strong>게시 전 확인</strong>　{t.column.check}</p>
             <a href={'/insights/'+t.column.slug+'/'}>{t.column.read} →</a>
           </div>
         </details>
+        <h2>{name} 마케팅 <em>자주 묻는 질문</em></h2>
+        {sector.faq.map(([q,a])=><details key={q} className={s.row}><summary>{q}</summary><p className={s.explain}>{a}</p></details>)}
         <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{name} 마케팅 문의 ↗</a></div>
 
       </div>
-    })}
-    <div className={s.process} data-enter="">
-      <div className={s.tag}>OSMU MARKETING PROCESS</div>
-      <h2>분야별 마케팅 <em>진행 절차</em></h2>
-      <ol>{['목표와 문의 경로 확인','검색과 AI 답변 점검','페이지와 안내 문구 개선','접수 기록과 결과 대조'].map((step,i)=><li key={step}><b>0{i+1}</b>{step}</li>)}</ol>
-      <a className={s.more} href="/insights/category/aeo-geo/">AI 검색·AEO·GEO 인사이트 더 보기 →</a>
-      <a className={s.cta} href="/contact/?service=3eo">분야별 마케팅 문의 ↗</a>
-    </div>
+    <nav className={s.jump} aria-label="다른 업종 솔루션">{specialties.filter(item=>item.id!==id).map(item=><a key={item.id} href={'/solutions/'+item.id+'/'}>{item.name} 마케팅 ↗</a>)}</nav>
   </div>
+ </article>
 }

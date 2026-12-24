@@ -72,7 +72,7 @@ export function HomeProcess(){
   </li>)}</ol>
   <div className="method-check">
    <div><small>핵심 지표</small><strong>{sample.measure}</strong><p>{sample.formula}</p></div>
-   <a href={'/solutions/#'+field.id}>{field.name} 분석 예시 보기 ↗</a>
+   <a href={'/solutions/'+field.id+'/'}>{field.name} 분석 예시 보기 ↗</a>
   </div>
   <div className="method-more"><p>실제 작업 범위와 결과물은 첫 상담 후 견적서에서 함께 정합니다.</p><a href="/process/">전체 작업 과정 보기 →</a></div>
  </section>

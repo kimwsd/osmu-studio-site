@@ -124,7 +124,7 @@
 .story{grid-template-columns: 43fr 57fr;align-items:center;gap:4cqw;background:radial-gradient(ellipse at 94% 115%,#5476ff,transparent 62%),linear-gradient(115deg,#102557,#244ccc);border-radius:24px;padding:clamp(20px,3.6cqw,52px);color:white}
 .story strong,.preview>div{display:flex;align-items:center;gap:10px}
 .story strong{color:#d3e4ff;font-size:17px}
-.wrap .example .story h3{font-size:clamp(24px,3.1cqw,42px)!important;letter-spacing:-.045em;line-height:1.28!important;margin:18px 0 14px!important;color:white;text-wrap:balance}
+.wrap .example .story h2{font-size:clamp(24px,3.1cqw,42px)!important;letter-spacing:-.045em;line-height:1.28!important;margin:18px 0 14px!important;color:white!important;text-wrap:balance}
 .wrap .story>div:first-child p{color:#e0ebff;font-size:clamp(15px,1.45cqw,18px)}
 .preview{padding:clamp(16px,2.1cqw,30px);border-radius:18px;background:white;box-shadow:0 16px 40px #10255744}
 .preview>div{background:#eef3ff;color:#1b42ae;font-size:14px;line-height:1.5;border-radius:15px;padding:10px 14px;font-weight:650}
@@ -142,4 +142,25 @@
  .wrap .steps{gap:8px}
  .steps h4{margin:6px 0}
  .row summary{gap:12px;line-height:1.5}
+}
+
+.wrap .hero h1 em{text-wrap:balance}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.wrap .jump a{padding:12px 17px;border:1px solid #cddaf9;border-radius:12px;font-weight:700;font-size:15px;color:#153888;text-decoration:none}
+.wrap .hero .jump a:last-child,.wrap .jump a:is(:hover,:focus-visible){background:#244cda;color:white}
+.wrap .compare{margin:38px 0 52px}
+.compare figcaption{font-size:clamp(22px,2.3cqw,32px);font-weight:800;letter-spacing:-.045em;margin-bottom:18px}
+.compare table{min-width:0;width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+.compare th,.compare td{padding:18px 16px;border-bottom:1px solid #d9e2f4;font-size:clamp(15px,1.4cqw,18px);line-height:1.6;overflow-wrap:anywhere}
+.compare thead th{background:#122858;color:white}
+.compare thead th:first-child{width:20%}
+.compare td:last-child{background:#eef4ff;color:#143c9a;font-weight:650}
+.wrap p.explain{padding:14px 0 24px;font-size:16px}
+.wrap .row+.row{margin-top:8px}
+.wrap .row+h2{margin-top:56px}
+@container(max-width:620px){
+ .wrap .jump{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+ .wrap .jump a{text-align:center;padding:12px 4px;font-size:14px}
+ .wrap .compare th,.wrap .compare td{padding:12px 6px;font-size:14px;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+ .compare thead th:first-child{width:23%}
 }

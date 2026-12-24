@@ -1,3 +1,4 @@
+import {industryFor,industries} from './industry-solutions';
 import {positioning,specialties} from './specialties';
 import {searchIntents} from './search-intents';
 import {searchTitle,searchDescription} from './search-snippets';
@@ -40,6 +41,8 @@ export function graph(isHome:boolean,isAbout=false){
 
 export function discoveryGraph(path:string) {
  if(!corePaths.includes(path)||path==='/about'||path==='/faq'||path==='/services')return null;
+ const key=industryFor(path);
+ const industry=key&&industries[key];
  const metadata=funnelMeta(path);
  const title=metadata.title;
  if(!title||typeof title==='string'||!('absolute' in title)||!title.absolute)return null;
@@ -54,8 +57,12 @@ export function discoveryGraph(path:string) {
  const listed=path==='/insights'||category?articles.filter(a=>!category||a.category===categoryName):[];
  const crumbs=parent?[['홈','/'],parent,[name,path+'/']]:[];
  return {'@context':'https://schema.org','@graph':[
-  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(searchIntents[path]?{keywords:searchIntents[path][0]}:{}),...(path==='/cheonan'||path==='/contact'?{about:{'@id':baseUrl+'/#organization'},dateModified:'2026-12-23'}:{}),...(path==='/solutions/brand-check'?{mainEntity:{'@id':url+'#service'}}:{}),...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
+  ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(searchIntents[path]?{keywords:searchIntents[path][0]}:{}),...(path==='/cheonan'||path==='/contact'?{about:{'@id':baseUrl+'/#organization'},dateModified:'2026-12-23'}:{}),...(industry||path==='/solutions/brand-check'?{mainEntity:{'@id':url+'#service'}}:{}),...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),
   ...(path==='/solutions/brand-check'?[{'@type':'Service','@id':url+'#service',url,name:'홈페이지 GEO 진단',description:metadata.description,provider:{'@id':baseUrl+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}}]:[]),
+  ...(industry?[
+    {'@type':'Service','@id':url+'#service',url,name,description:industry.description,provider:{'@id':baseUrl+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}},
+    {'@type':'FAQPage','@id':url+'#faq',mainEntity:industry.faq.map(([question,text])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text}}))}
+  ]:[]),
   ...(parent?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:baseUrl+href}))}]:[])
  ]};
 }

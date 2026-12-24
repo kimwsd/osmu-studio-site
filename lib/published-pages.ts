@@ -1,3 +1,4 @@
+import {industries} from './industry-solutions';
 import {searchOffers} from './search-offers';
 import edition from './edition-index.json';
 import scenarios from '../scripts/work-scenarios.json';
@@ -19,6 +20,7 @@ export const publishedMeta:Record<string,{title:string;description:string}>={
   '/resources':{title:'실무 자료와 가이드',description:'서비스 선택과 웹사이트 점검에 필요한 자료를 모았습니다.'},
   ...Object.fromEntries(insightCategories.map(([slug,label])=>['/insights/category/'+slug,{title:label+' 인사이트',description:categoryGuides[slug].description}])),
   '/work':{title:'업종별 작업 사례',description:'고객 문의 한 건을 따라가며 견적 검토표, 예약 회신, 광고 비교표 등 결과물 예시와 준비 자료, 비용과 일정을 정하는 기준을 살펴보세요.'},
+  ...Object.fromEntries(Object.entries(industries).map(([id,{title,description}])=>['/solutions/'+id,{title,description}])),
   '/solutions':{title:'솔루션',description:'검색·광고·문의 운영 과제와 업종에 맞는 솔루션을 찾아보세요.'},
   '/services/consulting':{title:'마케팅 컨설팅',description:'고객 질문과 현재 운영 자료를 바탕으로 우선순위와 실행 범위를 정합니다.'},
   '/process':{title:'일하는 방식',description:'상담부터 설계·실행·검수까지 오스무스튜디오의 작업 과정을 확인하세요.'},

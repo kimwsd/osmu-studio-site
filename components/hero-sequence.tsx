@@ -73,7 +73,7 @@ export function HeroSequence(){
        <a href="#vision">마케팅 서비스 살펴보기 ↓</a>
        <ul className="os-audiences" aria-label="업종별 마케팅">
         {audiences.map(({name, Icon,id,goal})=>
-          <li key={name}><a href={'/solutions/#'+id} aria-label={name+' 마케팅 · '+goal}>
+          <li key={name}><a href={'/solutions/'+id+'/'} aria-label={name+' 마케팅 · '+goal}>
             <Icon size={28} strokeWidth={1.8} aria-hidden="true"/>
             <strong>{name}</strong>
             <span>마케팅</span></a>

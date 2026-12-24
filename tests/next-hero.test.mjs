@@ -19,7 +19,7 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
   const audiences = hero.querySelectorAll('.os-audiences li');
   assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);
-  assert.deepEqual(audiences.map(item=>item.querySelector('a').getAttribute('href')),['/solutions/#clinic','/solutions/#legal','/solutions/#b2c','/solutions/#b2b']);
+  assert.deepEqual(audiences.map(item=>item.querySelector('a').getAttribute('href')),['/solutions/clinic/','/solutions/legal/','/solutions/b2c/','/solutions/b2b/']);
   for(const item of audiences){
     assert.ok(item.querySelector('svg[aria-hidden=true]'));
     assert.equal(item.querySelector('span').text,'마케팅');

@@ -38,7 +38,7 @@ function IndustryWalkthrough(){
       <div><b>01</b><div><h3>고객이 검색한 질문</h3><p>“{s.question}”</p></div></div>
       <div><b>02</b><div><h3>{s.goal} 전 망설이는 이유</h3><p>{ex.before}</p></div></div>
       <div><b>03</b><div><h3>오스무가 바꾸는 부분</h3><p>{s.work}</p></div></div>
-      <a href={'/solutions/#'+s.id}>{s.name} 마케팅 자세히 보기 <ArrowUpRight size={17}/></a>
+      <a href={'/solutions/'+s.id+'/'}>{s.name} 마케팅 자세히 보기 <ArrowUpRight size={17}/></a>
      </div>
      <div className="mx-preview">
       <div className="mx-device">

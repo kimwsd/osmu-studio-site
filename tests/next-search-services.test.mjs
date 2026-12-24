@@ -72,7 +72,7 @@ test('service overview connects each sector to its process, cases and diagnosis'
   const solutions=await page('/solutions/');
   for(const id of ['clinic','legal','b2c','b2b']){
     assert.ok(show.querySelector('button[aria-controls="flow-'+id+'"]'));
-    assert.ok(show.querySelector('#flow-'+id+' a[href="/solutions/#'+id+'"]'));
+    assert.ok(show.querySelector('#flow-'+id+' a[href="/solutions/'+id+'/"]'));
     assert.ok(solutions.querySelector('#'+id),id);
   }
   for(const href of links(show,'.mx-cases a, .mx-cards a'))assert.ok((await page(href)).querySelector('h1'));
@@ -80,8 +80,15 @@ test('service overview connects each sector to its process, cases and diagnosis'
 
 test('solutions directory prioritizes only the four specialty destinations',async()=>{
  const doc=await page('/solutions/');
- assert.deepEqual(links(doc,'#by-industry a'),['#clinic','#legal','#b2c','#b2b']);
+ assert.deepEqual(links(doc,'#by-industry a'),['/solutions/clinic/','/solutions/legal/','/solutions/b2c/','/solutions/b2b/']);
  assert.equal(doc.querySelectorAll('main a[href^="/solutions/industries/"]').length,0);
  assert.ok(doc.querySelector('#by-task'));
- for(const href of links(doc,'#by-industry a'))assert.equal(doc.querySelectorAll(href).length,1);
+ assert.equal(doc.querySelector('#comparison'),null);
+ for(const href of links(doc,'#by-industry a')){
+   const detail=await page(href);
+   assert.equal(detail.querySelectorAll('main h1').length,1);
+   assert.equal(detail.querySelectorAll('#comparison tbody tr').length,3);
+   assert.ok(detail.querySelector('link[rel=canonical]').getAttribute('href').endsWith(href));
+   assert.ok(detail.querySelector('#verification'));
+ }
 });

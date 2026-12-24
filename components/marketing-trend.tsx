@@ -6,6 +6,8 @@ import s from './marketing-paths.module.css';
 export function Reveal(){
   const marker=useRef<HTMLSpanElement>(null);
   useEffect(()=>{
+    const legacy=document.getElementById(location.hash.slice(1));
+    if(legacy instanceof HTMLAnchorElement&&legacy.matches('#by-industry a'))location.replace(legacy.href);
     const root=marker.current?.parentElement;
     if(!root||!('IntersectionObserver' in window))return;
     const observer=new IntersectionObserver(entries=>{
