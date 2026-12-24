@@ -8,7 +8,7 @@
 .page-audit>.fn-form label{font-size:16px}
 .pa-entry{display:flex;gap:10px}
 .page-audit .pa-entry input:not([type=checkbox]){font-size:16px;font-weight:400;min-height:52px;padding:12px 15px}
-.page-audit .pa-entry input:focus-visible{outline:2px solid #b41c1c;outline-offset:2px}
+.page-audit .pa-entry input:focus-visible{outline:2px solid #3359e8;outline-offset:2px}
 .page-audit .pa-entry button{flex:none;min-width:142px;min-height:52px}
 .page-audit #pa-tip,.page-audit .pa-site{font-size:14px;color:#565656;margin:0}
 .page-audit [role=alert]{color:#9d282b;background:#fff6f4;border-radius:10px;padding:14px 18px}
