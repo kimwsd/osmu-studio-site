@@ -80,7 +80,10 @@ export const articles:Article[]=(missingEditorial.length?[...missingEditorial,..
  ...a,
  ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle
    ?{...ga4LeadEditorial,modified:Date.parse(a.modified||a.date)>Date.parse(ga4LeadEditorial.modified)?a.modified||a.date:ga4LeadEditorial.modified}:{}),
- blocks:a.blocks?.map(block=>block.type==='links'&&block.text?{...block,text:block.text.split('\n').map(line=>{
+ blocks:a.blocks?.filter(block=>!(
+  a.slug==='skincare-refill-price-ai-report' && block.type==='links' &&
+  ['customer-search-beauty-index','refill-7','nv-beauty-18'].includes(block.id)
+ )).map(block=>block.type==='links'&&block.text?{...block,text:block.text.split('\n').map(line=>{
   const at=line.indexOf(' | ');
   return at<0?line:line.slice(0,at+3)+canonicalContentHref(line.slice(at+3));
  }).join('\n')}:block),

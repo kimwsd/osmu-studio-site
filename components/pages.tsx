@@ -110,7 +110,6 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
      {!priority&&<DecisionAnswer path={'/insights/'+slug}/>}
      <p className="article-edit-note">본문의 예시는 적용 방법을 설명하기 위한 자료입니다. 실제 성과를 제시하는 경우에는 대상·기간·측정 근거를 별도로 표시합니다.</p>
      <section className="sources">
-      {a.sources.length>0&&<><h2>참고 자료</h2><ul>{a.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.name} <ArrowUpRight size={13}/></a></li>)}</ul></>}
       <p>이 글은 실무 판단을 돕는 안내이며 검색 순위나 AI 인용을 보장하지 않습니다.</p>
      </section>
      <nav className="article-cta insight-links" aria-label="관련 실무 가이드">
