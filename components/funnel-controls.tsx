@@ -26,7 +26,7 @@ function projectMemo(data:FormData){
 }
 
 type Magnet=keyof typeof resources;
-export type AuditContext={url:string;checks:{name:string;state:'확인'|'주의'|'누락';detail:string}[]};
+export type AuditContext={url:string;partial?:string;checks:{name:string;state:'확인'|'주의'|'누락';detail:string}[]};
 export function DeckButton({children='소개서 받기'}:{children?:React.ReactNode}){
  return <button type="button" className="fn-button alt" onClick={()=>window.dispatchEvent(new Event('osmu-deck'))}>{children}</button>;
 }
@@ -255,6 +255,13 @@ function nextAction(check:Check){
   case '대표 주소':return '같은 내용이 여러 주소로 열리는지 확인하고 검색에 보여줄 대표 주소를 canonical 태그에 지정하세요.';
   case '대표 제목 H1':return check.state==='누락'?'본문에 페이지의 핵심 주제를 설명하는 H1 제목을 추가하세요.':'페이지를 대표하는 제목은 H1으로 두고 하위 섹션 제목은 H2와 H3로 구분해 보세요.';
   case '구조화 데이터':return check.state==='누락'?'본문과 일치하는 조직·서비스 정보가 있다면 JSON-LD로 제공할 수 있는지 검토하세요.':'구조화 데이터의 JSON 문법과 본문에 표시된 정보가 일치하는지 확인하세요.';
+  case 'XML 사이트맵':return 'robots.txt에 적힌 사이트맵이나 /sitemap.xml이 공개 XML 목록으로 열리는지 확인하세요.';
+  case 'robots.txt':return '도메인 루트의 /robots.txt에 검색 로봇 규칙과 사이트맵 주소가 있는지 확인하세요.';
+  case 'HTTPS 연결':return '보안 인증서와 HTTPS 자동 이동을 확인하세요.';
+  case '모바일 화면 설정':return '모바일 기기 폭에 맞도록 viewport 메타 태그를 추가하세요.';
+  case '색인 제한':return '검색에 공개하려는 페이지라면 noindex 설정이 의도된 것인지 확인하세요.';
+  case '공유 미리보기':return '공유할 때 표시할 제목, 설명, 이미지를 Open Graph 태그에 지정하세요.';
+  case '이미지 대체 텍스트':return '정보가 있는 이미지는 설명을 쓰고 장식용 이미지에는 빈 alt 속성을 넣으세요.';
   default:return '상세 결과를 열어 실제 페이지 내용과 비교해 보세요.';
  }
 }
@@ -277,16 +284,16 @@ function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
   }
  },[request]);
  return <section className="pa-result" aria-label="온페이지 점검 결과">
-  <h2 ref={title} tabIndex={-1}>{result.checks.length}개 항목 중 {result.checks.length-issues.length}개 확인</h2>
+  <h2 ref={title} tabIndex={-1}>{result.partial?'공개 파일 점검 결과':result.checks.length+'개 항목 중 '+(result.checks.length-issues.length)+'개 확인'}</h2>
   <p className="pa-site">{result.url}</p>
   <div className="pa-advice">
-   <strong>{first?first.name+'부터 확인하세요':'이제 실제 검색 결과와 비교해 보세요'}</strong>
-   <p>{first?nextAction(first):'고객이 자주 묻는 질문을 구글과 ChatGPT에 입력해 보세요. 브랜드 이름과 공식 페이지가 함께 나오는지 확인하세요.'}</p>
+   <strong>{result.partial|| (first?first.name+'부터 확인하세요':'이제 실제 검색 결과와 비교해 보세요')}</strong>
+   <p>{result.partial?'본문은 진단할 수 없어 robots.txt와 사이트맵 접근 결과만 표시합니다. 다른 공개 페이지를 입력하거나 전문가 검토를 신청해 주세요.':first?nextAction(first):'고객이 자주 묻는 질문을 구글과 ChatGPT에 입력해 보세요. 브랜드 이름과 공식 페이지가 함께 나오는지 확인하세요.'}</p>
   </div>
-  <p className="pa-scope">입력한 페이지의 HTML을 점검했습니다. 실제 검색 순위와 AI 인용 여부는 별도로 확인해야 합니다.</p>
-  <details className="pa-checks">
+  <p className="pa-scope">실제 검색 순위와 AI 인용 여부는 별도로 확인해야 합니다.</p>
+  <details className="pa-checks" open>
    <summary>항목별 결과 보기 · {issues.length?'검토 필요 '+issues.length+'개':'모두 확인'}</summary>
-   <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}{c!==first&&c.state!=='확인'&&<p>{nextAction(c)}</p>}</dd></div>)}</dl>
+   <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}{(result.partial||c!==first)&&c.state!=='확인'&&<p>{nextAction(c)}</p>}</dd></div>)}</dl>
   </details>
   <div className="pa-followup">
    <h3>전문가에게 검토를 맡기시겠어요?</h3>
@@ -348,7 +355,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     input.value=retry.href;
     input.form?.requestSubmit();
    }}>{retry.hostname} 주소로 다시 진단하기 →</button>}
-   {busy&&<p className="pa-loading" role="status">페이지 제목, 설명, 대표 주소, H1, 구조화 데이터를 확인하고 있습니다.</p>}
+   {busy&&<p className="pa-loading" role="status">페이지 정보와 robots.txt, 사이트맵을 확인하고 있습니다.</p>}
   {result&&<AuditResult result={result} reset={reset}/>}
  </div>;
 }
