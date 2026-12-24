@@ -1,6 +1,7 @@
 'use client';
+import {confirmTransfer,TransferConfirmation} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
-import {useEffect,useId,useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
 import {auditAddressHint,auditUrl,withoutWww} from '@/lib/audit-url';
 import {readAttribution} from '@/lib/attribution';
@@ -124,10 +125,8 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
  useEffect(()=>{if(project&&!insight&&!briefRead.current){briefRead.current=true;setCalculatorBrief(takeCalculatorBrief())}},[project,insight]);
  const audit=kind==='contact';
  const needsApplicant=kind==='deck'||audit;
- const noticeId=useId();
- const formRef=useRef<HTMLFormElement>(null);
- const confirmTransfer=useRef<HTMLDialogElement>(null);
- const [ready,setReady]=useState(false);
+const formRef=useRef<HTMLFormElement>(null);
+const [ready,setReady]=useState(false);
  useEffect(()=>{if(audit&&done)document.getElementById('audit-request')?.scrollIntoView({block:'start'})},[audit,done]);
  useEffect(()=>{
   if(!audit)return;
@@ -149,23 +148,13 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
       return;
     }
     if(!String(form.get('memo')||'').trim()){setError('문의 내용을 적어주세요.');return}
-    const dialog=confirmTransfer.current;
-    if(!dialog?.open||form.get('transfer')!=='agree'){
-      setError('');
-      if(dialog&&!dialog.open)dialog.showModal();
-      return;
-    }
-    dialog.close();
-  }
-  if(form.get('transfer')!=='agree'){
-    setError('국외 이전 안내를 확인한 뒤 아래 제출 버튼을 눌러주세요.');
-    return;
   }
   if(material && String(form.get('site')||'').trim()){
     const website=auditUrl(form.get('site'));
     if(!website){setError(auditAddressHint);return}
     form.set('site',website.href);
   }
+  if(!confirmTransfer(e))return;
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:insight?form.get('consent')==='agree':form.has('consent'),transfer_consent:form.get('transfer')==='agree'};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id,project&&briefAttached&&calculatorBrief&&String(form.get('memo')||'').includes(calculatorBrief.summary)?{tool_id:calculatorBrief.tool,result_type:calculatorBrief.result,recommended_service:calculatorBrief.service}:undefined);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
@@ -221,27 +210,17 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   </fieldset>}
  {insight?<div className="insight-action">
   <button className="insight-submit" type="submit" disabled={busy} aria-haspopup="dialog">{busy?'접수 중…':'제출하기'}</button>
-  <dialog ref={confirmTransfer} aria-labelledby="inquiry-confirm-title" className="insight-confirm">
-   <h3 id="inquiry-confirm-title">문의 제출 전 확인</h3>
-   <p>입력하신 정보는 Vercel을 거쳐 싱가포르의 Supabase에 최대 1년간 보관되며, 미국의 Resend가 이메일 발송을 처리합니다.</p>
-   <p><a href="/privacy/transfer/" target="_blank" rel="noreferrer">처리 업체와 이전 항목·보관 기간 확인 <LinkArrow/></a></p>
-   <p>국외 이전에 동의하지 않으시면 취소 후 <a href={'mailto:'+business.email}>{business.email}</a>으로 직접 문의하실 수 있습니다.</p>
-   <div>
-    <button type="button" onClick={()=>confirmTransfer.current?.close()}>취소</button>
-    <button type="submit" name="transfer" value="agree" disabled={busy}>국외 이전에 동의하고 제출</button>
-   </div>
-  </dialog>
+
  </div>:<>
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
-   <p>{purpose} 접수 기록은 최대 1년간 보관합니다.{audit&&<span id={noticeId}> 신청 버튼을 누르면 접수 정보의 국외 이전에 동의합니다.</span>}</p>
+   <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
  <div className="fn-material-action">
    {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 업종별 작업 예시 보기</a>}
-   {!audit&&<a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 대상·항목·보관 기간 및 거부 안내 <LinkArrow/></a>}
-   <button className="fn-button" type="submit" name="transfer" value="agree" disabled={busy||(audit&&!ready)} aria-describedby={audit?noticeId:undefined}>{busy?'접수 중…':audit?action:'국외 이전에 동의하고 '+action}</button>
- </div></>}{error&&<p role="alert">{error}</p>}</form>
+   <button className="fn-button" type="submit" aria-haspopup="dialog" disabled={busy||(audit&&!ready)}>{busy?'접수 중…':action}</button>
+ </div></>}<TransferConfirmation/>{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
@@ -314,8 +293,9 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   e.preventDefault();
   if(busy||!target)return;
   const form=e.currentTarget;
-  const fields=new FormData(form);
-  const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.has('transfer')};
+  const fields=new FormData(form,(e.nativeEvent as SubmitEvent).submitter);
+  const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.get('transfer')==='agree'};
+  if(!confirmTransfer(e))return;
   if(!auditApplicant(applicant)){setGateError('업체명과 이메일, 업종, 연락처 형식과 필수 동의를 확인해 주세요.');return}
   setGateError('');setBusy(true);
   try{
@@ -365,9 +345,9 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     </fieldset>
     <p>진단 및 회신을 위해 입력 정보와 점검 결과를 최대 1년 보관합니다. 필수 동의를 거부하면 진단이 어렵습니다.</p>
     <div><label><input required disabled={busy} type="checkbox" name="consent"/>개인정보 수집·이용 동의 (필수)</label><a href="/privacy/#collection" target="_blank" rel="noreferrer">상세</a></div>
-    <div><label><input required disabled={busy} type="checkbox" name="transfer"/>국외 이전 동의 (필수)</label><a href="/privacy/transfer/" target="_blank" rel="noreferrer">이전 항목·보관 기간</a></div>
     {gateError&&<p role="alert">{gateError}</p>}
-    <button type="submit" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
+    <button type="submit" aria-haspopup="dialog" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
+    <TransferConfirmation/>
    </form>
   </dialog>
   {retry&&<button type="button" className="pa-retry" onClick={()=>{
