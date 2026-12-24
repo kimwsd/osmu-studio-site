@@ -53,7 +53,7 @@ export function Deliverables(){
     {examples.map((ex,i)=><article key={ex.slug} aria-label={ex.sector+' 결과물 예시'}>
      <div className="od-sky">
       <div className="od-phone">
-       <div className="od-status">9:41<i/>● ▰</div>
+       <div className="od-status" aria-hidden="true"><i/></div>
        <div className="od-query"><Search size={14}/>{ex.query}</div>
        <small>{ex.sector}　/　작성 예시</small>
        <strong>{ex.title}</strong>

@@ -17,7 +17,7 @@
 .od-sky {background:radial-gradient(ellipse at 90% 74%,white 2%,transparent 40%),radial-gradient(ellipse at 0% 63%,white 6%,transparent 36%),linear-gradient(#b5dfff,#effaff 75%,#9bc4fa);border-radius:24px;display:flex;justify-content:center;overflow:hidden;position:relative;height:430px;padding-top:34px;box-sizing:border-box}
 .od-sky:after {content:'';position:absolute;inset:85% 0 0;background:linear-gradient(transparent,#81ade946);pointer-events:none}
 .od-phone {box-sizing:border-box;width:min(88%,292px);height:520px;border-radius:38px;border:6px solid #0b101a;background:linear-gradient(#fafdff,#e7effb);padding:12px 15px;color:#132140;box-shadow:0 0 0 2px #939fb2,0 16px 32px #22497340}
-.od-status {display:flex;align-items:center;justify-content:space-between;font:700 11px Arial;margin:0 6px 20px}
+.od-status {display:flex;align-items:center;justify-content:center;margin:0 6px 20px}
 .od-status i {width:72px;height:19px;border-radius:16px;background:#0b101a}
 .od-query {background:white;border:1px solid #d5e2f8;border-radius:22px;color:#3b4c68;font-size:13px;line-height:1.4;padding:10px;gap:5px;margin-bottom:18px}
 .od-phone small {display:block;font-size:12px;color:#204ac8;font-weight:650}
