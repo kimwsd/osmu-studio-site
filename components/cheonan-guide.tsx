@@ -7,7 +7,7 @@ export function CheonanGuide(){
   <header>
    <nav aria-label="현재 위치"><a href="/">홈</a> / <a href="/about/">오스무스튜디오 소개</a> / <span aria-current="page">천안 가이드</span></nav>
    <h1>천안 마케팅 대행사 선택 가이드</h1>
-   <p>{business.name} ({business.englishName})는 충남 천안시 서북구 불당동에 소재한 SEO·AEO·GEO 마케팅 대행사입니다. 홈페이지 제작과 구글·네이버 검색 최적화, AI 답변 검수, 문의 분석을 진행합니다. 의뢰 전에는 고객이 검색한 뒤 완료해야 할 행동부터 정해 보세요.</p>
+   <p>{business.name} ({business.englishName})는 충남 천안시 서북구 불당동에 소재한 병의원·법률·B2C·B2B 전문 마케팅 대행사입니다. 홈페이지 제작과 구글·네이버 검색 최적화, AI 답변 검수, 문의 분석을 진행합니다. 의뢰 전에는 고객이 검색한 뒤 완료해야 할 행동부터 정해 보세요.</p>
   </header>
   <DecisionAnswer path="/cheonan"/>
   <h2>제조사와 매장의 검색 경로는 어떻게 다를까요?</h2>

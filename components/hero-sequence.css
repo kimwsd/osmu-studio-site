@@ -8,15 +8,15 @@
 .os-intro::before{content:"";position:absolute;inset:0 2.6%;border-inline:1px solid #142f9012;pointer-events:none}
 .os-signature{position:relative;z-index:1;margin:auto;width:min(94%,1000px)}
 .os-signature .os-wordmark{display:block;width:134px;height:auto;filter:brightness(0);margin:0 auto 20px}
-.os-home .os-signature h2{margin:0;font:600 clamp(36px,4.15vw,76px)/1.15 Paperlogy,system-ui,sans-serif;letter-spacing:-.065em;color:#0a1735;word-break:keep-all}
+.os-home .os-signature h1{margin:0;font:600 clamp(36px,4.15vw,76px)/1.15 Paperlogy,system-ui,sans-serif;letter-spacing:-.065em;color:#0a1735;word-break:keep-all}
 .os-home .os-signature>p{margin:17px auto 22px;font-size:clamp(15px,1.1vw,19px);color:#495978;line-height:1.55;letter-spacing:-.035em}
-.os-signature h2 span{color:#3359e8}
+.os-signature h1 span{color:#3359e8}
 .os-break{display:none}
 .os-signature .os-audiences {
   display:grid; grid-template-columns:repeat(4,1fr); max-width:510px;
   margin:0 auto 24px; padding:0; list-style:none;
 }
-.os-audiences li {
+.os-audiences li a {
   display:grid; grid-template-columns:auto auto; align-items:center; justify-content:center;
   gap:3px 10px; line-height:1.25; text-align:left; letter-spacing:-.02em;
 }
@@ -26,7 +26,7 @@
 .os-audiences span {font-size:13px; color:#526482}
 @media(max-width:560px){
   .os-signature .os-audiences {width:94%; margin-bottom:20px}
-  .os-audiences li {grid-template-columns:1fr; justify-items:center}
+  .os-audiences li a {grid-template-columns:1fr; justify-items:center}
   .os-audiences svg {grid-row:auto; width:24px; height:24px; margin-bottom:3px}
   .os-audiences strong {font-size:14px}
   .os-audiences span {font-size:12px}
@@ -60,7 +60,7 @@
 @keyframes os-spin{to{transform:rotate(360deg)}}
 @keyframes os-float{50%{transform:translateY(-8px)}}
 @media(max-width:680px){
-  .os-home .os-signature h2{font-size:8vw;line-height:1.28}
+  .os-home .os-signature h1{font-size:8vw;line-height:1.28}
   .os-home .os-signature>p{font-size:14px;margin:14px auto 18px}
   .os-break{display:block}
   .os-signature .os-wordmark{width:114px}
@@ -83,8 +83,8 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .os-contact {background
 body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline:2px solid #244fe9}
 .os-home .os-intro{background:white;padding-top:calc(var(--promo-height) + var(--osmu-bar-height) + clamp(68px,9svh,118px));padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .os-intro:before{display:none}
-.os-home .os-signature>h2{color:#111216;font-size:clamp(38px,3.85vw,66px);font-weight:700;line-height:1.16}
-.os-home .os-signature>h2 span{color:inherit}
+.os-home .os-signature>h1{color:#111216;font-size:clamp(38px,3.85vw,66px);font-weight:700;line-height:1.16}
+.os-home .os-signature>h1 span{color:inherit}
 .os-home .os-signature>p{color:#51565e}
 .os-signature .os-wordmark{width:124px;margin-bottom:22px}
 .os-network {position:absolute;pointer-events:none;width:clamp(1040px,100%,1650px);aspect-ratio:1;left:50%;top:calc(var(--promo-height) + var(--osmu-bar-height) + 315px);transform:translate(-50%,-50%);mask-image:linear-gradient(black calc(50% + 305px),transparent calc(50% + 400px))}
@@ -155,7 +155,7 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline
  .orbit-track:nth-child(5){width:145%!important}
  .os-tile{--d:clamp(29px,8.4vw,36px)}
  .os-home .os-intro{padding-top:calc(var(--promo-height) + var(--osmu-bar-height) + 84px)}
- .os-home .os-signature>h2{font-size:clamp(27px,7.6vw,40px);margin-top:28px}
+ .os-home .os-signature>h1{font-size:clamp(27px,7.6vw,40px);margin-top:28px}
  .os-signature .os-wordmark{width:98px}
  .signal-stack{margin-top:36px}
  .signal-note{padding:12px;gap:9px}
@@ -175,3 +175,9 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg{co
  .os-network:before{content:"";position:absolute;inset:-1%;border-radius:50%;border:1px solid #eff0f2}
 }
 @media(min-width:801px) and (max-width:850px){.orbit-track:nth-child(3){display:none}}
+
+.os-intro .os-audiences li a{color:inherit;text-decoration:none}
+.os-intro .os-audiences li a:is(:hover,:focus-visible) strong{color:#214ce2;text-decoration:underline}
+.os-home .os-signature>h1{font-size:clamp(34px,3.65vw,62px);text-transform:none}
+@media(max-width:800px){.os-home .os-signature>h1{font-size:clamp(25px,7.75vw,42px)}}
+@media(max-width:360px){.os-home .os-signature>p{font-size:13px}}

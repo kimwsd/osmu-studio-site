@@ -1,3 +1,4 @@
+import {SpecialtyLinks} from './specialty-links';
 import {CitationStudy} from './citation-study';
 import {LinkArrow} from './link-arrow';
 import {business,officialChannels} from '@/lib/business';
@@ -17,12 +18,13 @@ export function BuyerJourney(){
 export function AboutStudio(){
   return <article className="fn-section fn-page customer-about">
     <header className="studio-lead"><p>{business.name} · {business.englishName}</p>
-     <h1>고객이 검색한 질문을<br/><em>문의할 이유</em>로 바꿉니다.</h1>
-     <p>오스무스튜디오는 천안에서 전국 기업과 일하는 SEO·AEO·GEO 마케팅 대행사입니다. 고객이 구글과 네이버에서 우리 회사를 찾고, AI 답변에서 정확한 정보를 얻고, 홈페이지에서 견적이나 예약을 요청할 수 있도록 돕습니다.</p>
+     <h1>병의원·법률·B2C·B2B<br/><em>전문 마케팅 대행사</em></h1>
+     <p>오스무스튜디오는 천안에서 전국의 병의원, 법률사무소, 소비자 브랜드와 기업을 대상으로 마케팅을 대행합니다. 고객이 검색하고 비교할 때 필요한 정보를 홈페이지와 콘텐츠에 담고, 광고를 보고 온 사람이 실제로 예약하거나 문의했는지 확인합니다.</p>
      <nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#client-fit">어떤 일을 맡길 수 있나요? ↓</a><a href="/services/">서비스 비교 <LinkArrow/></a><a href="#company-info">회사 정보와 연락처 ↓</a></nav>
     </header>
-    <section className="studio-method" id="client-fit">
-     <h2>제품을 검색한 고객이 견적을 요청하기까지</h2>
+    <div id="client-fit"><SpecialtyLinks/></div>
+    <section className="studio-method">
+     <h2>B2B 마케팅 예시 · 제품 검색부터 견적 요청까지</h2>
      <p>예를 들어 제조사에 “알루미늄 부품 50개도 제작하나요?”라는 문의가 반복된다고 해보겠습니다. 오스무는 이 질문 하나를 따라가며 네 곳을 확인합니다.</p>
      <div>{[
       ['SEO','검색 결과에 제품이 보이나요?','구매자가 쓰는 재질·수량 표현으로 검색합니다. 제품 페이지가 빠졌다면 수집 설정과 제목, 내부 링크를 고칩니다.','주소별 진단표','3eo'],
@@ -44,8 +46,8 @@ export function AboutStudio(){
      <a href="/free-audit/"><h3>문제부터 찾고 싶어요</h3><p>대표 페이지와 실제 검색어를 보내주세요. 경쟁사 노출과 AI 출처, 모바일 문의 경로를 보고 우선순위를 짚어드립니다.</p><strong>무료 진단 신청 →</strong></a>
      <a href="/contact/"><h3>맡길 일이 정해졌어요</h3><p>원하는 결과물과 희망 일정을 알려주시면 필요한 자료와 견적 범위를 확인해 회신합니다.</p><strong>프로젝트 문의 →</strong></a>
     </div><a href="/pricing/">비용 산정 기준 보기 →</a>　<a href="/solutions/ad-leads/">광고와 실제 문의 대조 방법 →</a></section>
-    <section className="fn-row"><h2>천안에서 전국 기업과 어떻게 일하나요?</h2>
-      <div><p>오스무스튜디오의 사무실은 충남 천안시 서북구 불당동 크리스탈프라자 8층에 있습니다. 첫 상담에서는 사업장 소재지와 실제 고객이 검색하는 지역을 나눠 봅니다. 전국에 납품하는 제조사는 제품명과 규격을, 방문이 필요한 매장은 지역과 이용 조건을 먼저 확인합니다.</p>
+    <section className="fn-row"><h2>천안에서 전국 고객과 어떻게 일하나요?</h2>
+      <div><p>오스무스튜디오의 사무실은 충남 천안시 서북구 불당동 크리스탈프라자 8층에 있습니다. 첫 상담에서는 사업장 소재지와 실제 고객이 검색하는 지역을 나눠 봅니다. 병의원과 법률사무소는 방문 가능한 지역과 상담 시간, B2C 쇼핑몰은 배송 조건, 전국에 납품하는 B2B 기업은 제품명과 규격을 먼저 확인합니다.</p>
       <p>상담을 준비하실 때는 <a href="/free-audit/">무료 진단 신청서</a>에 홈페이지 주소와 고객이 실제로 쓰는 검색어를 남겨 주세요. 상담 방식과 일정은 문의 후 함께 정합니다.</p>
       <p>{business.consultation}</p><p><a href={officialChannels.place}>네이버 플레이스에서 사업장 위치 확인</a> · <a href={officialChannels.naver}>네이버 블로그</a> · <a href={officialChannels.instagram}>인스타그램</a></p></div>
     </section>

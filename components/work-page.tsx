@@ -1,3 +1,4 @@
+import {SpecialtyLinks} from './specialty-links';
 import {LinkArrow} from './link-arrow';
 import {EvidenceReport} from './evidence-report';
 
@@ -49,8 +50,9 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   const groups=rows.map(row=>guideFor(row)?.group||'');
   return <section className="fn-section work-index">
-    <header><h1>작업 사례</h1><p>고객이 남긴 질문 하나가 어떤 화면과 문서로 바뀌는지 살펴보세요. 업종별 설계 예시의 수치는 계산을 위한 가정이며, 실제 프로젝트는 별도로 표시합니다.</p></header>
-    <h2 id="blueprints">어디에서 고객이 멈추나요?</h2>
+    <header><h1>작업 사례</h1><p>병의원 예약, 법률 상담, 소비자 구매, 기업 견적 중 우리 고객의 목표를 골라보세요. 업종별 설계 예시의 수치는 계산을 위한 가정이며, 실제 프로젝트는 별도로 표시합니다.</p></header>
+    <SpecialtyLinks/>
+    <h2 id="blueprints">업무별 결과물 예시</h2>
     <CasePicker groups={groups}>{rows.map(row => {
       const {slug,document:doc}=row;
       const guide=guideFor(row);

@@ -7,12 +7,8 @@ import {AuditTool} from './funnel-controls';
 import './page-audit.css';
 import './hero-sequence.css';
 
-const audiences = [
-  {name:'병의원', Icon:Stethoscope},
-  {name:'법률', Icon:Scale},
-  {name:'B2C', Icon:ShoppingBag},
-  {name:'B2B', Icon:Building2}
-];
+import {specialties} from '@/lib/specialties';
+const audiences = specialties.map((item,i)=>({...item,Icon:[Stethoscope,Scale,ShoppingBag,Building2][i]}));
 
 const logos = Object.fromEntries(rows.flatMap(row=>row.items));
 const tracks = [
@@ -59,8 +55,8 @@ export function HeroSequence(){
   return <section className="os-intro" aria-label="오스무스튜디오" data-paused={paused || undefined}>
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
-      <h2>검색과 AI 답변에서<br/><span>브랜드가 발견되도록</span></h2>
-      <p>오스무는 <strong>SEO·AEO·GEO 전문 스튜디오</strong>입니다.<br/>검색엔진과 AI가 이해하기 쉽게<br className="os-break"/> 웹사이트 구조와 콘텐츠를 개선합니다.</p>
+      <h1>병의원·법률·B2C·B2B<br/><span>전문 마케팅 대행사</span></h1>
+      <p>진료 예약과 법률 상담, 상품 구매와 기업 견적까지<br/> <strong>SEO·AEO·GEO</strong>와 광고, 홈페이지를 연결합니다.</p>
       <div className="orbit-actions">
         <details onToggle={e=>{setExpanded(e.currentTarget.open);if(e.currentTarget.open)e.currentTarget.querySelector('input')?.focus({preventScroll:true})}}>
           <summary><span>{expanded?'진단창 닫기':'무료 진단 시작'}</span></summary>
@@ -70,13 +66,13 @@ export function HeroSequence(){
       </div>
       <SignalStack/>
       <div className="orbit-foot">
-       <a href="#vision">업종별 마케팅 서비스 살펴보기 ↓</a>
+       <a href="#vision">마케팅 서비스 살펴보기 ↓</a>
        <ul className="os-audiences" aria-label="업종별 마케팅">
-        {audiences.map(({name, Icon})=>
-          <li key={name}>
+        {audiences.map(({name, Icon,id,goal})=>
+          <li key={name}><a href={'/solutions/#'+id} aria-label={name+' 마케팅 · '+goal}>
             <Icon size={28} strokeWidth={1.8} aria-hidden="true"/>
             <strong>{name}</strong>
-            <span>마케팅</span>
+            <span>마케팅</span></a>
           </li>
         )}
       </ul>

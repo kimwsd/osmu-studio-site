@@ -12,18 +12,19 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.equal(logo.getAttribute('alt'), 'OSMU STUDIO');
   assert.match(await read('/logo.svg'), /viewBox="0 0 241\.98 32\.88"/);
   assert.equal(hero.querySelector('.os-disciplines'),null);
-  assert.match(hero.querySelector('.os-signature h2').text, /검색과 AI 답변에서/);
+  assert.match(hero.querySelector('.os-signature h1').text, /병의원·법률·B2C·B2B\s*전문 마케팅 대행사/);
   assert.ok(hero.querySelector('input[name=url][required]'));
   assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
   const audiences = hero.querySelectorAll('.os-audiences li');
   assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);
+  assert.deepEqual(audiences.map(item=>item.querySelector('a').getAttribute('href')),['/solutions/#clinic','/solutions/#legal','/solutions/#b2c','/solutions/#b2b']);
   for(const item of audiences){
     assert.ok(item.querySelector('svg[aria-hidden=true]'));
     assert.equal(item.querySelector('span').text,'마케팅');
   }
   const network = hero.querySelector('.os-network[aria-hidden=true]');
   assert.equal(network.querySelectorAll('.orbit-track').length,5);
-  assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO 전문 스튜디오/);
+  assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO/);
   assert.deepEqual(hero.querySelectorAll('.signal-note b').map(el=>el.text),['SEO','AEO','GEO']);
   assert.equal(hero.querySelectorAll('.orbit-data img').length,5);
   const tiles = hero.querySelectorAll('[data-platform]');

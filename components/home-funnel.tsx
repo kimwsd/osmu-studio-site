@@ -38,7 +38,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
      <div className="fn-platform-logos" role="group" aria-label="검색·AI 서비스">
        {heroPlatforms.map(([name,src])=><img key={src} loading="lazy" decoding="async" src={src} width={32} height={32} alt={name} title={name}/>)}
      </div>
-     <p>오스무스튜디오(OSMU STUDIO)는 천안에서 전국 기업의 검색 노출을 돕습니다. 구글·네이버 검색부터 AI 답변과 홈페이지, 문의 접수까지 고객이 어디에서 막히는지 확인하고 고칩니다.</p>
+     <p>오스무스튜디오(OSMU STUDIO)는 천안에서 전국 고객과 일하는 병의원·법률·B2C·B2B 전문 마케팅 대행사입니다. 검색과 AI 답변을 점검하고, 홈페이지와 광고를 운영하며, 방문이 예약·상담·구매·영업 기회로 이어졌는지 확인합니다.</p>
      <ChecklistButton/><small><a href="/about/">오스무스튜디오는 어떤 일을 하나요? →</a></small>
    </div>
  </section>

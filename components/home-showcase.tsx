@@ -10,7 +10,7 @@ function HomeServices(){
   return <section id="vision" aria-labelledby="compare-search">
     <div className="home-wrap">
       <header className="home-heading">
-        <h1 id="compare-search">검색 노출부터 <em>AI 답변과 인용까지</em></h1>
+        <h2 id="compare-search">고객이 검색한 순간부터 <em>예약·상담·구매까지</em></h2>
         <a href="/services/">모든 서비스 보기 <LinkArrow/></a>
       </header>
       <ServiceBoard process={

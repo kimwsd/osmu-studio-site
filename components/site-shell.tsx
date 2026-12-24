@@ -1,4 +1,5 @@
 'use client';
+import {positioning} from '@/lib/specialties';
 import {usePathname} from 'next/navigation';
 import {AttributionConsent} from './attribution-consent';
 import {ChecklistButton,DeckButton,FunnelHeader} from './funnel-controls';
@@ -28,7 +29,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
    </div>}</MotionMain>
    {!home&&<PlatformBand/>}
    <footer className="os-footer">
-     <address><strong>{business.name} ({business.englishName})</strong><br/>{business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a><br/><a href={officialChannels.place}>네이버 플레이스 · 위치 확인</a></address>
+     <address><strong>{business.name} ({business.englishName})</strong><br/>{positioning}<br/>{business.address}<br/><a href={'mailto:'+business.email}>{business.email}</a><br/><a href={officialChannels.place}>네이버 플레이스 · 위치 확인</a></address>
      <img src="/logo.svg" alt="오스무스튜디오" width="180" height="30"/>
      <nav aria-label="주요 페이지">
        <a href="/about/">회사소개</a>

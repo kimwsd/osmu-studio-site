@@ -6,7 +6,7 @@ const paths = [
   {
     name:'법률 마케팅',
     tracks:[{
-      label:'법률 상담',
+      id:'legal',label:'법률 상담',
       column:{
         heading:"사무소 소개를 읽어도 상담을 망설이는 이유는 뭘까요?",
         answer:"상담을 고민하는 사람은 내 사건을 맡는지, 첫 통화에서 무엇을 물어볼지 궁금합니다. 첫 화면에서 상담 범위와 준비 절차를 알려주세요.",
@@ -28,7 +28,7 @@ const paths = [
   {
     name:'병의원 마케팅',
     tracks:[{
-      label:'진료 예약',
+      id:'clinic',label:'진료 예약',
       column:{
         heading:"토요일 진료를 보고 전화했는데 왜 예약이 안 될까요?",
         answer:"진료 종료 시각과 초진 접수 마감은 다를 수 있습니다. 토요일 초진을 받는지, 예약이 필요한지부터 구분해 안내하세요.",
@@ -50,7 +50,7 @@ const paths = [
   {
     name:'B2B & B2C 마케팅',
     tracks:[{
-      label:'B2B 기업 영업',
+      id:'b2b',label:'B2B 기업 영업',
       column:{
         heading:"자료 요청은 늘었는데 왜 미팅은 잡히지 않을까요?",
         answer:"검토자가 사내 결재를 받으려면 제품 설명과 함께 도입 조건이 필요합니다. 견적을 받는 데 필요한 정보를 자료 요청 버튼 앞에 두세요.",
@@ -68,7 +68,7 @@ const paths = [
       metric:'미팅 확정률',formula:'미팅을 확정한 기업 ÷ 데모 신청 기업',
       href:'/solutions/b2b-saas/',link:'B2B 도입 상담 흐름'
     },{
-      label:'B2C 소비자 구매',
+      id:'b2c',label:'B2C 소비자 구매',
       column:{
         heading:"검색에서 본 가격이 장바구니에서 왜 달라질까요?",
         answer:"대표 옵션과 실제 선택한 옵션이 다르면 추가 금액이 생길 수 있습니다. 검색 화면에서 본 상품을 직접 담아 가격이 바뀌는 지점을 확인하세요.",
@@ -122,10 +122,10 @@ export function MarketingPaths(){
     <Reveal/>
     <div className={s.hero} data-enter="">
       <div className={s.tag}>분야별 마케팅</div>
-      <h1>고객이 검색한 질문을<br/><em>상담과 구매로 연결합니다.</em></h1>
+      <h1>병의원·법률·B2C·B2B<br/><em>분야별 마케팅 전략</em></h1>
       <div className={s.intro}>
         <div><h2>우리 고객은 어디에서 멈출까요?</h2>
-        <p>병원을 찾는 환자는 초진 시간을, 기업의 구매 담당자는 도입 조건을 먼저 확인합니다. 오스무는 고객이 검색한 질문과 실제 접수 기록을 함께 살펴보고, 결정에 필요한 정보가 빠진 곳을 찾습니다.</p>
+        <p>환자는 초진 시간, 법률 상담을 원하는 분은 사건 유형, 소비자는 배송일, 기업 구매자는 도입 조건을 먼저 확인합니다. 오스무는 고객이 검색한 질문과 실제 접수 기록을 함께 살펴보고, 결정에 필요한 정보가 빠진 곳을 찾습니다.</p>
         <nav aria-label="솔루션 찾기"><a href="#field-examples">분야별 예시 ↓</a><a href="#by-task">해결할 문제 ↓</a><a href="#by-industry">우리 업종 ↓</a><a href="#by-example">적용 예시 ↓</a></nav></div>
         <ArrowGraphic/>
       </div>
@@ -142,9 +142,9 @@ export function MarketingPaths(){
     {paths.flatMap(({name,tracks})=>tracks.map(t=>({name,t}))).map(({name,t},i)=>{
       const counts=samples[i];
       const rate=(j:number)=>Math.round(counts[j][0]/counts[j][1]*1000)/10;
-      return <div key={t.label} className={s.example}>
+      return <div key={t.label} id={t.id} style={{scrollMarginTop:140}} className={s.example}>
         <div className={s.caseGrid} data-enter="">
-          <div className={s.stat}><span>{i<2?name:t.label}</span>
+          <div className={s.stat}><span>{i<2?name:t.label} · 계산 예시</span>
             <h3>{t.metric}</h3>
             <strong>{rate(0)}% → {rate(5)}%</strong>
             <small>1주 대비 6주 +{Math.round((rate(5)-rate(0))*10)/10}%p</small>

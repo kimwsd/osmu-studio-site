@@ -37,7 +37,7 @@ assert.equal(auditTarget.pathname,'/free-audit/');
 assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
 assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
 const searchImprovements={
- '/':{title:'오스무스튜디오 (OSMU STUDIO)',copy:'오스무스튜디오(OSMU STUDIO)는 천안에서 전국 기업',links:['/services/aeo/','/services/geo/','/services/ax/','/tools/audit/','/solutions/brand-check/','/services/3eo/']},
+ '/':{title:'오스무스튜디오 (OSMU STUDIO)',copy:'오스무스튜디오(OSMU STUDIO)는 천안에서 전국 고객과 일하는 병의원·법률·B2C·B2B 전문 마케팅 대행사',links:['/services/aeo/','/services/geo/','/services/ax/','/tools/audit/','/solutions/brand-check/','/services/3eo/']},
  '/solutions/commerce/':{title:'자사몰 광고 솔루션',copy:'자사몰 광고 운영 방식별 선택 기준',links:['/solutions/industries/ecommerce/','/contact/?service=performance']},
  '/services/performance/':{title:'퍼포먼스 마케팅',copy:'실제 결과당 비용과 결과당 비용 목표',links:['/tools/ad-metrics/','/solutions/ad-leads/']},
  '/services/3eo/':{title:'SEO 대행사',copy:'주소별 수집·색인 진단표와 수정 순서',links:['/insights/seo-aeo-geo-difference/','/contact/?service=3eo']},
@@ -200,7 +200,10 @@ for(const path of paths){
   }
   assert.equal(org.address.addressLocality,'천안시');
   assert.ok(org.alternateName.includes('OSMU STUDIO'));
-  assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,5);
+  const questions=graph.find(x=>x['@type']==='FAQPage').mainEntity;
+  assert.equal(questions.length,6);
+  assert.deepEqual(questions.map(q=>q.name),doc.querySelectorAll('#faq details summary').map(el=>el.text.trim()));
+  assert.ok(org.description.includes('병의원·법률·B2C·B2B 전문 마케팅 대행사'));
   assert.equal(doc.querySelectorAll('.fn-situation').length,3);
  }
  if(cms.articles.some(a=>path==='/insights/'+a.slug+'/'))assert.ok(doc.querySelector('.article-cta a[href*="audit"]'),path);

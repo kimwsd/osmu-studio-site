@@ -1,3 +1,4 @@
+import {SpecialtyLinks} from './specialty-links';
 import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {SearchComparison} from './search-choices';
@@ -42,9 +43,9 @@ export function FunnelPage({path}:{path:string}){
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={'/work/'+example[1]+'/'}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <div className="fn-section fn-page"><h1>검색 노출과 AI 답변을 개선하는 서비스</h1><p>검색 결과에 페이지가 나오는지, 질문에 맞는 답이 있는지, AI가 어느 자료를 인용하는지 나눠 봅니다. 가장 먼저 해결할 문제를 골라보세요.</p><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
- if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>AEO·SEO·GEO 견적은 어떻게 정하나요?</h1>
-   <p>진단할 페이지와 질문 수, 비교할 AI 서비스, 실제 수정과 재점검 범위에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
+ if(path==='/services')return <div className="fn-section fn-page"><h1>병의원·법률·B2C·B2B 마케팅 서비스</h1><p>진료 예약, 상담 신청, 구매, 견적 요청 중 어디에서 고객이 멈추나요? 검색과 AI 답변부터 광고, 홈페이지와 문의 접수까지 필요한 부분을 골라 맡길 수 있습니다.</p><SpecialtyLinks/><SearchComparison/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div>;
+ if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>업종별 마케팅 비용은 어떻게 정하나요?</h1>
+   <p>병의원은 진료과와 지점, 법률은 업무 분야, B2C는 상품군, B2B는 제품과 영업 절차를 먼저 확인합니다. SEO·AEO·GEO 진단 범위, 광고 운영과 홈페이지 제작 여부에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
    <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 <LinkArrow/></a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 <LinkArrow/></a></nav>
    </header><div id="paid-scope">{[
  ['유료 정밀 진단','검색어와 AI 답변 정밀 진단','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 정밀 진단 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
@@ -54,7 +55,7 @@ export function FunnelPage({path}:{path:string}){
  if(path==='/contact')return <div className="fn-section fn-contact project-contact">
   <div className="project-intro">
    <h1>프로젝트 문의</h1>
-   <p>검색에 보이고 싶은 페이지 주소와 고객이 자주 묻는 질문을 적어주세요. AI 답변이 부정확했다면 어떤 서비스에서 무엇을 물었는지도 알려주세요.</p>
+   <p>병의원·법률·B2C·B2B 중 해당 분야와 홈페이지 주소, 늘리고 싶은 예약·상담·구매·견적 요청을 알려주세요. 환자 정보나 사건 당사자의 개인정보는 적지 마세요.</p>
    <p><strong>{business.name} ({business.englishName})</strong><br/>{business.address}</p><p>상담 이메일 <a href={'mailto:'+business.email}>{business.email}</a> · <a href={officialChannels.kakao}>카카오톡 공식 채널</a></p><p><a href={officialChannels.place}>네이버 플레이스에서 위치 확인</a> · <a href="/about/#company-info">회사 정보</a><br/>{business.consultation}</p>
    <a className="project-audit" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a>
    <details className="brief-help"><summary>견적 문의 작성 예시</summary><DecisionAnswer path={path}/></details>
@@ -62,7 +63,7 @@ export function FunnelPage({path}:{path:string}){
   <div id="project-brief"><LeadForm kind="project_inquiry"/></div>
  </div>;
  if(path==='/free-audit')return <div className="fn-section fn-contact fa-page"><FreeAuditIntro/><div id="audit-request"><LeadForm kind="contact"/></div></div>;
- if(path==='/insights')return <div className="fn-section"><h1>검색과 AI 답변을 이해하는 실무 가이드</h1>
+ if(path==='/insights')return <div className="fn-section"><h1>업종별 마케팅 인사이트</h1><p>병의원과 법률사무소의 상담 안내부터 B2C 구매, B2B 견적까지 검색·AI 답변과 광고 성과를 확인하는 방법을 소개합니다.</p>
    <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} <LinkArrow/></a>)}
     <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 <LinkArrow/></a></nav>
    <InsightCards items={cards}/><DecisionAnswer path={path}/></div>;

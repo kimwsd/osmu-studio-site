@@ -11,8 +11,8 @@ const scope=[
 export function FreeAuditIntro(){
  return <div className="fa-intro">
   <h1>검색·AI 노출 무료 1차 진단 신청</h1>
-  <p className="fa-lead">우리 브랜드가 검색 결과에 보이나요? AI는 어느 페이지를 근거로 소개하나요?</p>
-  <p>오스무스튜디오가 우리 브랜드와 경쟁사의 노출을 검색어별로 비교합니다. AI가 인용한 페이지와 홈페이지에서 먼저 고칠 부분을 이메일로 보내드립니다.</p>
+  <p className="fa-lead">고객이 검색한 뒤 예약이나 상담, 구매, 견적 요청까지 갈 수 있나요?</p>
+  <p>진료과, 법률 업무 분야, 판매 상품이나 기업용 서비스 중 한 가지를 알려주세요. 오스무가 경쟁사와 검색 노출을 비교합니다. AI가 인용한 페이지와 홈페이지에서 먼저 고칠 부분을 이메일로 보내드립니다.</p>
   <div className="fa-time"><Clock3 size={17} aria-hidden="true"/>영업일 기준 24시간 이내 회신 · 진단 비용 없음</div>
   <a href="#audit-request" className="fa-jump">신청서로 바로 가기 <ArrowDown size={16} aria-hidden="true"/></a>
   <h2>이메일로 받는 진단 결과</h2>
