@@ -38,19 +38,19 @@ export function HeroSequence(){
       <svg viewBox="0 0 900 900" focusable="false" fill="url(#os-glass)" stroke="url(#os-rim)" strokeWidth="2">
         <defs>
           <linearGradient id="os-glass" x1="0%" y1="70%" x2="100%" y2="30%">
-            <stop stopColor="#ff4722"/>
-            <stop offset=".09" stopColor="#ee1906"/>
-            <stop offset=".39" stopColor="#740305"/>
-            <stop offset=".68" stopColor="#200105"/>
-            <stop offset=".9" stopColor="#690000"/>
-            <stop offset="1" stopColor="#ff2409"/>
+            <stop stopColor="#729fff"/>
+            <stop offset=".09" stopColor="#325cff"/>
+            <stop offset=".39" stopColor="#142f90"/>
+            <stop offset=".68" stopColor="#061034"/>
+            <stop offset=".9" stopColor="#16278c"/>
+            <stop offset="1" stopColor="#4572ff"/>
           </linearGradient>
           <linearGradient id="os-rim" x1="0%" y1="10%" x2="90%" y2="90%">
-            <stop stopColor="#ff2914"/>
-            <stop offset=".24" stopColor="#ffad83"/>
-            <stop offset=".56" stopColor="#ff2712"/>
-            <stop offset=".84" stopColor="#a70500"/>
-            <stop offset="1" stopColor="#ff5031"/>
+            <stop stopColor="#739cff"/>
+            <stop offset=".24" stopColor="#d5ebff"/>
+            <stop offset=".56" stopColor="#416fff"/>
+            <stop offset=".84" stopColor="#2144da"/>
+            <stop offset="1" stopColor="#83bcff"/>
           </linearGradient>
         </defs>
         {slices.map(({matrix},index)=>

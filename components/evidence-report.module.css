@@ -1,56 +1,56 @@
 .report{container-type:inline-size;margin:32px auto;width:100%;min-width:0}
-.report .sheet,.report .toggle{background:#f4f1e9;color:#191918;letter-spacing:-.035em;font:500 15px/1.45 Pretendard,Arial,sans-serif;text-align:left;font-variant-numeric:tabular-nums;word-break:keep-all}
+.report .sheet,.report .toggle{background:#f2f5fc;color:#101b33;letter-spacing:-.035em;font:500 15px/1.45 Pretendard,Arial,sans-serif;text-align:left;font-variant-numeric:tabular-nums;word-break:keep-all}
 .report .toggle{border:0;cursor:pointer;padding:18px 20px;width:100%;font-weight:750}
-.report .toggle:hover{background:#ffe4e6}
+.report .toggle:hover{background:#e1eafe}
 .report .sheet{padding:2.4cqw;border-radius:22px}
 .intro,.tools,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.intro{margin:0 1% 2.2cqw;font-size:14px;color:#554e45}
-.intro b{color:#1c1916;font-size:clamp(18px,2.1cqw,26px)}
+.intro{margin:0 1% 2.2cqw;font-size:14px;color:#3d4e70}
+.intro b{color:#101b33;font-size:clamp(18px,2.1cqw,26px)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw}
-.card{background:white;border-radius:20px;padding:clamp(14px,2cqw,28px);display:flex;flex-direction:column;box-shadow:0 4px 16px #55331609;min-width:0}
+.card{background:white;border-radius:20px;padding:clamp(14px,2cqw,28px);display:flex;flex-direction:column;box-shadow:0 4px 16px #12245709;min-width:0}
 .title{font-size:clamp(22px,2.65cqw,34px);font-weight:900;letter-spacing:-.055em;line-height:1.25}
-.title span{color:#df2845;font-size:.7em;letter-spacing:0;margin-right:10px}
-.note,.key,.legend{font-size:13px;color:#625e57;margin-top:7px}
+.title span{color:#3359e8;font-size:.7em;letter-spacing:0;margin-right:10px}
+.note,.key,.legend{font-size:13px;color:#485b7c;margin-top:7px}
 .plot{margin:14px 0;flex:1;display:flex;flex-direction:column;justify-content:center;font-size:clamp(13px,1.33cqw,16px)}
-.foot{font-size:clamp(14px,1.4cqw,17px);font-weight:700;color:#48443d}
+.foot{font-size:clamp(14px,1.4cqw,17px);font-weight:700;color:#37466a}
 .foot label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.foot input{accent-color:#d52340;width:30%;height:26px}
+.foot input{accent-color:#3359e8;width:30%;height:26px}
 .plot svg{width:100%;height:auto;display:block;font:600 15px Arial,sans-serif}
-.compare{display:grid;grid-template-columns:42% 1fr 21%;align-items:center;flex:1;border-bottom:1px solid #eeeae5;font-size:.95em;min-height:48px}
-.compare>div>div{font-size:.9em;color:#635f59}
+.compare{display:grid;grid-template-columns:42% 1fr 21%;align-items:center;flex:1;border-bottom:1px solid #e5eafa;font-size:.95em;min-height:48px}
+.compare>div>div{font-size:.9em;color:#465775}
 .compare>b{text-align:right}
 .axis{position:relative;height:100%;background:linear-gradient(to right,transparent 49.5%,#bbb 49.5% 50.5%,transparent 50.5%)}
-.compare i,.plot td i{display:inline-block;background:#c9c3b6;border-radius:2px}
+.compare i,.plot td i{display:inline-block;background:#a4b4d4;border-radius:2px}
 .compare i{position:absolute;top:30%;height:40%}
 .bars,.match{display:flex;align-items:flex-end;position:relative;justify-content:space-around;height:clamp(160px,17cqw,245px);border-bottom:1px solid #99958e;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#eee calc(25% - 1px) 25%);margin-bottom:23px}
 .bars>div:not(.mean){position:relative;width:5.6%;border-radius:4px 4px 0 0;text-align:center;font-size:clamp(11px,1.2cqw,15px)}
 .bars b,.bars span,.match div b,.match strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 .bars b,.match div b{bottom:101%}
 .bars span,.match strong{top:calc(100% + 5px)}
-.mean{width:100%;position:absolute;border-top:2px dotted #474139}
+.mean{width:100%;position:absolute;border-top:2px dotted #394768}
 .legend{text-align:right}
-.report .sheet .plot table{display:table;width:100%;min-width:0;table-layout:auto;margin:0;border-collapse:collapse;font:inherit;background:#fff;color:#171613}
+.report .sheet .plot table{display:table;width:100%;min-width:0;table-layout:auto;margin:0;border-collapse:collapse;font:inherit;background:#fff;color:#111d36}
 .report .plot table thead{display:table-header-group;position:static}
 .report .plot table tbody{display:table-row-group}
 .report .plot table tr{display:table-row;background:none}
-.report .plot table tr.tint{background:#ffe5e9}
-.report .plot table :is(td,th){display:table-cell;font:inherit;text-align:right;width:auto;white-space:nowrap;padding:.78em .14em;border:0;border-bottom:1px solid #ddd9d0;background:transparent;color:inherit;letter-spacing:-.035em}
+.report .plot table tr.tint{background:#e3ecff}
+.report .plot table :is(td,th){display:table-cell;font:inherit;text-align:right;width:auto;white-space:nowrap;padding:.78em .14em;border:0;border-bottom:1px solid #d9e1f5;background:transparent;color:inherit;letter-spacing:-.035em}
 .report .plot table :is(td,th):first-child{text-align:left}
 .report .plot table :is(th,tr:first-child td){font-weight:750}
 .report .plot table td:before{display:none}
 .report .plot table.raw :is(td,th){padding:.28em .1em;font-size:clamp(11px,1.2cqw,14px)}
-.plot td i{height:.7em;margin-right:5px;background:#e63b56}
+.plot td i{height:.7em;margin-right:5px;background:#3359e8}
 .tools,.actions{font-size:13px}
-.report .sheet :is(button,select){background:#f4f2ed;color:#201e19;font:inherit;border:none;padding:5px 9px;border-radius:6px;cursor:pointer;min-height:34px}
+.report .sheet :is(button,select){background:#edf2fd;color:#201e19;font:inherit;border:none;padding:5px 9px;border-radius:6px;cursor:pointer;min-height:34px}
 .report .sheet button:disabled{color:#706e68;cursor:default}
-.report .sheet button:first-child{margin-right:auto;color:#aa112b}
+.report .sheet button:first-child{margin-right:auto;color:#1e3fa9}
 .report :is(input,button,select):focus-visible{outline:3px solid #125aaf;outline-offset:2px}
 .match{margin:20px 0 32px;height:clamp(175px,18cqw,260px);padding-inline:4%}
-.match>div{height:100%;width:33%;position:relative;display:flex;flex-direction:column;background:#c1bbae}
+.match>div{height:100%;width:33%;position:relative;display:flex;flex-direction:column;background:#a8bae1}
 .match span{display:grid;place-items:center;font-size:.9em;line-height:1.1;text-align:center}
-.match span:nth-child(2){background:#ffdadf}
-.match span:nth-child(3){background:#dedad0}
-.match>b{align-self:center;text-align:center;color:#c41b37}
+.match span:nth-child(2){background:#bed3ff}
+.match span:nth-child(3){background:#d7e2f8}
+.match>b{align-self:center;text-align:center;color:#284bc2}
 .key{margin:18px 1% 0}
 @container(max-width:780px){
  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -72,13 +72,13 @@
 
 /* Isolate the numeric columns from editorial tables and mobile stacked rows. */
 .report .sheet .plot table{table-layout:auto!important;min-width:0!important}
-.report .sheet .plot table thead{width:auto;height:auto;clip-path:none;background:#f4f2ec!important;color:#34332e!important}
-.report .sheet .plot table :is(td,th){width:auto!important;min-width:0!important;white-space:nowrap!important;color:#23221f!important}
+.report .sheet .plot table thead{width:auto;height:auto;clip-path:none;background:#eaf0fa!important;color:#2c3955!important}
+.report .sheet .plot table :is(td,th){width:auto!important;min-width:0!important;white-space:nowrap!important;color:#142347!important}
 .report .sheet .plot table:not(.raw){table-layout:fixed!important}
 .report .sheet .plot table:not(.raw) thead th:first-child{width:29%!important}
 .report .sheet .plot table:not(.raw) thead th:last-child{width:31%!important}
 .report .sheet .plot table:not(.raw) td i{max-width:calc(100% - 4.8em)}
-.report .plot table thead th{background:#f4f2ec!important}
+.report .plot table thead th{background:#eaf0fa!important}
 .bars b{z-index:1;background:white}
 @container(max-width:390px){
  .report .sheet .plot table:not(.raw){font-size:clamp(10px,3.8cqw,13px)}

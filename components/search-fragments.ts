@@ -1,11 +1,11 @@
 // Orthographic data layers. Seed once so reversing the scroll retraces each fragment.
 type Fragment = {
   x: number; z: number; level: number; size: number; height: number;
-  light: number; drift: number; bit: string; red: boolean; depth: number;
+  light: number; drift: number; bit: string; accent: boolean; depth: number;
 };
 const anchors = [[-6, -1], [1, -6], [5, 4]];
 const white = ['#44464a','#7c7e83','#b2b5ba','#e5e7e9','#fff'];
-const red = '#ff3434';
+const accent = '#598dff';
 const pitch = .065;
 const gap = .52;
 
@@ -34,7 +34,7 @@ export function makeFragments() {
           height: anchor ? .09 : outside ? .012 : high ? .045 + n * .06 : .012 + n * .016,
           light: high || anchor ? 4 : Math.min(4, Math.floor(n*4) + (level === 1 ? 1 : 0)),
           drift: 1 + random()*3, bit: digit ? (n > .5 ? '1' : '0') : '',
-          red: signal || anchor, depth: 0
+          accent: signal || anchor, depth: 0
         });
       }
     }
@@ -78,7 +78,7 @@ export function paintFragments(c: CanvasRenderingContext2D, layers: Fragment[][]
         line(u,v,u+20*pitch*cos,v+20*pitch*sin*tilt);
       }
       if (index) {
-        c.strokeStyle = red;
+        c.strokeStyle = accent;
         for (const [a,b] of anchors) {
           const [x,y] = project(a*pitch,b*pitch,level);
           line(x,y,x,y+gap);
@@ -100,10 +100,10 @@ export function paintFragments(c: CanvasRenderingContext2D, layers: Fragment[][]
       const frontX=x+a+u, frontY=y+b+v;
       const leftX=x-a+u, leftY=y-b+v, rightX=x+a-u, rightY=y+b-v;
       if (t.height*r>1.5) {
-        side(leftX,leftY,frontX,frontY,t.height,t.red?'#af1218':'#585a60');
-        side(frontX,frontY,rightX,rightY,t.height,t.red?'#6d0b0e':'#2b2c30');
+        side(leftX,leftY,frontX,frontY,t.height,t.accent?'#3359e8':'#585a60');
+        side(frontX,frontY,rightX,rightY,t.height,t.accent?'#173094':'#2b2c30');
       }
-      c.fillStyle = t.red ? red : white[t.light];
+      c.fillStyle = t.accent ? accent : white[t.light];
       c.beginPath();c.moveTo(x-a-u,y-b-v);c.lineTo(leftX,leftY);
       c.lineTo(frontX,frontY);c.lineTo(rightX,rightY);c.fill();
     }
@@ -113,12 +113,12 @@ export function paintFragments(c: CanvasRenderingContext2D, layers: Fragment[][]
   if (!focus) return;
   const points = anchors.map(([x,z]) => project(x*pitch,z*pitch,gap+.09));
   const [x,y] = points[0];
-  c.globalAlpha=focus;c.strokeStyle=c.fillStyle=red;c.lineWidth=2/r;
+  c.globalAlpha=focus;c.strokeStyle=c.fillStyle=accent;c.lineWidth=2/r;
   for (const [u,v] of points.slice(1)) {
     c.beginPath();c.moveTo(x,y);
     c.quadraticCurveTo((x+u)*.5+.14,(y+v)*.5-.49,u,v);
-    c.strokeStyle='#41000088';c.lineWidth=4/r;c.stroke();
-    c.strokeStyle=red;c.lineWidth=2/r;c.stroke();
+    c.strokeStyle='#09194288';c.lineWidth=4/r;c.stroke();
+    c.strokeStyle=accent;c.lineWidth=2/r;c.stroke();
   }
   for (const [u,v] of points) {
     c.globalAlpha=focus*.25;c.beginPath();c.arc(u,v,Math.max(9/r,.062),0,Math.PI*2);c.fill();

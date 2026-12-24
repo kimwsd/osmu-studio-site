@@ -9,7 +9,7 @@
   grid-template-columns: 46% 54%;
   align-items: center;
   padding-block: calc(var(--promo-height) + var(--osmu-bar-height)) var(--foot);
-  background: #070707;
+  background: #090f21;
 }
 .os-signature {
   padding-left: var(--gutter);
@@ -22,7 +22,7 @@
   gap: 14px;
   font: 500 clamp(11px, .86vw, 16px)/1 Arial, sans-serif;
   letter-spacing: .16em;
-  color: #f6f4f2;
+  color: #f7f9ff;
 }
 .os-wordmark {
   display: block;
@@ -34,7 +34,7 @@
 }
 .os-intro .os-signature p {
   margin: 0;
-  color: #e1dfdd;
+  color: #dce5ff;
   font: 400 clamp(18px, 1.55vw, 36px)/1.6 Paperlogy, sans-serif;
   letter-spacing: -.045em;
   word-break: keep-all;
@@ -45,7 +45,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: radial-gradient(ellipse closest-side, #45070066 0%, transparent 100%);
+  background: radial-gradient(ellipse closest-side, #142f9066 0%, transparent 100%);
 }
 .os-lens svg {
   display: block;
@@ -68,9 +68,9 @@
   font-size: 11px;
   cursor: pointer;
 }
-.os-scroll svg {color: #ff4329}
+.os-scroll svg {color: #83bcff}
 .os-intro-controls .os-skip-film {display: none; color: #bbb}
-.os-intro-controls :is(a,button):is(:hover,:focus-visible) {color: #ff634d}
+.os-intro-controls :is(a,button):is(:hover,:focus-visible) {color: #83bcff}
 
 @media screen and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
   .os-intro .os-skip-film {display: flex}

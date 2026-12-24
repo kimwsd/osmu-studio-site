@@ -1,5 +1,5 @@
 /* Shared interior layout. Keep the original h1 and the Korean reading column. */
-.os-inner{--wrap:min(1550px,100% - 2 * var(--edge));--rule:#292929;--light:#bcbcbc;--accent:#ff5656}
+.os-inner{--wrap:min(1550px,100% - 2 * var(--edge));--rule:#292929;--light:#bcbcbc;--accent:#82acff}
 .os-inner .os-mast{
   padding:calc(112px - var(--osmu-bar-height)) var(--edge) 0;
   font-size:min(8.5vw,190px);line-height:.86;letter-spacing:-.02em;
@@ -38,13 +38,13 @@
 .os-inner .os-cover h1,.os-inner .work-article>header h1{letter-spacing:-.055em;line-height:1.24}
 .os-inner .fn-row{border-color:#ccc}
 .os-inner .fn-row>h2{line-height:1.36}
-.os-inner .fn-row :is(a:not(.fn-button)):hover{color:#af1717}
+.os-inner .fn-row :is(a:not(.fn-button)):hover{color:#1e3fa9}
 .os-inner .fn-row summary{padding-block:14px}
 .os-inner .fn-section details{scroll-margin-top:90px}
 .os-inner[data-group=work] .os-mast{padding-bottom:0}
 .os-inner .work-article>header{
   padding-top:42px;
-  background:#070707;color:white;box-shadow:0 0 0 100vmax #070707;
+  background:#090f21;color:white;box-shadow:0 0 0 100vmax #090f21;
   clip-path:inset(0 -100vmax);padding-bottom:44px
 }
 .os-inner .work-article>header :is(h1,p){color:white}
@@ -52,7 +52,7 @@
 .os-inner .work-article>header p{color:#ccc}
 .os-inner :is(.calc-board,.desk-editor,.audit-page,.tool-page){--fn-lav:#f2f2f2}
 .os-inner :is(.desk-editor,.calc-board,.audit-page,.tool-page) :is(input:not([type=checkbox],[type=radio]),textarea,select){border-radius:12px}
-.os-inner .fn-success,.os-inner[data-index] .fn-section .fn-success :is(h3,p){color:#171717;background:white}
+.os-inner .fn-success,.os-inner[data-index] .fn-section .fn-success :is(h3,p){color:#111d36;background:white}
 
 /* Project enquiry */
 .os-inner[data-group=contact] .os-mast{
@@ -69,7 +69,7 @@
 .project-intro a:hover{color:white}
 #project-brief{width:min(100%,840px);margin:auto;scroll-margin-top:90px;--inset:40px}
 #project-brief .fn-form{
-  gap:36px;border:0;border-top:3px solid #db2727;border-radius:16px;
+  gap:36px;border:0;border-top:3px solid #3359e8;border-radius:16px;
   margin:0;box-shadow:0 18px 50px #0004;padding:0 var(--inset);grid-template-columns:minmax(0,1fr)
 }
 #project-brief .brief-bar,#project-brief .fn-material-action{
@@ -92,25 +92,25 @@
   color:#515151;background:white;font-size:14px;cursor:pointer;transition:background-color .18s,border-color .18s
 }
 #project-brief .fn-chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-#project-brief .fn-chips label:hover{border-color:#db2727}
-#project-brief .fn-chips label:has(:checked){border-color:#db2727;color:#181818;background:#fce8e8}
-#project-brief .fn-chips label:has(:focus-visible){outline:2px solid #171717;outline-offset:3px}
+#project-brief .fn-chips label:hover{border-color:#3359e8}
+#project-brief .fn-chips label:has(:checked){border-color:#3359e8;color:#181818;background:#e5eeff}
+#project-brief .fn-chips label:has(:focus-visible){outline:2px solid #111d36;outline-offset:3px}
 #project-brief .brief-choice{position:relative}
-#project-brief .fn-chips button{position:absolute;right:0;top:-37px;cursor:pointer;color:#ac2020;text-decoration:underline;font-size:13px;min-height:43px}
+#project-brief .fn-chips button{position:absolute;right:0;top:-37px;cursor:pointer;color:#1e3fa9;text-decoration:underline;font-size:13px;min-height:43px}
 #project-brief :is(.brief-team,.fn-project-pair){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 #project-brief .fn-project-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 #project-brief :is(input:not([type=radio],[type=checkbox]),textarea){
   color:#15171d;font:400 15px/1.55 Paperlogy,sans-serif;letter-spacing:-.02em;
-  min-height:53px;padding:13px 16px;border-radius:12px;border:1px solid #cbcbcb;background:#f7f7f7
+  min-height:53px;padding:13px 16px;border-radius:12px;border:1px solid #cbcbcb;background:#f2f5fc
 }
 #project-brief .fn-form textarea{min-height:152px}
 #brief-example{margin:-24px 0 0;color:#626262;font-size:13px}
 #project-brief :is(input,textarea)::placeholder{color:#707070}
-#project-brief .fn-agreements :is(label,input){accent-color:#cb2020}
+#project-brief .fn-agreements :is(label,input){accent-color:#284bc2}
 #project-brief .fn-material-action{border:0;border-top:1px solid #ddd;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 #project-brief .fn-material-action a{font-size:12px;color:#555;line-height:1.6}
 #project-brief .fn-material-action .brief-work{grid-row:1/3;text-decoration:none}
-.brief-work span{display:block;font:500 11px/2 Arial,sans-serif;letter-spacing:.15em;color:#ba2020}
+.brief-work span{display:block;font:500 11px/2 Arial,sans-serif;letter-spacing:.15em;color:#284bc2}
 #project-brief .fn-material-action .fn-button{grid-area:1/2;justify-self:end;font-size:13px;min-height:44px;padding:12px 24px}
 #project-brief .fn-material-action .fn-button:after{content:'→';margin-left:10px}
 #project-brief [role=alert]{color:#a71a1a}
@@ -131,9 +131,9 @@
 }
 
 /* Service directory */
-.os-inner[data-group=services][data-index] .os-mast{background:#db2727;font-size:10.5vw;padding:calc(176px - var(--osmu-bar-height)) var(--edge) 26px}
+.os-inner[data-group=services][data-index] .os-mast{background:#3359e8;font-size:10.5vw;padding:calc(176px - var(--osmu-bar-height)) var(--edge) 26px}
 .os-inner[data-group=services][data-index]>.fn-page>h1:first-child{
-  clip-path:inset(-1px -100vmax 0);margin:0;padding:0 0 clamp(32px,4vw,64px);background:#bd1e21;color:white;box-shadow:0 0 0 100vmax #bd1e21;
+  clip-path:inset(-1px -100vmax 0);margin:0;padding:0 0 clamp(32px,4vw,64px);background:#284bc2;color:white;box-shadow:0 0 0 100vmax #284bc2;
   max-width:16em;font-size:clamp(24px,2.68vw,55px);line-height:1.5;text-wrap:balance
 }
 .os-inner[data-group=services][data-index]>.fn-page>h1+p{color:#ccc;margin:0;padding-top:36px;max-width:54em}
@@ -150,7 +150,7 @@
 .service-list summary i{grid-area:1/2/3/3;width:56px;aspect-ratio:1;border:1px solid #565656;border-radius:50%;display:grid;place-items:center;color:#eee}
 .service-list summary i:before,.service-list summary i:after{content:'';width:18px;height:1.5px;grid-area:1/1;background:currentColor}
 .service-list summary i:after{transform:rotate(90deg)}
-.service-list details[open] i,.service-list summary:hover i{border-color:#db2727;color:var(--accent)}
+.service-list details[open] i,.service-list summary:hover i{border-color:#3359e8;color:var(--accent)}
 .service-list details[open] summary i:after{transform:none}
 .service-answers{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;padding-bottom:40px}
 .service-answers>div{border-top:1px solid #272727;padding-top:18px}
@@ -178,11 +178,11 @@ html:has(.os-inner){scroll-padding-bottom:16px}
 
 /* Directory intros and reading surfaces */
 .os-inner[data-index] .os-mast>span::after {
-  content:"";display:inline-block;width:.14em;height:.14em;margin-left:.065em;background:#ff5148
+  content:"";display:inline-block;width:.14em;height:.14em;margin-left:.065em;background:#82acff
 }
 .os-inner[data-index][data-group=services] .os-mast>span::after {background:#fff}
 .os-inner[data-index]:is([data-group=tools],[data-group=solutions],[data-group=insights],[data-group=work]) {
-  background:#f6f6f4;color:#181818;--accent:#bc1e21;--fn-ink:#181818;--fn-line:#d1d1ce;--muted:#515151;
+  background:#f6f6f4;color:#181818;--accent:#284bc2;--fn-ink:#181818;--fn-line:#d1d1ce;--muted:#515151;
   --wrap:min(1376px,100% - 2 * var(--edge))
 }
 .os-inner[data-index]:is([data-group=tools],[data-group=solutions],[data-group=insights],[data-group=work])>.fn-section {
@@ -219,12 +219,12 @@ html:has(.os-inner){scroll-padding-bottom:16px}
 .os-inner[data-index] .fn-grid .fn-card {
   display:flex;flex-direction:column;align-items:start;min-width:0;padding:clamp(22px,2.2vw,36px);
   background:white;border:1px solid #dededb;border-radius:10px;min-height:0;
-  color:#191919;box-shadow:0 3px 8px #14141404;overflow-wrap:anywhere
+  color:#131e34;box-shadow:0 3px 8px #14141404;overflow-wrap:anywhere
 }
 .os-inner[data-index] .fn-grid .fn-card:is(:hover,:focus-visible) {border-color:var(--accent)}
 .os-inner[data-index] .fn-grid .fn-card :is(h2,h3) {
   margin:0 0 12px;font-size:clamp(19px,1.55vw,25px);line-height:1.45;
-  letter-spacing:-.04em;text-wrap:pretty;max-width:100%;color:#1a1a1a
+  letter-spacing:-.04em;text-wrap:pretty;max-width:100%;color:#152241
 }
 .os-inner[data-index] .fn-grid .fn-card p {color:#515151;font-size:16px;line-height:1.72;margin:0}
 .os-inner[data-index] .fn-grid .fn-card small {margin-bottom:12px;color:var(--accent);line-height:1.6}

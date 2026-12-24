@@ -78,26 +78,26 @@ function Charts({p}:{p?:Profile}) {
       <Card id="01" title={p?'주별 기준 충족 건수':'주별 매출 추이'} note={p?'52주 · 단위 건':'52주 · 단위 만원'}
         foot={<label>{week}주 · {n(values[week-1])}{p?'건':'만원'} {week>=8&&' / 8주 평균 '+n(avg[week-1],1)}
           <input aria-label="주차별 수치 확인" type="range" min="1" max="52" value={week} onChange={e=>setWeek(+e.target.value)}/></label>}>
-        <svg viewBox="0 0 440 190" role="img" aria-label="회색 주별 수치와 빨간색 8주 이동 평균">
-          {[low,(low+high)/2,high].map(v=><g key={v}><path d={'M44 '+y(v)+'h375'} stroke="#dddcd6"/><text x="39" y={y(v)+4} textAnchor="end">{n(v)}</text></g>)}
+        <svg viewBox="0 0 440 190" role="img" aria-label="회색 주별 수치와 파란색 8주 이동 평균">
+          {[low,(low+high)/2,high].map(v=><g key={v}><path d={'M44 '+y(v)+'h375'} stroke="#d8deed"/><text x="39" y={y(v)+4} textAnchor="end">{n(v)}</text></g>)}
           {[0,12,25,38,51].map(i=><text key={i} x={x(i)} y="176" textAnchor="middle">{i+1}주</text>)}
-          <polyline points={line(values,0)} fill="none" stroke="#a69f93" strokeWidth="2"/>
-          <polyline points={line(avg,7)} fill="none" stroke="#ec3951" strokeWidth="3.5"/>
+          <polyline points={line(values,0)} fill="none" stroke="#8796b2" strokeWidth="2"/>
+          <polyline points={line(avg,7)} fill="none" stroke="#3359e8" strokeWidth="3.5"/>
           <path d={'M'+x(week-1)+' 22V151'} stroke="#383736" strokeDasharray="3 4"/>
-          <circle cx={x(week-1)} cy={y(values[week-1])} r="5" fill="#df1937"/>
-          <text x="416" y="14" textAnchor="end" fill="#bd1832">━ 8주 이동 평균</text>
+          <circle cx={x(week-1)} cy={y(values[week-1])} r="5" fill="#3359e8"/>
+          <text x="416" y="14" textAnchor="end" fill="#284bc2">━ 8주 이동 평균</text>
         </svg>
       </Card>
       <Card id="02" title="주요 지표 증감률" note="41–44주 → 49–52주 · 각 4주 합산 기준" foot="이전 값 대비 증감률 · 왼쪽은 감소, 오른쪽은 증가">
         {metrics.map(([name,k,u])=>{
           const d=delta(before[k],after[k]);
           return <div key={k} className={s.compare}><div><b>{name}</b><div>{n(before[k],1)} → {n(after[k],1)}{u}</div></div>
-          <div className={s.axis}><i style={{width:Math.abs(d??0)/scale*48+'%',...((d??0)<0?{right:'50%'}:{left:'50%',background:'#ee415a'})}}/></div><b>{signed(d)}</b></div>
+          <div className={s.axis}><i style={{width:Math.abs(d??0)/scale*48+'%',...((d??0)<0?{right:'50%'}:{left:'50%',background:'#3359e8'})}}/></div><b>{signed(d)}</b></div>
         })}
       </Card>
       <Card id="03" title={p?'주별 기준 충족률':'주별 광고비 대비 매출'} note={label+' (%) · 41–52주'} foot={pivot+41+'주에 전주 대비 '+n(Math.abs(changes[pivot-1]),1)+'%p '+(changes[pivot-1]>0?'상승':'하락')}>
         <div className={s.bars}>
-          {bars.map((v,i)=><div key={i} style={{height:v/max*79+'%',background:i===pivot?'#ef435c':'#d5d1c7'}}><b>{n(v)}</b><span>{41+i}</span></div>)}
+          {bars.map((v,i)=><div key={i} style={{height:v/max*79+'%',background:i===pivot?'#3359e8':'#bdc9e1'}}><b>{n(v)}</b><span>{41+i}</span></div>)}
           <div className={s.mean} style={{bottom:mean/max*79+'%'}}/>
         </div><div className={s.legend}>┄ 12주 통합 {label} {n(mean,1)}%</div>
       </Card>
@@ -123,7 +123,7 @@ function Charts({p}:{p?:Profile}) {
             return <span key={g} style={{flexGrow:v}}>{g} {v}</span>
           })}<strong>로그 합계</strong></div>
           <b>+{diff}건<br/>{signed(delta(after.hits,after.logged))}</b>
-          <div style={{height:after.hits/after.logged*100+'%',background:'#202020'}}><b>{n(after.hits)}</b><strong>{p?'충족 건수':'확정 주문'}</strong></div>
+          <div style={{height:after.hits/after.logged*100+'%',background:'#142347'}}><b>{n(after.hits)}</b><strong>{p?'충족 건수':'확정 주문'}</strong></div>
         </div>
       </Card>
     </div>

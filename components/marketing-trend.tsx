@@ -29,10 +29,10 @@ export function Trend({label,counts}:{label:string;counts:number[][]}){
       {[0,25,50,75,100].map(v=><g key={v} transform={'translate(0,'+(193-1.68*v)+')'}>
         <path d="M48 0H598" stroke="#ddd"/><text x="41" y="6" textAnchor="end">{v}</text>
       </g>)}
-      <polyline className={s.trace} points={points.map(p=>p.x+','+p.y).join(' ')} pathLength="1" fill="none" stroke="#e62626" strokeWidth="3"/>
-      <path d={'M'+point.x+' '+point.y+'V193'} stroke="#be1f1f" strokeDasharray="4 5"/>
+      <polyline className={s.trace} points={points.map(p=>p.x+','+p.y).join(' ')} pathLength="1" fill="none" stroke="#3359e8" strokeWidth="3"/>
+      <path d={'M'+point.x+' '+point.y+'V193'} stroke="#284bc2" strokeDasharray="4 5"/>
       {points.map(({x,y},i)=><g key={i}>
-        <circle cx={x} cy={y} r={i===active?8:4} stroke="#e62626" strokeWidth="3" fill={i===active?'#e62626':'white'}/>
+        <circle cx={x} cy={y} r={i===active?8:4} stroke="#3359e8" strokeWidth="3" fill={i===active?'#3359e8':'white'}/>
         <text x={x} y="222" textAnchor="middle">{i+1}주</text>
       </g>)}
     </svg>

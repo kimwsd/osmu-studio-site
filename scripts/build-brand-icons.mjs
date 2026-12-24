@@ -2,13 +2,25 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-// Raster compatibility icons are derived from the supplied, unchanged SVG.
-const source = new URL('../public/favicon.svg', import.meta.url);
+// The approved mark has its own clear space. Keep the same proportions on every device.
 const publicDir = new URL('../public/', import.meta.url);
-const sizes = [16, 32, 48];
-const images = await Promise.all(sizes.map(size => sharp(fileURLToPath(source))
-  .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .png().toBuffer()));
+const source = await fs.readFile(new URL('../assets/brand/favicon-source.png',import.meta.url));
+const mark = await sharp(source).resize(192,192,{fit:'contain',background:'#00000000'}).png().toBuffer();
+const icon = (radius) => Buffer.from(
+  '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="192" viewBox="0 0 192 192">'+
+  '<rect width="192" height="192" rx="'+radius+'" fill="white"/>'+
+  '<image width="192" height="192" xlink:href="data:image/png;base64,'+mark.toString('base64')+'"/></svg>'
+);
+// A light tile keeps the black symbol visible on dark tabs.
+const svg=icon(38);
+for(const name of ['favicon-logo.svg','favicon.svg']){
+  await fs.writeFile(new URL(name, publicDir),svg);
+}
+const sizes = [16, 32, 48, 192];
+const images = await Promise.all(sizes.map(size=>sharp(svg).resize(size,size).png().toBuffer()));
+for(const [index,size] of sizes.entries()){
+  await fs.writeFile(new URL('favicon-logo-'+size+'.png',publicDir), images[index]);
+}
 const directory = Buffer.alloc(6 + 16 * images.length);
 directory.writeUInt16LE(1, 2);
 directory.writeUInt16LE(images.length, 4);
@@ -24,10 +36,6 @@ images.forEach((image, i) => {
   offset += image.length;
 });
 await fs.writeFile(new URL('favicon.ico', publicDir), Buffer.concat([directory, ...images]));
-const mark = await sharp(await fs.readFile(source))
-  .resize(140, 140, { fit: 'contain', background: { r: 250, g: 249, b: 246, alpha: 1 } })
-  .png().toBuffer();
-await sharp({ create: { width: 180, height: 180, channels: 4, background: '#faf9f6' } })
-  .composite([{ input: mark, gravity: 'centre' }]).png()
+await sharp(icon(0)).resize(180,180).flatten({background:'#ffffff'}).png()
   .toFile(fileURLToPath(new URL('apple-touch-icon.png', publicDir)));
-console.log('Generated favicon.ico (16/32/48px) and apple-touch-icon.png (180px).');
+console.log('Generated cobalt SVG, PNG and ICO favicons and Apple touch icon.');

@@ -105,15 +105,15 @@ const samples=[
 function ArrowGraphic(){
   return <svg viewBox="0 0 580 245" aria-hidden="true" className={s.arrow}>
     <defs>
-      <linearGradient id="os-ribbon" x2="1" y2=".32"><stop stopColor="#ac0614"/><stop offset=".28" stopColor="#ff7169"/><stop offset=".68" stopColor="#ff302c"/><stop offset="1" stopColor="#dc040c"/></linearGradient>
-      <linearGradient id="os-edge"><stop stopColor="#fa4639"/><stop offset=".46" stopColor="#a40814"/><stop offset=".93" stopColor="#ff6056"/></linearGradient>
-      <radialGradient id="os-shadow"><stop stopColor="#891712" stopOpacity=".24"/><stop offset="1" stopColor="#ac0808" stopOpacity="0"/></radialGradient>
+      <linearGradient id="os-ribbon" x2="1" y2=".32"><stop stopColor="#102c9a"/><stop offset=".28" stopColor="#79aeff"/><stop offset=".68" stopColor="#345dff"/><stop offset="1" stopColor="#1635c9"/></linearGradient>
+      <linearGradient id="os-edge"><stop stopColor="#447aff"/><stop offset=".46" stopColor="#132b86"/><stop offset=".93" stopColor="#7ca2ff"/></linearGradient>
+      <radialGradient id="os-shadow"><stop stopColor="#0f2884" stopOpacity=".24"/><stop offset="1" stopColor="#294aa9" stopOpacity="0"/></radialGradient>
     </defs>
     <ellipse cx="285" cy="210" rx="273" ry="30" fill="url(#os-shadow)"/>
     <path d="M28 124Q239 275 454 77L418 65L418 53L556 18L556 31L516 169L491 134Q270 326 28 124Z" fill="url(#os-edge)"/>
     <path d="M28 124Q239 275 454 77L418 53L556 18L516 156L491 121Q270 312 28 124Z" fill="url(#os-ribbon)"/>
-    <path d="M28 124Q239 275 454 77M418 53L556 18" fill="none" stroke="#ff9a8c" strokeWidth="2"/>
-    {[0,1,2].map(i=><circle key={i} cx={78+i*42} cy={119+i*15} r={6+i*2} fill="#eb2727"/>)}
+    <path d="M28 124Q239 275 454 77M418 53L556 18" fill="none" stroke="#c4ddff" strokeWidth="2"/>
+    {[0,1,2].map(i=><circle key={i} cx={78+i*42} cy={119+i*15} r={6+i*2} fill="#3359e8"/>)}
   </svg>
 }
 

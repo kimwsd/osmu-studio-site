@@ -126,7 +126,7 @@ test('renewed home presents insights after the platforms and keeps service, work
   assert.deepEqual(home.querySelectorAll('.os-social a').map(a=>a.getAttribute('aria-label')),['인스타그램','네이버 블로그']);
   const css=await styles(home);
   assert.ok(css.includes('.os-footer{background:var(--red)'));
-  assert.ok(css.includes('--red:#cf2222'));
+  assert.ok(css.includes('--red:#3359e8'));
   assert.ok(css.includes('.os-footer{grid-template-columns:1fr}'));
   assert.ok(css.includes('.os-footer{grid-template-columns:1fr 1.8fr;'));
 });

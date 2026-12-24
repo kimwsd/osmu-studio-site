@@ -3,9 +3,9 @@
   min-height:44px;min-width:44px;padding-inline:16px;border-radius:24px;
   font:700 13px/1.2 Paperlogy,system-ui,sans-serif;letter-spacing:-.025em;
 }
-.os-head #osmu-sitebar .os-direct a.os-contact {background:#ce2222;color:white;letter-spacing:.01em}
+.os-head #osmu-sitebar .os-direct a.os-contact {background:#3359e8;color:white;letter-spacing:.01em}
 .os-direct .os-contact span:last-child {display:none}
-.os-head #osmu-sitebar .os-direct a:is(:hover,:focus-visible) {box-shadow:0 0 0 2px #070707,0 0 0 4px white}
+.os-head #osmu-sitebar .os-direct a:is(:hover,:focus-visible) {box-shadow:0 0 0 2px #090f21,0 0 0 4px white}
 @media(min-width:881px) and (max-width:1150px){
   .os-head #osmu-sitebar .osmu-bar-row {gap:12px;padding-inline:16px;letter-spacing:.07em}
   .os-head #osmu-sitebar .osmu-bar-items {gap:4px}

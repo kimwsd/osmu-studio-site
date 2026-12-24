@@ -18,7 +18,7 @@
 .client-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .client-tile {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:180px;border:0;border-radius:14px;padding:18px 14px;color:#252333;background:#ded8ff;text-align:left;gap:7px;font:inherit;overflow-wrap:anywhere}
 .client-tile::after {content:"";position:absolute;bottom:-35px;right:-30px;width:94px;height:94px;border:15px solid #ffffff66;transform:rotate(30deg);border-radius:23px;z-index:-1}
-.client-tile:nth-child(2) {background:#bce7dc}.client-tile:nth-child(3) {background:#f6d8ba}
+.client-tile:nth-child(2) {background:#bce7dc}.client-tile:nth-child(3) {background:#e6eeff}
 .client-tile>span {font-size:12px;font-weight:650}.client-tile strong {font-size:20px;line-height:1.25}
 .client-tile small {display:flex;gap:4px;align-items:baseline;font-size:13px}.client-tile svg {flex-shrink:0}.client-tile>svg {margin-top:auto;align-self:flex-end}
 .client-date {justify-content:flex-start;margin:17px 0;color:#63597e;font-weight:650}

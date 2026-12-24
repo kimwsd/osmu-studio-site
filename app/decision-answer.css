@@ -8,7 +8,7 @@
 }
 .os-inner>.decision-answer,.os-inner .restored-page>.decision-answer{width:min(1200px,100% - 2 * var(--edge));margin-block:48px 88px}
 :is(.os-home,.os-inner) .decision-answer>div>span{display:block;font-size:14px;font-weight:700;line-height:1.5;margin-bottom:12px}
-.decision-answer>div>span:before{display:inline-block;content:"";width:7px;height:7px;background:#df3333;margin:0 9px 1px 0}
+.decision-answer>div>span:before{display:inline-block;content:"";width:7px;height:7px;background:#3359e8;margin:0 9px 1px 0}
 :is(.os-home,.os-inner) .decision-answer #decision-title{font:inherit;font-size:clamp(21px,2vw,31px);font-weight:700;line-height:1.42;letter-spacing:-.04em;margin:0;color:inherit;text-wrap:pretty}
 :is(.os-home,.os-inner) .decision-answer>div>p{max-width:46em;font-size:clamp(16px,1.2vw,19px);font-weight:400;line-height:1.8;letter-spacing:-.025em;color:inherit;margin:0 0 12px;padding:0}
 :is(.os-home,.os-inner) .decision-answer>div>a,.local-guide :is(dt,section,header,address)>a{
