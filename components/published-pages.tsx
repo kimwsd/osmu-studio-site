@@ -10,7 +10,7 @@ import {ArchiveCalculator} from './archive-calculator';
 import edition from '@/lib/edition-bodies.json';
 import {publishedMeta,workCases} from '@/lib/published-pages';
 import {platformSolutions} from '@/lib/solution-links';
-import {canonicalContentHref,solutions} from '@/lib/content';
+import {canonicalContentHref} from '@/lib/content';
 import type {offerGuides} from '@/lib/offer-guides';
 import {OfferGuide} from './offer-guide';
 import {PageContent} from './pages';
@@ -32,8 +32,6 @@ export function DirectoryPage({path,offer}:{path:string;offer?:Offer}){
     <h2 id="by-task">지금 해결할 문제</h2>
     <DirectoryCards paths={platformSolutions.map(([id])=>'/solutions/'+id)}/>
     <DecisionAnswer path={path}/>
-    <h2 id="by-industry">업종과 사업 단계로 찾기</h2><DirectoryCards paths={solutions.map(s=>'/solutions/'+s.slug)}/>
-    <h2 id="by-example">업종별 적용 예시</h2><DirectoryCards paths={Object.keys(edition).filter(p=>p.startsWith('/solutions/industries/'))}/>
   </article>;
   const study=studyFor(path);
   if(study&&path.startsWith('/solutions/industries/'))return <><StudyHero slug={slug}/><StudyReport slug={slug}/><DecisionAnswer path={path}/></>;

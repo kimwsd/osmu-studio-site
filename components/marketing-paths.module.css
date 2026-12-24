@@ -7,8 +7,13 @@
 .intro,.caseGrid{display:grid;grid-template-columns:42% 54%;align-items:center;justify-content:space-between}
 .intro{padding-bottom:4cqw}
 .intro h2,.band h2{font-size:clamp(23px,2.35cqw,34px)}
-.intro nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:16px}
-.wrap .intro nav a{font-size:14px;padding:7px 0;font-weight:700;color:#1e3fa9}
+.intro nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 12px;scroll-margin-top:12px}
+.wrap .intro nav a{display:grid;gap:6px;padding:16px;border:1px solid #cedbf9;border-radius:14px;background:#f1f5ff;color:#173aaf;text-decoration:none;font-size:clamp(15px,1.4vw,20px)}
+.wrap .intro nav a span{font-size:14px;color:#344565}
+.wrap .intro nav a:is(:hover,:focus-visible){background:#244cda;color:white}
+.wrap .intro nav a:is(:hover,:focus-visible) span{color:white}
+.wrap .intro .tasks{display:inline-block;padding:10px 0;font-weight:700;font-size:15px;color:#2146c0}
+@media(max-width:480px){.wrap .intro nav a{padding:14px 10px}}
 .arrow{width:100%;height:auto}
 .band{display:grid;grid-template-columns:1.1fr repeat(3,1fr);align-items:center;gap:1.4cqw;background:#3359e8;box-shadow:0 0 0 100vmax #3359e8;clip-path:inset(0 -100vmax);padding:7cqw 0}
 .band h2{color:white}

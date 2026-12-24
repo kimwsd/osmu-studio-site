@@ -1,3 +1,4 @@
+import {specialties} from '@/lib/specialties';
 import {Reveal, Trend} from './marketing-trend';
 import {Search, MessagesSquare, ScanSearch} from 'lucide-react';
 import s from './marketing-paths.module.css';
@@ -22,7 +23,7 @@ const paths = [
       proof:'전화 클릭과 상담 접수는 따로 셉니다. 같은 문의가 전화와 온라인으로 모두 들어오면 접수 번호로 한 번만 집계합니다.',
       stages:['업무 분야 조회','상담 신청','상담 일정 확정'],
       metric:'상담 확정률', formula:'일정이 정해진 신청 ÷ 중복을 뺀 상담 신청',
-      href:'/solutions/professional/', link:'전문 서비스 상담 흐름'
+      href:'/work/legal/', link:'법률 상담 신청 사례'
     }]
   },
   {
@@ -44,7 +45,7 @@ const paths = [
       proof:'예약 버튼 클릭과 병원의 확정 기록을 대조합니다. 취소와 일정 변경은 구분하고 분석 자료에서는 환자 이름과 진료 내용을 제외합니다.',
       stages:['진료시간 확인','예약 요청','예약 확정'],
       metric:'예약 확정률',formula:'확정된 예약 ÷ 중복을 뺀 예약 요청',
-      href:'/solutions/local/',link:'지역 검색과 예약 흐름'
+      href:'/work/clinic/',link:'병의원 초진 예약 사례'
     }]
   },
   {
@@ -95,12 +96,12 @@ const benefits=[
   [ScanSearch,'GEO','AI가 인용한 가격과 조건을 공식 문서와 대조하고 출처를 정리합니다.']
 ] as const;
 
-const samples=[
-  [[9,30],[12,30],[14,32],[13,32],[18,36],[21,35]],
-  [[20,50],[22,50],[26,48],[25,50],[31,52],[34,50]],
-  [[4,20],[6,25],[9,25],[8,20],[12,28],[13,25]],
-  [[52,100],[62,110],[70,110],[65,100],[81,120],[90,120]]
-];
+const samples={
+  legal:[[9,30],[12,30],[14,32],[13,32],[18,36],[21,35]],
+  clinic:[[20,50],[22,50],[26,48],[25,50],[31,52],[34,50]],
+  b2b:[[4,20],[6,25],[9,25],[8,20],[12,28],[13,25]],
+  b2c:[[52,100],[62,110],[70,110],[65,100],[81,120],[90,120]]
+};
 
 function ArrowGraphic(){
   return <svg viewBox="0 0 580 245" aria-hidden="true" className={s.arrow}>
@@ -126,7 +127,9 @@ export function MarketingPaths(){
       <div className={s.intro}>
         <div><h2>우리 고객은 어디에서 멈출까요?</h2>
         <p>환자는 초진 시간, 법률 상담을 원하는 분은 사건 유형, 소비자는 배송일, 기업 구매자는 도입 조건을 먼저 확인합니다. 오스무는 고객이 검색한 질문과 실제 접수 기록을 함께 살펴보고, 결정에 필요한 정보가 빠진 곳을 찾습니다.</p>
-        <nav aria-label="솔루션 찾기"><a href="#field-examples">분야별 예시 ↓</a><a href="#by-task">해결할 문제 ↓</a><a href="#by-industry">우리 업종 ↓</a><a href="#by-example">적용 예시 ↓</a></nav></div>
+        <nav id="by-industry" aria-label="솔루션 찾기">{specialties.map(({id,name,goal})=>
+          <a key={id} href={'#'+id}><strong>{name} 마케팅 ↓</strong><span>{goal}</span></a>
+        )}</nav><a className={s.tasks} href="#by-task">문제별 솔루션 보기 ↓</a></div>
         <ArrowGraphic/>
       </div>
     </div>
@@ -136,15 +139,16 @@ export function MarketingPaths(){
     </div>
     <div className={s.heading} id="field-examples" data-enter="">
       <div className={s.tag}>OSMU MARKETING CASES</div>
-      <h2>분야별 <em>전환 분석</em></h2>
+      <h2 id="by-example">분야별 <em>전환 분석</em></h2>
       <p>지표 계산을 설명하기 위한 6주 예시 데이터입니다. 그래프 위에서 마우스를 움직이거나 원하는 주차를 터치하세요.</p>
     </div>
-    {paths.flatMap(({name,tracks})=>tracks.map(t=>({name,t}))).map(({name,t},i)=>{
-      const counts=samples[i];
+    {specialties.map(({id,name})=>{
+      const t=paths.flatMap(path=>path.tracks).find(track=>track.id===id)!;
+      const counts=samples[id];
       const rate=(j:number)=>Math.round(counts[j][0]/counts[j][1]*1000)/10;
-      return <div key={t.label} id={t.id} style={{scrollMarginTop:140}} className={s.example}>
+      return <div key={t.label} id={t.id} style={{scrollMarginTop:12}} className={s.example}>
         <div className={s.caseGrid} data-enter="">
-          <div className={s.stat}><span>{i<2?name:t.label} · 계산 예시</span>
+          <div className={s.stat}><span>{name} 마케팅 · 계산 예시</span>
             <h3>{t.metric}</h3>
             <strong>{rate(0)}% → {rate(5)}%</strong>
             <small>1주 대비 6주 +{Math.round((rate(5)-rate(0))*10)/10}%p</small>
@@ -170,7 +174,7 @@ export function MarketingPaths(){
             <p><strong>게시 전 확인</strong>　{t.column.check}</p>
             <a href={'/insights/'+t.column.slug+'/'}>{t.column.read} →</a>
           </div>
-          <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{i>=2?t.label:name} 문의 ↗</a></div>
+          <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{name} 마케팅 문의 ↗</a></div>
 </div></div>
         </details>
       </div>
