@@ -12,7 +12,7 @@ import {business,officialChannels} from '@/lib/business';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
 
 import {StudioNavigation} from './studio-navigation';
-import {phonePattern,validEmail} from '@/lib/lead-contact';
+import {phonePattern,validEmail,sectors,auditApplicant} from '@/lib/lead-contact';
 
 function auditReady(form:HTMLFormElement){
  const data=new FormData(form);
@@ -268,21 +268,13 @@ function nextAction(check:Check){
 
 function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
  const title=useRef<HTMLHeadingElement>(null);
- const [request,setRequest]=useState(false);
- const emailPanel=useRef<HTMLDivElement>(null);
- const panelId=useId();
  const issues=result.checks.filter(c=>c.state!=='확인');
  const first=issues.find(c=>c.state==='누락')??issues[0];
  useEffect(()=>{
   title.current?.focus({preventScroll:true});
   title.current?.scrollIntoView({block:'start'});
  },[]);
- useEffect(()=>{
-  if(request){
-   emailPanel.current?.querySelector<HTMLInputElement>('input[name=contact]')?.focus({preventScroll:true});
-   emailPanel.current?.scrollIntoView({block:'start'});
-  }
- },[request]);
+
  return <section className="pa-result" aria-label="온페이지 점검 결과">
   <h2 ref={title} tabIndex={-1}>{result.partial?'공개 파일 점검 결과':result.checks.length+'개 항목 중 '+(result.checks.length-issues.length)+'개 확인'}</h2>
   <p className="pa-site">{result.url}</p>
@@ -295,14 +287,7 @@ function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
    <summary>항목별 결과 보기 · {issues.length?'검토 필요 '+issues.length+'개':'모두 확인'}</summary>
    <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}{(result.partial||c!==first)&&c.state!=='확인'&&<p>{nextAction(c)}</p>}</dd></div>)}</dl>
   </details>
-  <div className="pa-followup">
-   <h3>전문가에게 검토를 맡기시겠어요?</h3>
-   <p>오스무가 이 페이지와 점검 결과를 검토한 뒤, 먼저 살펴볼 세 가지를 이메일로 보내드립니다.</p>
-   <button type="button" className="pa-request" aria-expanded={request} aria-controls={panelId} onClick={()=>setRequest(!request)}>{request?'신청 양식 접기':'무료 리포트 신청하기 →'}</button>
-   <div id={panelId} hidden={!request} ref={emailPanel} className="pa-email">
-    <LeadForm kind="tool_audit" context={result}/>
-   </div>
-  </div>
+  <div className="pa-followup"><h3>진단 리포트 신청을 접수했습니다</h3><p>오스무가 점검 결과를 검토한 후 개선 우선순위 세 가지를 입력하신 이메일로 보내드립니다.</p></div>
   <div className="pa-links">
    <button type="button" onClick={reset}>다른 주소 진단하기</button>
    <a href="/free-audit/">검색·AI 노출 비교 진단 안내 →</a>
@@ -313,23 +298,39 @@ function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
 export function AuditTool({hero=false}:{hero?:boolean}={}){
  const [retry,setRetry]=useState<URL|null>(null);
  const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- async function check(e:FormEvent<HTMLFormElement>){
+ const dialog=useRef<HTMLDialogElement>(null);
+ const [target,setTarget]=useState<URL|null>(null);
+ const [gateError,setGateError]=useState('');
+ function begin(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(busy)return;
-  setRetry(null);
-  const url=auditUrl(new FormData(e.currentTarget).get('url'));
-  setResult(null);setError('');
+  const url=auditUrl(address.current?.value);
+  setRetry(null);setResult(null);setError('');
   if(!url){setError(auditAddressHint);address.current?.focus();return}
-  setBusy(true);
+  setTarget(url);
+  dialog.current?.showModal();
+ }
+ async function check(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  if(busy||!target)return;
+  const form=e.currentTarget;
+  const fields=new FormData(form);
+  const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.has('transfer')};
+  if(!auditApplicant(applicant)){setGateError('업체명과 이메일, 업종, 연락처 형식과 필수 동의를 확인해 주세요.');return}
+  setGateError('');setBusy(true);
   try{
-   const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})});
+   const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:target.href,applicant,source_path:location.pathname,attribution:readAttribution()})});
    const data=await response.json().catch(()=>null);
    if(!response.ok||!data?.checks?.length){
-    if(data?.connectionFailed)setRetry(withoutWww(url.href));
-    setError(data?.error||'점검을 마치지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');return
+    const message=data?.error||'접수를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    if(data?.connectionFailed||response.status===422){
+     if(data?.connectionFailed)setRetry(withoutWww(target.href));
+     dialog.current?.close();setError(message);
+    }else setGateError(message);
+    return
    }
-   setResult(data);
-  }catch{setError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}
+   form.reset();dialog.current?.close();setResult(data);
+  }catch{setGateError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}
   finally{setBusy(false)}
  }
  const address=useRef<HTMLInputElement>(null);
@@ -338,7 +339,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   if(address.current){address.current.value='';address.current.focus({preventScroll:true});address.current.scrollIntoView({block:'center'})}
  }
  return <div className="page-audit">
-  <form className="fn-form" onSubmit={check} aria-busy={busy}>
+  <form className="fn-form" onSubmit={begin} aria-busy={busy}>
    <label htmlFor="page-audit-input">점검할 웹사이트 주소</label>
    <div className="pa-entry">
     {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
@@ -349,6 +350,26 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
    </div>
   </form>
   {error&&<p role="alert">{error}</p>}
+  <dialog className="pa-gate" ref={dialog} aria-labelledby="audit-gate-title" onCancel={e=>{if(busy)e.preventDefault()}} onClose={()=>setGateError('')}>
+   <form onSubmit={check} aria-busy={busy}>
+    <header><h2 id="audit-gate-title">무료 홈페이지 진단</h2>
+     <button type="button" disabled={busy} aria-label="진단 신청 닫기" onClick={()=>dialog.current?.close()}>×</button>
+    </header>
+    <p className="pa-host">{target?.hostname}</p>
+    <p>진단 결과는 화면에서 바로 확인하고, 먼저 고칠 세 가지는 이메일로 받아보세요.</p>
+    <fieldset disabled={busy}>
+     <label>업체명<input required name="company" autoComplete="organization" maxLength={100} placeholder="회사 또는 브랜드 이름"/></label>
+     <label>이메일<input required type="email" name="email" autoComplete="email" maxLength={254} placeholder="report@company.com"/></label>
+     <label>업종<select required name="industry" defaultValue=""><option value="" disabled>업종 선택</option>{sectors.map(s=><option key={s}>{s}</option>)}</select></label>
+     <label>전화번호 (선택)<input type="tel" autoComplete="tel" name="phone" maxLength={20} pattern={phonePattern} placeholder="010-0000-0000"/></label>
+    </fieldset>
+    <p>진단 및 회신을 위해 입력 정보와 점검 결과를 최대 1년 보관합니다. 필수 동의를 거부하면 진단이 어렵습니다.</p>
+    <div><label><input required disabled={busy} type="checkbox" name="consent"/>개인정보 수집·이용 동의 (필수)</label><a href="/privacy/#collection" target="_blank" rel="noreferrer">상세</a></div>
+    <div><label><input required disabled={busy} type="checkbox" name="transfer"/>국외 이전 동의 (필수)</label><a href="/privacy/transfer/" target="_blank" rel="noreferrer">이전 항목·보관 기간</a></div>
+    {gateError&&<p role="alert">{gateError}</p>}
+    <button type="submit" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
+   </form>
+  </dialog>
   {retry&&<button type="button" className="pa-retry" onClick={()=>{
     const input=address.current;
     if(!input||busy)return;

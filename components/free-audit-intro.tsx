@@ -28,7 +28,7 @@ export function FreeAuditIntro(){
   <p className="fa-note">대표 페이지 한 곳과 주요 검색어를 중심으로 살펴봅니다. AI가 출처를 표시하지 않으면 ‘출처 확인 불가’로 기록합니다. 검색 결과와 AI 답변은 조회 시점에 따라 달라질 수 있습니다.</p>
   <section className="fa-auto" aria-labelledby="fa-auto-title">
    <h2 id="fa-auto-title">홈페이지 즉시 진단 항목</h2>
-   <p>신청서 없이 공개 페이지 주소만 입력하면 최대 {checks.length}개 항목을 바로 확인할 수 있습니다.</p>
+   <p>공개 페이지 주소와 업체명, 이메일, 업종을 입력하면 최대 {checks.length}개 항목을 바로 확인할 수 있습니다.</p>
    <ul>{checks.map(name=><li key={name}><Check size={16} aria-hidden="true"/>{name}</li>)}</ul>
    <a href="/tools/audit/">홈페이지 무료 진단하기 →</a>
   </section>

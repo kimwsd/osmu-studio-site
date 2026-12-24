@@ -63,3 +63,22 @@
 }
 
 .page-audit .pa-retry{display:block;background:#254cda;color:white;border:0;border-radius:12px;min-height:46px;margin:10px auto;padding:10px 16px;max-width:100%;overflow-wrap:anywhere;font-weight:700;cursor:pointer}
+
+body:has(.pa-gate[open]){overflow:hidden}
+.page-audit dialog.pa-gate{position:fixed;inset:0;margin:auto;width:min(500px,94vw);max-width:94vw;max-height:92dvh;padding:0;border:0;border-radius:22px;background:white;color:#132442;text-align:left;box-shadow:0 28px 90px #08153544;overscroll-behavior:contain}
+.pa-gate::backdrop{background:#06153396}
+.page-audit .pa-gate form{display:grid;gap:12px;padding:clamp(16px,4vw,28px);font-size:15px;line-height:1.5}
+.page-audit .pa-gate header,.page-audit .pa-gate form>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.page-audit .pa-gate h2{font-size:22px!important;color:#132442!important;line-height:1.3;margin:0!important}
+.page-audit .pa-gate header button{border:0;background:#edf2fe;color:#143573;border-radius:50%;width:36px;height:36px;font-size:23px;cursor:pointer}
+.page-audit .pa-gate form p{font-size:14px!important;color:#435470!important;line-height:1.5;margin:0}
+.page-audit .pa-gate form p.pa-host{font-weight:700;color:#2146cd!important}
+.page-audit .pa-gate fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;padding:0;margin:4px 0;min-width:0}
+.page-audit .pa-gate label{color:#142747;font-size:14px;font-weight:650;display:flex;align-items:center;gap:6px}
+.page-audit .pa-gate fieldset label{display:grid;min-width:0;grid-template-columns:minmax(0,1fr)}
+.page-audit .pa-gate fieldset :is(input,select){width:100%;height:46px;min-width:0;border-radius:9px;border:1px solid #b6c5de;background:white;color:#152748;font:inherit;font-size:16px;font-weight:400;padding:0 10px}
+.page-audit .pa-gate input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#254ddd}
+.page-audit .pa-gate a{color:#1941ba!important;text-decoration:underline;font-size:13px}
+.page-audit .pa-gate button[type=submit]{background:#244cda;color:white;padding:15px;border:0;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer}
+.pa-gate :focus-visible{outline:3px solid #315bdc;outline-offset:2px}
+@media(max-width:480px){.page-audit .pa-gate fieldset{grid-template-columns:1fr;gap:9px}.page-audit .pa-gate form{gap:9px}.page-audit .pa-gate label{font-size:13px}}
