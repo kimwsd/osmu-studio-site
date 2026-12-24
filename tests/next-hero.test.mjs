@@ -19,7 +19,7 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);
   for(const item of audiences){
     assert.ok(item.querySelector('svg[aria-hidden=true]'));
-    assert.ok(item.querySelector('span').text);
+    assert.equal(item.querySelector('span').text,'마케팅');
   }
   const network = hero.querySelector('.os-network[aria-hidden=true] svg');
   assert.equal(network.getAttribute('viewBox'),'0 0 1200 450');

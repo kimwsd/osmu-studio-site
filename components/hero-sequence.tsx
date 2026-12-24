@@ -8,10 +8,10 @@ import './page-audit.css';
 import './hero-sequence.css';
 
 const audiences = [
-  {name:'병의원', goal:'진료 예약', Icon:Stethoscope},
-  {name:'법률', goal:'사건 상담', Icon:Scale},
-  {name:'B2C', goal:'제품 구매', Icon:ShoppingBag},
-  {name:'B2B', goal:'견적 문의', Icon:Building2}
+  {name:'병의원', Icon:Stethoscope},
+  {name:'법률', Icon:Scale},
+  {name:'B2C', Icon:ShoppingBag},
+  {name:'B2B', Icon:Building2}
 ];
 
 const logos = Object.fromEntries(rows.flatMap(row=>row.items));
@@ -99,12 +99,12 @@ export function HeroSequence(){
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h2>검색과 AI 답변에서<br/><span>브랜드가 발견되도록</span></h2>
       <p>오스무는 <strong>SEO·AEO·GEO 전문 스튜디오</strong>입니다.<br/>검색엔진과 AI가 이해하기 쉽게<br className="os-break"/> 웹사이트 구조와 콘텐츠를 개선합니다.</p>
-      <ul className="os-audiences" aria-label="업종별 마케팅 목표">
-        {audiences.map(({name, goal, Icon})=>
+      <ul className="os-audiences" aria-label="업종별 마케팅">
+        {audiences.map(({name, Icon})=>
           <li key={name}>
             <Icon size={28} strokeWidth={1.8} aria-hidden="true"/>
             <strong>{name}</strong>
-            <span>{goal}</span>
+            <span>마케팅</span>
           </li>
         )}
       </ul>
