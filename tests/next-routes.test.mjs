@@ -19,7 +19,7 @@ test('removed packaging URLs stay explicitly retired, not aliases for unrelated 
   for(const path of ['/services/packaging/','/service-packaging.html','/services/space-branding/']) await retired(path);
 });
 
-test('public pages keep the promo and contact in the header with one separate round Kakao link', async()=>{
+test('public pages keep the promo and contact in the header with one FAQ dialog with two contact routes', async()=>{
   const home=await page('/');
   const contact=await page('/contact/');
   for(const doc of [home,contact,await page('/services/geo/'),await page('/insights/')]){
@@ -30,14 +30,17 @@ test('public pages keep the promo and contact in the header with one separate ro
     assert.equal(direct.querySelectorAll('a').length,1);
     assert.equal(direct.querySelector('a.os-contact').getAttribute('href'),doc===contact?'#project-brief':'/contact/');
     assert.equal(doc.querySelectorAll('header .os-kakao,main .os-kakao').length,0);
-    assert.equal(doc.querySelectorAll('a.os-kakao').length,1);
+    assert.ok(doc.querySelector('button.os-help[aria-haspopup=dialog][aria-controls=os-consult]'));
+    assert.ok(doc.querySelector('dialog#os-consult a[href="/contact/#project-brief"]'));
+    assert.equal(doc.querySelectorAll('#os-consult .oc-options button').length,5);
+    assert.equal(doc.querySelectorAll('#os-consult a.os-kakao').length,1);
     assert.ok(doc.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
   }
   assert.ok(contact.querySelector('#project-brief'));
   const css=await styles(home);
   assert.match(css,/\.os-head\.fn-head\{position:fixed/);
   assert.doesNotMatch(css,/\.os-head\[data-away\]|\.os-quick|\.os-consult-start/);
-  assert.match(css,/\.os-kakao\{[^}]*position:fixed[^}]*border-radius:50%/);
+  assert.match(css,/\.os-help\{[^}]*position:fixed[^}]*border-radius:32px/);
   assert.match(css,/\.os-direct a\{[^}]*min-height:44px/);
 });
 

@@ -1,5 +1,6 @@
 'use client';
-import {useEffect,useRef} from 'react';
+import {Headset,ArrowUp,X,MessageCircle} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
 import {officialChannels} from '@/lib/business';
 import './consultation-links.css';
 
@@ -15,8 +16,31 @@ export function ConsultationLinks({contact,onNavigate}:{contact:boolean;onNaviga
 const interactive='a,button,input,textarea,select,label,summary,[role="button"],table,img,.ar-window,.ar-analysis figure,.proof-chart,.case-measures,.od-grid>div,.od-note,.od-query';
 const protectedContent=interactive+',h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,address,small,time,strong,span,legend,output,.os-platforms>div>div';
 
-export function KakaoContact(){
- const link=useRef<HTMLAnchorElement>(null);
+const faqs=[
+ {question:'비용은 어떻게 정해지나요?',match:/가격|요금|얼마|비용|예산|견적|단가/,answer:'진단할 페이지 수와 콘텐츠 제작, 광고 운영 등 맡기실 업무에 따라 달라집니다. 사이트 주소와 목표를 알려주시면 필요한 작업을 나눠 견적을 안내합니다.',href:'/pricing/',label:'비용 안내'},
+ {question:'무료 진단은 어떻게 받나요?',match:/진단|무료|사이트|주소|분석/,answer:'홈 첫 화면에 홈페이지 주소를 입력하고 무료 진단을 누르세요. 검색엔진이 페이지 내용을 파악하는 데 필요한 항목을 확인할 수 있어요.',href:'/#studio',label:'무료 진단 열기'},
+ {question:'어떤 업종을 맡나요?',match:/업종|병원|의원|법률|변호|b2[bc]|전문/i,answer:'병의원은 진료 예약, 법률은 사건 상담, B2C는 구매, B2B는 견적 문의까지 고객이 어떤 질문을 거쳐 결정하는지 살펴봅니다.',href:'/contact/',label:'우리 업종 문의하기'},
+ {question:'AI 검색은 어떻게 개선하나요?',match:/검색|노출|인용|순위|ai|[asg]eo|지피티/i,answer:'고객이 자주 묻는 질문으로 검색하고 AI 답변이 인용한 출처를 확인해요. 공식 페이지에 빠진 조건과 근거를 보완한 뒤 같은 질문으로 변화를 비교합니다.',href:'/services/geo/',label:'AI 검색 최적화 보기'},
+ {question:'마케팅 실행도 맡길 수 있나요?',match:/마케팅|광고|제작|대행|실행|운영|콘텐츠/,answer:'네. 홈페이지 개선부터 콘텐츠 제작, 광고 운영과 데이터 분석까지 필요한 범위를 정해 함께 진행합니다.',href:'/services/',label:'서비스 살펴보기'},
+];
+const unknown={answer:'이 질문은 담당자 확인이 필요해요. 아래 상담하기로 카카오톡을 열거나 상담 신청에 내용을 남겨 주세요. 여기 적은 질문은 전달되지 않아요.'};
+
+export function ConsultationWidget(){
+ const panel=useRef<HTMLDialogElement>(null);
+ const feed=useRef<HTMLDivElement>(null);
+ const [draft,setDraft]=useState('');
+ const [history,setHistory]=useState<{question:string;answer:string;href?:string;label?:string}[]>([]);
+ function ask(question:string){
+  if(!question)return;
+  const result=faqs.find(item=>item.question===question)??faqs.find(item=>item.match.test(question))??unknown;
+  setHistory(list=>[...list.slice(-9),{...result,question}]);
+  setDraft('');
+ }
+ useEffect(()=>{
+  const el=feed.current;
+  if(el)el.scrollTop=el.scrollHeight;
+ },[history]);
+ const link=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
   const anchor=link.current;
   if(!anchor||typeof IntersectionObserver==='undefined')return;
@@ -88,11 +112,37 @@ export function KakaoContact(){
    cancelAnimationFrame(frame);
   };
  },[]);
- return <a ref={link} className="os-kakao" href={officialChannels.kakao+'/chat'} target="_blank" rel="noopener noreferrer"
-    aria-label="카카오톡 상담 (새 창)" title="카카오톡 상담">
-   <svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true">
-    <path fill="currentColor" d="M18 2C8.6 2 1 7.9 1 15.2c0 4.6 3 8.7 7.6 11L7 31.6c-.2.8.4 1.1 1 .7l6.7-4.2q1.6.3 3.3.3c9.4 0 17-5.9 17-13.2S27.4 2 18 2Z"/>
-    <text x="18" y="18.6" fontFamily="Arial,sans-serif" fontWeight="900" fontSize="9.2" letterSpacing="-.4" textAnchor="middle" fill="#fee500">TALK</text>
-   </svg>
-  </a>;
+ return <>
+  <button ref={link} type="button" className="os-help" aria-haspopup="dialog" aria-controls="os-consult" onClick={()=>panel.current?.showModal()}>
+   상담하기 <Headset size={20} aria-hidden="true"/>
+  </button>
+  <dialog id="os-consult" aria-labelledby="os-consult-title" ref={panel}
+   onClick={e=>{if(e.target===e.currentTarget)panel.current?.close()}}>
+   <div className="oc-wrap">
+    <div className="oc-top">
+     <div><b id="os-consult-title">✦ 오스무 상담</b><small>자주 묻는 질문에 자동으로 답해 드려요</small></div>
+     <button type="button" aria-label="상담창 닫기" onClick={()=>panel.current?.close()}><X size={18}/></button>
+    </div>
+    <div className="oc-feed" ref={feed} role="log" aria-label="상담 내역" tabIndex={0}>
+     <div className="oc-text">안녕하세요, 오스무 스튜디오입니다. 비용이나 무료 진단 등 궁금한 점을 물어보세요. 담당자와 바로 대화하려면 아래 ‘상담하기’를 눌러 주세요.</div>
+     {history.map(({question,answer,href,label},i)=><div key={i+question}>
+      <div className="oc-mine">{question}</div>
+      <div className="oc-text">{answer}{href&&<a href={href} onClick={()=>panel.current?.close()}>{label} →</a>}</div>
+     </div>)}
+     <div className="oc-options">{faqs.map(({question})=><button key={question} type="button" onClick={()=>ask(question)}>{question}</button>)}</div>
+    </div>
+    <div className="oc-end">
+     <form onSubmit={e=>{e.preventDefault();ask(draft.trim())}}>
+      <input aria-label="궁금한 점" autoComplete="off" maxLength={250} placeholder="궁금한 점을 적어 주세요" value={draft} onChange={e=>setDraft(e.target.value)}/>
+      <button type="submit" disabled={!draft.trim()} aria-label="질문 보내기"><ArrowUp size={19}/></button>
+     </form>
+     <div className="oc-actions">
+      <a className="os-kakao" href={officialChannels.kakao+'/chat'} target="_blank" rel="noopener noreferrer" aria-label="상담하기 · 카카오톡 새 창"><MessageCircle size={15} fill="currentColor" aria-hidden="true"/>상담하기</a>
+      <a href="/contact/#project-brief" onClick={()=>panel.current?.close()}>상담 신청</a>
+     </div>
+     <small>자동 답변은 안내용입니다. 개인정보는 입력하지 마세요.</small>
+    </div>
+   </div>
+  </dialog>
+ </>;
 }
