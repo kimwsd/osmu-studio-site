@@ -4,7 +4,7 @@ import scenarios from '../scripts/work-scenarios.json';
 import {solutions} from './content';
 export const insightCategories=[['seo','SEO'],['aeo-geo','AEO · GEO'],['website','웹사이트'],['content','콘텐츠'],['performance','퍼포먼스'],['analytics','데이터 분석']] as const;
 export const categoryGuides:Record<string,{description:string;href:string;label:string}>={
-  seo:{description:'검색 결과에 페이지가 없다면 수집과 색인부터 확인하세요. 이미 노출된다면 검색어와 제목이 고객의 질문에 맞는지 살펴보세요.',href:'/services/3eo/',label:'SEO·AEO·GEO 진단 범위'},
+  seo:{description:'검색 결과에 페이지가 없다면 수집과 색인부터 확인하세요. 이미 노출된다면 검색어와 제목이 고객의 질문에 맞는지 살펴보세요.',href:'/services/seo/',label:'SEO 검색엔진 최적화 진단 범위'},
   'aeo-geo':{description:'AI가 브랜드를 언급한 답변과 공식 페이지를 출처로 연결한 답변을 구분해 보세요. 질문별 인용 기록과 제품 정보 비교 사례를 모았습니다.',href:'/solutions/brand-check/',label:'검색·AI 브랜드 진단'},
   website:{description:'홈페이지를 개편할 때 지켜야 할 기존 주소와 고객이 구매를 멈추는 단계를 점검하세요. 공개 전후에 확인할 항목을 정리했습니다.',href:'/services/website/',label:'홈페이지 제작과 검수 과정'},
   content:{description:'상담에서 반복되는 질문을 어느 페이지에서 어떻게 답할지 정해 보세요. 견적 조건과 서비스 범위, 기존 글을 고칠 기준을 다룹니다.',href:'/services/journey/',label:'고객 검색 여정 설계'},

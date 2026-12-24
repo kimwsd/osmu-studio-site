@@ -2,7 +2,6 @@
   "aliases": {
     "/admin.html": "/admin/",
     "/editor/": "/admin/",
-    "/services/seo/": "/services/3eo/",
     "/services/aeo-geo/": "/services/3eo/",
     "/services/web-digital/": "/services/website/"
   },

@@ -9,7 +9,7 @@ export const searchServices = [
     guide: '/insights/service-page-answers/', read: '서비스 소개에 꼭 필요한 다섯 가지 답'
   },
   {
-    key: '3eo', code: 'SEO', name: '검색엔진 최적화', href: '/services/3eo/',
+    key: 'seo', code: 'SEO', name: '검색엔진 최적화', href: '/services/seo/',
     question: '구글과 네이버에서 제품 페이지가 안 보이나요?',
     action: '검색엔진이 페이지를 읽고 등록할 수 있는지 확인한 뒤 검색어와 제목, 본문을 맞춥니다.',
     prepare: '검색에 노출할 페이지 주소와 고객이 쓰는 검색어',

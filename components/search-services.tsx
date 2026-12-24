@@ -53,20 +53,34 @@ function CitationExample(){
   </>
 }
 
+function SeoExample(){
+ return <section className="fn-row">
+   <h2>제품 페이지가 검색에 안 보이면 어디부터 고칠까요?</h2>
+   <div>
+    <p>예를 들어 부품 제조사가 홈페이지를 바꾼 뒤 ‘알루미늄 부품 소량 가공’ 검색으로 들어오던 문의가 줄었다면, 이전 주소부터 확인합니다.</p>
+    <dl className={styles.proof}>
+     <div><dt>수집</dt><dd>이전 제품 주소가 오류를 내거나 첫 화면으로만 이동한다면, 해당 제품의 새 주소로 연결하고 메뉴 링크도 고칩니다.</dd></div>
+     <div><dt>색인</dt><dd>새 페이지의 검색 차단 설정을 살피고 대표 주소와 사이트맵이 같은 제품 페이지를 가리키는지 확인합니다.</dd></div>
+     <div><dt>검색어</dt><dd>이미 검색에 등록됐다면 ‘제품 소개’처럼 모호한 제목을 구체화합니다. 실제 가공 소재와 최소 주문 수량을 본문에 함께 적습니다.</dd></div>
+    </dl>
+   </div>
+ </section>
+}
+
 export function SearchOffer({offer}:{offer:typeof searchOffers[number]}){
-  const aeo=offer.key==='aeo';
+  const aeo=offer.key==='aeo', seo=offer.key==='seo';
   return <article className={'fn-section fn-page '+styles.offer}>
     <header>
       <a className="fn-intake-switch" href="/services/3eo/">← SEO·AEO·GEO 통합 진단</a>
-      <h1>{aeo?'AEO 답변 최적화로 고객의 질문에 정확히 답하세요':'GEO 분석으로 AI가 인용한 출처를 확인하세요'}</h1>
-      <p>{aeo?'오스무는 고객이 결정을 미룬 질문을 찾아 홈페이지의 답변을 고칩니다. 가격, 서비스 범위, 예외 조건을 한 번에 이해할 수 있도록 원고와 검수표를 드립니다.':'오스무는 생성형 AI가 회사를 어떻게 소개하고 어떤 링크를 인용했는지 대조합니다. 질문별로 답변과 근거를 기록하고, 공식 홈페이지에서 먼저 고칠 내용을 제안합니다.'}</p>
+      <h1>{seo?'SEO 검색엔진 최적화로 고객이 찾는 페이지를 연결합니다':aeo?'AEO 답변 최적화로 고객의 질문에 정확히 답하세요':'GEO 분석으로 AI가 인용한 출처를 확인하세요'}</h1>
+      <p>{seo?'구글과 네이버에 페이지가 등록되지 않은 경우와 검색 결과에 보여도 클릭이 적은 경우를 구분합니다. 오스무가 주소별 원인을 찾고 사이트 구조와 콘텐츠를 고칩니다.':aeo?'오스무는 고객이 결정을 미룬 질문을 찾아 홈페이지의 답변을 고칩니다. 가격, 서비스 범위, 예외 조건을 한 번에 이해할 수 있도록 원고와 검수표를 드립니다.':'오스무는 생성형 AI가 회사를 어떻게 소개하고 어떤 링크를 인용했는지 대조합니다. 질문별로 답변과 근거를 기록하고, 공식 홈페이지에서 먼저 고칠 내용을 제안합니다.'}</p>
       <a className="fn-button" href="#quote-scope">견적 기준 보기 ↓</a>
     </header>
     <SearchBrief path={offer.path}/>
-    {aeo?<AnswerExample/>:<CitationExample/>}
+    {seo?<SeoExample/>:aeo?<AnswerExample/>:<CitationExample/>}
     <DecisionAnswer path={offer.path}/>
     <ServiceScope path={offer.path}/>
-    <div className="fn-actions"><a className="fn-button" href="/contact/?service=3eo">{aeo?'답변 편집':'AI 인용 분석'} 상담하기 →</a>
+    <div className="fn-actions"><a className="fn-button" href="/contact/?service=3eo">{seo?'SEO 검색 최적화':aeo?'답변 편집':'AI 인용 분석'} 상담하기 →</a>
       <a className="fn-intake-switch" href="/free-audit/">무료 1차 진단 신청</a></div>
   </article>
 }

@@ -16,7 +16,7 @@ export function SiteShell({children}:{children:React.ReactNode}){
  const home=path==='/';
  const [group,detail]=path.split('/').filter(Boolean);
  const index=!detail||detail==='category';
- const searchTitle=group==='services'&&['aeo','geo'].includes(detail)?detail.toUpperCase():undefined;
+ const searchTitle=group==='services'&&['aeo','seo','geo'].includes(detail)?detail.toUpperCase():undefined;
  const title=index?headings[group]:searchTitle??({tools:'Tools',guides:'Guides',privacy:'Privacy'} as Record<string,string>)[group];
  return <>
    {home&&<a className="os-skip" href="#studio">회사 소개와 무료 진단으로 건너뛰기</a>}
@@ -35,8 +35,9 @@ export function SiteShell({children}:{children:React.ReactNode}){
        <a href="/about/">회사소개</a>
        <a href="/services/">서비스</a>
        <a href="/services/aeo/">AEO 답변 개선</a>
-       <a href="/services/3eo/">SEO·통합 진단</a>
+       <a href="/services/seo/">SEO 검색 최적화</a>
        <a href="/services/geo/">GEO 출처 분석</a>
+       <a href="/services/3eo/">3EO 통합 진단</a>
        <a href="/process/">진행 과정</a>
        <a href="/pricing/">비용 안내</a>
        <a href="/insights/">인사이트</a>

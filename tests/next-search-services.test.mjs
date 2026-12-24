@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {page} from './helpers/next-site.mjs';
 
-const core = ['/services/aeo/','/services/3eo/','/services/geo/'];
+const core = ['/services/aeo/','/services/seo/','/services/geo/'];
 const links = (doc,selector)=>doc.querySelectorAll(selector).map(a=>a.getAttribute('href'));
 
 test('search services are available before secondary services without opening a disclosure',async()=>{
@@ -31,7 +31,8 @@ test('search services are available before secondary services without opening a 
     }else{
       const rows=links(doc,'.service-answers a');
       assert.deepEqual(rows.slice(0,3),core);
-      assert.equal(new Set(rows).size,11);
+      assert.ok(rows.includes('/services/3eo/'));
+      assert.equal(new Set(rows).size,12);
     }
   }
 });

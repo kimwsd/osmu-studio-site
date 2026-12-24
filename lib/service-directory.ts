@@ -26,5 +26,5 @@ const supportingServices = [
 ];
 
 const [searchAudit, ...execution] = supportingServices;
-const [answers, citations] = searchOffers;
-export const directory = [answers, searchAudit, citations, ...execution];
+const [answers, citations, organic] = searchOffers;
+export const directory = [answers, organic, citations, searchAudit, ...execution];

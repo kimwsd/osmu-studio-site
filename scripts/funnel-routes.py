@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 legacy = json.loads((root / "lib/legacy-routes.json").read_text("utf8"))
 release = json.loads((root / "lib/studio-release.json").read_text("utf8"))
 cms = json.loads((root / "lib/cms-snapshot.json").read_text("utf8"))
-keep = {"/", "/contact", "/tools", "/tools/utm-builder", "/tools/roas", "/services", "/cases", "/insights", "/pricing", "/privacy", "/terms", "/admin"}
+keep = {"/", "/contact", "/tools", "/tools/utm-builder", "/tools/roas", "/services", "/services/seo", "/cases", "/insights", "/pricing", "/privacy", "/terms", "/admin"}
 keep.update("/insights/" + a["slug"] for a in cms["articles"])
 known = set(legacy["aliases"]) | set(legacy["retired"])
 for group in release.values():
@@ -26,7 +26,7 @@ keep.update(p.rstrip("/") for p in release["previous"] if p.startswith("/solutio
 keep.discard("/cases")
 aliases = {
     "/studio": "/about/", "/studio.html": "/about/", "/cases": "/work/", "/work.html": "/work/", "/about.html": "/about/", "/process.html": "/process/",
-    "/services/seo": "/services/3eo/", "/services/aeo-geo": "/services/3eo/",
+    "/services/aeo-geo": "/services/3eo/",
     "/services/web": "/services/website/", "/services/web-digital": "/services/website/",
     "/service-web-digital.html": "/services/website/",
 }
@@ -50,9 +50,9 @@ for path in sorted({p.rstrip("/") or "/" for p in known} - keep):
     elif path in ("/contact.html","/privacy.html","/terms.html"): dest = path.replace(".html","/")
     elif path in ("/faq",): dest = "/#faq"
     elif path.startswith("/insights/category/"): dest = "/insights/"
-    elif path.startswith("/services/") and path.split("/")[-1] in ("journey","website","3eo","performance","ax","analytics","content","seo","aeo-geo","web-digital"):
+    elif path.startswith("/services/") and path.split("/")[-1] in ("journey","website","3eo","performance","ax","analytics","content","aeo-geo","web-digital"):
         key = path.split("/")[-1]
-        dest = "/services/#" + {"analytics":"ax","seo":"3eo","aeo-geo":"3eo","web-digital":"website"}.get(key,key)
+        dest = "/services/#" + {"analytics":"ax","aeo-geo":"3eo","web-digital":"website"}.get(key,key)
     else:
         gone.add(path)
         continue

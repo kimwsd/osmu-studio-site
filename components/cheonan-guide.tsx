@@ -26,7 +26,7 @@ export function CheonanGuide(){
   </div>
   <h2>대행사에 요청할 진단 자료</h2>
   <dl>
-   <dt><a href="/services/3eo/">천안 SEO 대행사 <LinkArrow/></a></dt>
+   <dt><a href="/services/seo/">천안 SEO 대행사 <LinkArrow/></a></dt>
    <dd>회사명을 빼고 공정이나 지역 서비스로 검색했을 때 어떤 주소가 노출되나요? 네이버와 구글의 수집·색인 상태, 수정 대상과 개발 담당자를 표시한 목록을 요청하세요.</dd>
    <dt><a href="/services/aeo/">천안 AEO 대행사 <LinkArrow/></a></dt>
    <dd>‘당일 예약 가능’이라는 안내에 마감 시간과 예외가 포함됐나요? 실제 예약 정책과 수정 전후 답변을 나란히 비교하세요.</dd>
