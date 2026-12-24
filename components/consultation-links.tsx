@@ -59,9 +59,29 @@ export function KakaoContact(){
    });
   }
   watchCorner();
+  // Audit results and lead confirmations are mounted after the initial page render.
+  const auditChanges=new MutationObserver(records=>{
+   for(const record of records){
+    for(const node of Array.from(record.removedNodes))observeTree(node,false);
+    for(const node of Array.from(record.addedNodes))observeTree(node,true);
+   }
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(update);
+  });
+  function observeTree(node:Node,added:boolean){
+   if(!(node instanceof Element))return;
+   function apply(el:Element){
+    if(added)observer.observe(el);
+    else {observer.unobserve(el);nearby.delete(el)}
+   }
+   if(node.matches(protectedContent))apply(node);
+   node.querySelectorAll(protectedContent).forEach(apply);
+  }
+  document.querySelectorAll('.page-audit').forEach(el=>auditChanges.observe(el,{childList:true,subtree:true}));
   window.addEventListener('resize',watchCorner);
   window.addEventListener('scroll',onScroll,{passive:true});
   return ()=>{
+   auditChanges.disconnect();
    window.removeEventListener('resize',watchCorner);
    window.removeEventListener('scroll',onScroll);
    observer.disconnect();

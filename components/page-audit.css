@@ -28,3 +28,37 @@
  .page-audit #pa-tip{font-size:13px}
  .page-audit .fn-situation{padding:14px}
 }
+
+/* The same result and opt-in flow appears in the hero and in the audit tool. */
+.page-audit .pa-result{margin-top:20px;color:#14244a;background:white;text-align:left;line-height:1.6;word-break:keep-all}
+.page-audit .pa-result h2{scroll-margin-top:36px}
+.page-audit .pa-email{scroll-margin-top:94px}
+.page-audit .pa-result h2{margin:0 0 6px;color:#112a62;font-size:24px}
+.page-audit .pa-result p,.page-audit .pa-loading{margin:6px 0;color:#425373;font-size:15px;line-height:1.6}
+.page-audit .pa-result .pa-scope{font-size:14px}
+.page-audit .pa-advice{margin:18px 0 10px;padding:18px;border-radius:14px;background:#edf3ff}
+.page-audit .pa-advice strong{color:#2445be;font-size:18px}
+.page-audit .pa-advice p{margin-bottom:0;color:#1e355c}
+.page-audit .pa-checks{margin:18px 0;border-block:1px solid #dde4f3}
+.page-audit .pa-checks summary{font-size:16px;color:#1a315e;cursor:pointer;padding:14px 0;font-weight:650}
+.page-audit .pa-checks dl{margin:0;font-size:15px}
+.page-audit .pa-checks dt [data-state="확인"]{color:#254aa6;background:#edf3ff}
+.page-audit .pa-followup h3,.page-audit .fn-success h3{font-size:20px;margin:0;color:#122850}
+.page-audit .pa-request{display:block;width:100%;padding:14px 8px;background:#284fd9;color:#fff;font-weight:700;border-radius:12px;font-size:16px;margin-top:16px}
+.page-audit .pa-request[aria-expanded=true]{background:#edf3ff;color:#2146bf}
+.page-audit .pa-email[hidden]{display:none}
+.page-audit .pa-email .fn-form{min-width:0;max-width:100%;margin:18px 0 0;padding:0;border:none;color:#14244a;background:white}
+.page-audit .pa-email .fn-form label,.page-audit .pa-email .fn-form legend{color:#172f58}
+.page-audit .pa-email .fn-form input:not([type=checkbox]){box-sizing:border-box;width:100%;min-width:0;font-size:16px;background:#f7f9ff;color:#14244a;border:1px solid #bfcde7}
+.page-audit .pa-email .fn-form a,.page-audit .pa-links>*{color:#2446b7;text-decoration:underline;text-underline-offset:3px}
+.page-audit .pa-email .fn-form .fn-button{white-space:normal;height:auto;background:#284fd9;color:white;line-height:1.5}
+.page-audit .pa-email .fn-success{background:#edf3ff;padding:18px;border-radius:12px;margin:16px 0}
+.page-audit .pa-links{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;margin-top:10px}
+.page-audit .pa-links>*{font-size:14px;line-height:1.5;padding:12px 0}
+.page-audit .pa-result :focus-visible{outline:2px solid #3359e8;outline-offset:3px;box-shadow:none}
+.page-audit .pa-result h2:focus{outline:none}
+@media(max-width:520px){
+ .os-signature .page-audit .pa-result{margin-inline:4px;padding:16px}
+ .page-audit .pa-advice{padding:14px}
+ .page-audit .pa-email .fn-material-action{display:grid;grid-template-columns:minmax(0,1fr)}
+}

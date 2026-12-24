@@ -137,7 +137,7 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
  },[audit]);
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  const purpose=material?'신청하신 자료의 열람 링크를 이메일로 보내는 데 사용합니다.':project?'문의하신 프로젝트를 검토하고 이메일로 답변하는 데 사용합니다.':'사이트를 점검하고 신청하신 진단 결과를 보내는 데 사용합니다.';
- const action=kind==='deck'?'서비스 소개서 받기':material?'체크리스트 받기':project?'문의 보내기':context?'리포트 받기':'무료 진단 신청하기';
+ const action=kind==='deck'?'서비스 소개서 받기':material?'체크리스트 받기':project?'문의 보내기':context?'리포트 신청하기':'무료 진단 신청하기';
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
@@ -172,7 +172,9 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
- if(done)return <section className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 지역·검색어별 경쟁사 비교, AI 인용 출처, 문의 경로 점검 결과를 이메일로 보내드립니다. 먼저 고칠 부분과 오스무스튜디오가 맡을 수 있는 작업도 함께 안내합니다.'}</p>}</section>;
+ const receipt=useRef<HTMLElement>(null);
+ useEffect(()=>{if(context&&done){receipt.current?.focus({preventScroll:true});receipt.current?.scrollIntoView({block:'center'})}},[context,done]);
+ if(done)return <section ref={receipt} tabIndex={-1} className="fn-success" role="status"><h3>{project?'프로젝트 문의를 접수했습니다':kind==='contact'?'무료 진단 신청을 접수했습니다':context?'리포트 신청을 접수했습니다':'접수 완료!'}</h3>{material?<><p>{kind==='deck'?'43쪽 서비스 소개서를 바로 열 수 있습니다. 같은 링크를 입력하신 이메일로 보내드립니다.':'18문항 자가진단을 바로 시작할 수 있습니다. 같은 체크리스트 링크를 신청하신 이메일로 보내드립니다.'}</p><a className="fn-button" href={'/guides/'+kind+'/'}>{kind==='deck'?'서비스 소개서 PDF 열기':'체크리스트 시작하기'} →</a></>:<p>{project?'담당자가 문의 내용을 검토한 뒤 남겨주신 이메일로 연락드립니다.':kind==='tool_audit'?'점검 결과와 URL을 접수했습니다. 우선순위 세 가지를 이메일로 보내드립니다.':'영업일 기준 24시간 이내에 지역·검색어별 경쟁사 비교, AI 인용 출처, 문의 경로 점검 결과를 이메일로 보내드립니다. 먼저 고칠 부분과 오스무스튜디오가 맡을 수 있는 작업도 함께 안내합니다.'}</p>}</section>;
  function syncFields(e:FormEvent<HTMLFormElement>){requestId.current='';if(audit)setReady(auditReady(e.currentTarget))}
  return <form ref={formRef} className={insight?"insight-form":"fn-form"} aria-label={project?'프로젝트 문의':audit?'무료 1차 진단 신청':action} aria-busy={busy} onInputCapture={startContact} onSubmit={send} onInput={syncFields} onChange={syncFields}>
  {project&&insight&&<InsightBrief/>}
@@ -244,6 +246,63 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
 }
+type Check = AuditContext['checks'][number];
+
+function nextAction(check:Check){
+ switch(check.name){
+  case '페이지 제목':return '페이지 제목에 고객이 검색할 제품이나 서비스 이름을 넣어 보세요. 다른 페이지와 구분되는 제목이 좋습니다.';
+  case '페이지 설명':return '누구에게 어떤 서비스를 제공하는지 한두 문장으로 요약해 페이지 설명에 넣어 보세요.';
+  case '대표 주소':return '같은 내용이 여러 주소로 열리는지 확인하고 검색에 보여줄 대표 주소를 canonical 태그에 지정하세요.';
+  case '대표 제목 H1':return check.state==='누락'?'본문에 페이지의 핵심 주제를 설명하는 H1 제목을 추가하세요.':'페이지를 대표하는 제목은 H1으로 두고 하위 섹션 제목은 H2와 H3로 구분해 보세요.';
+  case '구조화 데이터':return check.state==='누락'?'본문과 일치하는 조직·서비스 정보가 있다면 JSON-LD로 제공할 수 있는지 검토하세요.':'구조화 데이터의 JSON 문법과 본문에 표시된 정보가 일치하는지 확인하세요.';
+  default:return '상세 결과를 열어 실제 페이지 내용과 비교해 보세요.';
+ }
+}
+
+function AuditResult({result,reset}:{result:AuditContext;reset:()=>void}){
+ const title=useRef<HTMLHeadingElement>(null);
+ const [request,setRequest]=useState(false);
+ const emailPanel=useRef<HTMLDivElement>(null);
+ const panelId=useId();
+ const issues=result.checks.filter(c=>c.state!=='확인');
+ const first=issues.find(c=>c.state==='누락')??issues[0];
+ useEffect(()=>{
+  title.current?.focus({preventScroll:true});
+  title.current?.scrollIntoView({block:'start'});
+ },[]);
+ useEffect(()=>{
+  if(request){
+   emailPanel.current?.querySelector<HTMLInputElement>('input[name=contact]')?.focus({preventScroll:true});
+   emailPanel.current?.scrollIntoView({block:'start'});
+  }
+ },[request]);
+ return <section className="pa-result" aria-label="온페이지 점검 결과">
+  <h2 ref={title} tabIndex={-1}>{result.checks.length}개 항목 중 {result.checks.length-issues.length}개 확인</h2>
+  <p className="pa-site">{result.url}</p>
+  <div className="pa-advice">
+   <strong>{first?first.name+'부터 확인하세요':'이제 실제 검색 결과와 비교해 보세요'}</strong>
+   <p>{first?nextAction(first):'고객이 자주 묻는 질문을 구글과 ChatGPT에 입력해 보세요. 브랜드 이름과 공식 페이지가 함께 나오는지 확인하세요.'}</p>
+  </div>
+  <p className="pa-scope">입력한 페이지의 HTML을 점검했습니다. 실제 검색 순위와 AI 인용 여부는 별도로 확인해야 합니다.</p>
+  <details className="pa-checks">
+   <summary>항목별 결과 보기 · {issues.length?'검토 필요 '+issues.length+'개':'모두 확인'}</summary>
+   <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}{c!==first&&c.state!=='확인'&&<p>{nextAction(c)}</p>}</dd></div>)}</dl>
+  </details>
+  <div className="pa-followup">
+   <h3>전문가에게 검토를 맡기시겠어요?</h3>
+   <p>오스무가 이 페이지와 점검 결과를 검토한 뒤, 먼저 살펴볼 세 가지를 이메일로 보내드립니다.</p>
+   <button type="button" className="pa-request" aria-expanded={request} aria-controls={panelId} onClick={()=>setRequest(!request)}>{request?'신청 양식 접기':'무료 리포트 신청하기 →'}</button>
+   <div id={panelId} hidden={!request} ref={emailPanel} className="pa-email">
+    <LeadForm kind="tool_audit" context={result}/>
+   </div>
+  </div>
+  <div className="pa-links">
+   <button type="button" onClick={reset}>다른 주소 진단하기</button>
+   <a href="/free-audit/">검색·AI 노출 비교 진단 안내 →</a>
+  </div>
+ </section>;
+}
+
 export function AuditTool({hero=false}:{hero?:boolean}={}){
  const [result,setResult]=useState<AuditContext|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function check(e:FormEvent<HTMLFormElement>){
@@ -251,7 +310,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   if(busy)return;
   const url=auditUrl(new FormData(e.currentTarget).get('url'));
   setResult(null);setError('');
-  if(!url){setError(auditAddressHint);return}
+  if(!url){setError(auditAddressHint);address.current?.focus();return}
   setBusy(true);
   try{
    const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})});
@@ -263,13 +322,17 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   }catch{setError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}
   finally{setBusy(false)}
  }
- const count=result?.checks.filter(c=>c.state!=='확인').length||0;
+ const address=useRef<HTMLInputElement>(null);
+ function reset(){
+  setResult(null);
+  if(address.current){address.current.value='';address.current.focus({preventScroll:true});address.current.scrollIntoView({block:'center'})}
+ }
  return <div className="page-audit">
   <form className="fn-form" onSubmit={check} aria-busy={busy}>
    <label htmlFor="page-audit-input">점검할 웹사이트 주소</label>
    <div className="pa-entry">
     {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
-    <input id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+    <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
      required placeholder="www.example.com" maxLength={500} readOnly={busy} aria-describedby="pa-tip"
      onChange={()=>{setResult(null);setError('')}}/>
     <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'✦ 무료 진단':'점검 시작'}</button>
@@ -277,13 +340,8 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
    <p id="pa-tip">도메인만 입력하면 https://가 자동으로 붙습니다. www는 생략해도 됩니다.</p>
   </form>
   {error&&<p role="alert">{error}</p>}
-  <div aria-live="polite">{result&&<section className="pa-result">
-   <h2>온페이지 점검 결과</h2>
-   <p className="pa-site">점검한 주소　{result.url}</p>
-   <dl>{result.checks.map(c=><div key={c.name}><dt>{c.name} <span data-state={c.state}>{c.state}</span></dt><dd>{c.detail}</dd></div>)}</dl>
-   {count>0?<div className="fn-situation"><h3>먼저 수정할 항목을 받아보세요</h3><p>점검 결과, 검색·AI 인용에 영향을 줄 수 있는 항목 {count}건을 발견했습니다. 방금 점검한 URL에서 먼저 살펴볼 우선순위 세 가지를 이메일로 짚어드립니다.</p><LeadForm key={result.url} kind="tool_audit" context={result}/></div>
-    :<p>다섯 가지 기본 항목을 모두 확인했습니다. 실제 검색 노출과 AI 인용은 <a href="/free-audit/">무료 1차 진단</a>에서 비교할 수 있습니다.</p>}
-  </section>}</div>
+  {busy&&<p className="pa-loading" role="status">페이지 제목, 설명, 대표 주소, H1, 구조화 데이터를 확인하고 있습니다.</p>}
+  {result&&<AuditResult result={result} reset={reset}/>}
  </div>;
 }
 export function Roas(){
