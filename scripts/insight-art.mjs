@@ -1,6 +1,7 @@
 // Short cover headlines are editorial copy, independent of the HTML and SEO titles.
 // Only use them while the published title still matches. New/changed titles use the formatter.
 export const editions = {
+ 'gangnam-dermatology-booking-information':['local','서울 강남 피부과 마케팅, 검색 후 예약 전에 환자가 찾는 정보는?','피부과 예약 전,','환자가 찾는 정보는?'],
  'naver-briefing-source-overlap':['messages','네이버 일반 검색과 AI 브리핑은 같은 글을 보여줄까? 11개 질의 관측','네이버 검색에 뜬 글,','AI 브리핑에도 뜰까?'],
  'cheonan-geo-agency-selection-guide':['target','천안 GEO 대행사 선택 기준: AI 검색 노출 진단부터 성과 측정까지','천안 GEO 대행사,','AI 검색 성과 검증법'],
  'modu-ai-website-checklist':['search','모두의 AI 시대, 홈페이지에서 확인할 10가지 조건','AI 검색을 위한','홈페이지 점검 10가지'],

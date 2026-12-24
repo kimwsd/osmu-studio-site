@@ -12,6 +12,7 @@ import adotAllCallGuide from './editorial/adot-all-call-guide.json';
 import toktokChatgptComparison from './editorial/toktok-doctor-chatgpt-comparison.json';
 import aiBrandCorrection from './editorial/ai-brand-correction.json';
 import naverBriefing from './editorial/naver-briefing-source-overlap.json';
+import gangnamDermatology from './editorial/gangnam-dermatology-booking-information.json';
 import cheonanGeoGuide from './editorial/cheonan-geo-agency-selection-guide.json';
 import moduAiWebsiteChecklist from './editorial/modu-ai-website-checklist.json';
 import type {ContentBlock} from './cms-types';
@@ -74,7 +75,7 @@ function casebookCopy(article:Article):Article {
 }
 const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]).map(casebookCopy):seedArticles;
 const launchArticle=moduAiLaunch as Article;
-const missingEditorial=[adBudgetScenario as Article,adRevenueScenario as Article,launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,naverBriefing as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
+const missingEditorial=[gangnamDermatology as Article,adBudgetScenario as Article,adRevenueScenario as Article,launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,naverBriefing as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
 export const articles:Article[]=(missingEditorial.length?[...missingEditorial,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)):publishedArticles).map(a=>({
  ...a,
  ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle
