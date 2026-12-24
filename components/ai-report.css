@@ -92,3 +92,7 @@
 .ar-reference svg{flex:none}
 .ar-pair[data-running] .ar-observed:focus-within{animation:none}
 @media(max-width:560px){.os-home .ar-answer{font-size:14px;padding-left:18px}.ar-playline{gap:4px}.ar-summary dd{max-width:65%}}
+
+.ar-answer .ar-match{border-radius:8px;background:#233e74;box-shadow:inset 3px 0 #94baff;padding:9px 12px}
+.ar-answer .ar-badge{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;line-height:1.7;padding:0 6px;color:#0c214a;background:#c1d9ff;border-radius:5px;margin-right:4px}
+.ar-summary p strong{display:inline-block;color:white;margin-bottom:6px}

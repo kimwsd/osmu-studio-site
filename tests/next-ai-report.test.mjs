@@ -21,6 +21,9 @@ test('home illustrates clinic visits without presenting study data as clinic res
  assert.equal(panel.querySelectorAll('.ar-answer li').length,3);
  assert.equal(panel.querySelector('.ar-reference').getAttribute('href'),'/solutions/clinic/');
  assert.match(panel.text,/초진 접수 마감/);
+ assert.match(panel.text,/기관명과 일정은 설명을 위해/);
+ assert.match(panel.querySelector('.ar-answer li:nth-child(2).ar-match strong').text,/모아별내과/);
+ assert.match(panel.querySelector('.ar-summary').text,/모아별내과.*3곳 중 2번째/s);
  assert.match(panel.text,/법률 상담/);
  assert.ok(panel.querySelector('.ar-scan[aria-hidden=true]'));
  assert.equal(panel.querySelectorAll('.ar-questions button').length,3);
