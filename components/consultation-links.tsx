@@ -120,7 +120,7 @@ export function ConsultationWidget(){
    onClick={e=>{if(e.target===e.currentTarget)panel.current?.close()}}>
    <div className="oc-wrap">
     <div className="oc-top">
-     <div><b id="os-consult-title">✦ 오스무 상담</b><small>자주 묻는 질문에 자동으로 답해 드려요</small></div>
+     <div><b id="os-consult-title"><img src="/favicon-logo-192.png" alt="" width="24" height="24"/>오스무 상담</b><small>자주 묻는 질문에 자동으로 답해 드려요</small></div>
      <button type="button" aria-label="상담창 닫기" onClick={()=>panel.current?.close()}><X size={18}/></button>
     </div>
     <div className="oc-feed" ref={feed} role="log" aria-label="상담 내역" tabIndex={0}>

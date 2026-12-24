@@ -70,7 +70,7 @@ html:has(#os-consult[open]) {overflow:hidden}
 #os-consult :is(button,a) {display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none}
 #os-consult :focus-visible {outline:2px solid #2855dd;outline-offset:-2px}
 .oc-top {display:flex;justify-content:space-between;align-items:center;padding:12px 8px 12px 16px;border-bottom:1px solid #ebeff6}
-.oc-top b {font-size:15px}
+.oc-top b {display:flex;align-items:center;gap:6px;font-size:15px}
 #os-consult small {display:block;font-size:11px;color:#596682;margin-top:4px}
 #os-consult .oc-top button {border:none;height:42px;width:42px}
 .oc-feed {padding:13px;overflow:auto;overscroll-behavior:contain}
