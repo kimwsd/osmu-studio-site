@@ -23,6 +23,10 @@ test('search services are available before secondary services without opening a 
       assert.equal(doc.querySelectorAll('#vision .board-tabs button').length,3);
       assert.ok(doc.querySelector('#vision .home-choices .search-next a[href="/free-audit/"]'));
       assert.equal(doc.querySelectorAll('#vision .home-process li').length,3);
+      assert.deepEqual(doc.querySelectorAll('#vision .method-switch button').map(b=>b.text),['병의원','법률','B2C','B2B']);
+      assert.equal(doc.querySelectorAll('#vision .home-process li small').length,3);
+      assert.match(doc.querySelector('#vision .method-check').text,/예약 확정률/);
+      assert.ok(doc.querySelector('#vision .method-more a[href="/process/"]'));
       assert.ok(doc.querySelector('#vision details.home-extra .os-services'));
     }else{
       const rows=links(doc,'.service-answers a');
