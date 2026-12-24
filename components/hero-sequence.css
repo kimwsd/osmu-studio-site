@@ -177,6 +177,3 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg{co
  .os-intro .os-tile{--d:clamp(26px,7.8vw,36px)}
  .os-intro .signal-note img{width:20px;height:20px}
 }
-
-.os-signature .page-audit #pa-tip{font-size:13px;line-height:1.5;color:#485f83;text-align:center;margin:9px auto 0;max-width:90%;word-break:keep-all}
-@media(max-width:480px){.os-signature .page-audit #pa-tip{font-size:12px;max-width:85%}}

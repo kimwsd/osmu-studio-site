@@ -336,11 +336,10 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
    <div className="pa-entry">
     {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
     <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
-     required placeholder="www.example.com" maxLength={500} readOnly={busy} aria-describedby="pa-tip"
+     required placeholder="www.example.com" maxLength={500} readOnly={busy}
      onChange={()=>{setResult(null);setError('');setRetry(null)}}/>
     <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'✦ 무료 진단':'점검 시작'}</button>
    </div>
-   <p id="pa-tip">www로 시작해도 돼요. https://는 선택입니다.</p>
   </form>
   {error&&<p role="alert">{error}</p>}
   {retry&&<button type="button" className="pa-retry" onClick={()=>{

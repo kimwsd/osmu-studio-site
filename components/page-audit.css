@@ -10,7 +10,7 @@
 .page-audit .pa-entry input:not([type=checkbox]){font-size:16px;font-weight:400;min-height:52px;padding:12px 15px}
 .page-audit .pa-entry input:focus-visible{outline:2px solid #3359e8;outline-offset:2px}
 .page-audit .pa-entry button{flex:none;min-width:142px;min-height:52px}
-.page-audit #pa-tip,.page-audit .pa-site{font-size:14px;color:#565656;margin:0}
+.page-audit .pa-site{font-size:14px;color:#565656;margin:0}
 .page-audit [role=alert]{color:#9d282b;background:#fff6f4;border-radius:10px;padding:14px 18px}
 .page-audit dl{margin:22px 0}
 .page-audit dl>div{border-top:1px solid #e2e2e2;display:grid;grid-template-columns:205px 1fr;gap:22px;padding:18px 0;line-height:1.65}
@@ -25,7 +25,6 @@
  .pa-entry{flex-direction:column}
  .page-audit dl>div{grid-template-columns:1fr;gap:6px;padding:14px 0}
  .page-audit dd,.audit-page p{font-size:15px}
- .page-audit #pa-tip{font-size:13px}
  .page-audit .fn-situation{padding:14px}
 }
 
