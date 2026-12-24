@@ -41,7 +41,7 @@ export function ViewCount({slug}:{slug:string}){
       if(!listeners.size)window.removeEventListener('osmu-insight-view',recorded);
     };
   },[slug]);
-  return count===undefined?null:<b className={s.count} title="분석에 동의한 방문자의 집계 시작 이후 누적 조회수">조회 {count.toLocaleString('ko-KR')}</b>;
+  return count===undefined||count<=100?null:<b className={s.count} title="분석에 동의한 방문자의 집계 시작 이후 누적 조회수">조회 {count.toLocaleString('ko-KR')}</b>;
 }
 
 export function NewInsight({date}:{date:string}){
