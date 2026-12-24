@@ -110,9 +110,9 @@ test('the studio video referenced in the home guide supports byte ranges',async(
   assert.match(res.headers.get('content-range'),/^bytes 0-1023\/\d+$/);
 });
 
-test('renewed home presents insights after the platforms and keeps service, work and consultation links',async()=>{
+test('renewed home presents industry examples before services and AI research and keeps service, work and consultation links',async()=>{
   const home=await page('/');
-  const selectors=['.os-intro','#vision','.os-services','.brand-marquee','#latest-insights','#studio','.os-platforms','footer.os-footer'];
+  const selectors=['.os-intro','#industry-examples','#vision','.os-services','.ai-report','#latest-insights','#studio','.os-platforms','footer.os-footer'];
   let previous=-1;
   for(const selector of selectors) {
     const sections=home.querySelectorAll(selector);

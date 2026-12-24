@@ -40,7 +40,7 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.equal(network.querySelectorAll('.orbit-flare').length,5);
   assert.equal(network.querySelectorAll('.os-tile').length,15);
   assert.ok(hero.querySelector('button.os-skip-film[aria-label="그래픽 일시정지"]'));
-  assert.ok(hero.querySelector('a.os-scroll[href="#vision"]'));
+  assert.ok(hero.querySelector('a.os-scroll[href="#industry-examples"]'));
   assert.ok(home.querySelector('#vision canvas[aria-hidden=true]'));
 });
 

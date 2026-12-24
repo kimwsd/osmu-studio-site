@@ -1,7 +1,7 @@
 import {LinkArrow} from './link-arrow';
 import {HeroSequence} from './hero-sequence';
 import {services,servicePaths} from '@/lib/funnel-catalog';
-import {PlatformMarquee} from './platform-marquee';
+import {Deliverables} from './deliverables';
 import {HomeProcess} from './home-process';
 import {ServiceBoard} from './service-board';
 import './home-sections.css';
@@ -30,7 +30,7 @@ function HomeServices(){
 export function HomeShowcase(){
   return <>
     <HeroSequence/>
+    <Deliverables/>
     <HomeServices/>
-    <PlatformMarquee/>
   </>;
 }

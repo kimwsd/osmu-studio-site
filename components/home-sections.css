@@ -68,10 +68,6 @@
 #vision .os-services {padding:0 24px;width:100%}
 #vision .os-services a {border-color:#dae2f0;padding:18px 0;color:#142544}
 #vision .os-services :is(i,span) {color:#415675}
-.os-home #measurement-tools {--platform-size:clamp(18px,1.6vw,26px);padding:32px 0 36px;background:#101d3c}
-#measurement-tools .brand-marquee-header {width:var(--home-width);margin:auto}
-#measurement-tools .brand-marquee-window {margin-top:18px}
-#measurement-tools #platforms-title {font-size:17px;letter-spacing:-.02em}
 .os-home #latest-insights {width:var(--home-width);margin:0 auto;padding-block:var(--home-space);color:#101e39;background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax)}
 .os-home #latest-insights :is(h3,a,small,time,small span) {color:#203454}
 .os-home #latest-insights img {border-radius:14px}
@@ -137,3 +133,6 @@
  #vision .method-check a{width:100%;justify-content:center}
  #vision .method-more{gap:10px}
 }
+
+/* The document already reserves space for the fixed header. */
+.os-home.fn-page section:is(#industry-examples,#vision){scroll-margin-top:0}

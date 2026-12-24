@@ -36,7 +36,7 @@ export function Deliverables(){
   const el=rail.current;
   if(el)el.scrollTo({left:el.clientWidth*((to+examples.length)%examples.length)});
  }
- return <section className="od-stage" aria-label="업종별 결과물 예시" aria-roledescription="슬라이드">
+ return <section id="industry-examples" className="od-stage" aria-label="업종별 결과물 예시" aria-roledescription="슬라이드">
   <div className="od-top">
    <a href="/work/">전체 사례 보기 ↗</a>
    <div><span aria-live="polite" aria-atomic="true">{examples[index].sector}　0{index+1} / 0{examples.length}</span>

@@ -52,45 +52,10 @@ test('the collapsed industry index keeps nine text links to the case details and
   }
 });
 
-test('platform rows repeat seamlessly and expose each platform name once', async()=>{
+test('home keeps the platform graphics in the hero without a second scrolling logo section', async()=>{
   const home=await page('/');
-  const section=home.querySelector('#measurement-tools');
-  assert.ok(section.querySelector('input#pause-platforms[type=checkbox]'));
-  assert.ok(section.querySelector('label[for=pause-platforms]'));
-  const tracks=section.querySelectorAll('.brand-marquee-track');
-  assert.equal(tracks.length,4);
-  const names=new Set();
-  assert.deepEqual(section.querySelectorAll('.platform-row h3').map(h=>h.text),['AI 검색','웹 검색','데이터 분석','소셜 미디어']);
-  for(const [index,track] of tracks.entries()){
-    const groups=track.querySelectorAll('.brand-marquee-group');
-    assert.ok(groups.length>=2);
-    assert.equal(groups[0].hasAttribute('aria-hidden'),false);
-    for(const copy of groups.slice(1)){
-      assert.equal(copy.getAttribute('aria-hidden'),'true');
-      assert.equal(copy.innerHTML,groups[0].innerHTML);
-    }
-    const items=groups[0].querySelectorAll('li');
-    assert.equal(items.length,[4,3,3,5][index]);
-    for(const item of items){
-      const name=item.querySelector('span').text.trim();
-      const logo=item.querySelector('img');
-      const url=logo.getAttribute('src');
-      assert.ok(name && !names.has(name),name);
-      names.add(name);
-      assert.notEqual(logo.getAttribute('loading'),'lazy');
-      assert.equal(logo.getAttribute('alt'),'');
-      if(name==='Kakao')assert.match(url,/\/kakao-talk\.svg$/);
-      const response=await request(url);
-      assert.equal(response.status,200,url);
-      assert.match(response.headers.get('content-type'),/^image\//);
-      assert.ok((await response.arrayBuffer()).byteLength>0,url);
-    }
-  }
-  assert.equal(names.size,15);
-  assert.ok(names.has('Instagram')&&names.has('Threads'));
-  const css=home.querySelectorAll('style').map(style=>style.innerHTML).join('');
-  assert.match(css,/\.brand-marquee-group\{[^}]*gap:var\(--platform-gap\)[^}]*padding-inline-end:var\(--platform-gap\)/);
-  assert.match(css,/@keyframes platform-slide\{to\{transform:translateX?\(-100%\)/);
-  assert.match(css,/\.brand-marquee-toggle:checked[^{]+\{animation-play-state:paused/);
-  assert.match(css,/@media\(prefers-reduced-motion:reduce\)[^{]*\{\.brand-marquee-window[\s\S]*?\.brand-marquee-group\[aria-hidden\][^{]*\{display:none/);
+  assert.equal(home.querySelectorAll('#measurement-tools,.brand-marquee,#pause-platforms').length,0);
+  assert.equal(home.querySelectorAll('.os-intro .os-tile').length,15);
+  assert.ok(home.querySelector('.os-intro a[href="#vision"]'));
+  assert.ok(home.querySelector('#industry-examples a[href="/work/"]'));
 });

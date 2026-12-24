@@ -82,7 +82,7 @@ export function HeroSequence(){
       </ul>
     </div>
     <div className="os-intro-controls">
-      <a href="#vision" className="os-scroll" aria-label="다음 섹션으로 스크롤">
+      <a href="#industry-examples" className="os-scroll" aria-label="업종별 결과물 예시 보기">
         <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
           <path d="M9 1v19m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
