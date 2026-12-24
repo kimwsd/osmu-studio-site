@@ -5,30 +5,29 @@ import hero from '@/lib/hero-poster.generated.json';
 import {searchServices} from '@/lib/search-services';
 import {originalCases} from '@/lib/work-cms';
 import {BuyerJourney} from './customer-journey';
-import {auditLink,faqs} from '@/lib/funnel-catalog';
-import {ChecklistButton,DeckButton,SituationTabs} from './funnel-controls';
+import {faqs} from '@/lib/funnel-catalog';
+import {ChecklistButton,SituationTabs} from './funnel-controls';
 import {InsightCards} from './insight-cards';
 import {SpeechBubbles} from './speech-bubbles';
 import {HomeShowcase} from './home-showcase';
 import {Bottom,ToolLinks,cards} from './funnel-shared';
 
 import {heroPlatforms,PlatformBand} from './platform-band';
-function Actions(){return <div className="fn-actions"><a className="fn-button" href={auditLink}>무료 진단 신청하기 <span aria-hidden="true">→</span></a><DeckButton>서비스 소개서 받기</DeckButton></div>}
 const latestInsights=[...cards].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
 
 export function HomeFunnel(){return <div className="fn-page os-home">
  <HomeShowcase/>
  {latestInsights.length>0&&<section id="latest-insights" aria-labelledby="latest-heading">
   <header>
-   <h2 id="latest-heading" lang="en" className="os-display">Insights</h2>
+   <h2 id="latest-heading">최신 인사이트</h2>
    <a href="/insights/" aria-label="인사이트 전체 보기">전체 보기 <span aria-hidden="true"><LinkArrow/></span></a>
   </header>
   <InsightCards items={latestInsights} compact/>
  </section>}
  <section className="os-studio" id="studio">
-  <div className="os-brief"><h2>우리 사이트는 어디부터 고치면 될까요?</h2><Actions/></div>
+  <h2 className="home-guide-title">상담 전 살펴볼 자료</h2>
+  <details className="os-panel os-more"><summary>오스무 소개와 진단 체크리스트</summary>
   <DecisionAnswer path="/"/>
-  <details className="os-more"><summary>오스무 소개와 진단 체크리스트</summary>
  <section className="fn-hero">
    <StudioFilm poster={hero.poster}/>
    <div>
@@ -40,7 +39,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
    </div>
  </section>
  </details>
- <details className="os-panel"><summary>검색에서 실제 상담까지, 어디에서 고객을 놓칠까요?</summary>
+ <details className="os-panel"><summary>검색부터 상담까지 고객이 이탈하는 이유</summary>
  <section className="fn-section fn-concerns"><h2>홈페이지도 있고 광고도 돌리는데,<br/>왜 유효 문의는 쌓이지 않을까요?</h2><SpeechBubbles>{[
  ['“견적 전에 같은 질문이 왜 반복될까요?”','가격이 달라지는 조건과 서비스에 포함되는 범위가 페이지에 없으면 고객은 견적을 요청할 때마다 그 내용을 다시 묻게 됩니다.'],
  ['“광고에서 본 상품이 어디 있는지 못 찾겠어요.”','광고에서 본 혜택이 도착 페이지에 있는지, 모바일에서 상담까지 이어지는지 살펴봅니다.'],
@@ -57,7 +56,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
  </nav>
  </details>
  <details className="os-panel os-examples">
-  <summary>업종별 적용 예시</summary>
+  <summary>업종별 작업 예시</summary>
   <nav aria-label="업종별 적용 예시">
    {originalCases.map(({slug,document:doc})=>
     <a key={slug} href={'/work/'+slug+'/'}>
@@ -66,7 +65,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
   </nav>
   <p><a href="/work/">작업 사례 전체 보기</a><a href="/solutions/industries/beauty/">미용실·네일 예약 안내</a><a href="/solutions/industries/fashion/">패션 상품 사이즈 비교</a></p>
  </details>
- <details className="os-panel"><summary>업종별 검색 사례와 광고 성과 분석</summary>
+ <details className="os-panel"><summary>검색·광고 성과 분석 가이드</summary>
   <section className="fn-section">
    <h2>고객이 검색할 때 어떤 정보가 필요할까요?</h2>
    <p><a href="/insights/industry-ai-search-casebook/">12개 업종의 구매 질문</a>을 살펴보고 <a href="/insights/search-to-content-casebook/">질문을 콘텐츠로 바꾼 사례</a>와 비교해 보세요.</p>

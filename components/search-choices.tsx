@@ -3,10 +3,10 @@ import {EvidenceReport} from './evidence-report';
 import {SearchAudit} from './case-visual';
 import {searchServices} from '@/lib/search-services';
 
-export function SearchComparison({home=false}:{home?:boolean}){
- const Heading=home?'h1':'h2';
+export function SearchComparison(){
+
  return <section className="search-choice" aria-labelledby="compare-search">
-  <Heading id="compare-search">{home?'고객이 검색할 때 우리 브랜드가 보이나요?':'어떤 서비스를 먼저 맡길까요?'}</Heading>
+  <h2 id="compare-search">어떤 서비스를 먼저 맡길까요?</h2>
   <div className="search-options">
    {searchServices.map(item=><a href={item.href} key={item.key}>
     <div><strong lang="en">{item.code}</strong><span>{item.name}</span></div>
@@ -16,7 +16,7 @@ export function SearchComparison({home=false}:{home?:boolean}){
   </div>
   <div className="search-next">
     <a href="/free-audit/">어디부터 시작할지 모른다면 무료 진단 신청 →</a>
-    <a href={home?'/services/':'/pricing/'}>{home?'전체 서비스 비교':'견적 기준 보기'} →</a>
+    <a href="/pricing/">견적 기준 보기 →</a>
   </div>
  </section>;
 }

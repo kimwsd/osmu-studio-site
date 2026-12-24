@@ -18,6 +18,10 @@ test('search services are available before secondary services without opening a 
         '/insights/service-page-answers/','/insights/seo-indexing-versus-ranking/','/insights/ai-citation-measurement/'
       ]);
       assert.ok(doc.querySelector('#studio > #faq'));
+      assert.equal(doc.querySelectorAll('#vision .home-choices a').length,4);
+      assert.ok(doc.querySelector('#vision .home-choices .search-next a[href="/free-audit/"]'));
+      assert.equal(doc.querySelectorAll('#vision .home-process li').length,3);
+      assert.ok(doc.querySelector('#vision details.home-extra .os-services'));
     }else{
       const rows=links(doc,'.service-answers a');
       assert.deepEqual(rows.slice(0,3),core);
