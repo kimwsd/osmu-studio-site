@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useState} from 'react';
-import {isNewInsight} from '@/lib/insight-freshness';
+import {isNewInsight,publishedAt} from '@/lib/insight-freshness';
 import s from './insight-stats.module.css';
 
 let pending:Promise<void>|undefined;
@@ -47,10 +47,21 @@ export function ViewCount({slug}:{slug:string}){
 export function NewInsight({date}:{date:string}){
   const [fresh,setFresh]=useState(false);
   useEffect(()=>{
-    const refresh=()=>setFresh(isNewInsight(date,Date.now()));
+    const start=publishedAt(date);
+    let timer:number|undefined;
+    const refresh=()=>{
+      window.clearTimeout(timer);
+      const now=Date.now();
+      setFresh(isNewInsight(date,now));
+      const remaining=(now<start?start:start+86400000)-now;
+      if(remaining>0)timer=window.setTimeout(refresh,Math.min(remaining,2147483647));
+    };
     refresh();
     document.addEventListener('visibilitychange',refresh);
-    return ()=>document.removeEventListener('visibilitychange',refresh);
+    return ()=>{
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange',refresh);
+    };
   },[date]);
-  return fresh?<span className={s.badge} role="img" aria-label="새 글" title="발행 후 7일 이내">N</span>:null;
+  return fresh?<span className={s.badge} role="img" aria-label="새 글" title="발행 후 24시간 이내">N</span>:null;
 }
