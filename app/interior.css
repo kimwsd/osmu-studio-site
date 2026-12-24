@@ -4,7 +4,6 @@ body:has(.os-head){
  --muted:#626262;--green:#284bc2;--deep:#131e34;--mint:#f2f5fc;--lime:#eee;
  --red:#3359e8;accent-color:var(--red)
 }
-body:has(.os-inner) .os-head{background:var(--black)}
 .os-inner{padding-top:var(--studio-header-h,calc(var(--osmu-bar-height) + var(--promo-height)));background:#fff;color:#13213d;display:flow-root;word-break:keep-all;overflow-wrap:anywhere}
 .os-inner :focus-visible,.os-head :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #111}
 .os-inner :is(a,button,summary){text-underline-offset:.24em;scroll-margin-block:20px}

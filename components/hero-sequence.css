@@ -68,19 +68,6 @@
   .os-signature .page-audit .pa-entry button{min-width:96px;font-size:14px;padding:0 9px}
   .os-signature .page-audit .pa-entry input:not([type=checkbox]){padding:0 6px}
 }
-/* Home-only floating navigation */
-body:has(.os-intro) .os-head.fn-head {background:transparent;border:0;box-shadow:none;pointer-events:none}
-body:has(.os-intro) .os-head :is(.os-promo,#osmu-sitebar){pointer-events:auto}
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row{
- width:min(94%,1180px);margin:auto;position:relative;top:10px;padding-inline:22px;
- background:white;border:1px solid #e7e9ed;border-radius:18px;box-shadow:0 6px 22px #101d3509;color:#13151a
-}
-body:has(.os-intro) #osmu-sitebar .osmu-bar-brand img {filter:brightness(0)}
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .studio-nav-item :is(a,button,svg),
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-mobile {color:#20232a}
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .studio-nav-item :is(a,button):is(:hover,:focus-visible){color:#244fe9}
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .os-contact {background:#101114;color:white;border-radius:11px}
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline:2px solid #244fe9}
 .os-home .os-intro{background:white;padding-top:calc(var(--promo-height) + var(--osmu-bar-height) + clamp(68px,9svh,118px));padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .os-intro:before{display:none}
 .os-home .os-signature>h1{color:#111216;font-size:clamp(38px,3.85vw,66px);font-weight:700;line-height:1.16}
@@ -137,7 +124,6 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline
  .os-home .os-signature>p{font-size:14px}
 }
 @media(max-width:800px){
- body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row{padding-inline:14px;gap:8px;top:6px}
 
  .os-network{width:100%}
  .orbit-lines{width:160%;left:-30%}
@@ -154,7 +140,6 @@ body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline
  .orbit-foot .os-audiences{margin-bottom:20px}
 }
 
-body:has(.os-intro) .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg{color:#10131a}
 @media(max-width:800px){.os-home .os-signature>h1{font-size:clamp(25px,7.75vw,42px)}}
 @media(max-width:360px){.os-home .os-signature>p{font-size:13px}}
 

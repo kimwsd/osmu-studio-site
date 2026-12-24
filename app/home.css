@@ -278,3 +278,23 @@ html:has(.os-home){scroll-padding-bottom:16px}
  .os-footer>div,.os-footer nav{margin-top:0;justify-content:flex-start}
  .os-footer>small{margin-top:12px}
 }
+
+/* Shared fixed navigation. Include the gap in the measured header height. */
+body#top .os-head #osmu-sitebar{height:auto;padding-top:10px;background:linear-gradient(#ffffffed,transparent)}
+body#top .os-head.fn-head {background:transparent;border:0;box-shadow:none;pointer-events:none}
+body#top .os-head :is(.os-promo,#osmu-sitebar){pointer-events:auto}
+body#top .os-head #osmu-sitebar .osmu-bar-row{
+ width:min(94%,1180px);margin:auto;position:relative;padding-inline:22px;
+ background:white;border:1px solid #e7e9ed;border-radius:18px;box-shadow:0 6px 22px #101d3509;color:#13151a
+}
+body#top #osmu-sitebar .osmu-bar-brand img {filter:brightness(0)}
+body#top .os-head #osmu-sitebar .osmu-bar-row .studio-nav-item :is(a,button,svg),
+body#top .os-head #osmu-sitebar .osmu-bar-mobile {color:#20232a}
+body#top .os-head #osmu-sitebar .osmu-bar-row .studio-nav-item :is(a,button):is(:hover,:focus-visible){color:#244fe9}
+body#top .os-head #osmu-sitebar .osmu-bar-row .os-contact {background:#101114;color:white;border-radius:11px}
+body#top .os-head #osmu-sitebar .osmu-bar-row :focus-visible {outline:2px solid #244fe9}
+body#top .os-head #osmu-sitebar .osmu-bar-row .osmu-bar-mobile svg{color:#10131a}
+@media(max-width:880px){
+ body#top .os-head #osmu-sitebar{padding-top:6px}
+ body#top .os-head #osmu-sitebar .osmu-bar-row{padding-inline:14px;gap:8px}
+}
