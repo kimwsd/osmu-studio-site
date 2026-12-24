@@ -1,7 +1,42 @@
 import {specialties} from '@/lib/specialties';
 import {Reveal, Trend} from './marketing-trend';
-import {Search, MessagesSquare, ScanSearch} from 'lucide-react';
+import {Building2, Scale, ShoppingBag, Stethoscope, Search, MessagesSquare, ScanSearch} from 'lucide-react';
 import s from './marketing-paths.module.css';
+
+const scenarios = {
+  clinic: {
+    icon: Stethoscope, title: '토요일에 문을 열어도 초진을 놓치는 이유',
+    lead: '오산의 정형외과를 찾는 환자에게는 진료 종료 시각보다 지금 출발해도 접수할 수 있는지가 중요합니다.',
+    query: '오산 정형외과 토요일 초진 예약',
+    reply: '토요일에는 초진 접수가 진료 종료보다 일찍 끝날 수 있어요. 예약 화면에서 ‘첫 방문’을 선택하고 토요일에 남은 시간을 확인하세요. 오늘 방문하실 분은 출발 전에 원무과에 전화해 현장 접수가 가능한지 물어보세요.',
+    actions: ['네이버 플레이스 · 진료표','초진 예약 화면','원무과 예약 대조'],
+    change: '지도에는 토요일 진료시간과 초진 접수 마감을 따로 씁니다. 휴진 공지가 바뀌면 홈페이지 예약 달력에도 같은 날짜를 반영합니다.'
+  },
+  legal: {
+    icon: Scale, title: '의뢰인은 내 사건을 맡길 수 있는지부터 봅니다',
+    lead: '상가를 비웠는데 보증금을 받지 못한 임차인에게는 로펌 소개보다 비슷한 상황에서 상담을 어떻게 시작할지 알려주는 글이 필요합니다.',
+    query: '수원 상가 임대차 보증금 반환 변호사 상담',
+    reply: '첫 상담에서는 계약이 끝난 날, 점포를 비운 날, 아직 돌려받지 못한 금액을 알려주세요. 계약서와 임대인에게 계약 종료를 알린 문자나 우편을 날짜순으로 정리해 두면 상담에 도움이 됩니다. 자료 전달 방법과 상담료는 예약 전에 사무실에 확인하세요.',
+    actions: ['사건별 검색 콘텐츠','변호사 검토 FAQ','상담 일정 대조'],
+    change: '‘부동산 소송’ 하나로 묶인 글을 상가 보증금 반환과 명도 등 사건별로 나눕니다. 임차인이 읽는 글에서는 임차인 상담 접수로 바로 연결합니다.'
+  },
+  b2c: {
+    icon: ShoppingBag, title: '광고에서 본 가격이 결제할 때 달라진다면',
+    lead: '원두를 사려는 고객은 두 봉지의 가격과 큰 봉지 하나의 가격을 비교합니다. 배송비까지 더해야 어느 쪽이 저렴한지 알 수 있습니다.',
+    query: '디카페인 원두 200g 500g 배송비 포함 가격',
+    reply: '200g 한 봉지가 9,000원이고 배송비가 3,000원이면 두 봉지에 총 21,000원입니다. 500g 한 봉지가 무료 배송으로 22,000원이라면 1,000원을 더 내고 100g을 더 받아요. 배송비를 포함한 100g당 가격은 각각 5,250원과 4,400원입니다.',
+    actions: ['쇼핑 광고 · 상품명','옵션별 가격 비교','주문번호 대조'],
+    change: '200g 광고를 누르면 200g이 선택된 상품 페이지를 엽니다. 500g으로 바꾸면 무료 배송 여부와 100g당 가격도 함께 바뀌도록 만듭니다.'
+  },
+  b2b: {
+    icon: Building2, title: '소개서를 받은 실무자가 미팅을 요청하려면',
+    lead: '제조사 구매팀이 재고 관리 시스템을 바꾸려 합니다. 실무자는 ERP 연동 여부를, 결재자는 첫해에 얼마가 드는지 확인해야 합니다.',
+    query: '제조업 재고 관리 솔루션 ERP 연동 50인 견적',
+    reply: '50명 기준 견적은 월 사용료와 최초 연동 비용을 나눠 요청하세요. 첫해 예산은 월 사용료 12개월분에 연동비와 기존 자료 이전비를 더해 비교할 수 있습니다. 데모 신청 시 ERP 제품명과 버전, 실시간으로 맞춰야 할 재고 항목을 알려주시면 시연 범위를 정하기 쉽습니다.',
+    actions: ['기능별 검색 페이지','견적표 · 데모 신청','영업 기록 대조'],
+    change: '‘재고 관리’ 검색 페이지에 입고부터 ERP 반영까지의 흐름을 보여줍니다. 구매팀이 공유할 수 있도록 초기 구축비와 월 사용료를 나눈 견적 양식을 붙입니다.'
+  }
+} as const;
 
 const paths = [
   {
@@ -17,7 +52,7 @@ const paths = [
         read:"서비스 페이지에서 고객 질문에 답하는 방법",
         slug:"service-page-answers"
       },
-       question:'상가 임대차 상담을 받으려면 무엇을 준비해야 하나요?',
+       question:'상가 보증금을 못 받았어요. 첫 상담 때 뭘 준비할까요?',
       search:'지역과 업무 분야를 함께 검색한 의뢰인이 임대차 상담 페이지를 바로 찾도록 분야별 주소와 제목을 정리합니다.',
       answer:'첫 상담 방식, 비용 확인 방법, 준비 자료를 질문별로 안내합니다. 담당 변호사가 확인한 안내문과 갱신일을 함께 표시합니다.',
       proof:'전화 클릭과 상담 접수는 따로 셉니다. 같은 문의가 전화와 온라인으로 모두 들어오면 접수 번호로 한 번만 집계합니다.',
@@ -39,7 +74,7 @@ const paths = [
         read:"지역 검색에서 예약까지 점검하기",
         slug:"local-seo-reviews-booking-conversion"
       },
-      question:'토요일 초진도 온라인으로 예약할 수 있나요?',
+      question:'오산에서 토요일에 처음 진료받으려면 어떻게 예약하나요?',
       search:'지역과 진료과로 검색한 방문자가 지도에서 홈페이지로 이동해도 같은 진료시간, 접수 마감 시간, 휴진일을 확인할 수 있게 합니다.',
       answer:'초진과 재진의 예약 방법을 구분합니다. 병원에서 확인한 일정과 변경일을 공식 페이지에 적고 예약 가능한 화면으로 연결합니다.',
       proof:'예약 버튼 클릭과 병원의 확정 기록을 대조합니다. 취소와 일정 변경은 구분하고 분석 자료에서는 환자 이름과 진료 내용을 제외합니다.',
@@ -61,7 +96,7 @@ const paths = [
         read:"AI 검색 유입이 유효 문의로 이어졌는지 확인하기",
         slug:"ai-referral-qualified-leads-ga4"
       },
-      question:'도입 전에 보안 요건과 견적을 함께 검토할 수 있나요?',
+      question:'직원 50명이 기존 ERP와 함께 쓰려면 견적에 뭘 넣어야 하나요?',
       search:'실무자가 찾는 기능과 구매 담당자가 비교하는 비용을 구분해 기능별 검색 페이지에서 요금표와 도입 자료로 연결합니다.',
       answer:'연동 범위와 견적 조건을 비교표로 정리합니다. 영업팀이 승인한 제품 문서와 버전을 표시해 내부 검토에 활용할 수 있게 합니다.',
       proof:'데모 신청을 영업 기록과 대조합니다. 같은 회사의 중복 신청을 합친 뒤 담당자가 다음 미팅을 잡은 기업을 확인합니다.',
@@ -79,7 +114,7 @@ const paths = [
         read:"옵션별 가격과 재고 점검하기",
         slug:"product-variant-price-stock-audit"
       },
-      question:'두 옵션은 무엇이 다르고 언제 받을 수 있나요?',
+      question:'200g 두 봉지와 500g 한 봉지 중 어느 쪽이 더 저렴해요?',
       search:'용도와 옵션을 검색한 고객이 해당 상품으로 바로 이동하도록 상품명과 카테고리, 상세 페이지 제목을 맞춥니다.',
       answer:'구매 직전 확인하는 옵션 차이, 배송비, 교환 조건을 한 화면에 배치합니다. 가격과 재고는 공식 상품 정보와 대조합니다.',
       proof:'결제 시작 기록과 주문번호를 연결합니다. 결제 재시도는 한 건으로 묶고 취소·환불된 주문은 따로 확인합니다.',
@@ -139,16 +174,38 @@ export function MarketingPaths(){
     </div>
     <div className={s.heading} id="field-examples" data-enter="">
       <div className={s.tag}>OSMU MARKETING CASES</div>
-      <h2 id="by-example">분야별 <em>전환 분석</em></h2>
-      <p>지표 계산을 설명하기 위한 6주 예시 데이터입니다. 그래프 위에서 마우스를 움직이거나 원하는 주차를 터치하세요.</p>
+      <h2 id="by-example">업종별 <em>마케팅 실행 예시</em></h2>
+      <p>고객의 첫 검색부터 예약·상담·구매까지, 오스무가 어떤 화면을 바꾸고 무엇을 측정하는지 살펴보세요.</p>
     </div>
     {specialties.map(({id,name})=>{
       const t=paths.flatMap(path=>path.tracks).find(track=>track.id===id)!;
       const counts=samples[id];
       const rate=(j:number)=>Math.round(counts[j][0]/counts[j][1]*1000)/10;
-      return <div key={t.label} id={t.id} style={{scrollMarginTop:12}} className={s.example}>
+      const demo=scenarios[id];
+      const Icon=demo.icon;
+      return <div key={id} id={id} className={s.example}>
+        <div className={s.story}>
+          <div>
+            <strong><Icon size={24} aria-hidden="true"/>{name} 마케팅</strong>
+            <h3>{demo.title}</h3>
+            <p>{demo.lead}</p>
+          </div>
+          <div className={s.preview}>
+            <div><Search size={17} aria-hidden="true"/>{demo.query}</div>
+            <h4>{t.question}</h4>
+            <p>{demo.reply}</p>
+            <small>검색 질문과 답변 예시</small>
+          </div>
+        </div>
+        <ol className={s.steps}>
+          {[demo.change,t.answer,t.proof].map((copy,i)=><li key={i}>
+            <b>0{i+1}　{t.stages[i]}</b>
+            <h4>{demo.actions[i]}</h4>
+            <p>{copy}</p>
+          </li>)}
+        </ol>
         <div className={s.caseGrid} data-enter="">
-          <div className={s.stat}><span>{name} 마케팅 · 계산 예시</span>
+          <div className={s.stat}><span>{name} 마케팅 · 6주 계산 예시</span>
             <h3>{t.metric}</h3>
             <strong>{rate(0)}% → {rate(5)}%</strong>
             <small>1주 대비 6주 +{Math.round((rate(5)-rate(0))*10)/10}%p</small>
@@ -157,26 +214,18 @@ export function MarketingPaths(){
           <Trend label={t.metric} counts={counts}/>
         </div>
         <details className={s.row}>
-          <summary>{t.label} 전략과 칼럼 보기</summary>
-          <div className={s.panels}><div className={s.panel}>
-          <div className={s.tag}>{t.label} · 고객 질문 예시</div>
-          <h3>“{t.question}”</h3>
-          <ol>{t.stages.map(stage=><li key={stage}>{stage}</li>)}</ol>
-          <dl>{[['SEO · 검색',t.search],['AEO · GEO 답변과 출처',t.answer],['기록 대조',t.proof]].map(([title,copy])=>
-            <div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}</dl>
-          <div className={s.measure}><strong>{t.metric}</strong><span>{t.formula} × 100</span></div>
+          <summary>오스무 칼럼 · {t.column.heading}</summary>
           <div className={s.column}>
-            <div className={s.tag}>OSMU 칼럼 · {t.label}</div>
-            <h4>{t.column.heading}</h4>
+            <p>{t.search}</p>
             <p>{t.column.answer}</p>
             <div><b>수정 전</b><span>{t.column.before}</span></div>
             <div><b>수정 예시</b><span>{t.column.example}</span></div>
             <p><strong>게시 전 확인</strong>　{t.column.check}</p>
             <a href={'/insights/'+t.column.slug+'/'}>{t.column.read} →</a>
           </div>
-          <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{name} 마케팅 문의 ↗</a></div>
-</div></div>
         </details>
+        <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{name} 마케팅 문의 ↗</a></div>
+
       </div>
     })}
     <div className={s.process} data-enter="">
