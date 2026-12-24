@@ -71,6 +71,11 @@
       "caption": "2026년 12월 24일 확인한 강남구 의료기관 공식 안내문 2편. 비교 대상은 각 문서의 안내 내용이며 진료 품질이나 예약 성과가 아닙니다."
     },
     {
+      "id": "source-clinic-08",
+      "type": "links",
+      "text": "[1] 강남 지유클리닉 · 첫 상담 안내 (2026-12-15) | https://gu.clinic/kr/posts/gu-clinic-english-consultation-booking-seoul\n[2] 서울에이치피부과 · 진료안내 | https://h-dermatology.com/info"
+    },
+    {
       "id": "clinic-09",
       "type": "paragraph",
       "text": "서로 다른 목적의 페이지이므로 한 문서에서 보지 못한 정보가 병원 전체에 없다고 결론 내릴 수 없습니다. 오히려 운영자가 주목할 부분은 어떤 안내가 어느 페이지에 있어야 하는지입니다. 첫 상담 페이지는 준비와 확정을, 진료시간 페이지는 방문 가능 여부를 설명하는 역할에 집중할 수 있습니다."
@@ -96,7 +101,7 @@
     {
       "id": "clinic-13",
       "type": "paragraph",
-      "text": "홈페이지·지도·예약 화면을 수정할 때 두 시간을 별도 항목으로 관리하세요. 공휴일, 임시 휴진, 진료 유형별 마감 조건을 평소 운영시간과 구별합니다. 홈페이지에 공지를 올렸다면 지도 프로필과 예약 가능 시간도 함께 확인합니다. Google 비즈니스 프로필의 공식 가이드[4] 역시 실제 정보를 정확하게 반영하도록 안내합니다."
+      "text": "홈페이지·지도·예약 화면을 수정할 때 두 시간을 별도 항목으로 관리하세요. 공휴일, 임시 휴진, 진료 유형별 마감 조건을 평소 운영시간과 구별합니다. 홈페이지에 공지를 올렸다면 지도 프로필과 예약 가능 시간도 함께 확인합니다."
     },
     {
       "id": "clinic-14",
@@ -149,6 +154,11 @@
       "text": "AEO는 질문에 직접 답하도록 정보를 구성하는 작업이며 GEO는 생성형 검색에서 참고할 수 있도록 출처와 공식 정보의 맥락을 정리하는 작업입니다. FAQ 첫 문장에 결론을 쓰고 예외와 확인 방법을 붙입니다. Google 검색 센터[3]도 AI 검색에서 기존 검색 최적화 원칙이 계속 중요하다고 설명합니다. 구조화 데이터나 FAQ만 추가한다고 AI가 해당 병원을 인용하거나 추천하는 것은 아닙니다."
     },
     {
+      "id": "source-clinic-22",
+      "type": "links",
+      "text": "[3] Google 검색 센터 · 생성형 AI 검색 최적화 가이드 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ko"
+    },
+    {
       "id": "clinic-23",
       "type": "paragraph",
       "text": "예를 들어 “예약 가능합니다” 대신 실제 운영 규칙을 확인하고 “상담만 예약할 수 있는지”, “언제 확정되는지”, “변경은 어디에서 처리하는지”를 나누어 적습니다. 다음은 특정 병원 정책이 아닌 문장 설계 예시입니다. 상담만 가능한 경우에는 예약 요청 후 담당자 확정 회신을 받아야 한다는 조건을 표시하고, 다른 방식이라면 그에 맞게 바꿉니다."
@@ -168,6 +178,11 @@
       "id": "clinic-26",
       "type": "paragraph",
       "text": "예약 폼에서 건강 상태나 병력 등 민감정보를 처리하는 경우 개인정보 보호법 제23조[7]에 따른 처리 근거와 보호조치를 검토해야 합니다. 일반 문의 단계에 불필요한 의료정보를 강제로 요구하지 않고 필요한 진료 자료는 적절한 보호 절차를 거쳐 받도록 설계합니다. 이름, 연락처, 증상 또는 예약 내용을 일반 분석 이벤트나 URL에 담지 않도록 점검하세요."
+    },
+    {
+      "id": "source-clinic-26",
+      "type": "links",
+      "text": "근거 [5·6] 의료법 제56조·제57조 | https://www.law.go.kr/법령/의료법\n[7] 국가법령정보센터 · 개인정보 보호법 제23조 | https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1029331097"
     },
     {
       "id": "clinic-27",
@@ -252,34 +267,5 @@
     }
   ],
   "sections": [],
-  "sources": [
-    {
-      "name": "[1] 강남 지유클리닉 · 첫 상담 안내 (2026-12-15)",
-      "url": "https://gu.clinic/kr/posts/gu-clinic-english-consultation-booking-seoul"
-    },
-    {
-      "name": "[2] 서울에이치피부과 · 진료안내",
-      "url": "https://h-dermatology.com/info"
-    },
-    {
-      "name": "[3] Google 검색 센터 · 생성형 AI 검색 최적화 가이드",
-      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ko"
-    },
-    {
-      "name": "[4] Google 비즈니스 프로필 · 정보 게시 가이드라인",
-      "url": "https://support.google.com/business/answer/3038177?hl=ko"
-    },
-    {
-      "name": "[5] 국가법령정보센터 · 의료법 제56조",
-      "url": "https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000180381"
-    },
-    {
-      "name": "[6] 국가법령정보센터 · 의료법 제57조 및 현행 법령",
-      "url": "https://www.law.go.kr/법령/의료법"
-    },
-    {
-      "name": "[7] 국가법령정보센터 · 개인정보 보호법 제23조",
-      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1029331097"
-    }
-  ]
+  "sources": []
 }
