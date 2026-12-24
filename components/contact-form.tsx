@@ -1,5 +1,5 @@
 "use client";
-import {confirmTransfer,TransferConfirmation} from './transfer-confirmation';
+import {TransferConfirmation} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ export function ContactForm(){
   event.preventDefault();if(busy.current)return;
   if(!contactConfig.enabled){setState('error');setMessage('온라인 접수를 준비 중입니다. osmu_studio@naver.com으로 문의해 주세요.');return;}
   const form=event.currentTarget;
-  const fields=new FormData(form,(event.nativeEvent as SubmitEvent).submitter);
+  const fields=new FormData(form);
   if(fileError||fileProblem(file)){form.querySelector<HTMLInputElement>('[type=file]')?.focus();return;}
   const errors:Record<string,string>={};
   for(const [key,label] of [['name','이름을'],['company','회사 / 브랜드를'],['email','이메일을']])if(!String(fields.get(key)||'').trim())errors[key]=label+' 입력해 주세요.';
@@ -61,7 +61,7 @@ export function ContactForm(){
   if(!form.reportValidity())return;
   const message=serviceNote+briefNote+String(fields.get('message')||'');
   if(message.length>4000){setState('error');setMessage('상담 항목과 문의 내용을 합쳐 4,000자 이내로 작성해 주세요.');return;}
-  if(!confirmTransfer(event))return;
+  if(fields.get('transfer')!=='agree')return;
   const data={attribution:readAttribution(),name:String(fields.get('name')||''),company:String(fields.get('company')||''),email:String(fields.get('email')||''),phone:String(fields.get('phone')||''),website:String(fields.get('website')||''),message,services:[...new Set(selected.map(s=>s==='ax'||s==='journey'?'consulting':s))].sort(),consent:fields.get('consent')==='on',transferConsent:fields.get('transfer')==='agree',consentVersion:contactConfig.consentVersion,fax:String(fields.get('fax')||'')};
   const payload=JSON.stringify(data);if(request.current.payload!==payload)request.current={payload,id:crypto.randomUUID()};
   busy.current=true;setState('sending');setMessage('상담 내용을 접수하고 있습니다.');
@@ -113,8 +113,9 @@ export function ContactForm(){
    <div><label><input required type="checkbox" name="consent"/><span><RequiredMark/> 개인정보 수집·이용에 동의합니다.</span></label>
      <details><summary>수집·이용 안내</summary><p>이름·회사·이메일·문의 내용과 선택한 서비스를 상담 접수와 회신에 사용합니다. 전화번호, 웹사이트 주소와 첨부파일은 선택이며 첨부자료는 문의 검토에 사용합니다. 접수일로부터 최대 1년간 보관하며, 목적 달성 또는 삭제 요청 시 관련 법령에 따라 삭제합니다.</p><Link href="/privacy/" target="_blank">개인정보처리방침 보기 <LinkArrow/></Link></details></div>
  </div>
- <button className="button" aria-haspopup="dialog" type="submit" disabled={!contactConfig.enabled||state==='sending'}>{state==='sending'?'접수 중…':'문의하기'}<ArrowRight size={17}/></button></fieldset>
  <TransferConfirmation/>
+ <button className="button" type="submit" disabled={!contactConfig.enabled||state==='sending'}>{state==='sending'?'접수 중…':'문의하기'}<ArrowRight size={17}/></button></fieldset>
+
  <div ref={status} role={state==='error'?'alert':'status'} tabIndex={-1} className={'contact-status '+state}>{message}</div>
  </form>
 }

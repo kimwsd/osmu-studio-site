@@ -188,8 +188,8 @@ for(const {pathname,href} of pages){
  one('#insight-inquiry form');
  for(const key of ['site','contact','memo','consent'])one('.insight-form [name="'+key+'"][required]');
  one('.insight-form .insight-submit[type=submit]:not([name])');
- one('.insight-form dialog button[name=transfer][value=agree]');
- one('.insight-form dialog a[href="/privacy/transfer/"]');
+ one('.insight-form input[type=checkbox][name=transfer][value=agree][required]');
+ one('.insight-form .transfer-line a[href="/privacy/transfer/"]');
  one('.insight-pair input[name=contact]');
  one('.insight-form input[type=radio][name=consent][value=decline]');
 }

@@ -1,11 +1,13 @@
-body:has(dialog[data-transfer][open]){overflow:hidden}
-body form dialog[data-transfer]{position:fixed;inset:0;margin:auto;padding:clamp(18px,4vw,28px);width:min(420px,92vw);max-width:92vw;max-height:90dvh;border:0;border-radius:20px;background:#fff;color:#11203b;text-align:left;box-shadow:0 15px 70px #08163238;overflow:auto;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:anywhere}
-dialog[data-transfer]::backdrop{background:#0b193d87}
-body form dialog[data-transfer] h3{margin:0 0 16px;font-size:21px!important;color:#11203b!important;line-height:1.4}
-body form dialog[data-transfer] p{margin:12px 0!important;font-size:15px!important;line-height:1.65!important;color:#405171!important}
-body form dialog[data-transfer] a{color:#1743bf!important;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-body form dialog[data-transfer] section{display:flex;gap:8px;margin:20px 0 0;background:transparent;padding:0}
-body form dialog[data-transfer] section button{width:auto;min-height:46px;padding:10px 14px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;line-height:1.4;cursor:pointer;background:#edf1f9;color:#183260}
-body form dialog[data-transfer] section button[type=submit]{flex:1;background:#244cda;color:white}
-body form dialog[data-transfer] :focus-visible{outline:3px solid #507ef5;outline-offset:3px}
-@media(max-width:375px){body form dialog[data-transfer] section button{padding:10px 8px;font-size:13px}}
+body form .transfer-line{
+ grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:4px 12px;margin:4px 0 10px;text-align:left;color:#203451;font-size:14px;line-height:1.5
+}
+body form .transfer-line label{
+ display:flex;align-items:center;flex-direction:row;gap:7px;width:auto;margin:0;
+ color:inherit;font:inherit;cursor:pointer
+}
+body form .transfer-line input[type=checkbox]{
+ appearance:auto;flex:none;width:17px;height:17px;min-height:0;margin:0;padding:0;accent-color:#254edc
+}
+body form .transfer-line a{font-size:13px;color:#2148b6;text-decoration:underline;text-underline-offset:3px}
+body form .transfer-line :focus-visible{outline:2px solid #254edc;outline-offset:3px}

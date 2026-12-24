@@ -167,12 +167,12 @@ for(const path of paths){
  if(path==='/contact/'||path==='/free-audit/'){
   const form=doc.querySelector('form.fn-form');
   assert.ok(form,path);
-  assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,1,path);
+  assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,2,path);
   assert.ok(form.querySelector('input[name=consent][required]'),path);
-  assert.equal(form.querySelectorAll('dialog[data-transfer] button[type=submit][name=transfer][value=agree]').length,1,path);
-  assert.equal(form.querySelectorAll('input[name=transfer]').length,0,path);
+  assert.equal(form.querySelectorAll('input[type=checkbox][name=transfer][value=agree][required]').length,1,path);
+  assert.equal(form.querySelectorAll('dialog[data-transfer],input[name=transfer][checked]').length,0,path);
   assert.doesNotMatch(form.querySelector('.fn-material-action').text,/국외 이전/);
-  assert.ok(form.querySelector('.fn-material-action button[aria-haspopup=dialog]'),path);
+  assert.ok(!form.querySelector('.fn-material-action button[aria-haspopup=dialog]'),path);
   assert.equal(form.querySelector('button[type=submit]').hasAttribute('disabled'),path==='/free-audit/',path);
   if(path==='/contact/'){
    for(const name of ['person','industry','channel','budget','timeline','topic'])assert.ok(form.querySelector('[name='+name+']'),name);

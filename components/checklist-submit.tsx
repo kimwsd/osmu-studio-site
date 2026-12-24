@@ -1,5 +1,5 @@
 'use client';
-import {confirmTransfer,TransferConfirmation} from './transfer-confirmation';
+import {TransferConfirmation} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useRef,useState,type FormEvent} from 'react';
 import {type Answers} from '@/lib/journey-checklist';
@@ -14,9 +14,9 @@ export function ChecklistSubmit({answers,email,onEmail,onSent,busy,onBusy,receip
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(lock.current||busy)return;
-  const fields=new FormData(event.currentTarget,(event.nativeEvent as SubmitEvent).submitter);
+  const fields=new FormData(event.currentTarget);
   const address=email.trim();
-  if(!fields.has('consent')||!confirmTransfer(event))return;
+  if(!fields.has('consent')||fields.get('transfer')!=='agree')return;
   lock.current=true;onBusy(true);setError('');
   try{
    if(pending.current.email!==address||!pending.current.id)pending.current={email:address,id:crypto.randomUUID()};
@@ -43,7 +43,8 @@ export function ChecklistSubmit({answers,email,onEmail,onSent,busy,onBusy,receip
   <label><input type="checkbox" name="consent" required disabled={busy}/>이메일과 18개 답변의 수집·이용에 동의합니다.</label>
   <p><a href="/privacy/#collection" target="_blank" rel="noreferrer">수집·이용 안내 <LinkArrow/></a></p>
   {error&&<p role="alert" className="jc-warning">{error}</p>}
-  <button className="jc-primary" aria-haspopup="dialog" disabled={busy} type="submit">{busy?'제출 중…':'완료 · 18개 답변 제출하기'}</button>
   <TransferConfirmation/>
+  <button className="jc-primary" disabled={busy} type="submit">{busy?'제출 중…':'완료 · 18개 답변 제출하기'}</button>
+
  </form>;
 }

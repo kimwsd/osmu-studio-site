@@ -1,5 +1,5 @@
 'use client';
-import {confirmTransfer,TransferConfirmation} from './transfer-confirmation';
+import {TransferConfirmation} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState} from 'react';
 import type {FormEvent} from 'react';
@@ -140,8 +140,7 @@ const [ready,setReady]=useState(false);
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
-  const submitter=(e.nativeEvent as SubmitEvent).submitter;
-  const form=new FormData(e.currentTarget,submitter);
+  const form=new FormData(e.currentTarget);
   if(insight){
     if(form.get('consent')!=='agree'){
       setError('온라인 접수에는 개인정보 수집·이용 동의가 필요합니다. 이메일로도 문의하실 수 있습니다.');
@@ -154,7 +153,7 @@ const [ready,setReady]=useState(false);
     if(!website){setError(auditAddressHint);return}
     form.set('site',website.href);
   }
-  if(!confirmTransfer(e))return;
+  if(form.get('transfer')!=='agree')return;
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:insight?form.get('consent')==='agree':form.has('consent'),transfer_consent:form.get('transfer')==='agree'};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
   try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id,project&&briefAttached&&calculatorBrief&&String(form.get('memo')||'').includes(calculatorBrief.summary)?{tool_id:calculatorBrief.tool,result_type:calculatorBrief.result,recommended_service:calculatorBrief.service}:undefined);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
@@ -208,19 +207,20 @@ const [ready,setReady]=useState(false);
    <label>비교할 경쟁사 이름 또는 주소<input name="competitors" maxLength={350} placeholder="예: 업체명 또는 경쟁사 홈페이지 주소"/></label>
    <label>특히 궁금한 점<textarea name="memo" maxLength={2000} placeholder="예: 검색에는 나오는데 AI가 다른 업체만 추천하는 이유가 궁금합니다."/></label>
   </fieldset>}
- {insight?<div className="insight-action">
-  <button className="insight-submit" type="submit" disabled={busy} aria-haspopup="dialog">{busy?'접수 중…':'제출하기'}</button>
+ {insight?<><TransferConfirmation/><div className="insight-action">
+  <button className="insight-submit" type="submit" disabled={busy}>{busy?'접수 중…':'제출하기'}</button>
 
- </div>:<>
+ </div></>:<>
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
+ <TransferConfirmation/>
  <div className="fn-material-action">
    {project&&!insight&&<a className="brief-work" href="/work/"><span>WORKS</span>← 업종별 작업 예시 보기</a>}
-   <button className="fn-button" type="submit" aria-haspopup="dialog" disabled={busy||(audit&&!ready)}>{busy?'접수 중…':action}</button>
- </div></>}<TransferConfirmation/>{error&&<p role="alert">{error}</p>}</form>
+   <button className="fn-button" type="submit" disabled={busy||(audit&&!ready)}>{busy?'접수 중…':action}</button>
+ </div></>}{error&&<p role="alert">{error}</p>}</form>
 }
 export function SituationTabs(){
  const [index,setIndex]=useState(0);return <><div className="fn-tabs" aria-label="사업 상황 선택">{cases.map(([title],i)=><button key={title} aria-pressed={index===i} aria-controls={'situation-'+i} onClick={()=>setIndex(i)}>{title}</button>)}</div>{cases.map(([title,q,body,output],i)=><div className="fn-situation" id={'situation-'+i} key={title} hidden={index!==i}><h3>{q}</h3><p>{body}</p><strong>{output}</strong></div>)}</>
@@ -293,9 +293,9 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   e.preventDefault();
   if(busy||!target)return;
   const form=e.currentTarget;
-  const fields=new FormData(form,(e.nativeEvent as SubmitEvent).submitter);
+  const fields=new FormData(form);
   const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.get('transfer')==='agree'};
-  if(!confirmTransfer(e))return;
+  if(!applicant.transfer)return;
   if(!auditApplicant(applicant)){setGateError('업체명과 이메일, 업종, 연락처 형식과 필수 동의를 확인해 주세요.');return}
   setGateError('');setBusy(true);
   try{
@@ -346,8 +346,9 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     <p>진단 및 회신을 위해 입력 정보와 점검 결과를 최대 1년 보관합니다. 필수 동의를 거부하면 진단이 어렵습니다.</p>
     <div><label><input required disabled={busy} type="checkbox" name="consent"/>개인정보 수집·이용 동의 (필수)</label><a href="/privacy/#collection" target="_blank" rel="noreferrer">상세</a></div>
     {gateError&&<p role="alert">{gateError}</p>}
-    <button type="submit" aria-haspopup="dialog" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
     <TransferConfirmation/>
+    <button type="submit" disabled={busy}>{busy?'진단 및 접수 중…':'무료 진단 및 리포트 신청'}</button>
+
    </form>
   </dialog>
   {retry&&<button type="button" className="pa-retry" onClick={()=>{
