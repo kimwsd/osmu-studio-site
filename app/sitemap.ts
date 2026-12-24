@@ -71,5 +71,10 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const entry=entries.get(baseUrl+(path==='/'?'/':path+'/'));
     if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse(identityRevisionDate)))entry.lastModified=identityRevisionDate;
   }
+  // Home navigation and contextual guides published on 24 December.
+  for (const path of ['/', '/services/3eo/', '/services/performance/', '/tools/checklist/', '/tools/share-preview/', '/tools/utm-builder/', '/solutions/growth/']) {
+    const entry = entries.get(baseUrl + path);
+    if (entry && (!entry.lastModified || new Date(entry.lastModified).getTime() < Date.parse('2026-12-24'))) entry.lastModified = '2026-12-24';
+  }
   return Array.from(entries.values());
 }
