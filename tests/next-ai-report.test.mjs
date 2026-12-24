@@ -12,6 +12,9 @@ test('home comparison uses all twelve published observations and links to the fr
  assert.equal(hits,11);
  assert.deepEqual(counts,[4,3,4]);
  const panel=(await page('/')).querySelector('.ai-report');
+ assert.equal(panel.querySelectorAll('.ar-play').length,2);
+ assert.equal(panel.querySelector('.ar-original').text,prompts[1]);
+ assert.ok(panel.querySelector('.ar-scan[aria-hidden=true]'));
  assert.equal(panel.querySelectorAll('.ar-models button').length,models.length);
  assert.equal(panel.querySelectorAll('.ar-questions button').length,questions.length);
  assert.equal(panel.querySelectorAll('.ar-stages button').length,4);
