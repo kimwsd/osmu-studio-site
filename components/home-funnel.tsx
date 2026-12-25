@@ -77,7 +77,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
    <p><a href="/insights/utm-campaign-naming/">UTM 이름 규칙</a>을 정한 뒤 <a href="/services/analytics/">GA4에서 문의 클릭과 접수를 비교</a>하고 <a href="/solutions/ad-leads/">광고비 대비 유효 문의</a>를 확인하세요.</p>
   </section>
  </details>
- <section className="fn-section" id="faq"><h2>상담 전에 많이 묻는 질문</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}<p><a className="fn-intake-switch" href="/faq/">서비스 범위와 준비 자료에 관한 질문 전체 보기 →</a></p></section>
+ <section className="fn-section" id="faq"><h2>상담 전에 많이 묻는 질문</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p>{q.startsWith('네이버 검색 상단')&&<p><a href="/insights/naver-briefing-source-overlap/">네이버 검색어 11개를 비교한 방법과 한계 읽기</a></p>}</details>)}<p><a className="fn-intake-switch" href="/faq/">서비스 범위와 준비 자료에 관한 질문 전체 보기 →</a></p></section>
  <Bottom/>
  </section>
  <PlatformBand/>

@@ -23,4 +23,4 @@ export default async function Layout({children}:{children:React.ReactNode}){cons
   <link rel="preload" as="font" type="font/woff2" href="/funnel-media/pretendard-700.woff2" crossOrigin="anonymous"/>
   <link rel="preload" as="font" type="font/woff2" href="/funnel-media/pretendard-400.woff2" crossOrigin="anonymous"/>
   <style dangerouslySetInnerHTML={{__html:styles.home}}/>
- </>:<link rel="stylesheet" href={styles.href}/>}<JsonLd data={graph(path==='/',path==='/about')}/></head><body id="top"><SiteShell>{children}</SiteShell></body></html>}
+ </>:<link rel="stylesheet" href={styles.href}/>}<JsonLd data={graph(path==='/',path==='/about',path)}/></head><body id="top"><SiteShell>{children}</SiteShell></body></html>}

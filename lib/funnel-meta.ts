@@ -22,9 +22,16 @@ export function funnelMeta(path:string):Metadata{
  const title=path==='/'?business.name+' ('+business.englishName+') | '+positioning:name.replaceAll('오스무 스튜디오',business.name)+' | '+business.name;
  const description=(searchDescription[path]||studyFor(path)?.answer||(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name).replaceAll('오스무 스튜디오',business.name);
  const url=baseUrl+path+(path==='/'?'':'/');
- return {title:{absolute:title},description,...(searchIntents[path]?{keywords:path==='/'?specialties.map(item=>item.name+' 마케팅 대행사'):[searchIntents[path][0]]}:{}),alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin'},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
+ return {title:{absolute:title},description,...(searchIntents[path]?{keywords:path==='/'?specialties.map(item=>item.name+' 마케팅 대행사'):[searchIntents[path][0]]}:{}),alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin',...(isPublic&&corePaths.includes(path)?{googleBot:{index:true,follow:true,'max-image-preview':'large' as const}}:{})},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
 }
-export function graph(isHome:boolean,isAbout=false){
+const sectionNames:Record<string,string>={
+ '/about':'회사소개','/services':'서비스','/insights':'인사이트','/tools':'무료도구',
+ '/solutions':'솔루션','/work':'작업 사례','/resources':'자료실','/faq':'자주 묻는 질문',
+ '/pricing':'비용 안내','/process':'진행 과정','/contact':'문의하기','/free-audit':'무료 1차 진단 신청'
+};
+export function graph(isHome:boolean,isAbout=false,path:string|null=null){
+ const section=path&&sectionNames[path];
+ const sectionUrl=baseUrl+(path||'')+'/';
  const id=baseUrl+'/#organization';
  return {'@context':'https://schema.org','@graph':[
  {'@type':'LocalBusiness','@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,identifier:{'@type':'PropertyValue',propertyID:'사업자등록번호',value:business.registration},
@@ -36,7 +43,12 @@ export function graph(isHome:boolean,isAbout=false){
  hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:directory.map(({path,name})=>({'@type':'Offer',url:baseUrl+path+'/',itemOffered:{'@type':'Service','@id':baseUrl+path+'/#service',name,url:baseUrl+path+'/'}}))}},
  {'@type':'WebSite','@id':baseUrl+'/#website',name:business.name,alternateName:brandAliases,url:baseUrl+'/',inLanguage:'ko-KR',publisher:{'@id':id}},
  ...(isAbout?[{'@type':'AboutPage','@id':baseUrl+'/about/#webpage',url:baseUrl+'/about/',name:business.name+' 회사 소개',description:studioDescription,dateModified:'2026-12-23',inLanguage:'ko-KR',mainEntity:{'@id':id},isPartOf:{'@id':baseUrl+'/#website'}}]:[]),
- ...(isHome?[{'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
+ ...(section?[{'@type':'BreadcrumbList','@id':sectionUrl+'#breadcrumb',itemListElement:[
+  {'@type':'ListItem',position:1,name:'홈',item:baseUrl+'/'},
+  {'@type':'ListItem',position:2,name:section,item:sectionUrl}
+ ]}]:[]),
+ ...(isHome?[{'@type':'WebPage','@id':baseUrl+'/#webpage',url:baseUrl+'/',name:business.name+' ('+business.englishName+') | '+positioning,description:searchDescription['/'],inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},about:{'@id':id},publisher:{'@id':id},hasPart:{'@id':baseUrl+'/#faq'}},
+ {'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
 }
 
 export function discoveryGraph(path:string) {

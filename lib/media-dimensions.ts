@@ -1,5 +1,11 @@
 // Intrinsic dimensions of published assets. Unknown CMS assets retain their natural size.
 const sizes:Record<string,[number,number]> = {
+ "/images/insight-series/cheonan-geo-agency-selection-guide-flow.svg": [1000, 660],
+ "/images/insight-series/gangnam-dermatology-booking-information-cutoff.svg": [720, 585],
+ "/images/insight-series/gangnam-dermatology-booking-information-journey.svg": [720, 770],
+ "/images/insight-series/naver-briefing-source-overlap.svg": [720, 405],
+ "/images/insight-series/naver-briefing-source-overlap-sources.svg": [720, 590],
+ "/images/insight-series/naver-briefing-source-overlap-estimate.svg": [720, 640],
  "/images/insight-series/toktok-doctor-chatgpt-comparison-flow.svg": [1000, 520],
  "/images/insight-series/local-ai-naver-place-flow.png": [1000, 790],
  "/images/insight-series/ai-brand-correction-flow.svg": [720, 800],
