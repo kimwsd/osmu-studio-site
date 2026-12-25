@@ -1,0 +1,216 @@
+{
+  "slug": "ai-citation-measurement",
+  "title": "GEO 성과 측정, AI가 브랜드를 언급하면 인용된 걸까?",
+  "category": "AEO · GEO",
+  "summary": "아닙니다. AI 답변에 브랜드 이름이 나오더라도 공식 홈페이지가 출처로 사용됐다는 뜻은 아닙니다. GEO 대행 보고서에서는 브랜드 언급, 공식 URL 인용, 추천, 클릭, 실제 상담을 별도로 집계하고 질문 원문과 분모를 검증해야 합니다.",
+  "date": "2026-11-07T00:00:00+00:00",
+  "modified": "2026-12-25T05:35:53Z",
+  "service": "3eo",
+  "read": "7분",
+  "sections": [],
+  "sources": [],
+  "related": [
+    "ai-referral-qualified-leads-ga4",
+    "korean-ai-citation-field-study",
+    "seo-aeo-geo-difference"
+  ],
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "paragraph",
+      "text": "GEO 대행사를 선정하거나 월간 보고서를 받았는데 AI 노출이 늘었다는 설명만 있다면, 우선 세 가지를 요청하세요. 어떤 질문에서 브랜드가 등장했는지, 어떤 URL이 출처였는지, 실제로 구매 조건에 적합하다고 추천했는지입니다. 같은 답변에서 모두 성립할 수도 있고 하나만 성립할 수도 있습니다."
+    },
+    {
+      "id": "intro-2",
+      "type": "paragraph",
+      "text": "이 글에서는 구매 의도에 가까운 질문을 기준으로 관찰표를 만드는 법, 공식 도구에서 확인할 수 있는 실적과 직접 관찰의 차이, 실제 계약 전에 확인할 검수 기준을 설명합니다. 아래 사례와 계산값은 집계 방법을 위한 가상 예시이며 오스무의 실제 성과가 아닙니다."
+    },
+    {
+      "id": "meaning",
+      "type": "heading",
+      "level": 2,
+      "text": "브랜드 언급과 출처 인용, 어떻게 다를까요?"
+    },
+    {
+      "id": "meaning-p",
+      "type": "paragraph",
+      "text": "브랜드 언급은 답변 본문에 회사명이나 제품명이 등장한 것입니다. 출처 인용은 답변 또는 출처 카드에 공식 웹사이트 주소가 연결된 것입니다. 추천은 고객의 질문 조건에 적합한 선택지로 명시적으로 제시되는 경우입니다. 이름이 세 번 반복돼도 답변 단위 언급은 한 건으로 계산합니다."
+    },
+    {
+      "id": "research-map",
+      "type": "image",
+      "url": "/images/insight-research/geo-measurement-evidence-20261225.svg",
+      "alt": "AI 답변을 언급, 공식 URL 인용, 추천 세 가지 독립 항목으로 판정하고 각각의 근거를 저장하는 방법",
+      "caption": "그림 1. 답변 하나를 세 개의 독립된 관찰 항목으로 나눕니다. 세 항목은 순위나 단계가 아닙니다."
+    },
+    {
+      "id": "meaning-table",
+      "type": "table",
+      "caption": "월간 GEO 보고서에 필요한 관찰 정의",
+      "text": "관찰 항목\t판정 기준\t확인할 증거\n언급\t답변에 브랜드명 등장\t본문 원문·동명 업체 확인\n공식 URL 인용\t공식 도메인 주소가 출처에 있음\t클릭한 최종 URL\n직접 인용\t특정 주장과 공식 출처가 연결됨\t원문에서 해당 주장 확인\n추천\t조건에 맞는 선택지로 명시\t추천 이유와 조건\n정확성\t실제 서비스와 조건 일치\t공식 사양·가격·영업 정보"
+    },
+    {
+      "id": "meaning-case",
+      "type": "paragraph",
+      "text": "가령 AI가 A사의 비교표를 출처로 연결하고 구매 후보로 B사를 추천했다고 가정해 보겠습니다. A사는 출처 인용 1건, 추천 0건입니다. B사 공식 링크가 없다면 B사는 추천 1건, 공식 URL 인용 0건입니다. 두 회사의 결과를 합쳐 하나의 순위나 노출 점수로 바꾸지 않습니다."
+    },
+    {
+      "id": "sample",
+      "type": "heading",
+      "level": 2,
+      "text": "GEO 인용률은 어떤 분모로 계산해야 할까요?"
+    },
+    {
+      "id": "sample-p",
+      "type": "paragraph",
+      "text": "관측 인용률은 정상 완료됐고 출처까지 확인할 수 있었던 답변 중 공식 URL이 한 번 이상 나온 답변의 비율입니다. 출처 화면 자체가 열리지 않는 오류나 중단은 미인용으로 처리하지 않고 따로 기록합니다. 실행 커버리지도 함께 공개해야 누락을 알 수 있습니다."
+    },
+    {
+      "id": "research-review",
+      "type": "image",
+      "url": "/images/insight-research/geo-measurement-denominator-20261225.svg",
+      "alt": "가상 질문 10건 중 정상 판정 8건, 공식 URL 인용 3건, 확인 불가 2건. 관측 인용률 37.5%, 판정 커버리지 80%",
+      "caption": "그림 2. 가상 표본 10건의 분모 예시. 3 ÷ 8 = 37.5%, 8 ÷ 10 = 80%. 실제 고객이나 플랫폼의 성과가 아닙니다."
+    },
+    {
+      "id": "sample-2",
+      "type": "paragraph",
+      "text": "예를 들어 동일 조건으로 질문 10건을 실행해 8건은 정상 판정, 2건은 인증 오류로 확인하지 못했고, 정상 판정 중 3건에 공식 링크가 있었다면 관측 인용률은 37.5%(3/8), 판정 커버리지는 80%(8/10)입니다. 한 답변에 자사 링크가 3개 있어도 응답 단위 분자는 1입니다. 고유 인용 URL 수는 별도 표로 관리합니다."
+    },
+    {
+      "id": "sample-3",
+      "type": "paragraph",
+      "text": "이 수치는 선정한 질문과 실행 환경에 대한 관찰 결과입니다. 전체 고객의 인용 확률이나 시장 점유율로 일반화할 수 없습니다. 월간 비교에서는 동일 질문·플랫폼·언어·지역·검색 모드를 유지하고, 신규 질문은 별도 집계합니다. 응답이 달라지는 플랫폼이라면 반복 횟수도 기록하세요."
+    },
+    {
+      "id": "tools",
+      "type": "heading",
+      "level": 2,
+      "text": "Google과 Bing 공식 데이터는 무엇을 보여주나요?"
+    },
+    {
+      "id": "tools-google",
+      "type": "paragraph",
+      "text": "Google Search Console의 생성형 AI 실적 보고서에서는 Google 검색 생성형 AI 기능의 클릭수·노출수·CTR을 확인할 수 있습니다. 페이지·국가·기기·기간 등을 같은 조건으로 비교하세요. 이는 실제 이용자가 링크를 보거나 클릭한 집계이며, 직접 실험한 질문에서 공식 도메인이 인용된 비율과는 정의와 분모가 다릅니다. 속성에 보고서가 표시되지 않는 경우도 있으므로 미확인을 0으로 기록하지 않습니다."
+    },
+    {
+      "id": "source-google",
+      "type": "links",
+      "text": "Google Search Console 생성형 AI 실적 보고서 공식 안내 | https://support.google.com/webmasters/answer/16984139?hl=ko"
+    },
+    {
+      "id": "tools-bing",
+      "type": "paragraph",
+      "text": "Bing Webmaster Tools의 AI Performance는 지원하는 Microsoft AI 환경의 출처 인용 횟수와 URL별 인용 활동을 제공합니다. 일부 근거 검색어 정보는 표본이며, 인용 횟수 자체가 답변 속 업체 추천 순위나 실제 방문을 뜻하지는 않습니다. 제공 범위가 플랫폼별로 다르므로 Google 노출수와 Bing 인용수를 더해 단일 지표를 만들지 않습니다."
+    },
+    {
+      "id": "source-bing",
+      "type": "links",
+      "text": "Microsoft Bing Webmaster Tools AI Performance 공식 발표 | https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview"
+    },
+    {
+      "id": "tools-table",
+      "type": "table",
+      "caption": "측정 목적에 따라 서로 다른 자료를 사용합니다",
+      "text": "질문\t확인 자료\t해석 한계\n실제 사용자가 링크를 봤나?\tGoogle 생성형 AI 실적\t구매 추천 여부는 별도\n어느 URL이 출처였나?\tBing AI Performance\t지원 환경에 한정\n이 질문에서 추천했나?\t답변 원문과 출처 카드\t측정 당시 조건에 한정\n상담까지 연결됐나?\tGA4 유입·접수 및 CRM\t출처 누락·동의 영향"
+    },
+    {
+      "id": "verify",
+      "type": "heading",
+      "level": 2,
+      "text": "대행사의 월간 GEO 보고서를 직접 검수하는 방법"
+    },
+    {
+      "id": "verify-1",
+      "type": "paragraph",
+      "text": "먼저 우리 회사를 모르는 고객의 구매 질문을 고릅니다. 예를 들어 “소량 가공도 맡길 수 있는 제조업체는?”처럼 업종, 문제, 구매 조건이 드러나는 질문이 좋습니다. 회사명을 넣은 검색은 브랜드 확인 용도로 구분하고 비브랜드 질문과 한 비율에 섞지 않습니다."
+    },
+    {
+      "id": "verify-list",
+      "type": "list",
+      "layout": "steps",
+      "caption": "보고서를 다시 검증하는 여섯 단계",
+      "text": "질문 원문과 구매 조건 고정하기\n실행 시각·플랫폼·언어·지역·검색 모드·완료 여부 기록하기\n답변 원문 또는 캡처, 출처 최종 URL 보관하기\n언급·인용·추천·정확성을 각각 판정하기\n정상 판정 수와 오류 수를 함께 집계하기\n지난달 동일 질문과 대조하고 개선할 URL과 문장을 정하기"
+    },
+    {
+      "id": "verify-2",
+      "type": "paragraph",
+      "text": "월간 보고서에 이번 달만의 새로운 질문이 많이 추가됐다면 이전 질문 집합의 결과와 신규 집합을 따로 비교하세요. 검색 시점, 로그인 상태, 언어가 다르면 추천도 달라질 수 있습니다. 반복 결과를 평균으로 제시할 경우에도 각 관찰 시각과 실제 표본수를 보관해야 합니다."
+    },
+    {
+      "id": "convert",
+      "type": "heading",
+      "level": 2,
+      "text": "AI 인용이 늘어도 실제 고객 문의는 없을 수 있나요?"
+    },
+    {
+      "id": "convert-1",
+      "type": "paragraph",
+      "text": "가능합니다. 인용은 정보가 출처로 사용됐다는 관측이고, 클릭은 사용자가 링크를 선택한 행동입니다. 방문 뒤 실제 신청서 접수나 상담이 이뤄지는지는 또 다른 일입니다. GA4에서 확인되는 유입과 서버에서 성공한 문의 접수를 대조하고, 중복 또는 테스트 문의를 제외한 유효 상담을 별도 기록합니다."
+    },
+    {
+      "id": "convert-2",
+      "type": "paragraph",
+      "text": "AI가 공식 홈페이지를 출처로 사용하면서 사실과 다른 서비스를 추천하는 상황도 있습니다. 예를 들어 실내 설치만 가능한 장비를 옥외용으로 설명했다면 인용은 확인됐어도 조건 정확성은 미충족입니다. 인용 수만 늘리기보다 원문에 실제 적용 조건과 제외 범위를 명시하고 같은 질문으로 다시 관찰하세요."
+    },
+    {
+      "id": "internal-ga",
+      "type": "links",
+      "text": "AI 유입이 유효 상담인지 확인하는 방법 | /insights/ai-referral-qualified-leads-ga4/\n한국어 AI 답변에서 출처를 관찰하는 방법 | /insights/korean-ai-citation-field-study/"
+    },
+    {
+      "id": "contract",
+      "type": "heading",
+      "level": 2,
+      "text": "GEO 대행 계약 전 무엇을 요청하면 좋을까요?"
+    },
+    {
+      "id": "contract-1",
+      "type": "paragraph",
+      "text": "견적을 비교할 때 조사할 질문·플랫폼·재실행 횟수, 실제 페이지 수정 범위, 증거 파일 제공 여부, 개선 후 재검사와 문의 분석을 포함하는지 확인하세요. 모니터링만 맡기는 경우와 기술·콘텐츠 수정까지 요청하는 경우는 작업 범위가 다르므로 가격을 같은 기준으로 비교하기 어렵습니다."
+    },
+    {
+      "id": "contract-2",
+      "type": "paragraph",
+      "text": "계약 전 비브랜드 질문 하나를 전달해 샘플 결과를 받아보세요. 실제 답변, 링크의 목적지, 원문이 뒷받침한 주장, 검수자가 남긴 판정과 개선 제안을 한 행에 담았는지 확인할 수 있습니다. 특정 인용 수치나 순위를 보장한다는 약속 대신 수정 전후 기록과 검증 가능한 납품물을 요청하세요."
+    },
+    {
+      "id": "guide",
+      "type": "links",
+      "text": "GEO 출처 분석 서비스와 작업 범위 | /services/geo/\nSEO·AEO·GEO 차이와 시작점 | /insights/seo-aeo-geo-difference/\nAI 검색에 노출되지 않는 홈페이지 진단 | /free-audit/"
+    },
+    {
+      "id": "decision-question",
+      "type": "heading",
+      "level": 2,
+      "text": "우리 글을 출처로 쓰고 다른 회사를 추천했다면 누구의 성과일까요?"
+    },
+    {
+      "id": "faq-a",
+      "type": "paragraph",
+      "text": "우리 공식 URL이 출처에 연결되면 자사 인용으로, 다른 업체가 추천 조건을 충족한 후보로 소개되면 그 업체의 추천으로 판정합니다. 각 항목의 근거는 답변 화면과 원문 URL로 남깁니다. 편집 후 재관측은 변화 확인에는 유용하지만, 다른 요인의 영향을 배제할 수 없으므로 인과관계나 노출 보장으로 해석하지 않습니다."
+    },
+    {
+      "id": "seo-note",
+      "type": "paragraph",
+      "text": "Google의 AI 검색 최적화 가이드 역시 일반적인 SEO 기초와 독자에게 유용한 내용을 중요하게 설명합니다. 특별한 구조화 데이터가 생성형 AI 인용을 보장하지 않으므로 기술 준비도와 실제 성과를 구분하세요."
+    },
+    {
+      "id": "source-ai",
+      "type": "links",
+      "text": "Google Search Central 생성형 AI 검색 최적화 가이드 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "id": "closing",
+      "type": "paragraph",
+      "text": "실제 자료가 필요하다면 핵심 서비스와 고객이 자주 묻는 질문 하나부터 정리하세요. 오스무는 검색·AI 응답의 근거를 비교하고, 고객의 문의까지 이어지는 과정에서 개선할 페이지와 검증 항목을 함께 검토합니다. 출처 확인 기준일: 2026년 12월 25일."
+    }
+  ],
+  "cover": "/images/insight-cards/ai-citation-measurement.wide.webp",
+  "coverAlt": "GEO 성과 측정: AI 브랜드 언급과 공식 출처 인용의 차이",
+  "author": "OSMU STUDIO · 3EO",
+  "seoTitle": "GEO 성과 측정 방법 | AI 브랜드 언급·인용·추천의 차이",
+  "seoDescription": "아닙니다. AI 답변에 브랜드 이름이 나오더라도 공식 홈페이지가 출처로 사용됐다는 뜻은 아닙니다. GEO 대행 보고서에서는 브랜드 언급, 공식 URL 인용, 추천, 클릭, 실제 상담을 별도로 집계하고 질문 원문과 분모를 검증해야 합니다.",
+  "ogImage": "/images/insight-cards/ai-citation-measurement.wide.webp",
+  "cmsId": "b9608057-5600-4600-8fe9-c5b23f12d206"
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="700" viewBox="0 0 720 700" role="img" aria-labelledby="title desc"><title id="title">인용률과 판정 커버리지 계산 예시</title><desc id="desc">가상 10건 중 인용 3, 미인용 5, 확인 불가 2. 인용률 3 나누기 8, 커버리지 8 나누기 10.</desc><rect width="720" height="700" rx="18" fill="#f5f6f5"/>
+<g font-family="Noto Sans CJK KR,Pretendard,sans-serif" fill="#142133">
+<text x="36" y="65" font-size="38" font-weight="700">같은 10건, 두 가지 분모</text>
+<text x="36" y="110" font-size="30" fill="#56677f">가상 질문 10건 · 실제 성과 아님</text>
+<g><rect x="36" y="142" width="194.4" height="69" rx="7" fill="#274fba"/><rect x="230.4" y="142" width="324" height="69" fill="#afc3e6"/><rect x="554.4" y="142" width="129.6" height="69" rx="7" fill="#d8d9db"/>
+<text x="133" y="185" text-anchor="middle" fill="#fff" font-size="36" font-weight="700">3건</text><text x="392" y="185" text-anchor="middle" font-size="36" font-weight="700">5건</text><text x="619" y="185" text-anchor="middle" font-size="36" font-weight="700">2건</text>
+<text x="133" y="247" text-anchor="middle" font-size="30">인용</text><text x="392" y="247" text-anchor="middle" font-size="30">미인용</text><text x="619" y="247" text-anchor="middle" font-size="30">불명</text>
+<path d="M36 258V277H554V258" fill="none" stroke="#4264b4" stroke-width="4"/><text x="295" y="313" text-anchor="middle" font-size="31" font-weight="700" fill="#2446a0">판정 가능 8건</text></g>
+<g><rect x="36" y="338" width="648" height="142" rx="14" fill="#fff" stroke="#d2d9e4"/><rect x="36" y="496" width="648" height="142" rx="14" fill="#fff" stroke="#d2d9e4"/><text x="62" y="391" font-size="35" font-weight="700">관측 인용률</text><text x="62" y="442" font-size="31">3 ÷ 8 × 100</text><text x="656" y="425" text-anchor="end" font-size="57" fill="#274fba" font-weight="700">37.5%</text><text x="62" y="549" font-size="35" font-weight="700">판정 커버리지</text><text x="62" y="600" font-size="31">8 ÷ 10 × 100</text><text x="656" y="583" text-anchor="end" font-size="57" fill="#274fba" font-weight="700">80%</text></g>
+<text x="360" y="674" text-anchor="middle" font-size="29" font-weight="700">확인 불가는 미인용이 아닙니다</text>
+</g></svg>

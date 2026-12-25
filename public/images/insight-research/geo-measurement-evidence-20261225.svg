@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="660" viewBox="0 0 720 660" role="img" aria-labelledby="title desc"><title id="title">AI 답변의 세 가지 독립 판정</title><desc id="desc">언급은 답변 본문, 인용은 대상 URL, 추천은 고객 조건과 추천 이유로 확인한다.</desc><rect width="720" height="660" rx="18" fill="#f5f6f5"/>
+<g font-family="Noto Sans CJK KR,Pretendard,sans-serif" fill="#142133">
+<text x="36" y="65" font-size="38" font-weight="700">AI 답변의 세 가지 판정</text>
+<rect x="36" y="91" width="648" height="77" rx="12" fill="#182b4a"/>
+<text x="360" y="139" fill="#fff" text-anchor="middle" font-size="35" font-weight="700">완료된 AI 답변 1건</text>
+<path d="M70 168V522" stroke="#a5b4c9" stroke-width="4" fill="none"/>
+<g fill="#fff" stroke="#d2d9e4" stroke-width="2"><rect x="94" y="195" width="590" height="116" rx="12"/><rect x="94" y="329" width="590" height="116" rx="12"/><rect x="94" y="463" width="590" height="116" rx="12"/></g>
+<g stroke="#4264b4" stroke-width="5" fill="#4264b4"><path d="M70 253H94M70 387H94M70 521H94"/><circle cx="70" cy="253" r="8"/><circle cx="70" cy="387" r="8"/><circle cx="70" cy="521" r="8"/></g>
+<g font-size="38" font-weight="700"><text x="122" y="242">브랜드 언급</text><text x="122" y="376">출처 인용</text><text x="122" y="510">업체 추천</text></g>
+<g fill="#52647c" font-size="32"><text x="122" y="281">답변에 이름이 등장했나?</text><text x="122" y="415">공식 URL이 연결됐나?</text><text x="122" y="549">조건에 맞는 후보인가?</text></g>
+<text x="360" y="628" text-anchor="middle" font-size="30" font-weight="700">세 항목은 독립적이며 합산하지 않음</text>
+</g></svg>
