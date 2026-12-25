@@ -50,6 +50,10 @@ function referralFields():Record<string,string>{
 export function trackEvent(name:string,parameters:Record<string,string|number>={}){
  if(!allowedEvents.has(name)||!measurementAllowed('analytics')||!window.gtag)return;
  const clean:Record<string,string|number>={};for(const key of ['service','content_group','content_slug','contact_method','page_path']){const value=parameters[key];if(typeof value==='string'&&(key==='page_path'?publicPage(value):safeLabel(value)))clean[key]=value}
+ if((name==='contact_start'||name==='generate_lead')&&location.pathname==='/contact/'){
+  const q=new URLSearchParams(location.search),scope=q.get('scope');
+  if(q.get('service')==='3eo'&&scope&&['audit','implement','monitor'].includes(scope))clean.service='3eo_'+scope;
+ }
  // Calculator analytics use only bounded enums; never send amounts or free text.
  if(typeof parameters.tool_id==='string'&&/^(roas|ad-budget|ad-metrics|break-even-roas)$/.test(parameters.tool_id))clean.tool_id=parameters.tool_id;
  if(typeof parameters.result_type==='string'&&/^(budget_(unknown|gap|ready)|roas_(below_break_even|below_target|at_target|break_even_met|unknown)|margin_nonpositive|cpa_(unknown|above_limit|within_limit|above_target|target_met)|zero_conversion|creative_review|landing_review|metrics_unknown)$/.test(parameters.result_type))clean.result_type=parameters.result_type;

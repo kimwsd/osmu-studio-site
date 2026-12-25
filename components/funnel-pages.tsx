@@ -1,3 +1,4 @@
+import {ProjectScope,SearchDelivery} from "./search-brief";
 import {TopicLinks,ScopeLinks} from './buyer-links';
 import {MarketingShowcase} from './marketing-showcase';
 import {LinkArrow} from './link-arrow';
@@ -40,16 +41,16 @@ export function FunnelPage({path}:{path:string}){
    const guide=categoryGuides[category[0]];
    return <section className="fn-section"><h1>{category[1]} 인사이트</h1><p>{guide.description}</p><p><a className="fn-intake-switch" href={guide.href}>{guide.label} →</a></p><TopicLinks category={category[1]}/><InsightCards items={cards} filter={category[1]}/></section>;
  }
- if(path==='/services/3eo')return <><DirectoryPage path={path} offer={offer}/><aside className="fn-section fn-row"><h2>SEO·AEO·GEO 대행을 맡기기 전에 무엇을 확인할까요?</h2><div><p>업체에 대표 페이지 한 곳의 수정 전 기록과 수정 후 검증 방법을 요청하세요. 검색은 색인 여부와 비브랜드 검색어 노출을, AI 답변은 같은 질문에서 실제로 연결된 출처와 설명의 정확성을 비교합니다.</p><p><a href="/insights/seo-agency-cost-quote-checklist/">SEO 견적에서 빠지기 쉬운 항목 →</a></p><p><a href="/insights/ai-citation-measurement/">AI 인용과 브랜드 언급을 구분하는 법 →</a></p><a href="/tools/audit/">내 홈페이지부터 점검하기 →</a></div></aside></>;
+ if(path==='/services/3eo')return <><DirectoryPage path={path} offer={offer}/><div className="fn-section"><SearchDelivery/></div><aside className="fn-section fn-row"><h2>SEO·AEO·GEO 대행을 맡기기 전에 무엇을 확인할까요?</h2><div><p>업체에 대표 페이지 한 곳의 수정 전 기록과 수정 후 검증 방법을 요청하세요. 검색은 색인 여부와 비브랜드 검색어 노출을, AI 답변은 같은 질문에서 실제로 연결된 출처와 설명의 정확성을 비교합니다.</p><p><a href="/insights/seo-agency-cost-quote-checklist/">SEO 견적에서 빠지기 쉬운 항목 →</a></p><p><a href="/insights/ai-citation-measurement/">AI 인용과 브랜드 언급을 구분하는 법 →</a></p><a href="/tools/audit/">내 홈페이지부터 점검하기 →</a></div></aside></>;
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={exampleHref(example[1])}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><TopicLinks/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
- if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>업종별 마케팅 비용은 어떻게 정하나요?</h1>
+ if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><ProjectScope/><TopicLinks/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
+ if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>SEO·GEO 진단과 홈페이지 개선 비용</h1>
    <p>병의원은 진료과와 지점, 법률은 업무 분야, B2C는 상품군, B2B는 제품과 영업 절차를 먼저 확인합니다. SEO·AEO·GEO 진단 범위, 광고 운영과 홈페이지 제작 여부에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
    <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 <LinkArrow/></a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 <LinkArrow/></a></nav>
-   </header><div id="paid-scope">{[
- ['유료 정밀 진단','검색어와 AI 답변 정밀 진단','5영업일 완료 · 정액제. 상담 전에 금액을 개별 안내합니다. 본 프로젝트 계약 시 정밀 진단 비용을 100% 차감합니다.','URL별 온페이지·JSON-LD 진단표, 경쟁사 AI 출처 비교표, 전환 개선 화면 구성안'],
+   </header><div id="paid-scope"><ProjectScope pricing/>{[
+
  ['통합 구축','홈페이지 제작과 검색 설정','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
  ['성장 운영','광고·콘텐츠 운영과 업무 자동화','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
  ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}</div><ScopeLinks/><DecisionAnswer path={path}/><aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;

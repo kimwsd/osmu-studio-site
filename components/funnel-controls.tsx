@@ -1,4 +1,5 @@
 'use client';
+import {packages} from "@/lib/search-brief";
 import {submissionFields,TransferSubmit} from './transfer-confirmation';
 import {LinkArrow} from './link-arrow';
 import {useEffect,useRef,useState} from 'react';
@@ -134,6 +135,9 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   const index=['3eo','website','journey','content','performance','ax'].indexOf(service||'');
   const box=formRef.current?.querySelectorAll<HTMLInputElement>('input[name=topic]')[index];
   if(box)box.checked=true;
+  const chosen=service==='3eo'&&packages.find(p=>p.id===q.get('scope'));
+  const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name=memo]');
+  if(chosen&&memo&&!memo.value)memo.value=chosen.memo;
  },[project,insight]);
  const briefRead=useRef(false);
  useEffect(()=>{if(project&&!insight&&!briefRead.current){briefRead.current=true;setCalculatorBrief(takeCalculatorBrief())}},[project,insight]);

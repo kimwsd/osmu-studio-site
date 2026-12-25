@@ -1,3 +1,4 @@
+import {FieldNote} from "./field-note";
 import {TopicLinks} from './buyer-links';
 import {LinkArrow} from './link-arrow';
 import {ViewCount,NewInsight} from './insight-stats';
@@ -109,7 +110,7 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
      {priority&&<DecisionAnswer path={'/insights/'+slug}/>}
      {a.blocks?<ArticleBlocks blocks={a.blocks} insertAfter={figures} editorialVisuals={['google-ai-search-performance-2026','local-seo-reviews-booking-conversion','ecommerce-cart-abandonment-checkout-ux','saramin-seo-case-study-search-growth'].includes(a.slug)} bookingCalculator={a.slug==='local-seo-reviews-booking-conversion'} checkoutCalculator={a.slug==='ecommerce-cart-abandonment-checkout-ux'}/>:<><ExampleFigure article={a}/><InsightSections sections={a.sections}/></>}
      {!priority&&<DecisionAnswer path={'/insights/'+slug}/>}
-     <p className="article-edit-note">본문의 예시는 적용 방법을 설명하기 위한 자료입니다. 실제 성과를 제시하는 경우에는 대상·기간·측정 근거를 별도로 표시합니다.</p>
+     <FieldNote slug={slug}/><p className="article-edit-note">본문의 예시는 적용 방법을 설명하기 위한 자료입니다. 실제 성과를 제시하는 경우에는 대상·기간·측정 근거를 별도로 표시합니다.</p>
      <section className="sources">
       <p>이 글은 실무 판단을 돕는 안내이며 검색 순위나 AI 인용을 보장하지 않습니다.</p>
      </section>

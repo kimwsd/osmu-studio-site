@@ -1,3 +1,4 @@
+import {ReportSample} from "./search-brief";
 import {DecisionAnswer} from './decision-answer';
 import {SearchBrief} from './search-choices';
 import {searchOffers} from '@/lib/search-offers';
@@ -78,7 +79,7 @@ export function SearchOffer({offer}:{offer:typeof searchOffers[number]}){
     </header>
     <SearchBrief path={offer.path}/>
     {seo?<SeoExample/>:aeo?<AnswerExample/>:<CitationExample/>}
-    <DecisionAnswer path={offer.path}/>
+    {offer.key==="geo"&&<ReportSample/>}<DecisionAnswer path={offer.path}/>
     <ServiceScope path={offer.path}/>
     <div className="fn-actions"><a className="fn-button" href="/contact/?service=3eo">{seo?'SEO 검색 최적화':aeo?'답변 편집':'AI 인용 분석'} 상담하기 →</a>
       <a className="fn-intake-switch" href="/free-audit/">무료 1차 진단 신청</a></div>

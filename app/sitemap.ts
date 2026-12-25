@@ -82,5 +82,9 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const entry=entries.get(baseUrl+'/solutions/'+slug+'/');
     if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse('2026-12-25')))entry.lastModified='2026-12-25';
   }
+  for(const path of ['/services/','/services/3eo/','/services/geo/','/pricing/','/contact/']){
+    const entry=entries.get(baseUrl+path);
+    if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse('2026-12-25')))entry.lastModified='2026-12-25';
+  }
   return Array.from(entries.values());
 }
