@@ -1,4 +1,34 @@
 @font-face {
+  font-family: "OSMU Web Subset";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/funnel-media/osmu-subset-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Web Subset";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/funnel-media/osmu-subset-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Web Subset";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/funnel-media/osmu-subset-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Web Subset";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/funnel-media/osmu-subset-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OSMU Web Subset";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/funnel-media/osmu-subset-800.woff2") format("woff2");
+}
+@font-face {
   font-family: "OSMU Pretendard";
   font-weight: 400;
   font-display: swap;
@@ -31,7 +61,7 @@
 
 /* Keep the same family in menus, form controls and legacy section styles. */
 body#top, body#top :where(*):not(code,pre,kbd,samp) {
-  font-family: "OSMU Pretendard", system-ui, sans-serif !important;
+  font-family: "OSMU Web Subset", "OSMU Pretendard", system-ui, sans-serif !important;
 }
 body#top :is(input,textarea)::placeholder {font-family:inherit}
 body#top :is(.os-display,.stage-title,.rs-kicker,.search-options strong,#latest-heading) {

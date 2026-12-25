@@ -22,7 +22,7 @@ export function HomeFunnel(){return <div className="fn-page os-home">
  {latestInsights.length>0&&<section id="latest-insights" aria-labelledby="latest-heading">
   <header>
    <h2 id="latest-heading">최신 인사이트</h2>
-   <a href="/insights/" aria-label="인사이트 전체 보기">전체 보기 <span aria-hidden="true"><LinkArrow/></span></a>
+   <a href="/insights/" aria-label="인사이트 전체 보기">인사이트 전체 보기 <span aria-hidden="true"><LinkArrow/></span></a>
   </header>
   <InsightCards items={latestInsights} compact/>
  </section>}

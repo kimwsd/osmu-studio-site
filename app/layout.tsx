@@ -20,7 +20,7 @@ export const metadata:Metadata={metadataBase:new URL(baseUrl),verification:{goog
   apple:{url:'/apple-touch-icon.png?v=cobalt2',sizes:'180x180',type:'image/png'}
 }};
 export default async function Layout({children}:{children:React.ReactNode}){const path=(await headers()).get('x-osmu-page');return <html lang="ko"><head>{path==='/'?<>
-  <link rel="preload" as="font" type="font/woff2" href="/funnel-media/pretendard-700.woff2" crossOrigin="anonymous"/>
-  <link rel="preload" as="font" type="font/woff2" href="/funnel-media/pretendard-400.woff2" crossOrigin="anonymous"/>
+  <link rel="preload" as="font" type="font/woff2" href="/funnel-media/osmu-subset-700.woff2" crossOrigin="anonymous"/>
+  <link rel="preload" as="font" type="font/woff2" href="/funnel-media/osmu-subset-400.woff2" crossOrigin="anonymous"/>
   <style dangerouslySetInnerHTML={{__html:styles.home}}/>
  </>:<link rel="stylesheet" href={styles.href}/>}<JsonLd data={graph(path==='/',path==='/about',path)}/></head><body id="top"><SiteShell>{children}</SiteShell></body></html>}

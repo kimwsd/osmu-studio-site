@@ -17,7 +17,7 @@ export async function generateMetadata({params}:Props){
   const description=guide?guide.label+' 예시와 검수 방법, 의뢰 전 질문을 살펴보세요. '+doc.summary:doc.summary;
   const images=[safeMediaUrl(doc.cover.url)||'/osmu-logo-share-20261109.png'];
   const topic=doc.kind==='example'&&searchIntents['/work/'+slug]?.[0];
-  return {title:{absolute:title},description,...(topic?{keywords:[topic]}:{}),alternates:{canonical:url},robots:{index:isPublic,follow:true},openGraph:{type:'article',title,description,url,siteName:business.name,locale:'ko_KR',images},twitter:{card:'summary_large_image',title,description,images}};
+  return {title:{absolute:title},description,...(topic?{keywords:[topic]}:{}),alternates:{canonical:url},robots:{index:isPublic,follow:true,...(isPublic&&doc.kind==='example'?{googleBot:{index:true,follow:true,'max-image-preview':'large' as const}}:{})},openGraph:{type:'article',title,description,url,siteName:business.name,locale:'ko_KR',images},twitter:{card:'summary_large_image',title,description,images}};
 }
 export default async function Page({params}:Props){
   const row=await publicCase((await params).slug);if(!row)notFound();
