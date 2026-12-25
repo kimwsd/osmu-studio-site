@@ -51,7 +51,7 @@ export function insightSchema(a:Article){
   if(!src||!src.startsWith('/images/'))return [];
   return [{'@type':'ImageObject',contentUrl:new URL(src,baseUrl).href,caption:b.alt||b.caption||'본문 자료',inLanguage:'ko-KR',...mediaDimensions(src)}];
  });
- const media=[...figures,...(example?.after&&a.blocks?.some(b=>b.id===example.after)?[{'@type':'ImageObject',contentUrl:baseUrl+exampleUrl(a.slug),caption:example.caption,inLanguage:'ko-KR'}]:[])];
+ const media=[...figures,...(example&&(!a.blocks||(example.after&&a.blocks.some(b=>b.id===example.after)))?[{'@type':'ImageObject',contentUrl:baseUrl+exampleUrl(a.slug),caption:example.caption,inLanguage:'ko-KR'}]:[])];
  const page={'@id':url+'#webpage'};
  return {
   '@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',
