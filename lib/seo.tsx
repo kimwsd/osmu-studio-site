@@ -3,6 +3,7 @@ import type {Article} from './content';
 import {articleExample,exampleUrl} from './editorial/insight-examples';
 import {insightCover,insightThumb} from './insight-cards';
 import {safeMediaUrl} from './cms-types';
+import {mediaDimensions} from './media-dimensions';
 import sizes from './insight-image-sizes.json';
 import {articleDescription} from './search-snippets';
 import {directory} from './service-directory';
@@ -44,7 +45,13 @@ export function insightDetails(a:Article){
 export function insightSchema(a:Article){
  const {url,primary,author,isStudioAuthor,published,modified,minutes,tags}=insightDetails(a);
  const example=articleExample(a);
- const figures=a.blocks?.filter(b=>b.type==='image'&&b.url?.startsWith('/images/insight-research/')).map(b=>({'@type':'ImageObject',contentUrl:baseUrl+b.url,caption:b.alt,inLanguage:'ko-KR',width:760,height:680}));
+ const figures=(a.blocks??[]).flatMap(b=>{
+  if(b.type!=='image')return [];
+  const src=safeMediaUrl(b.url||'');
+  if(!src||!src.startsWith('/images/'))return [];
+  return [{'@type':'ImageObject',contentUrl:new URL(src,baseUrl).href,caption:b.alt||b.caption||'본문 자료',inLanguage:'ko-KR',...mediaDimensions(src)}];
+ });
+ const media=[...figures,...(example?.after&&a.blocks?.some(b=>b.id===example.after)?[{'@type':'ImageObject',contentUrl:baseUrl+exampleUrl(a.slug),caption:example.caption,inLanguage:'ko-KR'}]:[])];
  const page={'@id':url+'#webpage'};
  return {
   '@context':'https://schema.org','@type':'BlogPosting','@id':url+'#article',
@@ -54,8 +61,7 @@ export function insightSchema(a:Article){
   author:{'@type':'Organization',name:author,...(isStudioAuthor?{'@id':baseUrl+'/#organization',url:baseUrl+'/'}:{})},
   publisher:{'@type':'Organization','@id':baseUrl+'/#organization',...brand,url:baseUrl+'/',logo:{'@id':baseUrl+'/#logo'}},
   isPartOf:page,mainEntityOfPage:page,image:primary,thumbnailUrl:baseUrl+insightThumb(a.slug),
-  ...(figures?.length?{associatedMedia:figures}:{}),
-  ...(example?{associatedMedia:{'@type':'ImageObject',contentUrl:baseUrl+exampleUrl(a.slug),caption:example.caption,inLanguage:'ko-KR'}}:{}),
+  ...(media.length?{associatedMedia:media}:{}),
   citation:[...new Set(a.sources.map(x=>new URL(x.url,baseUrl).href))]
  };
 }

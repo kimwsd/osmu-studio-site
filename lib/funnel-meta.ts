@@ -48,7 +48,7 @@ export function graph(isHome:boolean,isAbout=false,path:string|null=null){
   {'@type':'ListItem',position:2,name:section,item:sectionUrl}
  ]}]:[]),
  ...(isHome?[{'@type':'WebPage','@id':baseUrl+'/#webpage',url:baseUrl+'/',name:business.name+' ('+business.englishName+') | '+positioning,description:searchDescription['/'],inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},about:{'@id':id},publisher:{'@id':id},hasPart:{'@id':baseUrl+'/#faq'}},
- {'@type':'FAQPage','@id':baseUrl+'/#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
+ {'@type':'FAQPage','@id':baseUrl+'/#faq',inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#webpage'},mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
 }
 
 export function discoveryGraph(path:string) {
@@ -73,7 +73,7 @@ export function discoveryGraph(path:string) {
   ...(path==='/solutions/brand-check'?[{'@type':'Service','@id':url+'#service',url,name:'홈페이지 GEO 진단',description:metadata.description,provider:{'@id':baseUrl+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}}]:[]),
   ...(industry?[
     {'@type':'Service','@id':url+'#service',url,name,description:industry.description,provider:{'@id':baseUrl+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}},
-    {'@type':'FAQPage','@id':url+'#faq',mainEntity:industry.faq.map(([question,text])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text}}))}
+    {'@type':'FAQPage','@id':url+'#faq',inLanguage:'ko-KR',isPartOf:{'@id':url+'#webpage'},mainEntity:industry.faq.map(([question,text])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text}}))}
   ]:[]),
   ...(parent?[{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:baseUrl+href}))}]:[])
  ]};

@@ -78,5 +78,9 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   }
   const home = entries.get(baseUrl+'/');
   if(home && (!home.lastModified || new Date(home.lastModified).getTime()<Date.parse('2026-12-25'))) home.lastModified='2026-12-25';
+  for(const slug of ['local','new-business','growth','manufacturing','it-tech','social-impact']){
+    const entry=entries.get(baseUrl+'/solutions/'+slug+'/');
+    if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse('2026-12-25')))entry.lastModified='2026-12-25';
+  }
   return Array.from(entries.values());
 }
