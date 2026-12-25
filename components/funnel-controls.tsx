@@ -325,7 +325,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
      required placeholder="www.example.com" maxLength={500} readOnly={busy}
      onChange={()=>{setResult(null);setError('');setRetry(null)}}/>
-    <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'✦ 무료 진단':'점검 시작'}</button>
+    <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'무료 진단':'점검 시작'}</button>
    </div>
   </form>
   {error&&<p role="alert">{error}</p>}
