@@ -19,8 +19,8 @@ export function BuyerJourney(){
 export function AboutStudio(){
   return <article className="fn-section fn-page customer-about">
     <header className="studio-lead"><p>{business.name} · {business.englishName}</p>
-     <h1>병의원·법률·B2C·B2B<br/><em>전문 마케팅 대행사</em></h1>
-     <p>오스무스튜디오는 천안에서 전국의 병의원, 법률사무소, 소비자 브랜드와 기업을 대상으로 마케팅을 대행합니다. 고객이 검색하고 비교할 때 필요한 정보를 홈페이지와 콘텐츠에 담고, 광고를 보고 온 사람이 실제로 예약하거나 문의했는지 확인합니다.</p>
+     <h1>SEO·GEO·AEO<br/><em>전문 마케팅 대행사</em></h1>
+     <p>오스무스튜디오는 천안에서 전국의 병의원, 법률사무소, 소비자 브랜드와 기업의 검색 최적화와 AI 답변 분석, 홈페이지 개발을 맡습니다. 고객이 검색하고 비교할 때 필요한 정보를 홈페이지와 콘텐츠에 담고, 광고를 보고 온 사람이 실제로 예약하거나 문의했는지 확인합니다.</p>
      <nav className="customer-shortcuts" aria-label="회사 소개 바로가기"><a href="#organization">조직도 ↓</a><a href="#client-fit">어떤 일을 맡길 수 있나요? ↓</a><a href="/services/">서비스 비교 <LinkArrow/></a><a href="#company-info">회사 정보와 연락처 ↓</a></nav>
     </header>
     <StudioOrganization/>

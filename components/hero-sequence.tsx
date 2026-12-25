@@ -60,8 +60,8 @@ export function HeroSequence(){
   return <section className="os-intro" aria-label="오스무스튜디오" data-paused={paused || undefined}>
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
-      <h1>병의원·법률·B2C·B2B<br/><span>전문 마케팅 대행사</span></h1>
-      <p>검색과 AI 답변에서 브랜드가 발견되도록<br/><strong>SEO·AEO·GEO</strong>로 사이트와 콘텐츠를 개선합니다.</p>
+      <h1>SEO·GEO·AEO<br/><span>전문 마케팅 대행사</span></h1>
+      <p>구글·네이버 검색과 AI 답변을 분석하고<br/>홈페이지를 고쳐 <strong>예약과 문의</strong>까지 추적합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
         <nav className="home-quick" aria-label="주요 페이지 바로가기">

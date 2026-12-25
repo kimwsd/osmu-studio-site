@@ -37,17 +37,17 @@ assert.equal(auditTarget.pathname,'/free-audit/');
 assert.equal(auditTarget.searchParams.get('utm_source'),'qa');
 assert.ok(paths.includes('/contact/')&&paths.includes('/free-audit/'));
 const searchImprovements={
- '/':{title:'오스무스튜디오 (OSMU STUDIO)',copy:'오스무스튜디오(OSMU STUDIO)는 천안에서 전국 고객과 일하는 병의원·법률·B2C·B2B 전문 마케팅 대행사',links:['/services/aeo/','/services/geo/','/services/ax/','/tools/audit/','/solutions/brand-check/','/services/3eo/']},
+ '/':{title:'오스무스튜디오 (OSMU STUDIO)',copy:'오스무스튜디오(OSMU STUDIO)는 천안에서 전국 고객과 일하는 SEO·GEO·AEO 전문 마케팅 대행사',links:['/services/aeo/','/services/geo/','/services/ax/','/tools/audit/','/solutions/brand-check/','/services/3eo/']},
  '/solutions/commerce/':{title:'자사몰 광고 솔루션',copy:'자사몰 광고 운영 방식별 선택 기준',links:['/solutions/industries/ecommerce/','/contact/?service=performance']},
  '/services/performance/':{title:'퍼포먼스 마케팅',copy:'실제 결과당 비용과 결과당 비용 목표',links:['/tools/ad-metrics/','/solutions/ad-leads/']},
  '/services/seo/':{title:'SEO 대행사',copy:'구글과 네이버에 페이지가 등록되지 않은 경우',links:['/services/3eo/','/tools/audit/']},
- '/services/3eo/':{title:'SEO 대행사',copy:'주소별 수집·색인 진단표와 수정 순서',links:['/insights/seo-aeo-geo-difference/','/contact/?service=3eo']},
+ '/services/3eo/':{title:'SEO·AEO·GEO 통합 대행사',copy:'주소별 수집·색인 진단표와 수정 순서',links:['/insights/seo-aeo-geo-difference/','/contact/?service=3eo']},
  '/tools/roas/':{title:'ROAS 계산기',copy:'광고비 10만 원에 광고 기여 매출 30만 원',links:['#roas-input','/tools/break-even-roas/']},
  '/tools/ad-metrics/':{title:'CPC·CPA 계산기',copy:'구매나 실제 문의 한 건에 든 비용은 CPA',links:['#ad-metrics-input','/tools/ad-budget/']},
  '/insights/ga4-lead-not-click/':{title:'GA4 generate_lead 설정 기준',copy:'정상적으로 접수된 시점에 GA4의 generate_lead',links:['/services/analytics/']},
 };
 const regionalTargets={
- '/services/3eo/':'SEO 대행사', '/services/aeo/':'AEO 대행사', '/services/geo/':'GEO 대행사',
+ '/services/3eo/':'SEO·AEO·GEO 통합 대행사', '/services/aeo/':'AEO 대행사', '/services/geo/':'GEO 대행사',
  '/tools/audit/':'홈페이지 SEO', '/solutions/brand-check/':'홈페이지 GEO', '/services/ax/':'AX 대행사'
 };
 for(const path of [...Object.keys(searchImprovements),...Object.keys(regionalTargets)])assert.ok(paths.includes(path),path);
@@ -113,7 +113,7 @@ for(const path of paths){
   for(const name of ['네이버 버드','메타 뮤즈','피클'])assert.ok(icons.some(icon=>icon.getAttribute('alt')?.includes(name)),name);
   const primaryLinks=[['/about/','회사소개'],['/services/','서비스'],['/insights/','인사이트'],['/tools/','무료도구']];
   const linkInfo=link=>[link.getAttribute('href'),link.text.trim()];
-  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),[...primaryLinks.slice(0,2),['/services/aeo/','AEO 답변 개선'],['/services/seo/','SEO 검색 최적화'],['/services/geo/','GEO 출처 분석'],['/services/3eo/','3EO 통합 진단'],['/process/','진행 과정'],['/pricing/','비용 안내'],...primaryLinks.slice(2),['/resources/','자료실'],['/faq/','자주 묻는 질문']]);
+  assert.deepEqual(doc.querySelectorAll('footer nav a').map(linkInfo),[...primaryLinks,['/solutions/','솔루션'],['/work/','작업 사례'],['/services/aeo/','AEO 답변 개선'],['/services/seo/','SEO 검색 최적화'],['/services/geo/','GEO 출처 분석'],['/services/3eo/','3EO 통합 진단'],['/process/','진행 과정'],['/pricing/','비용 안내'],['/resources/','자료실'],['/faq/','자주 묻는 질문']]);
   assert.deepEqual(doc.querySelectorAll('header .studio-nav-item a').slice(0,4).map(linkInfo),primaryLinks);
   assert.equal(doc.querySelectorAll('.os-chat-toggle,#os-chat,a[href*="channel.io"]').length,0);
   assert.deepEqual(doc.querySelectorAll('header .os-direct a').map(link=>link.getAttribute('href')),[
@@ -205,9 +205,9 @@ for(const path of paths){
   assert.equal(org.address.addressLocality,'천안시');
   assert.ok(org.alternateName.includes('OSMU STUDIO'));
   const questions=graph.find(x=>x['@type']==='FAQPage').mainEntity;
-  assert.equal(questions.length,6);
+  assert.equal(questions.length,8);
   assert.deepEqual(questions.map(q=>q.name),doc.querySelectorAll('#faq details summary').map(el=>el.text.trim()));
-  assert.ok(org.description.includes('병의원·법률·B2C·B2B 전문 마케팅 대행사'));
+  assert.ok(org.description.includes('SEO·GEO·AEO 전문 마케팅 대행사'));
   assert.equal(doc.querySelectorAll('.fn-situation').length,3);
  }
  if(cms.articles.some(a=>path==='/insights/'+a.slug+'/'))assert.ok(doc.querySelector('.article-cta a[href*="audit"]'),path);
