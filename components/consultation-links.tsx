@@ -26,6 +26,10 @@ export function ConsultationWidget(){
  const feed=useRef<HTMLDivElement>(null);
  const [draft,setDraft]=useState('');
  const [history,setHistory]=useState<{question:string;answer:string;href?:string;label?:string}[]>([]);
+ function openDeck(){
+  panel.current?.close();
+  window.dispatchEvent(new Event('osmu-deck'));
+ }
  function ask(question:string){
   if(!question)return;
   const result=faqs.find(item=>item.question===question)??faqs.find(item=>item.match.test(question))??unknown;
@@ -53,7 +57,9 @@ export function ConsultationWidget(){
       <div className="oc-mine">{question}</div>
       <div className="oc-text">{answer}{href&&<a href={href} onClick={()=>panel.current?.close()}>{label} →</a>}</div>
      </div>)}
-     <div className="oc-options">{faqs.map(({question,href})=>href==='/free-audit/'?<a key={question} href={href} onClick={()=>panel.current?.close()}>{question}</a>:<button key={question} type="button" onClick={()=>ask(question)}>{question}</button>)}</div>
+     <div className="oc-options">{faqs.map(({question,href})=>href==='/free-audit/'?<a key={question} href={href} onClick={()=>panel.current?.close()}>{question}</a>:<button key={question} type="button" onClick={()=>ask(question)}>{question}</button>)}
+      <button type="button" aria-haspopup="dialog" onClick={openDeck}>서비스 소개서 받기</button>
+     </div>
     </div>
     <div className="oc-end">
      <form onSubmit={e=>{e.preventDefault();ask(draft.trim())}}>
