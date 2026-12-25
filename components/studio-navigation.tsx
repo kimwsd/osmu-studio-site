@@ -72,7 +72,7 @@ export function StudioNavigation({onDeck,home=false,contactPage=false}:{onDeck:(
     return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside);document.removeEventListener('keydown',escape)};
   },[shown,mobile,panel]);
   function links(group:Group) {
-    return <ul>{group.entries.map(([title,desc,href,Icon])=><li key={href}><a className="osmu-nav-offer" href={href} onClick={()=>close()}>
+    return <ul>{group.entries.map(([title,desc,href,Icon])=><li key={href}><a className="osmu-nav-offer" href={href} rel={groups.some(g=>g.href===href)?undefined:'nosublink'} onClick={()=>close()}>
       <span className="osmu-nav-icon"><Icon size={20} aria-hidden="true"/></span><span className="osmu-nav-copy"><strong>{title}</strong><small>{desc}</small></span>
     </a></li>)}</ul>;
   }

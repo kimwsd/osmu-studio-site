@@ -34,15 +34,18 @@ export function SiteShell({children}:{children:React.ReactNode}){
      <nav aria-label="주요 페이지">
        <a href="/about/">회사소개</a>
        <a href="/services/">서비스</a>
-       <a href="/services/aeo/">AEO 답변 개선</a>
-       <a href="/services/seo/">SEO 검색 최적화</a>
-       <a href="/services/geo/">GEO 출처 분석</a>
-       <a href="/services/3eo/">3EO 통합 진단</a>
-       <a href="/process/">진행 과정</a>
-       <a href="/pricing/">비용 안내</a>
        <a href="/insights/">인사이트</a>
        <a href="/tools/">무료도구</a>
-       <a href="/resources/">자료실</a><a href="/faq/">자주 묻는 질문</a>
+       <a href="/solutions/">솔루션</a>
+       <a href="/work/">작업 사례</a>
+       <a rel="nosublink" href="/services/aeo/">AEO 답변 개선</a>
+       <a rel="nosublink" href="/services/seo/">SEO 검색 최적화</a>
+       <a rel="nosublink" href="/services/geo/">GEO 출처 분석</a>
+       <a rel="nosublink" href="/services/3eo/">3EO 통합 진단</a>
+       <a rel="nosublink" href="/process/">진행 과정</a>
+       <a rel="nosublink" href="/pricing/">비용 안내</a>
+       <a rel="nosublink" href="/resources/">자료실</a>
+       <a rel="nosublink" href="/faq/">자주 묻는 질문</a>
      </nav>
      <div><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div>
      <div className="os-social">

@@ -16,12 +16,12 @@ function HomeServices(){
       <ServiceBoard process={<HomeProcess/>}/>
       <details className="home-extra">
         <summary>홈페이지 제작·광고·데이터 분석 등 추가 서비스</summary>
-        <nav className="os-services" aria-label="서비스 바로가기">
-          {services.map(([id,name,,output])=><a key={id} href={servicePaths[id]+'/'}>
+        <div className="os-services" aria-label="서비스 바로가기">
+          {services.map(([id,name,,output])=><a key={id} rel="nosublink" href={servicePaths[id]+'/'}>
             <strong>{id==='3eo'?'검색·AI 통합 진단':name}</strong>
             <span>{output}</span><i aria-hidden="true"><LinkArrow/></i>
           </a>)}
-        </nav>
+        </div>
       </details>
     </div>
   </section>;

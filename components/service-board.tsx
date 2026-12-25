@@ -47,7 +47,7 @@ export function ServiceBoard({process}:{process:ReactNode}){
     <div className="home-choices">
      {[0,1].map(row=><div className={row?'search-next':'search-options'} key={row} hidden={group!==0&&group!==row+1}>
       {cards.slice(row*3,row*3+3).map(({title,label,Icon,href,copy,example,output})=>
-       <a key={title} href={href}>
+       <a key={title} rel="nosublink" href={href}>
         <div><h2>{view===1?output:title}</h2><small>{view===1?title:label}</small></div>
         <span aria-hidden="true"><Icon size={20} strokeWidth={1.65}/></span>
         <p>{view===1?example:copy}</p><i aria-hidden="true"><LinkArrow/></i>
