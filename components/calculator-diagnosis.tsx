@@ -27,10 +27,12 @@ const solutionLinks:Partial<Record<string,[string,string]>>={
 };
 export function CalculatorDiagnosis({tool,values,edited,resetCount=0}:{tool:CalculatorTool;values:CalculatorValues|null;edited:boolean;resetCount?:number}){
  const [inputs,setInputs]=useState<Record<string,string>>({});
+ const extras=['광고 수익성','홈페이지 전환 경로','GA4 전환 측정'];
+ const [checks,setChecks]=useState<string[]>([]);
  const [purchases,setPurchases]=useState(false);
  const [submitted,setSubmitted]=useState(false);
  const tracked=useRef(new Set<string>());
- useEffect(()=>{setInputs({});setPurchases(false);setSubmitted(false)},[resetCount]);
+ useEffect(()=>{setChecks([]);setInputs({});setPurchases(false);setSubmitted(false)},[resetCount]);
  const panel=useRef<HTMLDivElement>(null);
  const comparison:Partial<CalculatorValues>={};
  for(const [key,,,max] of fields[tool]){
@@ -73,8 +75,12 @@ export function CalculatorDiagnosis({tool,values,edited,resetCount=0}:{tool:Calc
    {revenue!==null&&<p className="diagnosis-forecast">예상 매출 <strong>{revenue.toLocaleString('ko-KR')}원</strong></p>}
    <p className="diagnosis-service">추천 작업 · {serviceNames[d.service]}</p>
    <h3>{d.title}</h3><p>{d.description}</p>
+   <fieldset style={{border:0,padding:0,margin:'18px 0'}}>
+    <legend>함께 상담할 항목을 골라주세요 (선택)</legend>
+    {extras.map(label=><label className="diagnosis-check" key={label}><input type="checkbox" checked={checks.includes(label)} onChange={e=>setChecks(e.target.checked?[...checks,label]:checks.filter(x=>x!==label))}/>{label}</label>)}
+   </fieldset>
    <div className="diagnosis-actions">
-    <Link className="diagnosis-primary" href="/contact/#project-brief" onClick={()=>{saveCalculatorBrief(tool,values!,comparison,d);click('calculator_cta_click','/contact/','consultation')}}>{d.cta}</Link>
+    <Link className="diagnosis-primary" href="/contact/#project-brief" onClick={()=>{saveCalculatorBrief(tool,values!,comparison,d,checks);click('calculator_cta_click','/contact/','consultation')}}>{d.cta}</Link>
     <a className="diagnosis-secondary" href={'/services/'+d.service+'/'} onClick={()=>click('calculator_service_click','/services/'+d.service+'/','service')}>추천 서비스 범위 보기</a>
    </div>
    {related&&<p><a href={related[0]} onClick={()=>click('calculator_service_click',related[0],'solution')}>{related[1]}</a></p>}

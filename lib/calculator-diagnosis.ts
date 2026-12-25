@@ -70,8 +70,8 @@ export type CalculatorBrief={tool:CalculatorTool;result:string;service:Service;s
 const briefKey='osmu-calculator-brief-v1';
 // In-memory handoff covers client navigation in browsers that disallow session storage.
 let pendingBrief:CalculatorBrief|null=null;
-export function saveCalculatorBrief(tool:CalculatorTool,v:CalculatorValues,c:Partial<CalculatorValues>,d:Diagnosis){
- pendingBrief={tool,result:d.type,service:d.service,summary:calculatorSummary(tool,v,c,d),expires:Date.now()+15*60*1000};
+export function saveCalculatorBrief(tool:CalculatorTool,v:CalculatorValues,c:Partial<CalculatorValues>,d:Diagnosis,checks:string[]=[]){
+ pendingBrief={tool,result:d.type,service:d.service,summary:calculatorSummary(tool,v,c,d)+(checks.length?"\n추가 상담 · "+checks.join(", "):""),expires:Date.now()+15*60*1000};
  try{sessionStorage.setItem(briefKey,JSON.stringify(pendingBrief))}catch{}
  return true;
 }

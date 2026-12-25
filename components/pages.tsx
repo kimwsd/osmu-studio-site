@@ -1,3 +1,4 @@
+import {TopicLinks} from './buyer-links';
 import {LinkArrow} from './link-arrow';
 import {ViewCount,NewInsight} from './insight-stats';
 import stats from './insight-stats.module.css';
@@ -113,6 +114,7 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
       <p>이 글은 실무 판단을 돕는 안내이며 검색 순위나 AI 인용을 보장하지 않습니다.</p>
      </section>
      <nav className="article-cta insight-links" aria-label="관련 실무 가이드">
+      <TopicLinks article category={a.category}/>
       {reading.map(item=><p key={item.slug}>함께 읽기 → <Link href={'/insights/'+item.slug+'/'}>{item.title}</Link></p>)}
       {['service-page-answers','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/aeo/">AEO 답변 수정 전후 예시 보기 →</Link></p>}{['korean-ai-citation-field-study','ai-citation-measurement','seo-aeo-geo-difference'].includes(slug)&&<p><Link href="/services/geo/">GEO 대행 보고서에서 확인할 근거 보기 →</Link></p>}{['seo-indexing-versus-ranking','website-renewal-url-checklist'].includes(slug)&&<p><Link href="/tools/audit/">홈페이지 SEO 무료 진단하기 →</Link></p>}
       <p><Link href={serviceHref}>{nextService?nextService.name+' 작업 범위와 결과물 보기 →':'서비스별 결과물 비교하기 →'}</Link></p>

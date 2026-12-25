@@ -254,7 +254,7 @@ export function IndustrySolution({id}:{id:Industry}){
         </details>
         <h2>{name} 마케팅 <em>자주 묻는 질문</em></h2>
         {sector.faq.map(([q,a])=><details key={q} className={s.row}><summary>{q}</summary><p className={s.explain}>{a}</p></details>)}
-        <div className={s.links}><a href={t.href}>{t.link} →</a><a href="/contact/?service=3eo">{name} 마케팅 문의 ↗</a></div>
+        <div className={s.links}><a href={t.href}>{t.link} →</a><a href={'/contact/?industry='+id+'&service=3eo#project-brief'}>{name} 마케팅 문의 ↗</a></div>
 
       </div>
     <nav className={s.jump} aria-label="다른 업종 솔루션">{specialties.filter(item=>item.id!==id).map(item=><a key={item.id} href={'/solutions/'+item.id+'/'}>{item.name} 마케팅 ↗</a>)}</nav>

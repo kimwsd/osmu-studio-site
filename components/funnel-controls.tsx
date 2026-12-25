@@ -10,6 +10,7 @@ import {CalculatorDiagnosis} from './calculator-diagnosis';
 import {takeCalculatorBrief,type CalculatorBrief} from '@/lib/calculator-diagnosis';
 import {usePathname} from 'next/navigation';
 import {business,officialChannels} from '@/lib/business';
+import {specialties} from '@/lib/specialties';
 import {cases,resources,topics} from '@/lib/funnel-catalog';
 
 import {StudioNavigation} from './studio-navigation';
@@ -117,10 +118,23 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
  function startContact(){
   if(started.current||!['contact','project_inquiry'].includes(kind))return;
   started.current=true;
-  trackEvent('contact_start',{page_path:location.pathname,contact_method:kind==='contact'?'free_audit':'project_inquiry'});
+  trackEvent('contact_start',{content_slug:sector?.id||'general',page_path:location.pathname,contact_method:kind==='contact'?'free_audit':'project_inquiry'});
  }
  const project=kind==='project_inquiry';
  const [calculatorBrief,setCalculatorBrief]=useState<CalculatorBrief|null>(null),[briefAttached,setBriefAttached]=useState(false);
+ const [sector,setSector]=useState<typeof specialties[number]>();
+ useEffect(()=>{
+  if(!project||insight)return;
+  const q=new URLSearchParams(location.search);
+  const match=specialties.find(item=>item.id===q.get('industry'));
+  setSector(match);
+  const field=formRef.current?.querySelector<HTMLInputElement>('input[name=industry]');
+  if(field&&match&&!field.value)field.value=match.name;
+  const service=q.get('service');
+  const index=['3eo','website','journey','content','performance','ax'].indexOf(service||'');
+  const box=formRef.current?.querySelectorAll<HTMLInputElement>('input[name=topic]')[index];
+  if(box)box.checked=true;
+ },[project,insight]);
  const briefRead=useRef(false);
  useEffect(()=>{if(project&&!insight&&!briefRead.current){briefRead.current=true;setCalculatorBrief(takeCalculatorBrief())}},[project,insight]);
  const audit=kind==='contact';
@@ -156,7 +170,7 @@ const [ready,setReady]=useState(false);
   if(form.get('transfer')!=='agree')return;
   const values={request_id:requestId.current||crypto.randomUUID(),lead_type:kind,...(needsApplicant?{person:form.get('person'),company:form.get('company'),phone:form.get('phone')}:{}),contact_value:form.get('contact'),website_url:form.get('site')||'',memo:project?projectMemo(form):form.get('memo')||'',selected_topics:form.getAll('topic'),audit_context:context,...(audit?{audit_focus:{region:form.get('region'),keywords:form.get('keywords'),competitors:form.get('competitors')}}:{}),source_path:location.pathname,attribution:readAttribution(),consent:insight?form.get('consent')==='agree':form.has('consent'),transfer_consent:form.get('transfer')==='agree'};
   requestId.current=values.request_id;inFlight.current=true;setBusy(true);setError('');
-  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id,project&&briefAttached&&calculatorBrief&&String(form.get('memo')||'').includes(calculatorBrief.summary)?{tool_id:calculatorBrief.tool,result_type:calculatorBrief.result,recommended_service:calculatorBrief.service}:undefined);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
+  try{const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});const reply=await res.json();if(!res.ok||reply?.ok!==true)throw Error(reply.error||'접수하지 못했습니다. 다시 시도해 주세요.');if(kind==='contact'||project)trackLead(values.request_id,project&&briefAttached&&calculatorBrief&&String(form.get('memo')||'').includes(calculatorBrief.summary)?{tool_id:calculatorBrief.tool,result_type:calculatorBrief.result,recommended_service:calculatorBrief.service}:undefined,sector?.id);if(kind==='checklist'){try{sessionStorage.setItem('osmu:checklist-contact',JSON.stringify({email:values.contact_value,expires:Date.now()+15*60*1000}))}catch{}}setDone(true)}
   catch(err){setError(err instanceof Error?err.message:'연결을 확인하고 다시 시도해 주세요.')}
   finally{inFlight.current=false;setBusy(false)}
  }
@@ -169,8 +183,8 @@ const [ready,setReady]=useState(false);
  {project&&!insight&&<>
   <div className="brief-bar"><strong>PROJECT BRIEF</strong><span>＊ 필수 항목</span></div>
   <div className="brief-heading">
-   <h2>오스무에 문의하기</h2>
-   <p>맡길 서비스가 정해지지 않아도 괜찮습니다. 지금 겪는 문제를 알려주시면 필요한 작업과 견적 범위를 안내합니다.</p>
+   <h2>{sector?sector.name+' 마케팅 문의':'오스무에 문의하기'}</h2>
+   {sector?<p>{sector.goal}  과정에서 어떤 점이 불편한가요? {sector.measure} 등 확인하고 싶은 지표도 알려주세요. 고객 개인정보는 제외해 주세요.</p>:<p>맡길 서비스가 정해지지 않아도 괜찮습니다. 지금 겪는 문제를 알려주시면 필요한 작업과 견적 범위를 안내합니다.</p>}
   </div>
   <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
   <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>

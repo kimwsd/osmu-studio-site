@@ -7,7 +7,7 @@ import {AdminChecklistAnswers,type Submitted} from './admin-checklist-answers';
 
 const labels:Record<string,string>={project_inquiry:'프로젝트 문의',contact:'무료 1차 진단',deck:'소개서',checklist:'체크리스트',checklist_result:'제출 답변',tool_audit:'진단 리포트'};
 const statuses:Record<string,string>={new:'접수',audited:'진단 완료',replied:'회신',closed:'종료'};
-type Entry=Submitted&{audit_context?:{region?:string;keywords?:string;competitors?:string}|null;lead_type:string;website_url:string;selected_topics:string[];memo:string;status:string;lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
+type Entry=Submitted&{is_test:boolean;source_path:string;attribution:Record<string,string>|null;audit_context?:{region?:string;keywords?:string;competitors?:string}|null;lead_type:string;website_url:string;selected_topics:string[];memo:string;status:string;lead_deliveries:{channel:string;attempts:number;sent_at:string|null}[]};
 
 const auditTemplate=`안녕하세요. 오스무스튜디오 대표 김시우입니다.
 신청하신 [브랜드]의 무료 1차 진단 결과를 보내드립니다.
@@ -47,7 +47,29 @@ function AuditReply(){
  </details>
 }
 
-export function AdminFunnelLeads({readonly}:{readonly:boolean}){
+export function AdminFunnelLeads({readonly,onOpenCustomer}:{readonly:boolean;onOpenCustomer:(id:string)=>void}){
+ const [opening,setOpening]=useState(false);
+ async function openCustomer(row:Entry){
+  if(readonly||opening||row.is_test||!['contact','project_inquiry'].includes(row.lead_type))return;
+  setOpening(true);
+  try{
+   const source=row.lead_type==='contact'?'홈페이지 무료 진단':'홈페이지 프로젝트 문의';
+   // Use the lead UUID as the CRM key. Conflict handling never writes over a sales record.
+   const db=cmsClient();
+   const {error}=await db.from('crm_leads').upsert({
+    id:row.id,source,name:(row.website_url.trim()||source).slice(0,200),
+    company:row.website_url.slice(0,300),email:row.contact_value,services:row.selected_topics,
+    created_at:row.created_at,request_message:[row.source_path,row.memo].filter(Boolean).join('\n'),
+    attribution:row.attribution||{}
+   },{onConflict:'id',ignoreDuplicates:true});
+   if(error)throw error;
+   const saved=await db.from('crm_leads').select('id,archived_at').eq('id',row.id).single();
+   if(saved.error||!saved.data)throw Error();
+   if(saved.data.archived_at){setMessage('보관된 고객입니다. CRM에서 먼저 복구하세요.');return}
+   onOpenCustomer(row.id);
+  }catch{setMessage('CRM 연결을 확인할 수 없습니다. 권한과 네트워크를 확인한 뒤 다시 시도하세요.')}
+  finally{setOpening(false)}
+ }
  const [rows,setRows]=useState<Entry[]>([]),[message,setMessage]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0);
  const [filter,setFilter]=useState(()=>typeof window==='undefined'?'':window.location.hash==='#inquiries/answers'?'checklist_result':window.location.hash==='#inquiries/checklist'?'checklist':''),[total,setTotal]=useState(0),[loading,setLoading]=useState(false);
  const [linked,setLinked]=useState<Submitted[]|null>([]);
@@ -61,7 +83,7 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
   let active=true;
   async function load(){
    setLoading(true);
-   let query=cmsClient().from('leads').select('id,lead_type,contact_value,website_url,created_at,selected_topics,memo,status,audit_context,lead_deliveries(channel,attempts,sent_at)',{count:'exact'});
+   let query=cmsClient().from('leads').select('id,is_test,source_path,attribution,lead_type,contact_value,website_url,created_at,selected_topics,memo,status,audit_context,lead_deliveries(channel,attempts,sent_at)',{count:'exact'});
    if(filter==='checklist')query=query.in('lead_type',['checklist','checklist_result']);
    else if(filter)query=query.eq('lead_type',filter);
    const result=await query.order('created_at',{ascending:false}).order('id').range(offset,offset+24);
@@ -105,6 +127,11 @@ export function AdminFunnelLeads({readonly}:{readonly:boolean}){
     {(application||response)&&<span className="checklist-badge" data-state={response||latest?'sent':'waiting'}>{response?'18문항 제출 완료':latest?'제출 답변 있음':linked?'제출된 답변 없음':'답변 조회 실패'}</span>}
     {delivery && <span className="checklist-badge" data-state={delivery.state}>{delivery.label}</span>}
     <small>{new Date(row.created_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · {statuses[row.status]}</small></summary>
+    {['contact','project_inquiry'].includes(row.lead_type)&&!row.is_test&&<div className="checklist-tools">
+     <p>접수 경로 {row.source_path} · 유입 {row.attribution?.ai_source||row.attribution?.utm_source||'미확인'}</p>
+     <button type="button" disabled={opening} className="admin-btn" onClick={()=>void openCustomer(row)}>CRM 등록 또는 열기</button>
+     <p>처음 열면 고객으로 등록합니다. 상담 단계와 계약일, 계약 금액은 CRM에서 기록하세요.</p>
+    </div>}
     {response&&<AdminChecklistAnswers entry={row}/>}
     {latest&&<><p>같은 이메일로 제출된 최근 답변입니다. 전체 이력은 ‘제출 답변’에서 확인하세요.</p><AdminChecklistAnswers key={latest.id} entry={latest}/></>}
     {application&&!latest&&linked&&<p>자료 발송과 답변 제출은 별개입니다. 고객이 작성한 기기에서 링크를 다시 열고 ‘18개 답변 제출하기’를 누르면 확인할 수 있습니다.</p>}
