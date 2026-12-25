@@ -49,8 +49,6 @@ export function SiteShell({children}:{children:React.ReactNode}){
      </nav>
      <div><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 안내</a></div>
      <div className="os-social">
-       <a aria-label="인스타그램" href={officialChannels.instagram}><img src="/instagram.svg" width="21" height="21" alt=""/></a>
-       <a aria-label="네이버 블로그" href={officialChannels.naver}><img src="/funnel-media/platforms/marks/naver.png" width="22" height="22" alt=""/></a>
        <DeckButton>서비스 소개서 ↓</DeckButton>
      </div>
      {!home&&<ChecklistButton/>}
