@@ -35,7 +35,6 @@
 }
 
 .os-help:focus-visible {outline:3px solid #151515;outline-offset:2px;box-shadow:0 0 0 7px white}
-.os-help[data-covered]:not(:focus-visible) {opacity:0;pointer-events:none}
 body:has(#os-consult[open]) .os-help {opacity:0;pointer-events:none}
 body:has(dialog[open]:not(#os-consult),#osmu-navigation:not([hidden])) .os-help {visibility:hidden}
 @media(min-width:1151px){

@@ -12,10 +12,6 @@ export function ConsultationLinks({contact,onNavigate}:{contact:boolean;onNaviga
  </div>;
 }
 
-// Observe the shortcut footprint, including a small clearance for focus rings.
-const interactive='a,button,input,textarea,select,label,summary,[role="button"],table,img,.ar-window,.ar-analysis figure,.proof-chart,.case-measures,.od-grid>div,.od-note,.od-query';
-const protectedContent=interactive+',h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,address,small,time,strong,span,legend,output,.os-platforms>div>div';
-
 const faqs=[
  {question:'비용은 어떻게 정해지나요?',match:/가격|요금|얼마|비용|예산|견적|단가/,answer:'진단할 페이지 수와 콘텐츠 제작, 광고 운영 등 맡기실 업무에 따라 달라집니다. 사이트 주소와 목표를 알려주시면 필요한 작업을 나눠 견적을 안내합니다.',href:'/pricing/',label:'비용 안내'},
  {question:'무료 진단은 어떻게 받나요?',match:/진단|무료|사이트|주소|분석/,answer:'무료 진단 페이지에서 업체명과 연락처, 진단할 홈페이지를 알려주세요. 검색 노출과 AI 인용 출처를 비교해 이메일로 안내해 드립니다.',href:'/free-audit/',label:'무료 진단 열기'},
@@ -40,80 +36,8 @@ export function ConsultationWidget(){
   const el=feed.current;
   if(el)el.scrollTop=el.scrollHeight;
  },[history]);
- const link=useRef<HTMLButtonElement>(null);
- useEffect(()=>{
-  const anchor=link.current;
-  if(!anchor||typeof IntersectionObserver==='undefined')return;
-  let observer:IntersectionObserver;
-  let frame=0;
-  const nearby=new Set<Element>();
-  const range=document.createRange();
-  let box:DOMRect;
-  function update(){
-   frame=0;
-   const blocked=Array.from(nearby).some(node=>{
-    if(node.matches(interactive))return true;
-    // Only the actual lines of text need space, not the empty end of a paragraph.
-    range.selectNodeContents(node);
-    return Array.from(range.getClientRects()).some(r=>
-     r.right>box.left-4&&r.left<box.right+4&&r.bottom>box.top-4&&r.top<box.bottom+4);
-   });
-   anchor?.toggleAttribute('data-covered',blocked);
-  }
-  function onScroll(){
-   if(!frame&&nearby.size)frame=requestAnimationFrame(update);
-  }
-  function watchCorner(){
-   if(!anchor)return;
-   observer?.disconnect();
-   nearby.clear();
-   box=anchor.getBoundingClientRect();
-   const root=document.documentElement;
-   const offsets=[box.top,root.clientWidth-box.right,root.clientHeight-box.bottom,box.left];
-   observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-     if(entry.isIntersecting)nearby.add(entry.target);
-     else nearby.delete(entry.target);
-    }
-    cancelAnimationFrame(frame);
-    update();
-   },{rootMargin:offsets.map(n=>Math.round(4-n)+'px').join(' ')});
-   document.querySelectorAll('main,footer,.os-platforms').forEach(region=>{
-    region.querySelectorAll(protectedContent).forEach(node=>observer.observe(node));
-   });
-  }
-  watchCorner();
-  // Audit results and lead confirmations are mounted after the initial page render.
-  const auditChanges=new MutationObserver(records=>{
-   for(const record of records){
-    for(const node of Array.from(record.removedNodes))observeTree(node,false);
-    for(const node of Array.from(record.addedNodes))observeTree(node,true);
-   }
-   cancelAnimationFrame(frame);
-   frame=requestAnimationFrame(update);
-  });
-  function observeTree(node:Node,added:boolean){
-   if(!(node instanceof Element))return;
-   function apply(el:Element){
-    if(added)observer.observe(el);
-    else {observer.unobserve(el);nearby.delete(el)}
-   }
-   if(node.matches(protectedContent))apply(node);
-   node.querySelectorAll(protectedContent).forEach(apply);
-  }
-  document.querySelectorAll('.page-audit').forEach(el=>auditChanges.observe(el,{childList:true,subtree:true}));
-  window.addEventListener('resize',watchCorner);
-  window.addEventListener('scroll',onScroll,{passive:true});
-  return ()=>{
-   auditChanges.disconnect();
-   window.removeEventListener('resize',watchCorner);
-   window.removeEventListener('scroll',onScroll);
-   observer.disconnect();
-   cancelAnimationFrame(frame);
-  };
- },[]);
  return <>
-  <button ref={link} type="button" className="os-help" aria-haspopup="dialog" aria-controls="os-consult" onClick={()=>panel.current?.showModal()}>
+  <button type="button" className="os-help" aria-haspopup="dialog" aria-controls="os-consult" onClick={()=>panel.current?.showModal()}>
    상담하기 <Headset size={20} aria-hidden="true"/>
   </button>
   <dialog id="os-consult" aria-labelledby="os-consult-title" ref={panel}
