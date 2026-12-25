@@ -42,7 +42,7 @@ export function ScopeLinks(){return <section className={styles.block}><h2>어떤
  ['사이트를 바꾸고 싶어요','디자인과 개발 범위, 기존 주소 이전, 문의 연동, 검수 후 수정 횟수를 나눠 일회성 견적을 요청하세요.','/contact/?service=website#project-brief','구축 견적 문의'],
  ['광고를 운영하고 싶어요','월 운영료와 매체 집행비, 소재 제작비를 구분하고 부가세와 외부 도구 사용료가 포함되는지 확인하세요.','/contact/?service=performance#project-brief','운영 견적 문의']
  ].map(([title,desc,url,label])=><div key={title}><strong>{title}</strong><p>{desc}</p><a href={url}>{label} →</a></div>)}</div></section>}
-export function FieldCases(){return <section className={styles.block}><h2>오스무에서 직접 확인한 사례</h2>
+export function FieldCases(){return <section id="field-cases" className={styles.block}><h2>오스무에서 직접 확인한 사례</h2>
  <div className={styles.grid}>
  <div><small>자체 사이트 개선 · 2026.12.25</small><strong>어떤 업종에서 문의했을까요?</strong>
  <p>네 업종의 문의 버튼이 같은 양식으로 연결돼 업종을 다시 적어야 했습니다. 이제 업종과 의뢰 분야가 미리 표시되고, 고객이 고쳐서 보낼 수 있습니다.</p>

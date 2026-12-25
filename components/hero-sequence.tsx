@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {Building2, Scale, ShoppingBag, Stethoscope} from 'lucide-react';
+import {ReceiptText, Calculator, FolderOpen, Building2, Scale, ShoppingBag, Stethoscope} from 'lucide-react';
 import rows from '@/lib/platform-logos.json';
 import {AuditTool} from './funnel-controls';
 import './page-audit.css';
@@ -64,7 +64,12 @@ export function HeroSequence(){
       <p>검색과 AI 답변에서 브랜드가 발견되도록<br/><strong>SEO·AEO·GEO</strong>로 사이트와 콘텐츠를 개선합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
-        <a href="/contact/">상담 문의 ↗</a>
+        <nav className="home-quick" aria-label="주요 페이지 바로가기">
+          <a href="/pricing/"><ReceiptText aria-hidden="true" size={17}/>비용 안내</a>
+          <a href="/tools/"><Calculator aria-hidden="true" size={17}/>무료 도구</a>
+          <a href="/work/#field-cases"><FolderOpen aria-hidden="true" size={17}/>실제 사례</a>
+          <a href="/contact/">상담 문의 <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
       <SignalStack/>
       <Network/>
