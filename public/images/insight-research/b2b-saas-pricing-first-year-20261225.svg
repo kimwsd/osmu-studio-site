@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="680" viewBox="0 0 720 644.210526" role="img" aria-labelledby="title desc">
+<title id="title">첫해 도입 비용 비교</title><desc id="desc">가상 A와 B 요금제의 5명 12개월 총 비용. A 166만 8천 원, B 180만 원.</desc>
+<rect width="720" height="644.210526" rx="20" fill="#f5f6f8"/>
+<g transform="translate(0 32)" font-family="Noto Sans CJK KR,Pretendard,sans-serif" fill="#142133">
+<text x="38" y="65" font-size="38" font-weight="700">첫해 도입 비용 비교</text>
+<text x="38" y="107" font-size="28" fill="#506176">가상 예시 · 5명 / 12개월 · 세금 별도</text>
+<text x="38" y="179" font-size="34" font-weight="700">A 요금제</text><text x="682" y="179" font-size="34" font-weight="700" text-anchor="end">1,668,000원</text>
+<rect x="38" y="198" width="644" height="58" fill="#e6e9ef" rx="8"/><rect x="38" y="198" width="597" height="58" fill="#3155ca" rx="8"/>
+<text x="52" y="237" font-size="27" fill="#fff" font-weight="700">구독료 166.8만</text>
+<text x="38" y="310" font-size="34" font-weight="700">B 요금제</text><text x="682" y="310" font-size="34" font-weight="700" text-anchor="end">1,800,000원</text>
+<rect x="38" y="330" width="644" height="58" fill="#3155ca" rx="8"/><path d="M575 330H674Q682 330 682 338V380Q682 388 674 388H575Z" fill="#d59b48"/>
+<text x="52" y="369" font-size="27" fill="#fff" font-weight="700">구독료 150만</text>
+<rect x="38" y="414" width="20" height="20" rx="3" fill="#3155ca"/><text x="69" y="432" font-size="27">연 구독료</text>
+<rect x="302" y="414" width="20" height="20" rx="3" fill="#d59b48"/><text x="333" y="432" font-size="27">초기 설정비 30만</text>
+<rect x="38" y="465" width="644" height="80" rx="12" fill="#e1e8fc"/>
+<text x="360" y="514" font-size="32" font-weight="700" text-anchor="middle">첫해 A가 132,000원 낮음</text>
+</g></svg>
