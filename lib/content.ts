@@ -1,3 +1,4 @@
+import websiteInquiryBudget from './editorial/website-inquiry-budget-field.json';
 import {revisedInsights} from "./search-brief";
 import adBudgetScenario from './editorial/ad-budget-conversion-scenario.json';
 import adRevenueScenario from './editorial/ad-impressions-ctr-cvr-revenue.json';
@@ -77,7 +78,7 @@ function casebookCopy(article:Article):Article {
 }
 const publishedArticles:Article[]=cmsSnapshot.initialized?(cmsSnapshot.articles as Article[]).map(casebookCopy):seedArticles;
 const launchArticle=moduAiLaunch as Article;
-const missingEditorial=[b2bSaasPricing as Article,gangnamDermatology as Article,adBudgetScenario as Article,adRevenueScenario as Article,launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,naverBriefing as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
+const missingEditorial=[websiteInquiryBudget as Article,b2bSaasPricing as Article,gangnamDermatology as Article,adBudgetScenario as Article,adRevenueScenario as Article,launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,naverBriefing as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
 export const articles:Article[]=(missingEditorial.length?[...missingEditorial,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)):publishedArticles).map(a=>({
  ...a,
  ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle

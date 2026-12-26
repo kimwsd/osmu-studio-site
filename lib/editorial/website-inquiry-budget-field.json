@@ -1,0 +1,245 @@
+{
+  "slug": "website-inquiry-budget-field",
+  "title": "홈페이지 견적 문의, 예산을 필수로 입력하게 해야 할까?",
+  "category": "웹사이트",
+  "summary": "첫 상담에서는 예산을 반드시 입력하게 하기보다 선택 항목으로 두고 ‘미정’도 허용하는 편이 좋습니다. 다만 최소 계약 조건이 실제로 존재하거나 예산에 따라 담당 부서가 달라진다면, 그 이유와 기준을 문의 양식 앞에서 안내하고 필요한 경우에만 필수로 받으세요.",
+  "date": "2026-12-26",
+  "service": "website",
+  "read": "7분",
+  "sections": [],
+  "sources": [],
+  "related": [
+    "service-page-answers",
+    "ga4-lead-not-click",
+    "seo-agency-cost-quote-checklist"
+  ],
+  "blocks": [
+    {
+      "id": "budget-form-1",
+      "type": "paragraph",
+      "text": "첫 상담에서는 예산을 반드시 입력하게 하기보다 선택 항목으로 두고 ‘미정’도 허용하는 편이 좋습니다. 다만 최소 계약 조건이 실제로 존재하거나 예산에 따라 담당 부서가 달라진다면, 그 이유와 기준을 문의 양식 앞에서 안내하고 필요한 경우에만 필수로 받으세요."
+    },
+    {
+      "id": "budget-form-2",
+      "type": "paragraph",
+      "text": "서비스 설명을 읽은 고객은 아직 자신의 예산이 충분한지 모를 수 있습니다. 이 글은 중소기업의 홈페이지 견적, 제작·전문 서비스 문의를 설계하는 담당자가 상담에 필요한 정보와 나중에 받아도 되는 정보를 구분하는 실무 가이드입니다. 아래 화면과 표는 설계 예시이며 실제 고객 데이터나 실험 결과가 아닙니다."
+    },
+    {
+      "id": "budget-form-3",
+      "type": "heading",
+      "level": 2,
+      "text": "예산을 모르는 고객도 문의할 수 있게 해야 할까요?"
+    },
+    {
+      "id": "budget-form-4",
+      "type": "paragraph",
+      "text": "가능해야 합니다. 처음 업체를 알아보는 사람과 이미 상세 견적을 비교 중인 사람은 준비한 자료가 다릅니다. 전자는 문제 해결 가능성을 확인하려 하고 후자는 구체적인 납품 범위와 비용을 비교합니다. 모든 고객에게 완성된 요구사항과 확정 예산을 요구하면 아직 조사 중인 사람은 문의 자체를 할 수 없습니다."
+    },
+    {
+      "id": "budget-form-5",
+      "type": "paragraph",
+      "text": "반대로 예산을 전혀 묻지 않으면 담당자가 매번 같은 질문을 반복할 수 있습니다. 선택 입력으로 예산의 확정 여부를 받으면 고객의 준비 상태를 파악할 수 있습니다. 중요한 것은 입력란을 줄이는 것 자체가 아니라 그 답이 실제 상담의 다음 행동을 바꾸는지 확인하는 일입니다."
+    },
+    {
+      "id": "budget-form-6",
+      "type": "paragraph",
+      "text": "영국 정부의 디지털 서비스 설계 지침은 질문마다 필요한 이유, 사용 목적, 답변해야 하는 대상 등을 미리 정의할 것을 권합니다. 상업용 웹사이트의 전환율 연구는 아니지만, 견적 양식을 검토할 때 적용할 수 있는 설계 원칙입니다. GOV.UK 양식 설계 지침 (확인: 2026-12-26)."
+    },
+    {
+      "id": "budget-form-7",
+      "type": "links",
+      "text": "GOV.UK 양식 설계 지침 | https://www.gov.uk/service-manual/design/form-structure"
+    },
+    {
+      "id": "budget-form-8",
+      "type": "heading",
+      "level": 2,
+      "text": "첫 문의와 상세 견적의 입력 항목은 어떻게 나눌까요?"
+    },
+    {
+      "id": "budget-form-9",
+      "type": "paragraph",
+      "text": "첫 문의는 담당자가 답변할 수 있는 연락 경로와 요청의 성격을 확인하는 데 집중합니다. 상세 견적 단계에서는 범위·납기·수량·기술 사양처럼 실제 산정에 영향을 주는 정보를 추가합니다. 예를 들어 홈페이지를 새로 만들려는 고객에게 기존 사이트 주소를 필수로 요구할 이유는 없습니다. 리뉴얼을 선택했을 때만 주소 입력란을 보여주는 것이 더 적합합니다."
+    },
+    {
+      "id": "budget-form-10",
+      "type": "table",
+      "text": "입력 항목\t첫 문의\t상세 견적\n연락 수단\t답변 가능한 수단 1개\t필요 시 담당자 정보 추가\n의뢰 분야·목적\t필수 또는 해당 서비스 자동 선택\t작업 범위 확정\n예산\t선택·미정 허용\t예산 제약이 중요하면 확인\n희망 일정\t선택·미정 허용\t실제 납기 협의\n기존 자료·파일\t선택 또는 별도 안내\t필요한 자료만 안전하게 접수",
+      "caption": "표 1. 권장 입력 기준의 예시. 업종이나 계약 조건에 따라 조정합니다."
+    },
+    {
+      "id": "budget-form-11",
+      "type": "image",
+      "url": "/images/insight-research/website-inquiry-budget-field-form-before-after.svg",
+      "alt": "가상 문의 화면 비교: 변경 전에는 예산과 일정이 필수이고 변경 후에는 목적과 답변 수단을 우선 확인하고 예산 미정을 허용한다.",
+      "caption": "그림 1. 동일한 서비스의 가상 화면을 재구성한 예시. 실제 고객의 문의율 차이를 뜻하지 않습니다."
+    },
+    {
+      "id": "budget-form-12",
+      "type": "paragraph",
+      "text": "고객이 아직 결정하지 않은 항목에는 ‘미정’이나 ‘상담 후 결정’을 제공하세요. 이미 확정된 내용을 다시 작성하게 하지 않는 것도 중요합니다. 서비스 페이지에서 문의 버튼을 누르면 선택한 분야를 양식에 전달하되 고객이 수정할 수 있어야 합니다."
+    },
+    {
+      "id": "budget-form-13",
+      "type": "heading",
+      "level": 2,
+      "text": "최소 예산이 있는 서비스라면 숨기지 말아야 할까요?"
+    },
+    {
+      "id": "budget-form-14",
+      "type": "paragraph",
+      "text": "실제 최소 계약 금액이 있다면 양식 제출 뒤에 처음 알리기보다 제출 전에 설명하는 것이 적절합니다. 확인된 금액이 없는 업체는 임의의 기준을 만들지 말고 페이지 수, 제작 범위, 연동 기능, 수정 및 검수 같은 비용 결정 요소를 밝혀야 합니다. 월 운영료와 일회성 제작비, 외부 도구 이용료도 별도인지 구분합니다."
+    },
+    {
+      "id": "budget-form-15",
+      "type": "paragraph",
+      "text": "기업용 맞춤 구축처럼 사전 조건이 명확한 서비스에서는 예산이나 일정이 상담 가능 여부를 판단하는 데 필요할 수 있습니다. 이때도 ‘예산이 미정이면 초기 범위 상담은 가능하지만 확정 견적은 어렵다’처럼 예외를 설명해야 합니다. 단순히 담당자의 편의를 위해 모든 문의를 같은 기준으로 거르는 방식과는 다릅니다."
+    },
+    {
+      "id": "budget-form-16",
+      "type": "heading",
+      "level": 2,
+      "text": "검색과 AI 답변에서 문의 조건을 이해하게 하려면?"
+    },
+    {
+      "id": "budget-form-17",
+      "type": "paragraph",
+      "text": "폼 입력란에만 조건을 적지 말고, 공식 서비스 페이지의 공개 본문에서 상담 대상·필요 자료·별도 비용·확정 견적이 가능한 시점을 명시합니다. 고객이 검색 결과에서 바로 들어오더라도 자신에게 해당하는 서비스를 판단할 수 있어야 합니다."
+    },
+    {
+      "id": "budget-form-18",
+      "type": "paragraph",
+      "text": "다음은 가상의 홈페이지 제작업체에서 사용할 수 있는 안내 문장입니다. ‘상담 가능합니다’라는 말 대신 ‘신규 제작과 기존 사이트 개편의 초기 상담을 받습니다. 기존 주소가 없는 경우에도 상담할 수 있으며, 정확한 견적은 페이지 구성과 필요한 기능을 확인한 뒤 안내합니다.’라고 적습니다. 실제 제공 범위가 다른 업체라면 문장을 그대로 복사하지 말고 조건을 수정하세요."
+    },
+    {
+      "id": "budget-form-19",
+      "type": "paragraph",
+      "text": "Google의 생성형 AI 검색 최적화 안내는 공개 콘텐츠 접근성, 독자에게 유용한 정보와 기존 검색 최적화 원칙을 강조합니다. 별도의 특수 스키마나 특정 문의 문구가 AI 인용을 보장하지는 않습니다. Google Search Central 공식 안내 (확인: 2026-12-26)."
+    },
+    {
+      "id": "budget-form-20",
+      "type": "links",
+      "text": "Google Search Central 공식 안내 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "id": "budget-form-21",
+      "type": "heading",
+      "level": 2,
+      "text": "개발팀에는 어떤 검수 기준을 전달할까요?"
+    },
+    {
+      "id": "budget-form-22",
+      "type": "paragraph",
+      "text": "실제 작업은 입력 항목의 이름을 바꾸는 데서 끝나지 않습니다. 디자인과 개발, 상담 담당자가 같은 기준으로 아래 항목의 예상 결과를 정해야 합니다."
+    },
+    {
+      "id": "budget-form-23",
+      "type": "table",
+      "text": "검수 상황\t기대 결과\n신규 제작 선택\t기존 사이트 주소 없이 진행 가능\n리뉴얼 선택\t기존 주소 입력란 표시, 필요 조건 설명\n예산 미정 선택\t필수 오류 없이 다음 단계 진행\n연락 수단 누락\t해당 입력란의 오류와 수정 방법 안내\n서버 접수 실패\t성공 안내 없이 재시도 방법 표시\n접수 정상 완료\t실제 저장 후 완료 안내 표시",
+      "caption": "표 2. 가상 검수 시나리오. 고객사에 적용하기 전 모의 환경에서 확인해야 합니다."
+    },
+    {
+      "id": "budget-form-24",
+      "type": "paragraph",
+      "text": "필수 여부를 색상이나 별표에만 맡기지 말고 화면의 텍스트와 입력 요소의 의미에 함께 반영하세요. 입력란 이름은 보조 기술에서도 연결되어야 합니다. W3C의 접근성 양식 지침은 필수·선택 여부와 입력 형식을 알아볼 수 있게 설명하도록 안내합니다. W3C 양식 안내 지침 (확인: 2026-12-26)."
+    },
+    {
+      "id": "budget-form-25",
+      "type": "links",
+      "text": "W3C 양식 안내 지침 | https://www.w3.org/WAI/tutorials/forms/instructions/"
+    },
+    {
+      "id": "budget-form-26",
+      "type": "image",
+      "url": "/images/insight-research/website-inquiry-budget-field-inquiry-flow.svg",
+      "alt": "고객의 첫 문의에서 담당자 확인으로 넘어가고 상세 견적에 필요한 자료만 추가로 요청하는 흐름.",
+      "caption": "그림 2. 첫 문의와 상세 견적을 나누는 정성적 흐름도. 효과 수치를 나타내는 그래프가 아닙니다."
+    },
+    {
+      "id": "budget-form-27",
+      "type": "heading",
+      "level": 2,
+      "text": "문의가 늘었는지 어떻게 판단해야 할까요?"
+    },
+    {
+      "id": "budget-form-28",
+      "type": "paragraph",
+      "text": "문의 버튼 클릭 수와 실제 접수 수, 검토 가능한 문의 수를 따로 기록합니다. 예산을 선택 항목으로 바꾼 뒤 접수만 늘고 담당자가 다시 확인해야 할 내용이 크게 늘었다면, 접수 수만으로 성공을 판단하기 어렵습니다. 반대로 문의 수가 같아도 답변에 필요한 정보가 잘 전달되고 추가 확인이 줄어들었다면 운영 효율 측면에서 검토할 가치가 있습니다."
+    },
+    {
+      "id": "budget-form-29",
+      "type": "paragraph",
+      "text": "비교 기준을 변경 전에 정하세요. 같은 서비스·유입 채널·기기 조건으로 관찰하고 실제 접수 세션율은 접수 성공이 한 번 이상 확인된 양식 진입 세션 수 ÷ 전체 양식 진입 세션 수 × 100으로 계산할 수 있습니다. 동일 세션에서 여러 번 제출한 경우에도 분자는 한 번만 세고, 실제 저장된 접수 건수는 별도로 대조해야 합니다. 검토 가능 문의율은 상담 담당자가 검토한 문의 중 추가 자료 없이 초기 검토가 가능한 건수의 비율로 정의할 수 있습니다. 아직 검토하지 못한 문의는 분모에서 제외하고 그 건수를 별도로 표시하세요. 두 비율은 분모가 다르므로 합산하지 않습니다."
+    },
+    {
+      "id": "budget-form-30",
+      "type": "paragraph",
+      "text": "기간 중 광고나 가격, 서비스 대상이 동시에 바뀌었다면 변경 이력을 남기고 양식 수정만의 효과라고 단정하지 마세요. 이 글은 공개 설계 지침을 적용한 가이드로, 특정 변경의 평균 전환율 개선이나 AI 인용 효과를 측정한 연구가 아닙니다."
+    },
+    {
+      "id": "budget-form-31",
+      "type": "heading",
+      "level": 2,
+      "text": "자주 묻는 질문"
+    },
+    {
+      "id": "budget-form-32",
+      "type": "heading",
+      "level": 3,
+      "text": "문의 양식은 무조건 짧을수록 좋나요?"
+    },
+    {
+      "id": "budget-form-33",
+      "type": "paragraph",
+      "text": "아닙니다. 필수 항목이 실제 첫 상담에 필요한지부터 확인해야 합니다. 긴 양식이 필요한 업종은 왜 해당 정보를 받아야 하는지 설명하고, 해당 고객에게만 필요한 질문을 보여주세요."
+    },
+    {
+      "id": "budget-form-34",
+      "type": "heading",
+      "level": 3,
+      "text": "파일 없이도 견적을 받을 수 있나요?"
+    },
+    {
+      "id": "budget-form-35",
+      "type": "paragraph",
+      "text": "초기 범위 상담은 가능할 수 있지만 정확한 비용은 자료 확인 이후에 산정되는 경우가 있습니다. 자료가 필요한 시점, 허용되는 파일 형식과 안전한 전달 방법을 별도로 설명하세요."
+    },
+    {
+      "id": "budget-form-36",
+      "type": "heading",
+      "level": 3,
+      "text": "FAQ를 만들면 AI가 자동으로 추천하나요?"
+    },
+    {
+      "id": "budget-form-37",
+      "type": "paragraph",
+      "text": "그렇지 않습니다. 공식 서비스의 조건을 명확히 설명하고 공개 HTML에서 찾을 수 있게 하는 일과 실제 검색·AI 노출은 구분해야 합니다."
+    },
+    {
+      "id": "budget-form-38",
+      "type": "paragraph",
+      "text": "관련 읽기: 서비스 페이지에 필요한 고객 질문 · 문의 클릭과 실제 접수 구분 · 대행 비용과 견적 기준"
+    },
+    {
+      "id": "budget-form-39",
+      "type": "links",
+      "text": "서비스 페이지에 필요한 고객 질문 | https://www.osmu-studio.com/insights/service-page-answers/\n문의 클릭과 실제 접수 구분 | https://www.osmu-studio.com/insights/ga4-lead-not-click/\n대행 비용과 견적 기준 | https://www.osmu-studio.com/insights/seo-agency-cost-quote-checklist/"
+    },
+    {
+      "id": "budget-form-40",
+      "type": "paragraph",
+      "text": "홈페이지에서 상담 조건과 입력 양식이 일치하는지 먼저 확인해 보세요. 홈페이지 자가 점검 체크리스트로 점검하거나 웹사이트 구축과 AEO 답변 최적화의 작업 범위를 확인할 수 있습니다. 견적은 업종과 작업 범위에 따라 별도 안내합니다. 공식 카카오톡 상담"
+    },
+    {
+      "id": "budget-form-41",
+      "type": "links",
+      "text": "홈페이지 자가 점검 체크리스트 | https://www.osmu-studio.com/tools/checklist/\n웹사이트 구축 | https://www.osmu-studio.com/services/website/\nAEO 답변 최적화 | https://www.osmu-studio.com/services/aeo/\n공식 카카오톡 상담 | https://pf.kakao.com/_axoxhxmX/chat"
+    }
+  ],
+  "cover": "/images/insight-cards/website-inquiry-budget-field.wide.webp",
+  "ogImage": "/images/insight-cards/website-inquiry-budget-field.wide.webp",
+  "coverAlt": "홈페이지 견적 문의 양식에서 예산 입력 조건을 비교하는 표지",
+  "author": "OSMU STUDIO · 3EO",
+  "seoTitle": "홈페이지 견적 문의 양식 | 예산 필수·선택 입력 기준",
+  "seoDescription": "홈페이지 견적 문의의 예산을 필수로 받을지 고민된다면 첫 상담과 상세 견적을 나누세요. 입력 항목 비교, 수정 전후 화면, 모바일 검수와 실제 문의 측정 방법을 정리합니다."
+}
