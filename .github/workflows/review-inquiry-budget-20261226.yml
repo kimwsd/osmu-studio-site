@@ -1,0 +1,40 @@
+name: One-article responsive rendering review
+on:
+  push:
+    branches: ['review/inquiry-budget-20261226']
+permissions:
+  contents: read
+env:
+  NEXT_PUBLIC_SITE_URL: https://www.osmu-studio.com
+  SITE_PUBLIC: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  article-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Browser checks on built Next.js page
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.0
+          npx playwright install --with-deps chromium
+          npm start -- --hostname 127.0.0.1 --port 3001 > /tmp/osmu-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/robots.txt >/dev/null
+          node scripts/review-inquiry-budget-20261226.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inquiry-budget-rendering-20261226
+          path: review-artifacts/
+          retention-days: 3
