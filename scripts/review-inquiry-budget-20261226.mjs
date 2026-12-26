@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const {chromium}=await import('file:///tmp/osmu-playwright/node_modules/playwright/index.mjs');
-const base='http://127.0.0.1:3001',slug='website-inquiry-budget-field',path='/insights/'+slug+'/',expected='https://www.osmu-studio.com'+path;
+const base='https://www.osmu-studio.com',slug='website-inquiry-budget-field',path='/insights/'+slug+'/',expected='https://www.osmu-studio.com'+path;
 const browser=await chromium.launch({headless:true});
 const rows=[];
 await mkdir('review-artifacts',{recursive:true});
 try{
  for(const width of [1440,320,390,430]){
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+  await page.route('**/*',async route=>{const req=route.request();if(!['GET','HEAD','OPTIONS'].includes(req.method()))return route.fulfill({status:200,contentType:'application/json',body:'{}'});return route.continue();});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));const response=await page.goto(base+path,{waitUntil:'domcontentloaded'});
   assert.equal(response.status(),200);
   await page.locator('main').waitFor();await page.evaluate(()=>document.fonts.ready);

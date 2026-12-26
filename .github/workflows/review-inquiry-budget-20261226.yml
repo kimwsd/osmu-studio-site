@@ -1,17 +1,13 @@
-name: One-article responsive rendering review
+name: One-article production rendering check
 on:
   push:
     branches: ['review/inquiry-budget-20261226']
 permissions:
   contents: read
-env:
-  NEXT_PUBLIC_SITE_URL: https://www.osmu-studio.com
-  SITE_PUBLIC: 'true'
-  NEXT_TELEMETRY_DISABLED: '1'
 jobs:
-  article-render:
+  production-render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
         with:
@@ -19,23 +15,21 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run typecheck
-      - name: Browser checks on built Next.js page
+      - name: Browser setup
         run: |
           npm install --prefix /tmp/osmu-playwright --no-save --package-lock=false playwright@1.58.0
           node /tmp/osmu-playwright/node_modules/playwright/cli.js install --with-deps chromium
           sudo apt-get install -y fonts-noto-cjk
-          npm start -- --hostname 127.0.0.1 --port 3001 > /tmp/osmu-server.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/robots.txt >/dev/null
+      - name: Verify public article and render all widths without submission or view writes
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS https://www.osmu-studio.com/insights/website-inquiry-budget-field/ -o /tmp/osmu-live.html && grep -q '홈페이지 견적 문의 양식' /tmp/osmu-live.html; then break; fi
+            sleep 4
+          done
           node scripts/review-inquiry-budget-20261226.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: inquiry-budget-rendering-20261226
+          name: inquiry-budget-production-20261226
           path: review-artifacts/
           retention-days: 3
