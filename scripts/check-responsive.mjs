@@ -43,6 +43,27 @@ try{
     assert.ok(await page.locator('#project-brief a[href="/privacy/transfer/"]').isVisible());
    }
    if(path==='/')assert.ok(await page.locator('.os-signature h1').evaluate(el=>el.getBoundingClientRect().height<parseFloat(getComputedStyle(el).lineHeight)*2.2));
+   if(path==='/'){
+    const preview=page.locator('[data-home-preview]');
+    const modal=page.locator('#sample-preview dialog[open]');
+    assert.equal(await preview.locator('svg').count(),2);
+    for(const button of await preview.locator('button').all()){
+     await button.click();
+     await modal.waitFor();
+     if((await button.textContent()).includes('42쪽')){
+      await modal.locator('[data-figure] svg').first().waitFor();
+      await modal.locator('select').first().selectOption('3');
+      await modal.locator('[data-comparison]').waitFor();
+     }else{
+      await modal.locator('[data-demo] select').first().selectOption('0');
+      assert.equal(await modal.locator('[data-demo] strong').nth(1).innerText(),'32');
+     }
+     assert.ok(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+     await page.keyboard.press('Escape');
+     await modal.waitFor({state:'hidden'});
+    }
+    console.log(width,'home report & dashboard PASS');
+   }
    if(path==='/pricing/'||path==='/services/'){
     const box=page.locator('#deliverable-guide');
     const fits=async()=>assert.ok(await box.evaluate(el=>[el,...el.querySelectorAll('dialog, table, [data-report], [data-demo]')].every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1)),path+' sample overflow '+width);
@@ -62,11 +83,20 @@ try{
      await pick.selectOption(String(i));
      const pager=modal.locator('select').last();
      assert.equal(await pager.locator('option').count(),count);
+     let comparisons=0;
      for(let n=0;n<count;n++){
       await pager.selectOption(String(n));
       assert.equal(await modal.locator('[data-report] p').count(),2);
+      const chart=modal.locator('[data-figure]');
+      await chart.waitFor();
+      comparisons+=await chart.locator('[data-comparison]').count();
+      assert.ok(await chart.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('svg')].every(svg=>{
+       const rect=svg.getBoundingClientRect();
+       return rect.width>40&&rect.height>30&&[...svg.querySelectorAll('text')].every(t=>{const b=t.getBoundingClientRect();return b.left>=rect.left-1&&b.right<=rect.right+1});
+      })),width+' report '+i+' page '+n);
       await fits();
      }
+     assert.ok(comparisons>0);
      await modal.getByRole('button',{name:'이전'}).click();
      await modal.getByRole('button',{name:'다음'}).click();
      assert.ok(await modal.getByRole('button',{name:'다음'}).isDisabled());

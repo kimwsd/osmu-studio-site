@@ -1,3 +1,5 @@
+import {SampleViewer} from './sample-viewer';
+import guideStyle from './output-guide.module.css';
 import {LinkArrow} from './link-arrow';
 import {HeroSequence} from './hero-sequence';
 import {services,servicePaths} from '@/lib/funnel-catalog';
@@ -14,7 +16,8 @@ function HomeServices(){
         <a href="/services/">모든 서비스 보기 <LinkArrow/></a>
       </header>
       <p><a href="/services/3eo/">SEO·AEO·GEO 통합 진단</a>에서 검색 결과와 AI 출처를 비교합니다. 개발팀이 있다면 수정 목록을 받아 직접 적용하세요. 코드 수정과 배포를 맡기시면 공개 후 문의 접수 경로까지 확인합니다. <a href="/insights/naver-briefing-source-overlap/">네이버 검색어 11개 조사 결과 →</a></p>
-      <p><a href="/services/#deliverable-guide">서비스별 결과물과 샘플 보고서 5종 보기 →</a>{' · '}<a href="/pricing/#deliverable-guide">비용 범위 비교와 성과 대시보드 체험 →</a></p>
+      <div className={guideStyle.guide} id="sample-preview"><SampleViewer home/></div>
+      <p><a href="/services/#deliverable-guide">서비스별 결과물 보기 →</a>{' · '}<a href="/pricing/#deliverable-guide">비용 범위 비교 →</a></p>
       <ServiceBoard process={<HomeProcess/>}/>
       <details className="home-extra">
         <summary>홈페이지 제작·광고·데이터 분석 등 추가 서비스</summary>
