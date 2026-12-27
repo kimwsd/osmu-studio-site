@@ -1,3 +1,4 @@
+import {OutputGuide} from './output-guide';
 import {ProjectScope,SearchDelivery} from "./search-brief";
 import {TopicLinks,ScopeLinks} from './buyer-links';
 import {MarketingShowcase} from './marketing-showcase';
@@ -45,15 +46,15 @@ export function FunnelPage({path}:{path:string}){
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
  if(offer){const example=serviceExamples[path.split('/').pop()!];return <><OfferGuide offer={offer}/>{example&&<aside className="fn-section buyer-example"><h2>적용 사례</h2><a href={exampleHref(example[1])}>{example[0]} · 적용 예시 보기 →</a></aside>}</>}
  const slug=path.split('/').pop()!;
- if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><ProjectScope/><TopicLinks/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
+ if(path==='/services')return <><MarketingShowcase/><div className="fn-section fn-page"><SearchComparison/><ProjectScope/><OutputGuide/><TopicLinks/><ServiceComparison/><DecisionAnswer path={path}/><Bottom/></div></>;
  if(path==='/pricing')return <div className="fn-section fn-page"><header><h1>SEO·GEO 진단과 홈페이지 개선 비용</h1>
    <p>병의원은 진료과와 지점, 법률은 업무 분야, B2C는 상품군, B2B는 제품과 영업 절차를 먼저 확인합니다. SEO·AEO·GEO 진단 범위, 광고 운영과 홈페이지 제작 여부에 따라 비용이 달라집니다. 대표 페이지 한 곳은 무료로 먼저 점검받을 수 있습니다.</p>
    <nav className="route-links" aria-label="진단과 견적"><a href="/free-audit/">무료 진단 신청 <LinkArrow/></a><a href="#paid-scope">유료 작업 범위 ↓</a><a href="/contact/">견적 문의 <LinkArrow/></a></nav>
    </header><div id="paid-scope"><ProjectScope pricing/>{[
 
- ['통합 구축','홈페이지 제작과 검색 설정','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','반응형 홈페이지, 검색 메타데이터, 문의 접수 경로와 검수 기록'],
- ['성장 운영','광고·콘텐츠 운영과 업무 자동화','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','광고 실험안, 글·이미지·영상, 자동화 작업과 월별 성과 리포트']
- ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}</div><ScopeLinks/><DecisionAnswer path={path}/><aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
+ ['통합 구축','홈페이지 제작과 검색 설정','제작 페이지 수, 문의 연동 범위, 기존 자료를 확인해 견적과 납기를 정합니다.','화면 설계서와 반응형 홈페이지, 페이지별 검색 설정표, 문의 접수 검수 기록과 운영 안내서'],
+ ['성장 운영','광고·콘텐츠 운영과 업무 자동화','채널·콘텐츠 수량·자동화할 반복 업무를 정하고 월 운영 범위를 합의합니다.','매체별 예산안과 실험 기록, 채널별 원고·이미지·영상, 자동화 흐름도와 다음 달 실행 계획을 담은 성과 보고서']
+ ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}</div><OutputGuide pricing/><ScopeLinks/><DecisionAnswer path={path}/><aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
  if(path==='/contact')return <div className="fn-section fn-contact project-contact">
   <div className="project-intro">
    <h1>프로젝트 상담 문의</h1>
