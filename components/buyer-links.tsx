@@ -44,8 +44,8 @@ export function ScopeLinks(){return <section className={styles.block}><h2>어떤
  ].map(([title,desc,url,label])=><div key={title}><strong>{title}</strong><p>{desc}</p><a href={url}>{label} →</a></div>)}</div></section>}
 export function FieldCases(){return <section id="field-cases" className={styles.block}><h2>오스무 자체 검증과 검색 관측</h2>
  <div className={styles.grid}>
- <div><small>자체 사이트 개선 · 2026.12.25</small><strong>업종을 다시 적어야 할까요?</strong>
- <p>이전에는 업종을 다시 입력해야 했습니다. 병의원·법률·B2C·B2B 페이지에서 문의 화면을 열어 보니 네 경로 모두 업종과 검색 최적화 항목이 미리 선택됐습니다. 접수율 변화는 측정 대상에서 제외했습니다.</p>
+ <div><small>자체 사이트 개선 · 2026.12.25</small><strong>문의할 때 업종을 다시 쓰는 단계 줄이기</strong>
+ <p>변경 전에는 업종을 다시 적었습니다. 변경 후 병의원·법률·B2C·B2B 네 경로에서 업종과 서비스가 자동 입력되는 것을 확인했습니다. 문의 증가 여부는 측정하지 않았습니다.</p>
  <a href="/solutions/clinic/">병의원 문의 경로 보기 →</a></div>
  <div><small>검색 관측 · 2026.12.23</small><strong>일반 검색과 AI 출처가 같을까요?</strong>
  <p>네이버 PC 비로그인 환경에서 검색어 11개를 한 번씩 확인했습니다. AI 브리핑이 나온 한 건에서 본문 출처 세 곳은 모두 첫 웹 결과와 달랐습니다.</p>

@@ -56,8 +56,8 @@ export function FunnelPage({path}:{path:string}){
  ].map(([tier,t,d,o])=><div className="fn-row" key={tier}><div><small>{tier}</small><h2>{t}</h2></div><div><p>{d}</p><strong>받는 결과물</strong><p>{o}</p></div></div>)}</div><ScopeLinks/><DecisionAnswer path={path}/><aside><h2>견적을 비교할 때 무엇을 보면 될까요?</h2><p>페이지 수·원고 작성·측정 설정·공개 후 운영이 각각 어디까지 포함되는지 확인하세요. 이미 보유한 자료와 내부에서 맡을 일을 알려주시면 견적에서 중복되는 작업을 줄일 수 있습니다.</p><a className="fn-button" href="/contact/">필요한 작업으로 견적 문의 →</a></aside><Bottom/></div>;
  if(path==='/contact')return <div className="fn-section fn-contact project-contact">
   <div className="project-intro">
-   <h1>프로젝트 문의</h1>
-   <p>병의원·법률·B2C·B2B 중 해당 분야와 홈페이지 주소, 늘리고 싶은 예약·상담·구매·견적 요청을 알려주세요. 환자 정보나 사건 당사자의 개인정보는 적지 마세요.</p>
+   <h1>프로젝트 상담 문의</h1>
+   <p>예산과 일정이 미정이어도 괜찮습니다. 예약·상담·구매·견적 요청 중 무엇을 늘리고 싶은지 알려주세요. 환자 정보나 사건 당사자의 개인정보는 적지 마세요.</p>
    <p><strong>{business.name} ({business.englishName})</strong><br/>{business.address}</p><p>상담 이메일 <a href={'mailto:'+business.email}>{business.email}</a> · <a href={officialChannels.kakao}>카카오톡 공식 채널</a></p><p><a href={officialChannels.place}>네이버 플레이스에서 위치 확인</a> · <a href="/about/#company-info">회사 정보</a><br/>{business.consultation}</p>
    <a className="project-audit" href={auditLink}>사이트를 먼저 점검하고 싶다면 무료 진단 신청 →</a>
    <details className="brief-help"><summary>견적 문의 작성 예시</summary><DecisionAnswer path={path}/></details>

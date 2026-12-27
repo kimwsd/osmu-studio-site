@@ -135,6 +135,8 @@ export function LeadForm({kind,context,insight=false}:{insight?:boolean;kind:'co
   const index=['3eo','website','journey','content','performance','ax'].indexOf(service||'');
   const box=formRef.current?.querySelectorAll<HTMLInputElement>('input[name=topic]')[index];
   if(box)box.checked=true;
+  const options=formRef.current?.querySelector<HTMLDetailsElement>('details.brief-options');
+  if(options&&(box||match))options.open=true;
   const chosen=service==='3eo'&&packages.find(p=>p.id===q.get('scope'));
   const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name=memo]');
   if(chosen&&memo&&!memo.value)memo.value=chosen.memo;
@@ -154,7 +156,7 @@ const [ready,setReady]=useState(false);
  },[audit]);
  const material=kind==='deck'||kind==='checklist'?resources[kind]:null;
  const purpose=material?'신청하신 자료의 열람 링크를 이메일로 보내는 데 사용합니다.':project?'문의하신 프로젝트를 검토하고 이메일로 답변하는 데 사용합니다.':'사이트를 점검하고 신청하신 진단 결과를 보내는 데 사용합니다.';
- const action=kind==='deck'?'서비스 소개서 받기':material?'체크리스트 받기':project?'문의 보내기':context?'리포트 신청하기':'무료 진단 신청하기';
+ const action=kind==='deck'?'서비스 소개서 받기':material?'체크리스트 받기':project?'상담 요청하기':context?'리포트 신청하기':'무료 진단 신청하기';
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(inFlight.current)return;
   if(audit&&!auditReady(e.currentTarget)){setReady(false);return}
@@ -188,16 +190,9 @@ const [ready,setReady]=useState(false);
   <div className="brief-bar"><strong>PROJECT BRIEF</strong><span>＊ 필수 항목</span></div>
   <div className="brief-heading">
    <h2>{sector?sector.name+' 마케팅 문의':'오스무에 문의하기'}</h2>
-   {sector?<p>{sector.goal}  과정에서 어떤 점이 불편한가요? {sector.measure} 등 확인하고 싶은 지표도 알려주세요. 고객 개인정보는 제외해 주세요.</p>:<p>맡길 서비스가 정해지지 않아도 괜찮습니다. 지금 겪는 문제를 알려주시면 필요한 작업과 견적 범위를 안내합니다.</p>}
+   {sector?<p>{sector.goal}  과정에서 어떤 점이 불편한가요? {sector.measure} 등 확인하고 싶은 지표도 알려주세요. 고객 개인정보는 제외해 주세요.</p>:<p>회사명과 이메일, 지금 겪는 문제만 적어주세요. 접수 내용을 검토한 뒤 필요한 작업과 견적 범위를 이메일로 안내하고 일정을 협의합니다.</p>}
   </div>
-  <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map(t=><label key={t}><input name="topic" type="checkbox" value={t}/>{t}</label>)}</div></fieldset>
-  <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>
-  <BriefChoice onClear={()=>{requestId.current=''}} name="timeline" title="희망 착수 시점" options={timelines}/>
-  <div className="brief-team">
-   <label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>
-   <label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50} placeholder="담당자 이름"/></label>
-   <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 정형외과, 법률사무소"/></label>
-  </div>
+  <label>회사 또는 브랜드명 *<input name="site" required maxLength={500} autoComplete="organization" placeholder="회사 또는 브랜드명"/></label>
  </>}
  {audit&&<><div className="fa-heading"><h2>진단받을 브랜드를 알려주세요</h2><p>* 표시한 항목만 입력해도 신청할 수 있습니다. 관리자 계정이나 결제 정보는 필요하지 않습니다.</p></div>
   <label>웹사이트 주소 또는 브랜드명 *<input required pattern={String.raw`.*\S.*`} name="site" maxLength={500} placeholder="예: https://example.com 또는 업체명"/></label></>}
@@ -216,6 +211,18 @@ const [ready,setReady]=useState(false);
   {calculatorBrief&&<section className="calculator-brief"><strong>계산 결과를 문의에 추가할까요?</strong><p>원하는 경우에만 추가한 뒤 직접 수정하거나 삭제할 수 있습니다.</p><pre>{calculatorBrief.summary}</pre><button type="button" onClick={()=>{const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name="memo"]');if(!memo)return;const next=[memo.value.trim(),calculatorBrief.summary].filter(Boolean).join('\n\n');if(next.length>memo.maxLength){setError('문의 내용을 줄인 다음 계산 결과를 추가해 주세요.');return;}memo.value=next;memo.dispatchEvent(new Event('input',{bubbles:true}));setBriefAttached(true);setError('')}} disabled={briefAttached}>{briefAttached?'문의 내용에 추가됨':'문의 내용에 추가'}</button><button type="button" onClick={()=>{const memo=formRef.current?.querySelector<HTMLTextAreaElement>('textarea[name="memo"]');if(briefAttached&&memo){memo.value=memo.value.replace(calculatorBrief.summary,'').trim();memo.dispatchEvent(new Event('input',{bubbles:true}))}setBriefAttached(false);setCalculatorBrief(null)}}>요약 닫기</button></section>}
   <label>문의 내용 *<textarea aria-describedby="brief-example" required name="memo" maxLength={1350} placeholder="예) 구글에서 제품명을 검색하면 이전 모델만 나옵니다. 새 제품 페이지가 검색되는지 확인하고 싶습니다."/></label>
   <p id="brief-example">고객이 사용한 검색어나 AI에 물어본 질문을 적어주시면 진단 범위를 정하는 데 도움이 됩니다.</p>
+  <details className="brief-options">
+   <summary style={{cursor:'pointer',fontWeight:600}}>서비스·업종·예산·일정 추가 또는 변경 (선택)</summary>
+   <div style={{display:"grid",gap:20,marginTop:20,minWidth:0,gridTemplateColumns:"minmax(0,1fr)"}}>
+     <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map((t,i)=><label key={t}><input name="topic" type="checkbox" value={t}/>{['검색·AI 답변 노출 진단 및 개선','홈페이지 제작·리뉴얼','검색 구조와 문의 경로 개선','글·이미지·영상 제작','광고 운영','반복 업무와 보고서 자동화'][i]??t}</label>)}</div></fieldset>
+     <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>
+     <BriefChoice onClear={()=>{requestId.current=''}} name="timeline" title="희망 착수 시점" options={timelines}/>
+   <div className="fn-project-pair">
+       <label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50} placeholder="담당자 이름"/></label>
+       <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 정형외과, 법률사무소"/></label>
+   </div>
+   </div>
+  </details>
  </>}
  {audit&&<fieldset className="fa-focus">
    <legend>어떤 조건으로 비교할까요? <span>선택</span></legend>
@@ -232,6 +239,7 @@ const [ready,setReady]=useState(false);
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
+   {project&&<p>제출 시 Vercel을 통해 접수하고 Supabase(싱가포르)에 저장합니다. 이메일은 Resend(미국)에서 발송합니다. <a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간·거부 방법 보기 <LinkArrow/></a></p>}
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
  <div className="fn-material-action">
@@ -347,7 +355,7 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
    <div className="pa-entry">
     {hero&&<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>}
     <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
-     required placeholder="www.example.com" maxLength={500} readOnly={busy}
+     required placeholder={hero?"홈페이지 주소":"www.example.com"} maxLength={500} readOnly={busy}
      onChange={()=>{setResult(null);setError('');setRetry(null)}}/>
     <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'무료 점검':'점검 시작'}</button>
    </div>

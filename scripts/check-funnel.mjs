@@ -170,7 +170,8 @@ for(const path of paths){
   assert.equal(form.querySelectorAll('input[type=checkbox][required]').length,1,path);
   assert.ok(form.querySelector('input[name=consent][required]'),path);
   assert.equal(form.querySelectorAll('button[type=submit][name=transfer][value=agree]').length,1,path);
-  assert.equal(form.querySelectorAll('dialog[data-transfer],input[name=transfer],a[href="/privacy/transfer/"]').length,0,path);
+  assert.equal(form.querySelectorAll('dialog[data-transfer],input[name=transfer]').length,0,path);
+  assert.equal(form.querySelectorAll('a[href="/privacy/transfer/"]').length,path==='/contact/'?1:0,path);
   assert.match(form.querySelector('button[name=transfer]').text,/국외 이전에 동의하고/);
   assert.ok(!form.querySelector('.fn-material-action button[aria-haspopup=dialog]'),path);
   assert.equal(form.querySelector('button[type=submit]').hasAttribute('disabled'),path==='/free-audit/',path);

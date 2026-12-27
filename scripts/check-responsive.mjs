@@ -21,7 +21,7 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const headings=[];
-  for(const path of ['/','/about/','/work/','/pricing/','/free-audit/','/services/website/','/services/geo/',...Object.keys(industries).map(i=>'/solutions/'+i+'/'),'/tools/audit/']){
+  for(const path of ['/','/about/','/contact/','/work/','/pricing/','/free-audit/','/services/website/','/services/geo/',...Object.keys(industries).map(i=>'/solutions/'+i+'/'),'/tools/audit/']){
    const response=await page.goto(origin+path);
    assert.equal(response.status(),200,path);
    await page.locator('h1').first().waitFor({state:'attached'});
@@ -32,6 +32,17 @@ try{
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    assert.ok(overflow<=1,width+' '+path+' overflow '+overflow);
    if(path.startsWith('/services/')||path.startsWith('/solutions/'))await page.locator('.fn-reading').waitFor();
+   if(path==='/contact/'){
+    const options=page.locator('#project-brief details.brief-options');
+    assert.equal(await options.getAttribute('open'),null);
+    for(const name of ['site','contact','memo','consent'])assert.ok(await page.locator('#project-brief [name='+name+']').isVisible(),name);
+    await options.locator('summary').click();
+    await options.locator('input[name=industry]').waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await options.locator('summary').click();
+    assert.ok(await page.locator('#project-brief a[href="/privacy/transfer/"]').isVisible());
+   }
+   if(path==='/')assert.ok(await page.locator('.os-signature h1').evaluate(el=>el.getBoundingClientRect().height<parseFloat(getComputedStyle(el).lineHeight)*2.2));
    console.log(width,path,'PASS');
    if(path.startsWith('/solutions/')){
     const key=path.split('/')[2];

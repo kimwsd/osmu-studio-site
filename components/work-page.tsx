@@ -51,7 +51,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   const groups=rows.map(row=>guideFor(row)?.group||'');
   return <section className="fn-section work-index">
-    <header><h1>작업 사례</h1><p>오스무가 직접 확인한 화면과 검색 결과를 먼저 소개합니다. 아래 업종별 설계 예시는 계산을 위한 가정이며, 고객 프로젝트는 별도로 표시합니다.</p></header>
+    <header><h1>작업 사례</h1><p>먼저 자체 홈페이지에서 바꾼 화면과 직접 관측한 검색 결과를 확인하세요. 업종별 예시의 수치는 계산을 위한 가정입니다. 고객사 성과는 측정 기간과 근거를 확인한 경우에만 별도로 표시합니다.</p></header>
     <FieldCases/>
     <SpecialtyLinks/>
     <h2 id="blueprints">업무별 결과물 예시</h2>
