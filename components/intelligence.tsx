@@ -4,12 +4,13 @@ import {cmsClient} from '@/lib/cms-client'
 import type {PublishedPost} from '@/lib/cms-types'
 import {host,cited,analyze,retrieve,type Fields} from '@/lib/si-engine'
 import edition from '@/lib/edition-index.json'
+import Onboarding,{startIntake} from './onboarding'
 import styles from './intelligence.module.css'
 type Client={name:string;domain:string;industry:string;id:string}
 type Row={id:string;kind:string;data:Fields;created_at:string}
 type Sale={channel:string;leads:number;wins:number;revenue:number}
 const studio='00000000-0000-4000-8000-000000000001'
-const tabs=['성과 보고','고객사·질문','AI 인용','문서 비교','외부 링크','지식·근거','콘텐츠 검수','계약 성과']
+const tabs=['성과 보고','고객사·질문','AI 인용','문서 비교','외부 링크','지식·근거','콘텐츠 검수','계약 성과','온보딩']
 const forms:Record<string,string[]>={
  client:['name 고객사명','domain 대표도메인','industry 업종 B2B B2C 병의원 법률 전문직'],
  competitor:['name 경쟁사명','url 홈페이지(선택)'],
@@ -58,7 +59,7 @@ export default function Intelligence({published}:{published:PublishedPost[]}){
  function reload(next=id){B(true);R([]);S([]);I(next);V(n=>n+1)}
  async function mutate(fn:()=>Promise<string|void>){
  B(true);M('')
- try{const next=await fn();reload(next||id);M('저장했습니다.')}
+ try{const next=await fn();reload(next||id);M(prev=>prev||'저장했습니다.')}
  catch(e){M(e instanceof Error?e.message:'저장 실패 · 입력값과 권한을 확인하세요.');B(false)}
  }
  const get=(k:string)=>rows.filter(r=>r.kind===k).map(r=>r.data)
@@ -80,7 +81,7 @@ export default function Intelligence({published}:{published:PublishedPost[]}){
  if(k==='client'){
  const res=await db.from('si_clients').insert({...d,domain:host(d.domain)}).select('id').single()
  if(res.error)throw Error('도메인 중복 또는 입력값을 확인하세요.')
- Q('');T(1);return res.data.id as string
+ Q('');T(8);try{await startIntake(res.data.id)}catch{M('고객사 등록 완료 · 온보딩 탭에서 재시도하세요.')}return res.data.id as string
  }
  if(d.url)host(d.url)
  if(k==='link')host(d.target)
@@ -108,9 +109,10 @@ export default function Intelligence({published}:{published:PublishedPost[]}){
  <nav>{tabs.map((x,i)=><button key={x} aria-pressed={tab===i} onClick={()=>{M('');T(i)}}>{x}</button>)}</nav>
  <p role="status">{busy?'불러오는 중…':msg}</p>
  {!busy&&client&&<div key={id+tab}>
+ {tab===8&&<Onboarding client={client} reload={()=>reload()}/>}
  {tab===0&&<><div className={styles.grid}>{[['관리 질문',questions.length],['AI 답변',obs.length],['직접 인용률',obs.length?(100*hits/obs.length).toFixed(1)+'%':'미측정'],['계약액',sum('revenue').toLocaleString()+'원']].map(([a,b])=><article key={a}>{a}<strong>{b}</strong></article>)}</div>
  <h2>누적 성과</h2>{report.slice(1).map((s,i)=><p key={i}>{s}</p>)}<a download="search-report.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(report.join('\n'))}>보고서 내려받기 ↓</a><h2>매일 00시 05분 · 누적 기록</h2>{history('report')}</>}
- {tab===1&&<>{form('client')}{form('competitor')}{form('question')}{history('competitor','question')}</>}
+ {tab===1&&<><p>신규 등록 시 공개 홈페이지 진단과 질문 생성을 시작합니다. AI 키가 연결되어 있으면 공개 주제로 웹 검색 1회를 요청합니다. API 비용이 발생할 수 있습니다.</p>{form('client')}{form('competitor')}{form('question')}{history('competitor','question')}</>}
  {[2,3,5].includes(tab)&&<Research key={id+tab} id={id} mode={tab===2?"observe":tab===3?"compare":"rag"} questions={questions}/>}{tab===2&&<><p>질문별 실제 답변을 등록하세요. 출처 중 {client.domain} 또는 하위 도메인이 있으면 직접 인용으로 집계합니다.</p>{questions.length?form('observation'):<button onClick={()=>T(1)}>질문 등록하기</button>}{report.slice(2,2+platforms.length).map(p=><p key={p}>{p}</p>)}{history('observation')}</>}
  {tab===3&&<><p>등록 문서·서비스 요약·발행 글 {pages.length}건 · 단어와 두 글자 조합의 코사인 유사도 기준입니다. 경쟁 문서와 자사 문서를 모두 등록하세요.</p>{form('page')}{tasks.map(t=><p key={t}>{t}</p>)}{history('page')}</>}
  {tab===4&&<><p>답변 출처에서 발견한 외부 도메인</p>{Array.from(new Set(obs.flatMap(o=>(o.urls||"").split(/\s+/).filter(Boolean).map(host)))).filter(h=>h!==client.domain&&!h.endsWith('.'+client.domain)).join(' · ')||'등록된 외부 출처 없음'}{form('link')}{history('link')}</>}
