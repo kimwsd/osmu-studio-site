@@ -1,6 +1,7 @@
 // Short cover headlines are editorial copy, independent of the HTML and SEO titles.
 // Only use them while the published title still matches. New/changed titles use the formatter.
 export const editions = {
+ 'seo-score-search-visibility-tools':['search','SEO 점수는 100점인데 왜 구글 검색에 안 뜰까?','SEO 100점인데','왜 검색에 안 뜰까?'],
  'website-inquiry-budget-field':['messages','홈페이지 견적 문의, 예산을 필수로 입력하게 해야 할까?','홈페이지 견적 문의,','예산을 꼭 입력해야 할까?'],
  'gangnam-dermatology-booking-information':['local','서울 강남 피부과 마케팅, 검색 후 예약 전에 환자가 찾는 정보는?','피부과 예약 전,','환자가 찾는 정보는?'],
  'naver-briefing-source-overlap':['messages','네이버 일반 검색과 AI 브리핑은 같은 글을 보여줄까? 11개 질의 관측','네이버 검색에 뜬 글,','AI 브리핑에도 뜰까?'],

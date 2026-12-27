@@ -1,0 +1,151 @@
+{
+  "slug": "seo-score-search-visibility-tools",
+  "title": "SEO 점수는 100점인데 왜 구글 검색에 안 뜰까?",
+  "summary": "Lighthouse의 SEO 점수는 페이지가 기본 검사를 얼마나 통과했는지 보여줍니다. 검색에 보이지 않는다면 먼저 구글이 어떤 주소를 색인했는지 확인하세요. 그다음 목표 검색어에 노출되는 페이지와 AI 답변에 인용되는 출처를 각각 확인해야 합니다.",
+  "blocks": [
+    {
+      "id": "visibility-1",
+      "type": "paragraph",
+      "text": "홈페이지 제작사에서 ‘SEO 100점’이라는 보고서를 받았습니다. 그런데 고객이 검색할 만한 ‘소량 화장품 OEM 견적’으로 찾아보면 우리 공장이 보이지 않습니다. 이때 제작사에 가장 먼저 요청할 자료는 점수를 측정한 페이지의 정확한 주소입니다."
+    },
+    {
+      "id": "visibility-2",
+      "type": "paragraph",
+      "text": "홈페이지 첫 화면을 검사했다면 소량 생산 안내 페이지의 상태는 여전히 모릅니다. 견적을 받을 페이지 하나와 고객 질문 하나를 정해 끝까지 같은 조건으로 비교해 보겠습니다. 아래 제조사 상황은 가상 예시입니다."
+    },
+    {
+      "id": "visibility-3",
+      "type": "heading",
+      "text": "오스무가 실제로 글 한 편을 검사해 보니",
+      "level": 2
+    },
+    {
+      "id": "visibility-4",
+      "type": "paragraph",
+      "text": "2026년 12월 27일, 전날 공개한 ‘홈페이지 견적 문의, 예산을 필수로 입력하게 해야 할까?’를 점검했습니다. SiteOne Crawler로 해당 주소만 요청하고 이미지 등 부속 파일은 제외했습니다. 서버는 HTML을 정상 응답했습니다(HTTP 200)."
+    },
+    {
+      "id": "visibility-5",
+      "type": "paragraph",
+      "text": "같은 주소에서 저장한 HTML을 Claude SEO의 page_checks.py로 검사했습니다. 총 47개 검사에서 경고는 낮은 우선순위 1건이었습니다. 문서의 head 바로 아래에 요소가 76개 있다는 내용입니다. 이 수치만 보고 검색 결과에 필요한 메타 태그를 지울 근거는 없습니다."
+    },
+    {
+      "id": "visibility-6",
+      "type": "paragraph",
+      "text": "두 검사로 확인한 사실은 서버가 무엇을 반환했고 HTML에 무엇이 들어 있었는지입니다. 구글이 이 글을 저장했는지, 어떤 질문에 보여줬는지는 별도 데이터가 필요합니다. 제목의 100점은 독자가 마주칠 수 있는 상황을 예로 든 값입니다."
+    },
+    {
+      "id": "visibility-7",
+      "type": "links",
+      "text": "검사한 원문 보기 | /insights/website-inquiry-budget-field/"
+    },
+    {
+      "id": "visibility-8",
+      "type": "heading",
+      "text": "무료 SEO 도구 5개 중 무엇을 먼저 써야 할까?",
+      "level": 2
+    },
+    {
+      "id": "visibility-9",
+      "type": "table",
+      "text": "확인할 질문\t도구\t먼저 볼 항목\n구글이 이 주소를 색인했나?\tMCP-GSC\t색인 상태와 구글이 선택한 대표 URL\n링크를 따라가면 어디에 도착하나?\tSiteOne Crawler\t응답 코드와 리디렉션 경로\n본문이 고객의 질문에 답하나?\tClaude SEO\t제목·주요 제목·본문과 검색 의도\n배포 후 기본 검사가 실패했나?\tLighthouse CI\t같은 URL의 배포 전후 실패 항목\n같은 검색 조건에서 순위가 바뀌었나?\tSerpBear\t지역·기기별 순위와 노출 URL",
+      "caption": "표 1. 도구마다 확인할 수 있는 범위가 다릅니다. 계정 연결, 서버 운영, AI와 검색 결과 수집에는 별도 비용이 들 수 있습니다."
+    },
+    {
+      "id": "visibility-10",
+      "type": "paragraph",
+      "text": "한 페이지만 확인한다면 Google Search Console의 URL 검사부터 열어도 됩니다. 여러 주소를 반복해서 볼 때는 접근 권한이 있는 속성을 MCP-GSC에 연결하면 됩니다. 색인된 버전과 실시간 테스트를 구분하세요. 오늘 수정한 내용이 실시간 테스트에 보여도 구글이 이전 버전을 보관하고 있을 수 있습니다."
+    },
+    {
+      "id": "visibility-11",
+      "type": "links",
+      "text": "구글 URL 검사 결과 읽는 법 | https://support.google.com/webmasters/answer/9012289?hl=ko"
+    },
+    {
+      "id": "visibility-12",
+      "type": "heading",
+      "text": "색인된 페이지가 엉뚱한 검색어에 노출된다면?",
+      "level": 2
+    },
+    {
+      "id": "visibility-13",
+      "type": "paragraph",
+      "text": "제조사 사례로 돌아가 보겠습니다. Search Console 실적에서 ‘소량 화장품 OEM 견적’을 선택하고 페이지 탭을 엽니다. 견적 페이지 대신 회사 연혁이 보인다면 두 페이지에서 ‘소량 생산’을 어떻게 설명하는지 비교합니다."
+    },
+    {
+      "id": "visibility-14",
+      "type": "paragraph",
+      "text": "연혁에만 ‘소량 생산 라인 도입’이라고 쓰여 있고 견적 페이지에는 ‘최상의 품질을 제공합니다’라는 문구만 있다면, 고객은 어디서 주문 조건을 확인할까요? 연혁의 해당 문장에서 견적 페이지로 연결하고, 견적 페이지 첫 화면에는 실제 상담 기준을 적습니다."
+    },
+    {
+      "id": "visibility-15",
+      "type": "table",
+      "text": "고객 질문\t견적 페이지에 필요한 답\n몇 개부터 주문할 수 있나요?\t제품군별 최소 수량과 용기 선택에 따른 예외\n비용은 어디까지 포함되나요?\t내용물·용기·포장·샘플 비용의 포함 여부\n견적을 받으려면 뭘 보내야 하나요?\t제형·희망 수량·납기 등 담당자가 실제로 쓰는 항목",
+      "caption": "표 2. 실제 생산 조건을 확인한 뒤 공개할 항목입니다."
+    },
+    {
+      "id": "visibility-16",
+      "type": "paragraph",
+      "text": "수정 날짜를 기록하고 전후 28일처럼 길이가 같은 기간을 비교하세요. 노출이 적으면 더 긴 기간을 봅니다. SerpBear에서 특정 기기의 순위가 올라도 Search Console 평균 게재순위는 다르게 움직일 수 있습니다. 고정 조건에서 본 순위와 실제 여러 노출의 평균은 집계 범위가 다릅니다."
+    },
+    {
+      "id": "visibility-17",
+      "type": "heading",
+      "text": "네이버와 AI 검색에서는 무엇을 기록할까?",
+      "level": 2
+    },
+    {
+      "id": "visibility-18",
+      "type": "paragraph",
+      "text": "네이버 서치어드바이저에서 같은 주소의 수집 상태를 살피고, 네이버 통합검색에서 목표 문구로 검색해 실제로 연결되는 주소를 기록합니다. 일반 검색 결과와 AI 브리핑의 출처 목록은 따로 확인합니다. AI 브리핑이 표시되지 않은 경우도 별도로 남깁니다."
+    },
+    {
+      "id": "visibility-19",
+      "type": "paragraph",
+      "text": "AI 검색에는 ‘첫 화장품 생산을 소량으로 맡길 때 견적에 용기 비용이 포함되는지 어떻게 확인해?’처럼 브랜드명을 뺀 질문을 입력합니다. 출처를 직접 열어 우리 견적 페이지가 맞는지, 답변이 실제 조건과 일치하는지 확인합니다. 회사명만 나왔다면 브랜드 언급으로 기록합니다."
+    },
+    {
+      "id": "visibility-20",
+      "type": "paragraph",
+      "text": "예를 들어 AI가 ‘용기 비용은 별도’라고 답했는데 실제 조건이 용기 종류에 따라 다르다면, 해당 문장 바로 옆에 예외를 붙이세요. 수정 뒤 동일한 질문으로 다시 확인하되 한 번의 결과로 인용이 계속될 것이라고 단정하지 않습니다."
+    },
+    {
+      "id": "visibility-21",
+      "type": "heading",
+      "text": "다음 보고서에 꼭 남길 한 줄",
+      "level": 2
+    },
+    {
+      "id": "visibility-22",
+      "type": "paragraph",
+      "text": "‘검사 날짜 / 고객 질문 / 목표 URL / 구글 대표 URL / 네이버 노출 URL / AI가 인용한 URL / 실제 견적 문의 수’를 한 줄에 적어 두세요. 확인하지 못한 값은 미확인으로 남깁니다. 특히 문의 출처를 알 수 없다면 AI 인용과 문의가 동시에 늘어도 둘 사이의 인과관계는 알 수 없습니다."
+    },
+    {
+      "id": "visibility-23",
+      "type": "paragraph",
+      "text": "다음 배포부터는 Lighthouse CI로 견적 페이지의 기본 검사 결과를 비교하세요. 검색에 노출되기 시작했는데도 상담이 없다면, 고객이 견적을 요청하기 전에 확인해야 하는 조건이 빠졌는지부터 살펴보세요."
+    },
+    {
+      "id": "visibility-24",
+      "type": "links",
+      "text": "홈페이지 자가 점검 시작하기 | /tools/checklist/\n검색 노출 진단 범위 보기 | /services/seo/"
+    }
+  ],
+  "date": "2026-12-27",
+  "service": "seo",
+  "category": "SEO",
+  "read": "6분",
+  "sections": [],
+  "sources": [],
+  "related": [
+    "seo-indexing-versus-ranking",
+    "ai-citation-measurement",
+    "service-page-answers"
+  ],
+  "cover": "/images/insight-cards/seo-score-search-visibility-tools.wide.webp",
+  "ogImage": "/images/insight-cards/seo-score-search-visibility-tools.wide.webp",
+  "coverAlt": "SEO 점수와 실제 검색 노출을 구분하는 다섯 가지 검사",
+  "author": "OSMU STUDIO · 3EO",
+  "seoTitle": "SEO 100점인데 구글 검색에 안 뜨는 이유 | SEO 도구 5개",
+  "seoDescription": "구글 검색에 홈페이지가 안 뜰 때 색인, 대표 URL, 검색 순위를 확인하는 순서와 오스무의 실제 HTML 검사 사례를 소개합니다. 네이버와 AI 검색 출처 확인법도 함께 알아보세요."
+}
