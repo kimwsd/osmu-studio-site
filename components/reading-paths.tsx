@@ -1,5 +1,18 @@
 type Guide = [string,string,[string,string][]];
 const guides:Record<string,Guide>={
+ '/solutions/clinic':['예약 버튼을 누르면 초진이 확정된 걸까요?','외부 예약 화면으로 이동한 횟수와 실제 예약 확정 인원을 구분합니다. 예를 들어 같은 기간 초진 신청 20건 중 16건이 확정됐다면 확정률은 80%입니다. 아직 방문일이 오지 않은 예약은 미방문으로 세지 않습니다. 병원에서 전달받은 합계로 확인하며 환자 명단은 필요하지 않습니다.',[
+ ['/insights/gangnam-dermatology-booking-information/','피부과 예약 전 환자가 확인하는 정보'],['/solutions/industries/professional-care/','진료 시간과 초진 접수 조건 안내'],['/solutions/industries/beauty/','뷰티 서비스 예약 전 선택 기준']]],
+ '/solutions/legal':['법률사무소의 상담 신청과 실제 수임을 어떻게 구분하나요?','처음 접수한 달을 기준으로 중복을 뺀 신청, 취급 분야에 맞는 상담 완료, 위임계약을 나눕니다. 가령 신청 20건 중 상담을 마친 10건에서 3건을 수임했다면 신청 대비 15%, 상담 완료 대비 30%입니다. 결정 대기 건은 다음 달 같은 집단에서 다시 셉니다. 마케팅 보고서에는 당사자 이름과 사건 내용을 담지 않습니다.',[
+ ['/solutions/professional/','첫 상담에서 제공하는 업무 범위 정하기'],['/insights/ga4-lead-not-click/','상담 버튼 클릭과 실제 접수 구분하기'],['/contact/?industry=legal&service=3eo#project-brief','법률사무소의 상담 경로 점검 요청']]],
+ '/solutions/b2b':['견적을 보낸 뒤 발주까지 오래 걸리면 언제 성과를 보나요?','첫 문의가 들어온 달을 기준으로 30일에는 사양과 일정이 맞는 문의, 60일에는 정식 견적, 90일에는 발주를 확인하는 방식이 있습니다. 예를 들어 한 설비의 견적서를 세 번 고쳐도 영업 기회는 한 건입니다. 발주 전 견적 금액은 매출에서 제외합니다.',[
+ ['/solutions/it-tech/','기술 연동 조건을 공개하는 방법'],['/insights/manufacturing-rfq-search-questions/','제조사 견적에 필요한 질문'],['/solutions/social-impact/','여러 기관이 함께 결정하는 프로젝트의 신청 경로']]],
+ '/solutions/b2c':['구매가 늘어도 매출이 그대로라면 무엇을 대조할까요?','같은 기간에 결제한 주문을 기준으로 전액 환불과 일부 환불을 구분합니다. 결제 45건 중 5건을 전액 환불했다면 남은 주문은 40건입니다. 일부 환불은 주문 수를 유지하고 금액에서만 뺍니다. 배송비와 쿠폰을 포함했는지 정산표와 맞춰 보세요.',[
+ ['/solutions/industries/ecommerce/','상품 정보와 결제 조건 맞추기'],['/solutions/industries/dining/','매장 방문과 예약 확인'],['/solutions/industries/fitness/','체험 신청과 실제 방문 비교'],['/solutions/industries/hospitality/','숙박 예약 전 이용 조건 안내'],['/solutions/industries/wedding/','피팅 일정과 상담 신청 연결']]],
+ '/services/website':['처음 만드는 홈페이지와 리뉴얼은 무엇부터 다를까요?','처음이라면 고객이 확인할 정보와 마지막에 누를 버튼부터 정합니다. 기존 사이트는 검색으로 들어오는 주소와 광고 도착지, 문의 기록을 먼저 보존합니다. 한 화면의 문제가 원인이라면 그 부분만 고친 뒤 다시 확인합니다.',[
+ ['/solutions/new-business/','첫 홈페이지의 메뉴와 문의 경로 정하기'],['/insights/website-renewal-url-checklist/','리뉴얼 전에 보존할 주소 목록'],['/contact/?service=website#project-brief','홈페이지 제작 비용과 일정 문의']]],
+ '/services/geo':['어떤 자료가 실제로 인용됐는지 확인할 수 있나요?','답변 본문에 등장한 이름과 실제 출처 주소를 구분합니다. 출처를 열어 문장의 근거와 적용 날짜를 대조하고, 답변에 링크가 없으면 출처를 확인하지 못했다고 기록합니다.',[
+ ['/insights/modu-ai-website-checklist/','AI 검색에 공개되는 홈페이지 정보 점검'],['/insights/naver-briefing-source-overlap/','네이버 웹 결과와 AI 브리핑 출처 대조 기록']]],
+
  '/services/3eo':['검색 결과에 예전 주소가 보이면 무엇부터 확인하나요?','예전 주소를 열어 같은 내용의 새 페이지로 이동하는지 확인하세요. 이어서 새 페이지의 표준 URL과 사이트맵 주소를 비교합니다. 두 주소가 일치해도 검색엔진의 마지막 수집일이 변경 전이면 이전 주소가 보일 수 있습니다.',[
  ['/tools/checklist/','페이지별 제목과 본문 점검하기'],['/tools/share-preview/','검색 제목과 공유 문구 비교하기'],['/services/consulting/','여러 페이지에 걸친 수정 순서 정하기']]],
  '/tools/checklist':['체크한 항목이 실제로 작동하는지 어떻게 확인하나요?','모바일에서 고객이 자주 묻는 질문 하나를 골라 보세요. 첫 방문자가 답을 찾은 뒤 문의 화면까지 갈 수 있는지 확인하고, 막힌 화면의 주소와 빠진 정보를 기록하세요.',[

@@ -297,6 +297,10 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
  const dialog=useRef<HTMLDialogElement>(null);
  const [target,setTarget]=useState<URL|null>(null);
  const [gateError,setGateError]=useState('');
+ const auditLock=useRef(false);
+ function auditSignal(name:'audit_start'|'audit_success'|'audit_error'){
+  trackEvent(name,{page_path:location.pathname,contact_method:'tool_audit',content_group:hero?'home':'tools'});
+ }
  function begin(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(busy)return;
@@ -305,20 +309,22 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
   if(!url){setError(auditAddressHint);address.current?.focus();return}
   setTarget(url);
   dialog.current?.showModal();
+  auditSignal('audit_start');
  }
  async function check(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
-  if(busy||!target)return;
+  if(busy||auditLock.current||!target)return;
   const form=e.currentTarget;
   const fields=submissionFields(e);
   const applicant={...Object.fromEntries(fields),consent:fields.has('consent'),transfer:fields.get('transfer')==='agree'};
   if(!applicant.transfer)return;
   if(!auditApplicant(applicant)){setGateError('업체명과 이메일, 업종, 연락처 형식과 필수 동의를 확인해 주세요.');return}
-  setGateError('');setBusy(true);
+  auditLock.current=true;setGateError('');setBusy(true);
   try{
    const response=await fetch('/api/page-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:target.href,applicant,source_path:location.pathname,attribution:readAttribution()})});
    const data=await response.json().catch(()=>null);
    if(!response.ok||!data?.checks?.length){
+    auditSignal('audit_error');
     const message=data?.error||'접수를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.';
     if(data?.connectionFailed||response.status===422){
      if(data?.connectionFailed)setRetry(withoutWww(target.href));
@@ -326,9 +332,9 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     }else setGateError(message);
     return
    }
-   form.reset();dialog.current?.close();setResult(data);
-  }catch{setGateError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}
-  finally{setBusy(false)}
+   form.reset();dialog.current?.close();setResult(data);auditSignal('audit_success');
+  }catch{auditSignal('audit_error');setGateError('진단기에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.')}
+  finally{auditLock.current=false;setBusy(false)}
  }
  const address=useRef<HTMLInputElement>(null);
  function reset(){
@@ -343,17 +349,17 @@ export function AuditTool({hero=false}:{hero?:boolean}={}){
     <input ref={address} id="page-audit-input" type="text" inputMode="url" enterKeyHint="go" name="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
      required placeholder="www.example.com" maxLength={500} readOnly={busy}
      onChange={()=>{setResult(null);setError('');setRetry(null)}}/>
-    <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'무료 진단':'점검 시작'}</button>
+    <button type="submit" className="fn-button" disabled={busy}>{busy?(hero?'진단 중…':'페이지를 읽는 중…'):hero?'무료 점검':'점검 시작'}</button>
    </div>
   </form>
   {error&&<p role="alert">{error}</p>}
   <dialog className="pa-gate" ref={dialog} aria-labelledby="audit-gate-title" onCancel={e=>{if(busy)e.preventDefault()}} onClose={()=>setGateError('')}>
    <form onSubmit={check} aria-busy={busy}>
-    <header><h2 id="audit-gate-title">무료 홈페이지 진단</h2>
+    <header><h2 id="audit-gate-title">무료 홈페이지 즉시 점검</h2>
      <button type="button" disabled={busy} aria-label="진단 신청 닫기" onClick={()=>dialog.current?.close()}>×</button>
     </header>
     <p className="pa-host">{target?.hostname}</p>
-    <p>진단 결과는 화면에서 바로 확인하고, 먼저 고칠 세 가지는 이메일로 받아보세요.</p>
+    <p>기술 항목은 최대 12개까지 바로 확인하고, 개선 우선순위 세 가지는 이메일로 받습니다. 경쟁사 비교는 전문가 진단에서 신청해 주세요.</p>
     <fieldset disabled={busy}>
      <label>업체명<input required name="company" autoComplete="organization" maxLength={100} placeholder="회사 또는 브랜드 이름"/></label>
      <label>이메일<input required type="email" name="email" autoComplete="email" maxLength={254} placeholder="report@company.com"/></label>

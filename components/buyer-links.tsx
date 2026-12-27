@@ -42,13 +42,13 @@ export function ScopeLinks(){return <section className={styles.block}><h2>어떤
  ['사이트를 바꾸고 싶어요','디자인과 개발 범위, 기존 주소 이전, 문의 연동, 검수 후 수정 횟수를 나눠 일회성 견적을 요청하세요.','/contact/?service=website#project-brief','구축 견적 문의'],
  ['광고를 운영하고 싶어요','월 운영료와 매체 집행비, 소재 제작비를 구분하고 부가세와 외부 도구 사용료가 포함되는지 확인하세요.','/contact/?service=performance#project-brief','운영 견적 문의']
  ].map(([title,desc,url,label])=><div key={title}><strong>{title}</strong><p>{desc}</p><a href={url}>{label} →</a></div>)}</div></section>}
-export function FieldCases(){return <section id="field-cases" className={styles.block}><h2>오스무에서 직접 확인한 사례</h2>
+export function FieldCases(){return <section id="field-cases" className={styles.block}><h2>오스무 자체 검증과 검색 관측</h2>
  <div className={styles.grid}>
- <div><small>자체 사이트 개선 · 2026.12.25</small><strong>어떤 업종에서 문의했을까요?</strong>
- <p>네 업종의 문의 버튼이 같은 양식으로 연결돼 업종을 다시 적어야 했습니다. 이제 업종과 의뢰 분야가 미리 표시되고, 고객이 고쳐서 보낼 수 있습니다.</p>
+ <div><small>자체 사이트 개선 · 2026.12.25</small><strong>업종을 다시 적어야 할까요?</strong>
+ <p>이전에는 업종을 다시 입력해야 했습니다. 병의원·법률·B2C·B2B 페이지에서 문의 화면을 열어 보니 네 경로 모두 업종과 검색 최적화 항목이 미리 선택됐습니다. 접수율 변화는 측정 대상에서 제외했습니다.</p>
  <a href="/solutions/clinic/">병의원 문의 경로 보기 →</a></div>
  <div><small>검색 관측 · 2026.12.23</small><strong>일반 검색과 AI 출처가 같을까요?</strong>
  <p>네이버 PC 비로그인 환경에서 검색어 11개를 한 번씩 확인했습니다. AI 브리핑이 나온 한 건에서 본문 출처 세 곳은 모두 첫 웹 결과와 달랐습니다.</p>
  <a href="/insights/naver-briefing-source-overlap/">관측표와 한계 보기 →</a></div>
- <div><small>상담 준비</small><strong>우리 사이트는 어디부터 확인할까요?</strong><p>고객이 검색한 질문과 방문한 주소를 한 쌍으로 준비하세요. 검색 결과와 도착 화면에서 같은 내용을 찾을 수 있는지 살펴봅니다.</p><a href="/pricing/">진단 범위와 비용 기준 보기 →</a></div>
+ <div><small>오스무 자체 조사 · 2026.11.29</small><strong>AI가 출처를 달면 내 회사도 인용됐을까요?</strong><p>같은 질문 3개를 네 모델의 웹 검색 API로 확인했습니다. 응답 12건 중 11건에 출처가 있었지만, 이 수치는 특정 업체의 인용률이 아닙니다.</p><a href="/insights/korean-ai-citation-field-study/">질문 원문과 조사 방법 보기 →</a></div>
  </div></section>}

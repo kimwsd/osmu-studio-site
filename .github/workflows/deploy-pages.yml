@@ -32,3 +32,5 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/robots.txt >/dev/null
           node scripts/check-funnel.mjs
+          npm install --prefix "$RUNNER_TEMP/osmu-check" --no-save --no-package-lock --ignore-scripts --no-fund --no-audit playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/osmu-check/node_modules" node scripts/check-responsive.mjs
