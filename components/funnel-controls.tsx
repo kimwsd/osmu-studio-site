@@ -213,12 +213,14 @@ const [ready,setReady]=useState(false);
   <p id="brief-example">고객이 사용한 검색어나 AI에 물어본 질문을 적어주시면 진단 범위를 정하는 데 도움이 됩니다.</p>
   <details className="brief-options">
    <summary style={{cursor:'pointer',fontWeight:600}}>서비스·업종·예산·일정 추가 또는 변경 (선택)</summary>
+   <div style={{display:"grid",gap:20,marginTop:20,minWidth:0,gridTemplateColumns:"minmax(0,1fr)"}}>
      <fieldset><legend>의뢰하고 싶은 작업 (선택 · 복수 선택)</legend><div className="fn-chips">{topics.slice(0,-1).map((t,i)=><label key={t}><input name="topic" type="checkbox" value={t}/>{['검색·AI 답변 노출 진단 및 개선','홈페이지 제작·리뉴얼','검색 구조와 문의 경로 개선','글·이미지·영상 제작','광고 운영','반복 업무와 보고서 자동화'][i]??t}</label>)}</div></fieldset>
      <BriefChoice onClear={()=>{requestId.current=''}} name="budget" title="예상 예산" options={budgets}/>
      <BriefChoice onClear={()=>{requestId.current=''}} name="timeline" title="희망 착수 시점" options={timelines}/>
    <div className="fn-project-pair">
        <label>담당자 이름 (선택)<input name="person" autoComplete="name" maxLength={50} placeholder="담당자 이름"/></label>
        <label>업종·주요 제품 (선택)<input name="industry" maxLength={80} placeholder="예: 정형외과, 법률사무소"/></label>
+   </div>
    </div>
   </details>
  </>}
@@ -237,7 +239,7 @@ const [ready,setReady]=useState(false);
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
-   {project&&<p>제출 시 Vercel을 통해 접수하고 Supabase(싱가포르)에 저장합니다. 이메일은 Resend(미국)에서 발송합니다. <a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간·거부 방법 보기 <LinkArrow/></a></p>
+   {project&&<p>제출 시 Vercel을 통해 접수하고 Supabase(싱가포르)에 저장합니다. 이메일은 Resend(미국)에서 발송합니다. <a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간·거부 방법 보기 <LinkArrow/></a></p>}
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
  <div className="fn-material-action">

@@ -64,7 +64,7 @@ export function HeroSequence(){
       <p>SEO·GEO·AEO 전문 마케팅 대행사<br/>홈페이지를 고치고 <strong>예약·문의</strong>를 추적합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
-        <small style={{display:"block",fontSize:13,lineHeight:1.5,marginTop:6,wordBreak:"keep-all"}}>한 페이지 무료 점검 · 개선할 3가지는 이메일로</small>
+        <small style={{display:"block",fontSize:13,lineHeight:1.5,marginTop:6,wordBreak:"keep-all"}}>최대 12개 항목 점검 · 개선할 3가지는 이메일로</small>
         <nav className="home-quick" aria-label="주요 페이지 바로가기">
           <a href="/pricing/"><ReceiptText aria-hidden="true" size={17}/>비용 안내</a>
           <a href="/tools/"><Calculator aria-hidden="true" size={17}/>무료 도구</a>
