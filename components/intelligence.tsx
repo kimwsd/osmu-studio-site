@@ -3,6 +3,7 @@ import {useState,useEffect} from 'react'
 import {cmsClient} from '@/lib/cms-client'
 import type {PublishedPost} from '@/lib/cms-types'
 import {host,cited,analyze,retrieve,type Fields} from '@/lib/si-engine'
+import edition from '@/lib/edition-index.json'
 import styles from './intelligence.module.css'
 type Client={name:string;domain:string;industry:string;id:string}
 type Row={id:string;kind:string;data:Fields;created_at:string}
@@ -22,6 +23,15 @@ const forms:Record<string,string[]>={
 }
 const titles:Fields={client:'고객사',competitor:'경쟁사',question:'질문',observation:'답변 관측',page:'문서',link:'외부 링크',fact:'지식 관계',metric:'성과 비교',sale:'경로별 실적'}
 const label:Fields={...Object.fromEntries(Object.values(forms).flat().map(x=>x.split(' ').slice(0,2))),day:'집계일',questions:'질문',responses:'응답',mentions:'언급',citations:'인용',links:'확보 기록',approved:'승인 근거',revenue:'계약액',cited:'직접 인용'}
+function Research({id,mode,questions}:{id:string;mode:string;questions:Fields[]}){
+ const [pending,P]=useState(false),[result,U]=useState('')
+ return <details className={styles.card}><summary>{mode==='observe'?'웹 검색 답변 수집 · OpenAI API':mode==='rag'?'승인 근거로 초안 작성':'등록 문서 임베딩 비교'}</summary>
+ <p>연결 시 공개 질문과 분석 대상 자료를 OpenAI로 전송하며 API 비용이 발생합니다. {mode==='observe'?'답변과 URL을 검토 후 답변 관측에 등록하세요.':'최근 등록 60건 범위입니다.'}</p>
+ <form onSubmit={async e=>{e.preventDefault();const query=String(new FormData(e.currentTarget).get('query'));P(true);U('')
+ try{const {data,error}=await cmsClient().functions.invoke('si-research',{body:{client:id,mode,query}})
+ U(error?'관리자 인증과 함수 연결을 확인하세요.':data.message)}catch{U('연결 실패')}finally{P(false)}
+ }}>{mode==='observe'?<select required name="query" aria-label="질문 선택">{questions.map((x,i)=><option key={i}>{x.name}</option>)}</select>:<input required name="query" aria-label="분석 질문" placeholder="분석 질문" maxLength={350}/>} <button disabled={pending}>{pending?'분석 중…':'API 실행'}</button></form><p role="status">{result}</p></details>
+}
 export default function Intelligence({published}:{published:PublishedPost[]}){
  const [clients,C]=useState<Client[]>([]),[id,I]=useState(studio),[tab,T]=useState(0),[rows,R]=useState<Row[]>([]),[sales,S]=useState<Sale[]>([]),[busy,B]=useState(true),[msg,M]=useState(''),[q,Q]=useState(''),[rev,V]=useState(0)
  const client=clients.find(x=>x.id===id)
@@ -53,7 +63,7 @@ export default function Intelligence({published}:{published:PublishedPost[]}){
  }
  const get=(k:string)=>rows.filter(r=>r.kind===k).map(r=>r.data)
  const obs=get('observation'),questions=get('question'),facts=get('fact')
- const pages=[...get('page'),...(id===studio?published.map(p=>({owner:'자사',name:p.document.title,url:'https://www.osmu-studio.com/insights/'+p.slug+'/',body:[p.document.summary,...(p.document.blocks||[]).map(b=>b.text)].join(' ')})):[])]
+ const pages=[...get('page'),...(id===studio?Object.entries(edition).map(([path,x])=>({owner:'자사',name:String(x.title),url:'https://www.osmu-studio.com'+path+'/',body:String(x.description||'')})):[]),...(id===studio?published.map(p=>({owner:'자사',name:p.document.title,url:'https://www.osmu-studio.com/insights/'+p.slug+'/',body:[p.document.summary,...(p.document.blocks||[]).map(b=>b.text)].join(' ')})):[])]
  const totals=id===studio?sales:get('sale').map(x=>({channel:x.channel,leads:+x.leads,wins:+x.wins,revenue:+x.amount}))
  const sum=(k:'leads'|'wins'|'revenue')=>totals.reduce((a,b)=>a+Number(b[k]),0)
  const hits=obs.filter(x=>x.cited==='yes').length
@@ -101,9 +111,9 @@ export default function Intelligence({published}:{published:PublishedPost[]}){
  {tab===0&&<><div className={styles.grid}>{[['관리 질문',questions.length],['AI 답변',obs.length],['직접 인용률',obs.length?(100*hits/obs.length).toFixed(1)+'%':'미측정'],['계약액',sum('revenue').toLocaleString()+'원']].map(([a,b])=><article key={a}>{a}<strong>{b}</strong></article>)}</div>
  <h2>누적 성과</h2>{report.slice(1).map((s,i)=><p key={i}>{s}</p>)}<a download="search-report.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(report.join('\n'))}>보고서 내려받기 ↓</a><h2>매일 00시 05분 · 누적 기록</h2>{history('report')}</>}
  {tab===1&&<>{form('client')}{form('competitor')}{form('question')}{history('competitor','question')}</>}
- {tab===2&&<><p>질문별 실제 답변을 등록하세요. 출처 중 {client.domain} 또는 하위 도메인이 있으면 직접 인용으로 집계합니다.</p>{questions.length?form('observation'):<button onClick={()=>T(1)}>질문 등록하기</button>}{report.slice(2,2+platforms.length).map(p=><p key={p}>{p}</p>)}{history('observation')}</>}
- {tab===3&&<><p>등록 문서와 연결된 발행 글 {pages.length}건 · 단어와 두 글자 조합의 코사인 유사도 기준입니다. 경쟁 문서와 자사 문서를 모두 등록하세요.</p>{form('page')}{tasks.map(t=><p key={t}>{t}</p>)}{history('page')}</>}
- {tab===4&&<><p>답변 출처에서 발견한 외부 도메인</p>{Array.from(new Set(obs.flatMap(o=>o.urls.split(/\s+/).filter(Boolean).map(host)))).filter(h=>h!==client.domain&&!h.endsWith('.'+client.domain)).join(' · ')||'등록된 외부 출처 없음'}{form('link')}{history('link')}</>}
+ {[2,3,5].includes(tab)&&<Research key={id+tab} id={id} mode={tab===2?"observe":tab===3?"compare":"rag"} questions={questions}/>}{tab===2&&<><p>질문별 실제 답변을 등록하세요. 출처 중 {client.domain} 또는 하위 도메인이 있으면 직접 인용으로 집계합니다.</p>{questions.length?form('observation'):<button onClick={()=>T(1)}>질문 등록하기</button>}{report.slice(2,2+platforms.length).map(p=><p key={p}>{p}</p>)}{history('observation')}</>}
+ {tab===3&&<><p>등록 문서·서비스 요약·발행 글 {pages.length}건 · 단어와 두 글자 조합의 코사인 유사도 기준입니다. 경쟁 문서와 자사 문서를 모두 등록하세요.</p>{form('page')}{tasks.map(t=><p key={t}>{t}</p>)}{history('page')}</>}
+ {tab===4&&<><p>답변 출처에서 발견한 외부 도메인</p>{Array.from(new Set(obs.flatMap(o=>(o.urls||"").split(/\s+/).filter(Boolean).map(host)))).filter(h=>h!==client.domain&&!h.endsWith('.'+client.domain)).join(' · ')||'등록된 외부 출처 없음'}{form('link')}{history('link')}</>}
  {tab===5&&<><p>{client.industry} · 확인된 공개 근거만 등록하세요. 환자 및 의뢰인 정보 입력 금지.</p>{form('fact')}<h2>승인 근거 검색</h2><input aria-label="근거 검색" placeholder="질문이나 주체 입력" value={q} onChange={e=>Q(e.target.value)}/>{q&&<article>{matches.length?matches.map(({f},i)=><p key={i}>{f.name} → {f.rel} → {f.target}<br/>{f.body}<br/>{f.url} · {f.reviewer}</p>):'일치하는 승인 근거 없음'}</article>}{history('fact')}</>}
  {tab===6&&<><p>문서 중복·질문 대응·클릭 하락·검토 기한을 확인합니다. 공개 원문은 자동 수정되지 않습니다.</p>{form('metric')}{tasks.map((t,i)=><p key={i}>{t}</p>)}{!tasks.length&&<p>현재 입력 자료에서 발견된 항목 없음</p>}{history('metric')}</>}
  {tab===7&&<><p>{id===studio?'기존 CRM 기준 · 테스트와 보관 기록 제외':'경로별 기간 중복 없이 추가 입력하세요.'}</p>{id!==studio&&form('sale')}<h2>경로별 문의 / 계약 / 계약액</h2>{totals.map((x,i)=><article key={i}>{x.channel}　{x.leads}건 / {x.wins}건 / {Number(x.revenue).toLocaleString()}원</article>)}{!totals.length&&<p>집계할 실적 없음</p>}{history('sale')}</>}
