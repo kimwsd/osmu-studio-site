@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
+const Intelligence=dynamic(()=>import('./intelligence'));
 import {Users,LayoutDashboard,Newspaper,Images,Link2,Plug,ScanSearch,Plus,ArrowUpRight,ArrowLeft,Upload,Search,Check,Save,Eye,Send,X,LogOut,Copy,ArrowUp,ArrowDown,Trash2,ExternalLink,RefreshCw,LoaderCircle,ShieldCheck,CheckCircle2,AlertCircle,BarChart3,MousePointer2,Globe,Clock,Heading2,Quote,List,Type,Video,Image as ImageIcon} from 'lucide-react';
 import {insightThumb,insightCover,withInsightCover} from '@/lib/insight-cards';
 import {cmsClient,cmsReady} from '@/lib/cms-client';
@@ -30,7 +32,7 @@ type Metric={day:string;source:string;metrics:Record<string,number|null>;collect
 type Utm={id?:string;name:string;destination:string;source:string;medium:string;campaign:string;content:string;term:string};
 type Media={name:string;url:string;video:boolean;size:number;created:string};
 type Release={revision:string;builtAt:string;posts:{id:string;slug:string;updatedAt:string}[]};
-const menus=[['dashboard','고객 현황',LayoutDashboard],['reports','마케팅 대시보드',BarChart3],['crm','고객 · CRM',Users],['tasks','연락 · 할 일',Clock],['performance','유입 · 계약 성과',BarChart3],['ads','메타 광고 운영',MousePointer2],['inquiries','문의함',Newspaper],['posts','인사이트',Newspaper],['work','작업 사례',Images],['calendar','발행 일정',Clock],['media','미디어 라이브러리',Images],['utm','유입 · UTM',Link2],['integrations','연결 설정',Plug],['quality','검색 품질',ScanSearch],['operations','운영 · 백업',ShieldCheck]] as const;
+const menus=[['dashboard','고객 현황',LayoutDashboard],['intelligence','검색·AI 분석',ScanSearch],['reports','마케팅 대시보드',BarChart3],['crm','고객 · CRM',Users],['tasks','연락 · 할 일',Clock],['performance','유입 · 계약 성과',BarChart3],['ads','메타 광고 운영',MousePointer2],['inquiries','문의함',Newspaper],['posts','인사이트',Newspaper],['work','작업 사례',Images],['calendar','발행 일정',Clock],['media','미디어 라이브러리',Images],['utm','유입 · UTM',Link2],['integrations','연결 설정',Plug],['quality','검색 품질',ScanSearch],['operations','운영 · 백업',ShieldCheck]] as const;
 const blockTools=[['paragraph','문단',Type],['heading','제목',Heading2],['image','이미지',ImageIcon],['video','영상',Video],['quote','인용',Quote],['list','목록',List],['table','표',List],['links','참고 링크',Link2]] as const;
 const dateLabel=(s?:string)=>s?new Date(s).toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}):'—';
 function newDocument():PostDocument{return {title:'',slug:'insight-'+Date.now().toString(36),summary:'',category:'SEO',service:'3eo',author:'3EO Editorial',cover:'',coverAlt:'',seoTitle:'',seoDescription:'',ogImage:'',blocks:[{id:crypto.randomUUID(),type:'paragraph',text:''}],sources:[]}}
@@ -102,6 +104,7 @@ export function Admin(){
   {!readonly&&view!=='inquiries'&&<AdminInquiryAlert onOpen={()=>changeView('inquiries')}/>}
   {view==='inquiries'&&<AdminFunnelLeads readonly={readonly} onOpenCustomer={id=>{setCrmId(id);changeView("crm")}}/>}
   {view==='inquiries'&&<details className="admin-card lead-archive"><summary>개편 전 문의 · CRM 연결</summary><AdminInquiries readonly={readonly} onOpenCustomer={id=>{setCrmId(id);changeView('crm')}}/></details>}
+  {view==='intelligence'&&!readonly&&<Intelligence published={published}/>}
   {view==='dashboard'&&<ClientOverview readonly={readonly} openClient={id=>{setCrmId(id);changeView('crm')}} go={changeView}/>}
   {view==='reports'&&<AdminDashboard readonly={readonly} posts={posts} published={published} release={release} tracking={tracking} utmCount={utmLinks.length} utmLinks={utmLinks} onNavigate={(next,id)=>{if(next==='crm')setCrmId(id);changeView(next)}} onNewPost={()=>openPost()} onRefresh={refresh} onDeploy={()=>void run('사이트 반영 요청 중',requestDeployment)}/>}
   {view==='tasks'&&<AdminTasks readonly={readonly}/>}
