@@ -51,7 +51,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
   const guideFor=({slug,document:doc}:WorkRow)=>doc.kind==='example'&&doc.includeGuide?workGuides[slug]:undefined;
   const groups=rows.map(row=>guideFor(row)?.group||'');
   return <section className="fn-section work-index">
-    <header><h1>작업 사례</h1><p>병의원 예약, 법률 상담, 소비자 구매, 기업 견적 중 우리 고객의 목표를 골라보세요. 업종별 설계 예시의 수치는 계산을 위한 가정이며, 실제 프로젝트는 별도로 표시합니다.</p></header>
+    <header><h1>작업 사례</h1><p>오스무가 직접 확인한 화면과 검색 결과를 먼저 소개합니다. 아래 업종별 설계 예시는 계산을 위한 가정이며, 고객 프로젝트는 별도로 표시합니다.</p></header>
     <FieldCases/>
     <SpecialtyLinks/>
     <h2 id="blueprints">업무별 결과물 예시</h2>
@@ -62,7 +62,7 @@ export function WorkIndex({rows}:{rows:WorkRow[]}) {
       return (
       <a key={slug} href={'/work/' + slug + '/'} className="fn-card fn-story work-card">
 
-        <small>{doc.sector}{doc.kind==='project'&&' · 프로젝트 사례'}</small>
+        <small>{doc.sector}{doc.kind==='project'?' · 프로젝트 사례':' · 설계 예시'}</small>
         <h3>{brief?.[0]??doc.title}</h3><p>{brief?.[1]??doc.before}</p>
         {brief&&<div className="case-flow">{brief[2]}</div>}
         {guide&&<span className="wc-card-link">{guide.label} 보기 <LinkArrow/></span>}

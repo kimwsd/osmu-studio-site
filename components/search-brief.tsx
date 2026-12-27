@@ -5,14 +5,14 @@ export function ProjectScope({pricing=false}:{pricing?:boolean}){
  return <section id="search-scope" className={s.box} aria-labelledby="scope-heading">
   <span className={s.label}>{pricing?'비용 산정 기준':'검색 최적화 의뢰 범위'}</span>
   <h2 id="scope-heading">{pricing?'진단비와 실제 수정비는 어떻게 다른가요?':'어디까지 직접 맡길 수 있나요?'}</h2>
-  <p>{pricing?'대표 페이지 한 곳은 무료로 먼저 점검합니다. 여러 페이지의 수정 순서와 AI 출처 비교표가 필요하면 정밀 진단을, 코드 변경까지 필요하면 직접 수정 범위를 함께 요청하세요.':'오스무는 검색 진단, 홈페이지 개발, 콘텐츠 편집과 성과 측정을 맡습니다. 내부에서 할 수 있는 일을 먼저 정하면 필요한 작업만 의뢰할 수 있습니다.'}</p>
+  <p>{pricing?'무료 진단은 대표 페이지 한 곳에서 시작합니다. 정밀 진단에서는 주소별 수정 순서와 AI 출처 비교표를 받습니다. 실제 코드 수정과 배포가 필요하면 직접 수정까지 요청하세요.':'오스무는 검색 진단, 홈페이지 개발, 콘텐츠 편집과 성과 측정을 맡습니다. 내부에서 할 수 있는 일을 먼저 정하면 필요한 작업만 의뢰할 수 있습니다.'}</p>
   <div className={s.grid}>{packages.map((p,i)=><div key={p.id} id={'scope-'+p.id}>
    <span className={s.num}>0{i+1}</span><h3>{p.name}</h3>
    <strong>{pricing?p.cost:p.fit}</strong><p>{pricing?p.note:p.scope}</p>
    <a href={pricing?'/contact/?service=3eo&scope='+p.id:'/pricing/#scope-'+p.id}>{pricing?p.name+' 문의':'비용 기준 확인'} →</a>
   </div>)}</div>
   {pricing&&<details><summary>견적 요청 예시와 계약 전 확인할 항목</summary>
-   <p>“제품 페이지 12개가 같은 양식을 씁니다. 검색에 이전 제품명이 뜨고 AI는 단종 모델을 추천합니다. 공통 양식 수정과 제품별 원고 교정을 구분해서 견적을 주세요.”</p>
+   <p><strong>정밀 진단 견적 예시 · 실제 계약 수량은 상담에서 정합니다.</strong></p><p>대표 페이지 3개와 경쟁사 2곳을 비교하고, 고객 질문 5개를 ChatGPT와 Gemini에 한 번씩 묻는다면 검토할 답변은 10개입니다. 각 답변에 업체명과 공식 링크가 있는지 구분해 기록합니다.</p><p>결과표 예시　제품 상세 → 이전 모델 가격이 답변에 표시됨 → 인용된 옛 자료와 현재 가격 대조 → 수정 담당자와 재확인일 지정.</p><p>“제품 페이지 12개가 같은 양식을 씁니다. 검색에 이전 제품명이 뜨고 AI는 단종 모델을 추천합니다. 공통 양식 수정과 제품별 원고 교정을 구분해서 견적을 주세요.”</p>
    <p>이 예시에서는 공통 양식 한 곳을 고치는 비용과 12개 제품 정보를 검토하는 비용이 다릅니다. 페이지 수만으로 총액을 비교하기 어렵습니다. 부가세, 추가 수정 횟수, 배포 담당자와 재점검 일정도 견적서에서 확인하세요.</p>
    <a href="/insights/seo-agency-cost-quote-checklist/">견적서 비교 방법 읽기 →</a></details>}
  </section>

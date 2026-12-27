@@ -20,17 +20,17 @@ export function FreeAuditIntro(){
   <p className="fa-lead">고객이 검색한 뒤 예약이나 상담, 구매, 견적 요청까지 갈 수 있나요?</p>
   <p>진료과, 법률 업무 분야, 판매 상품이나 기업용 서비스 중 한 가지를 알려주세요. 오스무가 경쟁사와 검색 노출을 비교합니다. AI가 인용한 페이지와 홈페이지에서 먼저 고칠 부분을 이메일로 보내드립니다.</p>
   <div className="fa-time"><Clock3 size={17} aria-hidden="true"/>영업일 기준 24시간 이내 회신 · 진단 비용 없음</div>
-  <a href="#audit-request" className="fa-jump">신청서로 바로 가기 <ArrowDown size={16} aria-hidden="true"/></a>
-  <h2>신청 후 이메일로 받는 전문가 진단</h2>
+  <a href="#audit-request" className="fa-jump">전문가 진단 신청서로 이동 <ArrowDown size={16} aria-hidden="true"/></a>
+  <h2>전문가 비교 진단 · 먼저 고칠 한 곳</h2>
   <ol className="fa-scope">{scope.map(([name,body],i)=><li key={name}>
    <span aria-hidden="true">0{i+1}</span><div><h3>{name}</h3><p>{body}</p></div>
   </li>)}</ol>
   <p className="fa-note">대표 페이지 한 곳과 주요 검색어를 중심으로 살펴봅니다. AI가 출처를 표시하지 않으면 ‘출처 확인 불가’로 기록합니다. 검색 결과와 AI 답변은 조회 시점에 따라 달라질 수 있습니다.</p>
   <section className="fa-auto" aria-labelledby="fa-auto-title">
    <h2 id="fa-auto-title">홈페이지 즉시 진단 항목</h2>
-   <p>공개 페이지 주소와 업체명, 이메일, 업종을 입력하면 최대 {checks.length}개 항목을 바로 확인할 수 있습니다.</p>
+   <p>주소와 업체명, 이메일, 업종을 입력하면 최대 {checks.length}개 기술 항목을 화면에서 바로 확인하고 개선 우선순위 세 가지를 이메일로 받습니다. 경쟁사와 AI 답변 비교는 위 전문가 진단을 신청해 주세요.</p>
    <ul>{checks.map(name=><li key={name}><Check size={16} aria-hidden="true"/>{name}</li>)}</ul>
-   <a href="/tools/audit/">홈페이지 무료 진단하기 →</a>
+   <a href="/tools/audit/">홈페이지 즉시 점검하기 →</a>
   </section>
   <a className="fn-intake-switch" href="/contact/">제작·운영 견적은 프로젝트 문의 →</a>
  </div>

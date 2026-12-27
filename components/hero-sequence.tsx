@@ -61,13 +61,13 @@ export function HeroSequence(){
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h1>SEO·GEO·AEO<br/><span>전문 마케팅 대행사</span></h1>
-      <p>구글·네이버 검색과 AI 답변을 분석하고<br/>홈페이지를 고쳐 <strong>예약과 문의</strong>까지 추적합니다.</p>
+      <p>병의원·법률·B2C·B2B의 검색과 AI 답변을 분석해<br/><strong>예약·상담·구매·견적</strong>까지 연결합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
         <nav className="home-quick" aria-label="주요 페이지 바로가기">
           <a href="/pricing/"><ReceiptText aria-hidden="true" size={17}/>비용 안내</a>
           <a href="/tools/"><Calculator aria-hidden="true" size={17}/>무료 도구</a>
-          <a href="/work/#field-cases"><FolderOpen aria-hidden="true" size={17}/>실제 사례</a>
+          <a href="/work/#field-cases"><FolderOpen aria-hidden="true" size={17}/>검증 사례</a>
           <a href="/contact/">상담 문의 <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -75,7 +75,7 @@ export function HeroSequence(){
       <Network/>
     </div>
     <div className="orbit-foot">
-       <a href="#vision">마케팅 서비스 살펴보기 ↓</a>
+       <a href="#vision">서비스 보기 ↓</a>{' · '}<a href="/services/website/">홈페이지 신규 제작·리뉴얼 →</a>
        <ul className="os-audiences" aria-label="업종별 마케팅">
         {audiences.map(({name, Icon,id,goal})=>
           <li key={name}><a href={'/solutions/'+id+'/'} aria-label={name+' 마케팅 · '+goal}>
