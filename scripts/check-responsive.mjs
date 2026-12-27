@@ -76,8 +76,15 @@ try{
     const demo=modal.locator('[data-demo]');
     const values=demo.locator('strong');
     assert.deepEqual(await values.allTextContents(),['1,060','49','4.62%']);
-    await demo.locator('select').first().selectOption('0');
-    assert.deepEqual(await values.allTextContents(),['850','34','4.00%']);
+    for(const [n,totals] of [[1,[['600','30','5.00%'],['160','10','6.25%'],['300','9','3.00%']]],[0,[['450','18','4.00%'],['100','5','5.00%'],['300','9','3.00%']]]]){
+     await demo.locator('select').first().selectOption(String(n));
+     for(const [k,v] of totals.entries()){
+      await demo.locator('select').last().selectOption(String(k));
+      assert.deepEqual(await values.allTextContents(),v);
+     }
+    }
+    await demo.locator('select').last().selectOption('-1');
+    assert.deepEqual(await values.allTextContents(),['850','32','3.76%']);
     await demo.locator('select').last().selectOption('1');
     assert.deepEqual(await values.allTextContents(),['100','5','5.00%']);
     await demo.getByText('주별 방문').click();
