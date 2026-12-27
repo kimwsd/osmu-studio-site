@@ -9,7 +9,7 @@ export function ProjectScope({pricing=false}:{pricing?:boolean}){
   <div className={s.grid}>{packages.map((p,i)=><div key={p.id} id={'scope-'+p.id}>
    <span className={s.num}>0{i+1}</span><h3>{p.name}</h3>
    <strong>{pricing?p.cost:p.fit}</strong><p>{pricing?p.note:p.scope}</p>
-   <a href={pricing?'/contact/?service=3eo&scope='+p.id:'/pricing/#scope-'+p.id}>{pricing?p.name+' 문의':'비용 기준 확인'} →</a>
+   <a href={pricing?'/contact/?service=3eo&scope='+p.id:'/pricing/#scope-'+p.id}>{pricing?(p.id==='audit'?'정밀 진단 금액 문의':p.name+' 문의'):'비용 기준 확인'} →</a>
   </div>)}</div>
   {pricing&&<details><summary>견적 요청 예시와 계약 전 확인할 항목</summary>
    <p><strong>정밀 진단 견적 예시 · 실제 계약 수량은 상담에서 정합니다.</strong></p><p>대표 페이지 3개와 경쟁사 2곳을 비교하고, 고객 질문 5개를 ChatGPT와 Gemini에 한 번씩 묻는다면 검토할 답변은 10개입니다. 각 답변에 업체명과 공식 링크가 있는지 구분해 기록합니다.</p><p>결과표 예시　제품 상세 → 이전 모델 가격이 답변에 표시됨 → 인용된 옛 자료와 현재 가격 대조 → 수정 담당자와 재확인일 지정.</p><p>“제품 페이지 12개가 같은 양식을 씁니다. 검색에 이전 제품명이 뜨고 AI는 단종 모델을 추천합니다. 공통 양식 수정과 제품별 원고 교정을 구분해서 견적을 주세요.”</p>
