@@ -1,0 +1,47 @@
+.guide.guide{margin:clamp(32px,5vw,72px) auto;color:#151b27;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:120px;min-width:0;max-width:100%;line-height:1.6;letter-spacing:-.025em;text-align:left}
+.guide.guide h2,.guide.guide h3{font-size:clamp(23px,2.5vw,34px);line-height:1.32;letter-spacing:-.05em;color:#121824;margin:10px 0 14px}
+.guide.guide p,.guide.guide dd{font-size:16px;color:#414c60;line-height:1.7;margin:8px 0 18px}
+.guide.guide small,.guide.guide>a{color:#224ac5;font-weight:650;font-size:14px;display:block}
+.guide.guide>a{margin-top:20px;font-size:16px}
+.stages,.metrics,.filters,.launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stages{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 14px}
+.stages>div,.metrics>div,.paper{background:#f5f7fb;padding:clamp(16px,2vw,26px);border-radius:16px;border:1px solid #e0e5ef}
+.guide .stages strong,.guide .paper strong{display:block;font-size:17px;color:#151b27;margin-top:12px}
+.guide .stages p,.guide .paper p:last-child{margin-bottom:0}
+.guide.guide details{padding:0;margin:0;border:0;border-top:1px solid #dce1eb;background:white;border-radius:0}
+.guide.guide summary{display:list-item;cursor:pointer;font-weight:650;padding:17px 0;color:#151b27;font-size:17px;line-height:1.5}
+.guide.guide details details summary{font-size:16px;color:#2044aa}
+.guide dt{font-weight:650}
+.guide.guide table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;min-width:0;margin:0 0 20px;font-size:15px}
+.guide.guide caption{text-align:left;margin:0 0 14px;font-size:14px}
+.guide.guide :is(th,td){text-align:center;font-size:inherit;padding:11px 3px;background:white;border:0;border-bottom:1px solid #dce1eb;color:#263449;white-space:normal}
+.guide.guide th:first-child{text-align:left;width:30%}
+.guide.guide thead th{background:#f2f5fc;color:#1d3b99}
+.guide .viewer button,.guide .viewer select{appearance:auto;box-sizing:border-box;border-radius:10px;padding:10px 12px;min-height:44px;background:white;border:1px solid #c3cede;color:#162238;font:inherit;font-weight:600;font-size:15px;cursor:pointer;min-width:0;width:100%;text-align:center;white-space:normal;line-height:1.45}
+.guide .viewer select{text-align:left;text-overflow:ellipsis;white-space:nowrap}
+.guide .viewer button:disabled{opacity:.45;cursor:default}
+.guide .launch button:first-child,.guide .viewer button[aria-pressed=true]{color:white;background:#3055d9;border-color:#3055d9}
+.guide .launch{margin-bottom:20px}
+.guide .modal{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(660px,95vw);max-width:95vw;max-height:92dvh;background:white;color:#161b26;border:none;border-radius:20px;overflow:auto;overscroll-behavior:contain;padding:0;box-shadow:0 22px 80px #091d4638}
+.modal::backdrop{background:#0c162b96}
+.guide .modal header{display:flex;position:sticky;top:0;background:white;margin:0;padding:10px 5%;align-items:center;justify-content:space-between;border-bottom:1px solid #dde2eb;z-index:2}
+.guide .modal header strong{color:#18213b;font-size:14px;letter-spacing:.05em}
+.guide .modal header button{width:auto}
+.body{padding:20px 5% 26px}
+.guide .body p{font-size:15px;margin:5px 0 14px}
+.paper,.filters,.metrics,.pager,.toggle,.chart{margin-top:16px}
+.guide .paper h3{margin:12px 0 20px}
+.pager,.toggle{display:flex;align-items:center;gap:8px}
+.guide .pager button{width:auto;flex-shrink:0}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.metrics>div{font-size:13px;padding:15px 3px;text-align:center}
+.guide .metrics strong{display:block;color:#2044aa;font-size:clamp(17px,4vw,26px);letter-spacing:-.045em}
+.filters label{font-size:14px;color:#394454}
+.chart>div{display:grid;grid-template-columns:38px 1fr 55px;align-items:center;gap:8px;font-size:14px;padding:8px 0}
+.chart b{text-align:right}
+.chart>div>div,.chart i{display:block;background:#e9eef9;height:14px;border-radius:5px}
+.chart i{background:#3158de}
+.guide .viewer :focus-visible,.guide summary:focus-visible{outline:3px solid #416aff;outline-offset:2px}
+@media(max-width:900px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.guide.guide p,.guide.guide dd{font-size:15px}.guide.guide table{font-size:13px}.guide.guide :is(td,th){padding:9px 2px}.launch{grid-template-columns:1fr;gap:8px}.guide .stages strong{font-size:15px}.guide .stages p{font-size:14px}.stages{gap:8px}.stages>div{padding:14px}.guide .viewer select{padding:10px 6px}.guide .paper h3{font-size:22px}.guide .body p{font-size:14px}}
+@media(max-width:370px){.stages{grid-template-columns:1fr}.guide.guide table{font-size:12px}}

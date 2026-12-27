@@ -21,7 +21,7 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const headings=[];
-  for(const path of ['/','/about/','/contact/','/work/','/pricing/','/free-audit/','/services/website/','/services/geo/',...Object.keys(industries).map(i=>'/solutions/'+i+'/'),'/tools/audit/']){
+  for(const path of ['/','/about/','/services/','/contact/','/work/','/pricing/','/free-audit/','/services/website/','/services/geo/',...Object.keys(industries).map(i=>'/solutions/'+i+'/'),'/tools/audit/']){
    const response=await page.goto(origin+path);
    assert.equal(response.status(),200,path);
    await page.locator('h1').first().waitFor({state:'attached'});
@@ -43,6 +43,50 @@ try{
     assert.ok(await page.locator('#project-brief a[href="/privacy/transfer/"]').isVisible());
    }
    if(path==='/')assert.ok(await page.locator('.os-signature h1').evaluate(el=>el.getBoundingClientRect().height<parseFloat(getComputedStyle(el).lineHeight)*2.2));
+   if(path==='/pricing/'||path==='/services/'){
+    const box=page.locator('#deliverable-guide');
+    const fits=async()=>assert.ok(await box.evaluate(el=>[el,...el.querySelectorAll('dialog, table, [data-report], [data-demo]')].every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1)),path+' sample overflow '+width);
+    await box.locator('[data-catalog]>summary').click();
+    const groups=box.locator('[data-catalog] details');
+    assert.equal(await groups.count(),7);
+    for(const g of await groups.all()){await g.locator('summary').click();await fits()}
+    if(path==='/services/')await box.locator('[data-plans]>summary').click();
+    assert.equal(await box.locator('tbody tr').count(),14);
+    await fits();
+    const launch=box.locator('[data-samples] > div > button');
+    await launch.first().click();
+    const modal=box.locator('dialog[open]');
+    await modal.waitFor();
+    const pick=modal.locator('select').first();
+    for(const [i,count] of [15,8,4,5,10].entries()){
+     await pick.selectOption(String(i));
+     const pager=modal.locator('select').last();
+     assert.equal(await pager.locator('option').count(),count);
+     for(let n=0;n<count;n++){
+      await pager.selectOption(String(n));
+      assert.equal(await modal.locator('[data-report] p').count(),2);
+      await fits();
+     }
+     await modal.getByRole('button',{name:'이전'}).click();
+     await modal.getByRole('button',{name:'다음'}).click();
+     assert.ok(await modal.getByRole('button',{name:'다음'}).isDisabled());
+    }
+    await page.keyboard.press('Escape');
+    await launch.last().click();
+    const demo=modal.locator('[data-demo]');
+    const values=demo.locator('strong');
+    assert.deepEqual(await values.allTextContents(),['1,060','49','4.62%']);
+    await demo.locator('select').first().selectOption('0');
+    assert.deepEqual(await values.allTextContents(),['850','34','4.00%']);
+    await demo.locator('select').last().selectOption('1');
+    assert.deepEqual(await values.allTextContents(),['100','5','5.00%']);
+    await demo.getByText('주별 방문').click();
+    assert.equal(await demo.locator('b').first().innerText(),'20회');
+    await fits();
+    await modal.locator('header button').click();
+    await modal.waitFor({state:'hidden'});
+    console.log(width,path,'7 groups, 14 comparisons, 42 pages and dashboard PASS');
+   }
    console.log(width,path,'PASS');
    if(path.startsWith('/solutions/')){
     const key=path.split('/')[2];
