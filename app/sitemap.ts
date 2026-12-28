@@ -86,5 +86,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const entry=entries.get(baseUrl+path);
     if(entry&&(!entry.lastModified||new Date(entry.lastModified).getTime()<Date.parse('2026-12-25')))entry.lastModified='2026-12-25';
   }
+  // Added a worked example of the cost per qualified inquiry.
+  const performance=entries.get(baseUrl+'/services/performance/');
+  if(performance&&(!performance.lastModified||new Date(performance.lastModified).getTime()<Date.parse('2026-12-28'))) performance.lastModified='2026-12-28';
   return Array.from(entries.values());
 }

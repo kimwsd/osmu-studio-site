@@ -1,6 +1,6 @@
 import type {DraftPost,PublishedPost} from './cms-types';
 export type CmsRelease={revision:string;builtAt:string;posts:{id:string;slug:string;updatedAt:string}[]};
-export function releaseUrl(now:number=Date.now()){return 'https://osmu-studio.com/cms-release.json?t='+now}
+export function releaseUrl(now:number=Date.now()){return 'https://www.osmu-studio.com/cms-release.json?t='+now}
 function stable(value:unknown):string{
  if(Array.isArray(value))return '['+value.map(stable).join(',')+']';
  if(value&&typeof value==='object')return '{'+Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+stable(v)).join(',')+'}';

@@ -10,7 +10,7 @@ const workItems = [
 
 export function SiteVerification(){return <article className="section container verification-case">
   <header><span className="eyebrow">OWN PROJECT / WEBSITE &amp; 3EO</span><h2>OSMU STUDIO<br/>서비스 웹사이트 구축</h2><p className="lead">고객이 검색과 AI를 통해 서비스를 발견하고, 의뢰 범위와 받을 결과물을 확인한 뒤 상담으로 이어질 수 있도록 자사 홈페이지를 재구성했습니다.</p></header>
-  <div className="verification-meta"><span>유형 · 자사 프로젝트</span><span>범위 · 기획 · 개발 · 콘텐츠 · 측정</span><span>공개 사이트 · osmu-studio.com</span></div>
+  <div className="verification-meta"><span>유형 · 자사 프로젝트</span><span>범위 · 기획 · 개발 · 콘텐츠 · 측정</span><span>공개 사이트 · www.osmu-studio.com</span></div>
   <section><h3>해결하려던 과제</h3><p>여러 서비스가 나열된 소개만으로는 고객이 무엇부터 의뢰해야 하는지 판단하기 어려웠습니다. 회사명은 OSMU STUDIO, 핵심 서비스는 3EO로 정리하고, 진단·구축 및 개선·월간 운영에서 제공하는 결과물을 각각 설명하는 데 집중했습니다.</p></section>
   <section><h3>실제로 진행한 작업</h3><div className="info-rows">{workItems.map(([label,title,detail])=><div key={label}><h4>{label} · {title}</h4><p>{detail}</p></div>)}</div></section>
   <section><h3>완성한 결과물</h3><div className="two-col"><div><h4>서비스를 판단할 수 있는 페이지</h4><ul><li>서비스별 대상 고객·업무 범위·산출물 안내</li><li>업종별 검색 질문과 실행 계획</li><li>진단·구축 및 개선·월간 운영 비교</li></ul><Link className="text-link" href="/services/website">웹사이트 구축 범위 보기 <ArrowUpRight size={16}/></Link></div><div><h4>운영하며 개선할 수 있는 기반</h4><ul><li>질문에 답하는 인사이트와 실무 자료</li><li>유입·탐색·문의의 측정 기준</li><li>검색 수요와 고객 여정을 설명하는 시각 자료</li></ul><Link className="text-link" href="/process">일하는 방식 보기 <ArrowUpRight size={16}/></Link></div></div></section>

@@ -1,6 +1,6 @@
 import {readFile,stat} from 'node:fs/promises';
 import {join} from 'node:path';
-const origin=(process.env.NEXT_PUBLIC_SITE_URL||'https://osmu-studio.com').replace(/\/$/,'');
+const origin=(process.env.NEXT_PUBLIC_SITE_URL||'https://www.osmu-studio.com').replace(/\/$/,'');
 const xml=await readFile('out/sitemap.xml','utf8');
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const errors=[],titles=new Set(),descriptions=new Set(),localLinks=new Set(),assets=new Set(),pages=new Map();
@@ -56,7 +56,7 @@ for(const href of localLinks){
 for(const asset of assets){try{await stat(join('out',decodeURIComponent(asset)))}catch{errors.push('Missing asset '+asset)}}
 const robots=await readFile('out/robots.txt','utf8');
 if(!robots.includes('Allow: /')||robots.includes('Disallow: /\n')||!robots.includes(origin+'/sitemap.xml'))errors.push('Production robots mismatch');
-if((await readFile('out/CNAME','utf8')).trim()!=='osmu-studio.com')errors.push('CNAME mismatch');
+if((await readFile('out/CNAME','utf8')).trim()!=='www.osmu-studio.com')errors.push('CNAME mismatch');
 const home=pages.get('/');
 if(!meta(home,'google-site-verification')||!meta(home,'naver-site-verification')||!meta(home,'msvalidate.01'))errors.push('Missing existing site ownership verification');
 const legacy=JSON.parse(await readFile('out/legacy-routes.json','utf8'));

@@ -27,7 +27,10 @@ for(const [path,[topic,question,answer,href,label]] of Object.entries(searchInte
   assert.match(meta('robots'),/^index, follow/);
   const data=doc.querySelectorAll('script[type="application/ld+json"]').flatMap(s=>{const d=JSON.parse(s.rawText);return d['@graph']||d});
   assert.ok(data.some(n=>n['@type']==='WebSite'));
-  assert.ok(data.some(n=>n['@type']==='Organization'||n['@type']?.includes('Organization')));
+  const entity=data.find(n=>n['@id']==='https://www.osmu-studio.com/#organization');
+  assert.ok(entity&&[entity['@type']].flat().includes('LocalBusiness'),'canonical LocalBusiness missing');
+  assert.equal(entity.url,'https://www.osmu-studio.com/');
+  assert.equal(entity.name,'오스무스튜디오');
   assert.ok(one('main h1').text.trim());
   const section=one('main #decision-guide');
   assert.equal(one('#decision-title').text,question);

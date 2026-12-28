@@ -19,7 +19,7 @@ export function AdminJourney({report}:{report?:Report}){
  const clicks=all('click'),pageRows=all('page'),landings=all('landing'),transitions=all('transition');
  const sum=(rows:Row[],key:'sessions'|'events'|'views')=>rows.reduce((total,r)=>total+(r[key]||0),0);
  const totalSessions=report?.totals.sessions??null,topPages=[...pageRows].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,5),max=Math.max(1,...topPages.map(r=>r.views||0));
- const from=(value:string|undefined)=>{if(!value||value==='(not set)')return '이전 주소 확인 안 됨';try{const u=new URL(value);return u.origin==='https://osmu-studio.com'?label(u.pathname):u.hostname}catch{return label(value)}};
+ const from=(value:string|undefined)=>{if(!value||value==='(not set)')return '이전 주소 확인 안 됨';try{const u=new URL(value);return ['https://www.osmu-studio.com','https://osmu-studio.com'].includes(u.origin)?label(u.pathname):u.hostname}catch{return label(value)}};
  const keys=[['landing','첫 방문 페이지',LogIn],['page','많이 본 페이지',FileText],['transition','페이지 이동',Route],['click','클릭한 항목',MousePointer2],['scroll','스크롤 도달',FileText]] as const;
  const rows=filtered(tab).sort((a,b)=>(b.sessions??b.views??b.events??0)-(a.sessions??a.views??a.events??0));
  const position=(s:string|undefined)=>{const parts=(s||'').split('_');return (areas[parts[0]]||'확인되지 않음')+(parts[2]?' · '+parts[2]+'번째 링크':'')};

@@ -82,6 +82,8 @@ const launchArticle=moduAiLaunch as Article;
 const missingEditorial=[visibilityTools as Article,websiteInquiryBudget as Article,b2bSaasPricing as Article,gangnamDermatology as Article,adBudgetScenario as Article,adRevenueScenario as Article,launchArticle,toktokLocalBusiness as Article,moduAiSourceCheck as Article,localAiNaverPlace as Article,adotAllCallGuide as Article,toktokChatgptComparison as Article,aiBrandCorrection as Article,naverBriefing as Article,cheonanGeoGuide as Article,moduAiWebsiteChecklist as Article].filter(a=>!publishedArticles.some(p=>p.slug===a.slug));
 export const articles:Article[]=(missingEditorial.length?[...missingEditorial,...publishedArticles].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)):publishedArticles).map(a=>({
  ...a,
+ ...(['industry-ai-search-casebook','search-to-content-casebook'].includes(a.slug)&&Date.parse(a.modified||a.date)<Date.parse('2026-12-28T09:39:00+09:00')
+    ?{modified:'2026-12-28T09:39:00+09:00'}:{}),
  ...(a.slug==='ga4-lead-not-click'&&a.title===originalGa4LeadTitle&&a.summary===originalGa4LeadSummary&&!a.seoTitle
    ?{...ga4LeadEditorial,modified:Date.parse(a.modified||a.date)>Date.parse(ga4LeadEditorial.modified)?a.modified||a.date:ga4LeadEditorial.modified}:{}),
  blocks:a.blocks?.filter(block=>!(

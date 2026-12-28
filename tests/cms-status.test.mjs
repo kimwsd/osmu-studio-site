@@ -7,7 +7,7 @@ const {publicationStatus,releaseUrl}=await import('data:text/javascript;base64,'
 const draft={id:'a',document:{title:'saved',slug:'a'}};
 const pub={...draft,updated_at:'2026-11-08T10:06:43.920383+00:00'};
 const live={posts:[{id:'a',updatedAt:pub.updated_at}]};
-test('local admin always checks production release',()=>assert.equal(new URL(releaseUrl(123),'http://127.0.0.1:3001').origin,'https://osmu-studio.com'));
+test('local admin always checks production release',()=>assert.equal(new URL(releaseUrl(123),'http://127.0.0.1:3001').origin,'https://www.osmu-studio.com'));
 test('published, waiting and draft edits remain distinct',()=>{
  assert.equal(publicationStatus(draft,[pub],live).label,'게시 중');
  assert.equal(publicationStatus(draft,[pub],{posts:[]}).label,'사이트 반영 대기');

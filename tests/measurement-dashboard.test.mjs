@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {stripTypeScriptTypes} from 'node:module';import vm from 'node:vm';
 async function module(path,names){const src=stripTypeScriptTypes((await readFile(path,'utf8')).replace(/^import.*$/mg,'')).replaceAll('export ','');const context=vm.createContext({URL,Map,Date,Intl,Number,Error});vm.runInContext(src+'\n globalThis.exports={'+names.join(',')+'}',context);return context.exports}
-const utm=await module('lib/utm-builder.ts',['campaignUrl','campaignProblems']);
+const utm=await module('lib/utm-builder.ts',['campaignUrl','campaignProblems','campaignDestination']);
 test('UTM preserves anchor, replaces existing campaign values and blocks admin/PII links',()=>{const base={name:'test',destination:'https://osmu-studio.com/contact/?utm_source=old#form',source:'instagram',medium:'paid_social',campaign:'2026_11_consultation',content:'reels__audit__a',term:''};assert.equal(new URL(utm.campaignUrl(base)).hash,'#form');assert.equal(new URL(utm.campaignUrl(base)).searchParams.get('utm_source'),'instagram');assert.equal(utm.campaignProblems(base).length,0);assert.ok(utm.campaignProblems({...base,destination:'https://osmu-studio.com/admin/'}).length);assert.ok(utm.campaignProblems({...base,content:'user@example.com'}).length);assert.ok(utm.campaignProblems({...base,destination:'https://other.example/'}).length)});
 const analytics=await module('lib/analytics-display.ts',['calendarSeries','eventCount','percent']);
 test('unknown values stay unknown and zeros require a returned report',()=>{assert.equal(analytics.calendarSeries(undefined,'2026-11-07','2026-11-08','sessions')[0].value,null);assert.equal(analytics.calendarSeries({series:[],period_start:'2026-11-07',period_end:'2026-11-08',totals:{}},'2026-11-07','2026-11-08','sessions')[1].value,0);assert.equal(analytics.eventCount(undefined,'generate_lead'),null);assert.equal(analytics.percent(0,0),null);assert.equal(analytics.percent(5,10),50)});
@@ -9,3 +9,14 @@ test('Meta hourly events are summed on Korean dates and bad data is rejected',()
 test('Meta reporting has admin-only reads and cannot send CAPI events',async()=>{const s=await readFile('supabase/functions/meta-report/index.ts','utf8');assert.match(s,/app_metadata.role/);assert.match(s,/\[7,28\]/);assert.match(s,/WEB_ONLY/);assert.doesNotMatch(s,/\/events|ads_management/);assert.match(s,/connection_pending/);assert.match(s,/Authorization:'Bearer '\+access/)});
 
 test('empty general reports and dates outside the returned range never create zero charts',()=>{const report={series:[],period_start:'2026-11-07',period_end:'2026-11-08',totals:{generalReportAvailable:0},breakdowns:[]};assert.equal(analytics.calendarSeries(report,'2026-11-07','2026-11-08','sessions')[0].value,null);assert.equal(analytics.eventCount(report,'generate_lead'),null);assert.equal(analytics.calendarSeries({...report,totals:{generalReportAvailable:1}},'2026-11-09','2026-11-09','sessions')[0].value,null)});
+
+test('first-party public links use the final www URL without changing third-party links or history',()=>{
+ const normalize=utm.campaignDestination;
+ for (const origin of ['http://osmu-studio.com','http://www.osmu-studio.com','https://osmu-studio.com','https://www.osmu-studio.com']){
+  assert.equal(normalize(origin+'/services/performance?utm_campaign=a#cta'),'https://www.osmu-studio.com/services/performance/?utm_campaign=a#cta');
+ }
+ for(const url of ['https://osmu-studio.com.example/contact','https://another.example/','https://osmu-studio.com:444/','https://username@osmu-studio.com/'])assert.equal(normalize(url),url);
+ const old={destination:'https://osmu-studio.com/contact/#form',source:'social',medium:'media',campaign:'audit',content:'',term:''};
+ assert.equal(utm.campaignUrl(old),'https://www.osmu-studio.com/contact/?utm_source=social&utm_medium=media&utm_campaign=audit#form');
+ assert.equal(old.destination,'https://osmu-studio.com/contact/#form');
+});
