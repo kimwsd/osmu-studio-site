@@ -27,7 +27,7 @@ export function ReportSample(){
   <p>“소량 주문이 가능한 포장 업체를 추천해 줘”라는 질문에 AI가 A사를 추천하고 B사의 공식 규격표를 근거로 붙였다고 가정해 보겠습니다.</p>
   <div className={s.metrics}>{[['A사 언급','있음'],['A사 추천','있음'],['A사 공식 출처','없음']].map(([title,val])=><div key={title}><span>{title}</span><strong>{val}</strong></div>)}</div>
   <p>B사의 규격표로 A사의 최소 주문량을 확인할 수 없습니다. A사의 해당 문장은 근거 불일치로 남기고, 실제 최소 수량과 예외 조건을 공식 제품 페이지에 명시한 뒤 같은 질문으로 다시 확인합니다.</p>
-  <a href="/insights/ai-citation-measurement/#field-note">실제 응답 30건의 검수 결과 보기 →</a>
+  <a href="#quote-scope">질문별 인용 기록 양식 받기 →</a>
  </section>
 }
 export function SearchDelivery(){
