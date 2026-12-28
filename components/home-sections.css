@@ -10,6 +10,8 @@
 .home-heading a {display:inline-flex;align-items:center;gap:8px;font-size:16px;color:#344868;font-weight:600}
 #vision{background:radial-gradient(ellipse 48% 220px at 50% -45px,#83a7ef 0%,#c6dafc 42%,transparent 100%),#f3f5f8;color:#111319}
 #vision .home-wrap{padding-block:clamp(48px,5vw,86px)}
+#vision > .home-wrap > p{color:#28364d}
+#vision > .home-wrap > p a{color:#153ea9;text-decoration:underline;text-underline-offset:.18em}
 #vision #compare-search{font-size:clamp(17px,1.45vw,22px);letter-spacing:-.04em;font-weight:620}
 #vision .home-heading em{color:inherit}
 #vision .home-heading{margin-bottom:26px}
