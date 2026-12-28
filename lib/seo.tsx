@@ -1,4 +1,5 @@
 import {searchIntents} from './search-intents';
+import {publicArticles} from '@/lib/insight-release';
 import type {Article} from './content';
 import {articleExample,exampleUrl} from './editorial/insight-examples';
 import {insightCover,insightThumb} from './insight-cards';
@@ -13,7 +14,7 @@ import studioRelease from './studio-release.json';
 import {pageLastModified} from './page-updates';
 import {solutionDetails} from './solution-details';
 import type {Metadata} from 'next';
-import {services,solutions,articles,categories} from './content';
+import {services,solutions,categories} from './content';
 const configuredOrigin=(process.env.NEXT_PUBLIC_SITE_URL||'http://127.0.0.1:3001').replace(/\/$/,'');
 export const baseUrl=/^https?:\/\/(?:www\.)?osmu-studio\.com$/i.test(configuredOrigin)
  ? 'https://www.osmu-studio.com' : configuredOrigin;
@@ -23,7 +24,7 @@ const labels:Record<string,[string,string]>={'/tools':['3EO Desk · 무료 마�
 // One source for the visible byline, social preview and linked article entities.
 export function insightDetails(a:Article){
  const url=baseUrl+'/insights/'+a.slug+'/';
- const cover=insightCover(a.slug);
+ const cover=insightCover(a.slug,a.cover);
  const social=(a.ogImage!==a.cover && safeMediaUrl(a.ogImage||''))||cover;
  const authorName=a.author||business.englishName;
  const isStudioAuthor=/^(?:OSMU STUDIO(?:\s*·\s*3EO)?|오스무\s*스튜디오)$/i.test(authorName);
@@ -62,7 +63,7 @@ export function insightSchema(a:Article){
   ...(minutes?{timeRequired:'PT'+minutes+'M'}:{}),
   author:{'@type':'Organization',name:author,...(isStudioAuthor?{'@id':baseUrl+'/#organization',url:baseUrl+'/'}:{})},
   publisher:{'@type':'Organization','@id':baseUrl+'/#organization',...brand,url:baseUrl+'/',logo:{'@id':baseUrl+'/#logo'}},
-  isPartOf:page,mainEntityOfPage:page,image:primary,thumbnailUrl:baseUrl+insightThumb(a.slug),
+  isPartOf:page,mainEntityOfPage:page,image:primary,thumbnailUrl:baseUrl+insightThumb(a.slug,a.cover),
   ...(media.length?{associatedMedia:media}:{}),
   citation:[...new Set(a.sources.map(x=>new URL(x.url,baseUrl).href))]
  };
@@ -78,7 +79,7 @@ export function metaFor(path:string):Metadata{
  const parts=path.split('/').filter(Boolean);let [title,description]=labels[path]||['3EO','3EO 마케팅'];
  if(parts[0]==='services'&&parts[1]){const s=services.find(s=>s.slug===parts[1]);if(s){title=s.name;description=s.intro}}
  if(parts[0]==='solutions'&&parts[1]){const s=solutions.find(s=>s.slug===parts[1]);if(s){title=s.name+' 마케팅 솔루션';description=solutionDetails[s.slug].answer}}
- const article=parts[0]==='insights'?articles.find(a=>a.slug===parts[1]):undefined;
+ const article=parts[0]==='insights'?publicArticles().find(a=>a.slug===parts[1]):undefined;
  if(article){title=article.seoTitle||article.title;description=articleDescription(path,article.seoDescription||article.summary)}
  const preview=insightPreviews[path];
  if(preview&&preview[0]===title){title=preview[1];description=preview[2]}
@@ -100,7 +101,7 @@ export function metaFor(path:string):Metadata{
 
 export function pageSchema(path:string){
  const meta=metaFor(path);
- const article=path.startsWith('/insights/')?articles.find(a=>path==='/insights/'+a.slug):undefined;
+ const article=path.startsWith('/insights/')?publicArticles().find(a=>path==='/insights/'+a.slug):undefined;
  const detail=article&&insightDetails(article);
  const service=article&&directory.find(s=>s.key===article.service);
  const title=typeof meta.title==='object'&&meta.title&&'absolute' in meta.title?meta.title.absolute:'3EO';

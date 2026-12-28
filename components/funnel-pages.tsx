@@ -25,7 +25,7 @@ import {auditLink,resources,toolsList} from '@/lib/funnel-catalog';
 import {AuditTool,LeadForm,Roas} from './funnel-controls';
 import {DeskTool} from './desk-interactive';
 import {InsightCards} from './insight-cards';
-import {Bottom,ToolLinks,cards} from './funnel-shared';
+import {Bottom,ToolLinks,insightList} from './funnel-shared';
 export function FunnelPage({path}:{path:string}){
  if(path==='/cheonan')return <CheonanGuide/>;
  if(path==='/guides/checklist')return <JourneyChecklist title={resources.checklist.title}/>;
@@ -40,7 +40,7 @@ export function FunnelPage({path}:{path:string}){
  if(path.startsWith('/insights/category/')){
    const category=insightCategories.find(([slug])=>path.endsWith('/'+slug))!;
    const guide=categoryGuides[category[0]];
-   return <section className="fn-section"><h1>{category[1]} 인사이트</h1><p>{guide.description}</p><p><a className="fn-intake-switch" href={guide.href}>{guide.label} →</a></p><TopicLinks category={category[1]}/><InsightCards items={cards} filter={category[1]}/></section>;
+   return <section className="fn-section"><h1>{category[1]} 인사이트</h1><p>{guide.description}</p><p><a className="fn-intake-switch" href={guide.href}>{guide.label} →</a></p><TopicLinks category={category[1]}/><InsightCards items={insightList()} filter={category[1]}/></section>;
  }
  if(path==='/services/3eo')return <><DirectoryPage path={path} offer={offer}/><div className="fn-section"><SearchDelivery/></div><aside className="fn-section fn-row"><h2>SEO·AEO·GEO 대행을 맡기기 전에 무엇을 확인할까요?</h2><div><p>업체에 대표 페이지 한 곳의 수정 전 기록과 수정 후 검증 방법을 요청하세요. 검색은 색인 여부와 비브랜드 검색어 노출을, AI 답변은 같은 질문에서 실제로 연결된 출처와 설명의 정확성을 비교합니다.</p><p><a href="/insights/seo-agency-cost-quote-checklist/">SEO 견적에서 빠지기 쉬운 항목 →</a></p><p><a href="/insights/ai-citation-measurement/">AI 인용과 브랜드 언급을 구분하는 법 →</a></p><a href="/tools/audit/">내 홈페이지부터 점검하기 →</a></div></aside></>;
  if(publishedMeta[path])return <DirectoryPage path={path} offer={offer}/>;
@@ -69,7 +69,7 @@ export function FunnelPage({path}:{path:string}){
  if(path==='/insights')return <div className="fn-section"><h1>업종별 마케팅 인사이트</h1><p>병의원과 법률사무소의 상담 안내부터 B2C 구매, B2B 견적까지 검색·AI 답변과 광고 성과를 확인하는 방법을 소개합니다.</p>
    <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} <LinkArrow/></a>)}
     <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 <LinkArrow/></a></nav>
-   <TopicLinks/><InsightCards items={cards}/><DecisionAnswer path={path}/></div>;
+   <TopicLinks/><InsightCards items={insightList()}/><DecisionAnswer path={path}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>내 홈페이지를 직접 점검해 보세요</h1>
     <p>페이지 주소를 입력해 구글·네이버 검색에 필요한 기본 설정을 확인하세요. AI가 인용한 출처는 실제 답변과 공식 페이지를 따로 대조해야 합니다.</p>
     <nav className="route-links" aria-label="검색 진단 방법"><a href="/tools/audit/">SEO 설정 바로 검사 <LinkArrow/></a><a href="/solutions/brand-check/">AI 답변 대조 방법 <LinkArrow/></a><a href="/free-audit/">오스무에 진단 요청 <LinkArrow/></a></nav>

@@ -3,6 +3,7 @@ import {TopicLinks} from './buyer-links';
 import {LinkArrow} from './link-arrow';
 import {ViewCount,NewInsight} from './insight-stats';
 import stats from './insight-stats.module.css';
+import {publicArticles} from '@/lib/insight-release';
 import {insightThumb} from '@/lib/insight-cards';
 import {searchIntents} from '@/lib/search-intents';
 import {DecisionAnswer} from './decision-answer';
@@ -64,7 +65,7 @@ const furtherReading:Record<string,string[]> = {
  'ai-citation-measurement': ['modu-ai-source-check'],
  'content-update-not-date': ['search-to-content-casebook'],
 };
-function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slug)!;
+function ArticlePage({slug}:{slug:string}){const articles=publicArticles();const a=articles.find(x=>x.slug===slug)!;
  const nextService=directory.find(s=>s.key===a.service);
  const reading = (furtherReading[slug] || []).map(id=>articles.find(x=>x.slug===id)).filter((x):x is typeof a=>!!x);
  const recommended = new Set([...(a.related||[]),...articles.filter(x=>x.category===a.category).map(x=>x.slug),...articles.filter(x=>x.service===a.service).map(x=>x.slug),...articles.map(x=>x.slug)]);
@@ -143,7 +144,7 @@ function ArticlePage({slug}:{slug:string}){const a=articles.find(x=>x.slug===slu
       {related.map(item=>{
        const info=insightDetails(item);
        return <Link key={item.slug} href={'/insights/'+item.slug+'/'} prefetch={false}>
-        <img src={insightThumb(item.slug)} width="736" height="920" loading="lazy" decoding="async" alt=""/>
+        <img src={insightThumb(item.slug,item.cover)} width="736" height="920" loading="lazy" decoding="async" alt=""/>
         <div className="os-date"><span>{item.category}</span><div className={stats.dates}><time dateTime={info.published}>{displayDate(info.published)}</time><ViewCount slug={item.slug}/></div></div>
         <h3>{item.title}<NewInsight date={item.date}/></h3>
        </Link>;

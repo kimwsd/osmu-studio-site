@@ -6,14 +6,13 @@ import type {MetadataRoute} from 'next';
 import {workGuideDate,workGuides} from '@/lib/work-guides';
 import {studyDate,studyFor} from '@/lib/solution-studies';
 import {baseUrl,isPublic} from '@/lib/seo';
-import {articles} from '@/lib/content';
+import {publicArticles} from '@/lib/insight-release';
 import {corePaths} from '@/lib/funnel-meta';
 import config from '@/lib/cms-public.json';
 
-// Generate XML at build time. Refresh CMS-only work URLs in the background.
+// Recheck the release clock on every sitemap request. Keep CMS work queries cached.
 // corePaths already includes all built-in work examples via publishedMeta.
-export const dynamic = 'force-static';
-export const revalidate = 1800;
+export const dynamic = 'force-dynamic';
 
 async function addPublishedWork(paths:Set<string>) {
   if (!config.ready) return;
@@ -51,7 +50,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
     const workUpdate=path==='/work'||(path.startsWith('/work/')&&Object.hasOwn(workGuides,path.slice(6)));
     entries.set(url,searchRevision.has(path)?{url,lastModified:'2026-12-20'}:workUpdate?{url,lastModified:workGuideDate}:studyFor(path)||path==='/solutions'?{url,lastModified:studyDate}:revised.has(path)?{url,lastModified:'2026-12-18'}:{url});
   }
-  for (const article of articles) {
+  for (const article of publicArticles()) {
     const url = baseUrl+'/insights/'+article.slug+'/';
     const date = article.modified || article.date;
     entries.set(url,Number.isFinite(Date.parse(date)) ? {url,lastModified:new Date(date)} : {url});

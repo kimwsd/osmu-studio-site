@@ -3,6 +3,7 @@ import {positioning,specialties} from './specialties';
 import {searchIntents} from './search-intents';
 import {searchTitle,searchDescription} from './search-snippets';
 import type {Metadata} from 'next';
+import {publicArticles} from '@/lib/insight-release';
 import {articles} from './content';
 import {publishedMeta} from './published-pages';
 import {offerGuides} from './offer-guides';
@@ -67,7 +68,7 @@ export function discoveryGraph(path:string) {
  const existingPage=path==='/services'||path.startsWith('/services/');
  const parent=path==='/cheonan'?['오스무스튜디오 소개','/about/']:path.startsWith('/solutions/')?['솔루션','/solutions/']:category?['인사이트','/insights/']:path.startsWith('/tools/')?['무료 진단 도구','/tools/']:path.startsWith('/services/')?['서비스','/services/']:null;
  const categoryName=category?publishedMeta[path]?.title.replace(/ 인사이트$/,''):null;
- const listed=path==='/insights'||category?articles.filter(a=>!category||a.category===categoryName):[];
+ const listed=path==='/insights'||category?publicArticles().filter(a=>!category||a.category===categoryName):[];
  const crumbs=parent?[['홈','/'],parent,[name,path+'/']]:[];
  return {'@context':'https://schema.org','@graph':[
   ...(!existingPage?[{'@type':collection?'CollectionPage':path==='/contact'?'ContactPage':'WebPage','@id':url+'#webpage',url,name,description:metadata.description,inLanguage:'ko-KR',isPartOf:{'@id':baseUrl+'/#website'},publisher:{'@id':baseUrl+'/#organization'},...(searchIntents[path]?{keywords:searchIntents[path][0]}:{}),...(path==='/cheonan'||path==='/contact'?{about:{'@id':baseUrl+'/#organization'},dateModified:'2026-12-23'}:{}),...(industry||path==='/solutions/brand-check'?{mainEntity:{'@id':url+'#service'}}:{}),...(studyFor(path)?{dateModified:studyDate,mainEntity:{'@id':url+'#service'}}:{}),...(listed.length?{mainEntity:{'@type':'ItemList',numberOfItems:listed.length,itemListElement:listed.map((a,i)=>({'@type':'ListItem',position:i+1,url:baseUrl+'/insights/'+a.slug+'/',name:a.title}))}}:{}),...(parent?{breadcrumb:{'@id':url+'#breadcrumb'}}:{})}]:[]),

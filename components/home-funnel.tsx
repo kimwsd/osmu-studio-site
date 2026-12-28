@@ -11,12 +11,14 @@ import {ChecklistButton,SituationTabs} from './funnel-controls';
 import {InsightCards} from './insight-cards';
 import {SpeechBubbles} from './speech-bubbles';
 import {HomeShowcase} from './home-showcase';
-import {Bottom,ToolLinks,cards} from './funnel-shared';
+import {Bottom,ToolLinks,insightList} from './funnel-shared';
 
 import {heroPlatforms,PlatformBand} from './platform-band';
-const latestInsights=[...cards].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
 
-export function HomeFunnel(){return <div className="fn-page os-home">
+
+export function HomeFunnel(){
+ const latestInsights=[...insightList()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+ return <div className="fn-page os-home">
  <HomeShowcase/>
  <AiReport/>
  {latestInsights.length>0&&<section id="latest-insights" aria-labelledby="latest-heading">

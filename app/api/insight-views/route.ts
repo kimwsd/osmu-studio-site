@@ -1,8 +1,8 @@
 import config from '@/lib/cms-public.json';
-import {articles} from '@/lib/content';
+import {publicArticles} from '@/lib/insight-release';
 
 export const dynamic='force-dynamic';
-const published=new Set(articles.map(a=>a.slug));
+const publishedSlugs=()=>new Set(publicArticles().map(a=>a.slug));
 const unavailable=()=>new Response(null,{status:503,headers:{'Cache-Control':'no-store'}});
 
 async function store(slug:string|null=null){
@@ -28,6 +28,7 @@ async function store(slug:string|null=null){
 }
 
 export async function GET(){
+  const published=publishedSlugs();
   try{
     const rows=await store();
     const counts:Record<string,number>=Object.fromEntries([...published].map(slug=>[slug,0]));
@@ -39,6 +40,7 @@ export async function GET(){
 }
 
 export async function POST(req:Request){
+  const published=publishedSlugs();
   const slug=new URL(req.url).searchParams.get('slug');
   if(!slug||!published.has(slug))return new Response(null,{status:404});
   // Next can normalize a loopback URL or use the reverse proxy's internal origin.

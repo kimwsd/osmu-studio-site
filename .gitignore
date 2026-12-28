@@ -24,3 +24,5 @@ public/funnel-media/
 /lib/shell-styles.generated.json
 /public/funnel-media/shell-*.css
 /lib/hero-poster.generated.json
+
+/lib/release-art.generated.json

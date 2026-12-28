@@ -1,6 +1,11 @@
 // Short cover headlines are editorial copy, independent of the HTML and SEO titles.
 // Only use them while the published title still matches. New/changed titles use the formatter.
 export const editions = {
+ 'aeo-cost-per-question-20261229':["messages","AEO 대행사 견적서에서 질문 한 개의 비용을 계산하는 법","AEO 견적서,","질문당 비용 계산법"],
+ 'geo-consulting-first-month-20261230':["target","GEO 컨설팅 첫 30일, 보고서에서 직접 검산할 다섯 가지","GEO 컨설팅 첫 30일,","보고서 검산하는 법"],
+ 'hospital-first-visit-screen-20261231':["search","병원 홈페이지 제작 업체에 시연을 요청할 초진 예약 화면 세 장","병원 홈페이지 제작 전,","예약 화면 3장 확인하기"],
+ 'cheonan-agency-scope-matrix-20270101':["local","천안 마케팅 대행사 견적 비교표, 플레이스부터 홈페이지까지 누가 맡을까","천안 마케팅 대행사,","견적서에서 볼 항목"],
+ 'cheonan-saturday-hours-aeo-20270102':["clock","천안 AEO 대행사 상담 전, AI가 토요일 영업시간을 틀리는지 확인하는 법","토요일 영업시간,","AI가 틀리게 답한다면?"],
  'hospital-seo-aeo-geo-agency-scope':['target','병의원 SEO·AEO·GEO 대행사, 계약 전에 어떤 작업 범위를 확인해야 할까?','병의원 검색 마케팅,','어디까지 맡겨야 할까?'],
  'seo-score-search-visibility-tools':['search','SEO 점수는 100점인데 왜 구글 검색에 안 뜰까?','SEO 100점인데','왜 검색에 안 뜰까?'],
  'website-inquiry-budget-field':['messages','홈페이지 견적 문의, 예산을 필수로 입력하게 해야 할까?','홈페이지 견적 문의,','예산을 꼭 입력해야 할까?'],

@@ -23,6 +23,7 @@ for(const [folder, files] of [
   for(const file of files)await copyFile(join('studio-edition/assets/osmu-original',folder,file+'.webp'),join(target,file+'.webp'));
 }
 await renderInsights();
+await import('./release-art.mjs');
 
 // Share dimensions with the server-rendered article and social tags without loading images at request time.
 const series='/images/insight-series/';
