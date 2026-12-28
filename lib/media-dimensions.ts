@@ -1,5 +1,7 @@
 // Intrinsic dimensions of published assets. Unknown CMS assets retain their natural size.
 const sizes:Record<string,[number,number]> = {
+ "/images/insight-series/hospital-seo-aeo-geo-agency-scope-scope.svg": [480, 618],
+ "/images/insight-series/hospital-seo-aeo-geo-agency-scope-journey.svg": [480, 716],
  "/images/insight-series/cheonan-geo-agency-selection-guide-flow.svg": [1000, 660],
  "/images/insight-series/gangnam-dermatology-booking-information-cutoff.svg": [720, 585],
  "/images/insight-series/gangnam-dermatology-booking-information-journey.svg": [720, 770],
