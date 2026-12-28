@@ -22,7 +22,8 @@ export function funnelMeta(path:string):Metadata{
  const title=path==='/'?business.name+' ('+business.englishName+') | '+positioning:name.replaceAll('오스무 스튜디오',business.name)+' | '+business.name;
  const description=(searchDescription[path]||studyFor(path)?.answer||(path==='/about'?studioDescription:undefined)||publishedMeta[path]?.description||offer?.guide.answer||toolsList.find(t=>path==='/tools/'+t[0])?.[2]||name).replaceAll('오스무 스튜디오',business.name);
  const url=baseUrl+path+(path==='/'?'':'/');
- return {title:{absolute:title},description,...(searchIntents[path]?{keywords:[searchIntents[path][0],...(path==='/'?specialties.map(item=>item.name+' 마케팅 대행사'):[])]}:{}),alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin',...(isPublic&&corePaths.includes(path)?{googleBot:{index:true,follow:true,'max-image-preview':'large' as const}}:{})},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description}};
+ const share=/^\/services\/(geo|aeo|seo)$/.test(path)?{url:'/images/research/'+path.split('/').pop()+'-share.png',width:1200,height:630,alt:name||title}:null;
+ return {title:{absolute:title},description,...(searchIntents[path]?{keywords:[searchIntents[path][0],...(path==='/'?specialties.map(item=>item.name+' 마케팅 대행사'):[])]}:{}),alternates:{canonical:url},robots:{index:isPublic&&corePaths.includes(path),follow:path!=='/admin',...(isPublic&&corePaths.includes(path)?{googleBot:{index:true,follow:true,'max-image-preview':'large' as const}}:{})},openGraph:{title,description,url,locale:'ko_KR',siteName:business.name,type:'website',images:share?[share]:['/osmu-logo-share-20261109.png']},twitter:{card:'summary_large_image',title,description,...(share?{images:[share]}:{})}};
 }
 const sectionNames:Record<string,string>={
  '/about':'회사소개','/services':'서비스','/insights':'인사이트','/tools':'무료도구',
