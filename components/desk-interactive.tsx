@@ -1,11 +1,12 @@
 'use client';
+import {campaignDestination} from '@/lib/utm-builder';
 import {useState} from 'react';
 import Link from 'next/link';
 import {Copy,ArrowLeft,ArrowUpRight} from 'lucide-react';
 export function DeskTool({kind}:{kind:'utm'|'preview'}){
  const [form,setForm]=useState({url:'https://www.osmu-studio.com/',source:'',medium:'',campaign:'',content:'',term:'',title:'',description:'',image:''}),[notice,setNotice]=useState('');
  function set(k:string,v:string){setForm(f=>({...f,[k]:v}));setNotice('')}
- let link='',error='';try{const u=new URL(form.url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw 0;if(kind==='utm'){for(const k of ['source','medium','campaign','content','term'] as const){const v=form[k].trim();if(v)u.searchParams.set('utm_'+k,v);else u.searchParams.delete('utm_'+k)}}link=u.href}catch{error='http:// 또는 https://로 시작하는 올바른 주소를 입력해 주세요.'}
+ let link='',error='';try{const u=new URL(kind==='utm'?campaignDestination(form.url):form.url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw 0;if(kind==='utm'){for(const k of ['source','medium','campaign','content','term'] as const){const v=form[k].trim();if(v)u.searchParams.set('utm_'+k,v);else u.searchParams.delete('utm_'+k)}}link=u.href}catch{error='http:// 또는 https://로 시작하는 올바른 주소를 입력해 주세요.'}
  const ready=!!link&&!!form.source.trim()&&!!form.medium.trim()&&!!form.campaign.trim();
  let image='';try{const u=new URL(form.image);if(u.protocol==='https:'&&!u.username&&!u.password)image=u.href}catch{}
  async function copy(){try{await navigator.clipboard.writeText(link);setNotice('링크를 복사했습니다.')}catch{setNotice('자동 복사를 사용할 수 없습니다. 아래 결과를 선택해 복사해 주세요.')}}
