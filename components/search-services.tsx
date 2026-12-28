@@ -7,6 +7,10 @@ import styles from './search-services.module.css';
 
 function AnswerExample(){
   return <>
+    <section className="fn-row"><h2>AEO 대행사에 맡기면 무엇을 받나요?</h2><div>
+      <p>답변 최적화(AEO)는 고객이 묻는 조건에 정확히 답할 수 있도록 원문을 정리하는 작업입니다. 견적을 비교할 때는 질문 한 건을 골라 기존 문장, 수정안, 근거 자료, 승인 담당자와 재확인 날짜까지 요청하세요.</p>
+      <p>원고를 전달받은 뒤 누가 가격표와 신청 화면까지 수정할지도 정합니다. <a href="/pricing/#scope-implement">직접 수정 범위</a>와 <a href="/insights/seo-aeo-geo-difference/">SEO·AEO·GEO의 차이</a>를 함께 확인하세요.</p>
+    </div></section>
     <section className="fn-row">
       <h2>천안 AEO 대행사를 고를 때 어떤 답변을 요청할까요?</h2>
       <div>
@@ -33,6 +37,16 @@ function AnswerExample(){
 
 function CitationExample(){
   return <>
+    <section className="fn-row"><h2>GEO 대행사의 보고서에서 인용 횟수를 어떻게 읽나요?</h2><div>
+      <p>한 답변에 같은 회사의 링크가 두 개 있어도 그 회사가 인용된 응답은 한 건입니다. 공식 주소를 포함한 응답 수를 전체 유효 응답 수로 나누고, 추천 여부와 실제 방문은 따로 봅니다.</p>
+      <p>2026년 12월 28일 오스무스튜디오가 DataForSEO로 한국어 Google AI 모드에 대행사·업종 관련 검색어 16개를 한 번씩 조회했습니다. 자사 주소가 참조 목록에 포함된 응답은 3건이었습니다.</p>
+      <dl className={styles.proof}>
+        <div><dt>지역 질문</dt><dd>천안 AEO·GEO·SEO 대행사 질문에 모두 <a href="/cheonan/">천안 가이드</a>가 붙었습니다. 천안 GEO 질문에는 <a href="/insights/cheonan-geo-agency-selection-guide/">선정 기준 글</a>도 함께 나왔습니다.</dd></div>
+        <div><dt>지역명 없는 질문</dt><dd>‘AEO 대행사’, ‘GEO 대행사’, ‘SEO대행사’ 세 응답의 참조 목록에는 자사 링크가 없었습니다.</dd></div>
+        <div><dt>해석 범위</dt><dd>한 시점의 자사 관측입니다. 표본은 지역·업종 질문을 포함하므로 전체 시장의 노출률이나 고객사의 성과를 뜻하지 않습니다.</dd></div>
+      </dl>
+      <p><a href="/images/research/osmu-google-ai-20261228.csv" download>질문 16개와 공식 출처 관측표 내려받기 (CSV)</a> · <a href="/insights/ai-citation-measurement/">언급·추천·인용 계산법</a></p>
+    </div></section>
     <section className="fn-row"><h2>답변 12건 중 11건에 출처가 붙었습니다. 누구의 링크일까요?</h2><div>
       <p>오스무가 2026년 11월 29일 한국어 질문 3개를 모델 4개의 웹 검색 API로 확인한 결과입니다. 11건은 출처가 표시된 횟수입니다. 이 수치만으로 특정 브랜드가 인용된 횟수나 추천 순위를 알 수 없습니다.</p>
       <p>작은 표본으로 기록 방식을 확인한 실험이며 일반 사용자의 검색 화면이나 구글 AI 개요는 조사에 포함하지 않았습니다.</p>
@@ -55,7 +69,10 @@ function CitationExample(){
 }
 
 function SeoExample(){
- return <section className="fn-row">
+ return <><section className="fn-row"><h2>SEO 대행사 견적에 개발과 배포도 포함되나요?</h2><div>
+  <p>검색엔진 최적화(SEO) 진단은 검색에 잡히지 않는 이유와 수정 순서를 찾는 일입니다. 오스무의 정밀 진단에서 코드 변경은 별도 견적입니다. 직접 수정까지 의뢰할 때는 변경할 주소와 배포 후 확인할 검색어를 함께 정합니다.</p>
+  <p>예를 들어 진료표를 이전하면 개발 담당자가 예전 주소와 새 주소를 연결하고, 검색 담당자는 색인된 대표 주소와 병원명을 제외한 검색 클릭을 비교합니다. 병원에서는 예약 신청과 실제 확정을 구분합니다. <a href="/insights/seo-agency-cost-quote-checklist/">SEO 대행 비용과 견적 비교 기준</a></p>
+ </div></section><section className="fn-row">
    <h2>진료 안내가 검색에 안 보이면 어디부터 고칠까요?</h2>
    <div>
     <p>병원 홈페이지를 바꾼 뒤 ‘오산 토요일 정형외과’ 검색으로 들어오던 초진 문의가 줄었다면 이전 진료 안내 주소부터 확인합니다.</p>
@@ -65,7 +82,7 @@ function SeoExample(){
      <div><dt>검색어</dt><dd>‘병원 소개’처럼 모호한 제목 대신 지역과 진료과를 적습니다. 토요일 진료 시간과 초진 접수 마감은 본문에서 나눠 안내합니다.</dd></div>
     </dl>
    </div>
- </section>
+ </section></>
 }
 
 export function SearchOffer({offer}:{offer:typeof searchOffers[number]}){
