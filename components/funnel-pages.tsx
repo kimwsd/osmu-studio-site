@@ -6,7 +6,6 @@ import {LinkArrow} from './link-arrow';
 import {DecisionAnswer} from './decision-answer';
 import {SearchComparison} from './search-choices';
 import {CheonanGuide} from './cheonan-guide';
-import {searchServices} from '@/lib/search-services';
 import {business,officialChannels} from '@/lib/business';
 import {SearchOffer} from './search-services';
 import {searchOffers} from '@/lib/search-offers';
@@ -66,10 +65,7 @@ export function FunnelPage({path}:{path:string}){
   <div id="project-brief"><LeadForm kind="project_inquiry"/></div>
  </div>;
  if(path==='/free-audit')return <div className="fn-section fn-contact fa-page"><FreeAuditIntro/><div id="audit-request"><LeadForm kind="contact"/></div></div>;
- if(path==='/insights')return <div className="fn-section"><h1>업종별 마케팅 인사이트</h1><p>병의원과 법률사무소의 상담 안내부터 B2C 구매, B2B 견적까지 검색·AI 답변과 광고 성과를 확인하는 방법을 소개합니다.</p>
-   <nav className="route-links" aria-label="주제별 시작 가이드">{searchServices.map(item=><a key={item.key} href={item.guide}>{item.code} · {item.read} <LinkArrow/></a>)}
-    <a href="/insights/ga4-lead-not-click/">클릭과 실제 문의 비교 <LinkArrow/></a></nav>
-   <TopicLinks/><InsightCards items={insightList()}/><DecisionAnswer path={path}/></div>;
+ if(path==='/insights')return <div className="fn-section"><h1 className="sr-only">인사이트</h1><InsightCards items={insightList()}/><DecisionAnswer path={path}/></div>;
  if(path==='/tools')return <div className="fn-section"><h1>내 홈페이지를 직접 점검해 보세요</h1>
     <p>페이지 주소를 입력해 구글·네이버 검색에 필요한 기본 설정을 확인하세요. AI가 인용한 출처는 실제 답변과 공식 페이지를 따로 대조해야 합니다.</p>
     <nav className="route-links" aria-label="검색 진단 방법"><a href="/tools/audit/">SEO 설정 바로 검사 <LinkArrow/></a><a href="/solutions/brand-check/">AI 답변 대조 방법 <LinkArrow/></a><a href="/free-audit/">오스무에 진단 요청 <LinkArrow/></a></nav>
