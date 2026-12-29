@@ -61,7 +61,7 @@ export function HeroSequence(){
     <div className="os-signature">
       <img className="os-wordmark" src="/logo.svg" width="242" height="33" alt="OSMU STUDIO" fetchPriority="high"/>
       <h1>검색과 AI 답변에서<br/><span>문의까지 이어지도록</span></h1>
-      <p>SEO·GEO·AEO 전문 마케팅 대행사<br/>홈페이지를 고치고 <strong>예약·문의</strong>를 추적합니다.</p>
+      <p>병의원·법률·B2B·B2C 전문 마케팅 대행사<br/>홈페이지를 고치고 <strong>예약·문의</strong>를 추적합니다.</p>
       <div className="orbit-actions">
         <AuditTool hero/>
         <small style={{display:"block",fontSize:13,lineHeight:1.5,marginTop:6,wordBreak:"keep-all"}}>최대 12개 항목 점검 · 개선할 3가지는 이메일로</small>
