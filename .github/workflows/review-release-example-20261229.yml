@@ -1,0 +1,41 @@
+name: Scheduled article image regression
+on:
+  push:
+    branches: ['review/release-example-404-20261229']
+permissions:
+  contents: read
+env:
+  NEXT_PUBLIC_SITE_URL: https://www.osmu-studio.com
+  SITE_PUBLIC: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Prepare synthetic public and future release fixtures
+        run: node scripts/review-release-example-fixture.mjs >> "$GITHUB_ENV"
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Check HTTP, release gate, existing static assets and responsive layout
+        run: |
+          npm install --prefix "$RUNNER_TEMP/osmu-qa" --no-save --no-package-lock --ignore-scripts --no-audit playwright-core@1.56.1
+          npm start -- --hostname 127.0.0.1 --port 3001 >/tmp/osmu-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/robots.txt >/dev/null
+          NODE_PATH="$RUNNER_TEMP/osmu-qa/node_modules" node scripts/review-release-example-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-example-qa
+          path: review-artifacts/
+          retention-days: 3
