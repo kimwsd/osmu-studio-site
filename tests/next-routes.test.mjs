@@ -161,7 +161,21 @@ test('current pages expose search metadata, AI discovery and FAQ schema on pages
   });
   const home=await page('/');
   assert.ok(home.querySelector('meta[name=description]').getAttribute('content').length>80);
-  assert.ok(graph(home).some(item=>item.sameAs?.length));
+  const entities=graph(home);
+  const organizations=entities.filter(n=>[n['@type']].flat().some(t=>['Organization','LocalBusiness'].includes(t)));
+  assert.equal(organizations.length,1);
+  const [org]=organizations;
+  assert.deepEqual(org['@type'],['Organization','LocalBusiness']);
+  assert.equal(org.name,'OSMU STUDIO');
+  assert.equal(org.url,'https://www.osmu-studio.com');
+  assert.equal(org['@id'],org.url+'/#organization');
+  assert.equal(entities.find(n=>n['@type']==='WebSite').publisher['@id'],org['@id']);
+  assert.deepEqual(org.sameAs,[
+    'https://www.instagram.com/osmu___studio/',
+    'https://www.threads.com/@osmu.siwoo',
+    'https://blog.naver.com/osmu_studio',
+    'https://m.place.naver.com/place/2038239797/home'
+  ]);
   assert.ok(graph(await page('/process/')).some(item=>item['@type']==='WebPage'));
   assert.ok(graph(await page('/faq/')).some(item=>item['@type']==='FAQPage' && item.mainEntity.length>0));
   const project = await page('/work/manufacturing/');

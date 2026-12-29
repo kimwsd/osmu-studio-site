@@ -29,8 +29,8 @@ for(const [path,[topic,question,answer,href,label]] of Object.entries(searchInte
   assert.ok(data.some(n=>n['@type']==='WebSite'));
   const entity=data.find(n=>n['@id']==='https://www.osmu-studio.com/#organization');
   assert.ok(entity&&[entity['@type']].flat().includes('LocalBusiness'),'canonical LocalBusiness missing');
-  assert.equal(entity.url,'https://www.osmu-studio.com/');
-  assert.equal(entity.name,'오스무스튜디오');
+  assert.equal(entity.url,page==='/'?'https://www.osmu-studio.com':'https://www.osmu-studio.com/');
+  assert.equal(entity.name,page==='/'?'OSMU STUDIO':'오스무스튜디오');
   assert.ok(one('main h1').text.trim());
   const section=one('main #decision-guide');
   assert.equal(one('#decision-title').text,question);

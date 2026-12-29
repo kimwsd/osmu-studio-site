@@ -189,9 +189,11 @@ for(const path of paths){
  }
  if(path==='/'){
   const graph=JSON.parse(doc.querySelector('head script[type="application/ld+json"]').innerHTML)['@graph'];
-  const org=graph.find(x=>x['@type']==='LocalBusiness');
+  const businesses=graph.filter(x=>[x['@type']].flat().includes('LocalBusiness'));
+  assert.equal(businesses.length,1);
+  const [org]=businesses;
   assert.ok(org,'LocalBusiness entity missing');
-  assert.equal(org.name,'오스무스튜디오');
+  assert.equal(org.name,'OSMU STUDIO');
   assert.equal(org['@id'],'https://www.osmu-studio.com/#organization');
   assert.ok(org.alternateName.includes('오스무 스튜디오'));
   assert.match(org.address.streetAddress,/크리스탈프라자 8층/);
@@ -205,7 +207,7 @@ for(const path of paths){
    assert.ok(org.hasOfferCatalog.itemListElement.some(offer=>new URL(offer.url).pathname===suffix),suffix);
   }
   assert.equal(org.address.addressLocality,'천안시');
-  assert.ok(org.alternateName.includes('OSMU STUDIO'));
+  assert.ok(org.alternateName.includes('오스무스튜디오'));
   const questions=graph.find(x=>x['@type']==='FAQPage').mainEntity;
   assert.equal(questions.length,8);
   assert.deepEqual(questions.map(q=>q.name),doc.querySelectorAll('#faq details summary').map(el=>el.text.trim()));

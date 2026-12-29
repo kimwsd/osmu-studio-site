@@ -36,10 +36,13 @@ export function graph(isHome:boolean,isAbout=false,path:string|null=null){
  const sectionUrl=baseUrl+(path||'')+'/';
  const id=baseUrl+'/#organization';
  return {'@context':'https://schema.org','@graph':[
- {'@type':'LocalBusiness','@id':id,name:business.name,alternateName:brandAliases,description:studioDescription,url:baseUrl+'/',email:business.email,identifier:{'@type':'PropertyValue',propertyID:'사업자등록번호',value:business.registration},
+ {'@type':isHome?['Organization','LocalBusiness']:'LocalBusiness','@id':id,
+ name:isHome?business.englishName:business.name,
+ alternateName:isHome?[business.name,...brandAliases.filter(name=>name!==business.englishName)]:brandAliases,
+ description:studioDescription,url:isHome?baseUrl:baseUrl+'/',email:business.email,identifier:{'@type':'PropertyValue',propertyID:'사업자등록번호',value:business.registration},
  priceRange:'업종과 작업 범위에 따라 별도 견적',
  contactPoint:{'@type':'ContactPoint',contactType:'프로젝트 상담 및 견적 문의',email:business.email,url:officialChannels.kakao+'/chat',availableLanguage:'ko'},
- logo:{'@type':'ImageObject','@id':baseUrl+'/#logo',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512},image:baseUrl+'/osmu-logo-share-20261109.png',sameAs:[officialChannels.place,officialChannels.kakao,officialChannels.naver,officialChannels.instagram,officialChannels.tistory],areaServed:{'@type':'Country',name:'대한민국'},
+ logo:{'@type':'ImageObject','@id':baseUrl+'/#logo',url:baseUrl+'/osmu-logo-square-20261109.png',width:512,height:512},image:baseUrl+'/osmu-logo-share-20261109.png',sameAs:[officialChannels.instagram,officialChannels.threads,officialChannels.naver,officialChannels.place],areaServed:{'@type':'Country',name:'대한민국'},
  address:{'@type':'PostalAddress',streetAddress:business.streetAddress,addressLocality:business.addressLocality,addressRegion:business.addressRegion,postalCode:business.postalCode,addressCountry:business.addressCountry},mainEntityOfPage:{'@id':baseUrl+'/about/#webpage'},
  knowsAbout:[...specialties.map(item=>item.name+' 마케팅'),'AEO','GEO','SEO','On-page Optimization','Customer Search Journey Optimization','Conversion-Focused Web Development','Performance Marketing','Content Production','AX Automation'],
  hasOfferCatalog:{'@type':'OfferCatalog',name:'서비스',itemListElement:directory.map(({path,name})=>({'@type':'Offer',url:baseUrl+path+'/',itemOffered:{'@type':'Service','@id':baseUrl+path+'/#service',name,url:baseUrl+path+'/'}}))}},
