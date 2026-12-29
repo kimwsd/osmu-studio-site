@@ -32,10 +32,10 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/robots.txt >/dev/null
-          NODE_PATH="$RUNNER_TEMP/osmu-qa/node_modules" node scripts/review-insights-index-qa.mjs
+          NODE_PATH="$RUNNER_TEMP/osmu-qa/node_modules" node scripts/review-release-example-qa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: release-example-qa
+          name: insights-index-qa
           path: review-artifacts/
           retention-days: 3
