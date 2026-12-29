@@ -32,7 +32,12 @@ test('public pages keep the promo and contact in the header with one FAQ dialog 
     assert.equal(doc.querySelectorAll('header .os-kakao,main .os-kakao').length,0);
     assert.ok(doc.querySelector('button.os-help[aria-haspopup=dialog][aria-controls=os-consult]'));
     assert.ok(doc.querySelector('dialog#os-consult a[href="/contact/#project-brief"]'));
-    assert.equal(doc.querySelectorAll('#os-consult .oc-options button').length,4);
+    const options=doc.querySelector('#os-consult .oc-options');
+    const buttons=options.querySelectorAll('button');
+    assert.deepEqual(buttons.filter(b=>!b.hasAttribute('aria-haspopup')).map(b=>b.text),[
+      '비용은 어떻게 정해지나요?', '어떤 업종을 맡나요?', 'AI 검색은 어떻게 개선하나요?', '마케팅 실행도 맡길 수 있나요?'
+    ]);
+    assert.deepEqual(options.querySelectorAll('button[type=button][aria-haspopup=dialog]').map(b=>b.text),['서비스 소개서 받기']);
     assert.equal(doc.querySelector('#os-consult .oc-options a[href="/free-audit/"]')?.text,'무료 진단은 어떻게 받나요?');
     assert.equal(doc.querySelectorAll('#os-consult a.os-kakao').length,1);
     assert.ok(doc.querySelector('a.os-kakao[href="https://pf.kakao.com/_axoxhxmX/chat"][target="_blank"][rel="noopener noreferrer"][aria-label] svg'));
@@ -127,7 +132,9 @@ test('renewed home presents industry examples before services and AI research an
   assert.equal(home.querySelectorAll('.os-platforms img').length,9);
   assert.ok(home.querySelector('footer img[src="/logo.svg"]'));
   for(const dest of ['/contact/','/privacy/','/terms/']) assert.ok(home.querySelector('footer a[href="'+dest+'"]'));
-  assert.deepEqual(home.querySelectorAll('.os-social a').map(a=>a.getAttribute('aria-label')),['인스타그램','네이버 블로그']);
+  const footerActions=home.querySelector('footer .os-social');
+  assert.equal(footerActions.querySelectorAll('a').length,0);
+  assert.equal(footerActions.querySelector('button[type=button]').text,'서비스 소개서 ↓');
   const css=await styles(home);
   assert.ok(css.includes('.os-footer{background:var(--red)'));
   assert.ok(css.includes('--red:#3359e8'));

@@ -141,7 +141,11 @@ for(const {pathname,href} of pages){
    assert.equal(figure['@type'],'ImageObject');
    const img=body.querySelectorAll('img').find(el=>new URL(el.getAttribute('src'),href).href===figure.contentUrl);
    assert.ok(img,figure.contentUrl);
-   assert.equal(img.getAttribute('alt'),figure.caption);
+   if(img.closest('.insight-example')){
+    const example=img.closest('.insight-example');
+    assert.ok(figure.caption?.trim() && example.querySelector('figcaption').text.endsWith(figure.caption),figure.contentUrl);
+    assert.ok(img.getAttribute('alt')?.includes(example.querySelector('details b').text),figure.contentUrl);
+   }else assert.equal(img.getAttribute('alt'),figure.caption);
    figures.examples++;
   }
  }else if(post.associatedMedia){

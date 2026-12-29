@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {page, read, request, styles} from './helpers/next-site.mjs';
 
-test('one hero shows the official wordmark without a service label, Pause and the vision link', async () => {
+test('the hero separates the headline and industry introduction and exposes the audit and service links', async () => {
   const home = await page('/');
   assert.equal(home.querySelectorAll('section.os-intro').length, 1);
   const hero = home.querySelector('.os-intro');
@@ -12,11 +12,15 @@ test('one hero shows the official wordmark without a service label, Pause and th
   assert.equal(logo.getAttribute('alt'), 'OSMU STUDIO');
   assert.match(await read('/logo.svg'), /viewBox="0 0 241\.98 32\.88"/);
   assert.equal(hero.querySelector('.os-disciplines'),null);
-  assert.match(hero.querySelector('.os-signature h1').text, /병의원·법률·B2C·B2B\s*전문 마케팅 대행사/);
+  assert.match(hero.querySelector('.os-signature h1').text, /^검색과 AI 답변에서\s*문의까지 이어지도록$/);
+  const intro = hero.querySelector('.os-signature > p');
+  assert.match(intro.text, /^병의원·법률·B2B·B2C 전문 마케팅 대행사\s*홈페이지를 고치고 예약·문의를 추적합니다\.$/);
+  assert.equal(intro.querySelector('strong').text,'예약·문의');
   assert.ok(hero.querySelector('.orbit-actions > .page-audit input[name=url][required]'));
   assert.equal(hero.querySelector('.orbit-actions details, .orbit-actions [autofocus]'),null);
   assert.ok(hero.querySelector('.orbit-actions a[href="/contact/"]'));
-  assert.match(hero.querySelector('button[type=submit]').text,/무료 진단/);
+  assert.equal(hero.querySelector('.pa-entry button[type=submit]').text,'무료 점검');
+  assert.ok(hero.querySelector('.orbit-foot a[href="#vision"]'));
   const audiences = hero.querySelectorAll('.os-audiences li');
   assert.deepEqual(audiences.map(item=>item.querySelector('strong').text),['병의원','법률','B2C','B2B']);
   assert.deepEqual(audiences.map(item=>item.querySelector('a').getAttribute('href')),['/solutions/clinic/','/solutions/legal/','/solutions/b2c/','/solutions/b2b/']);
@@ -26,7 +30,6 @@ test('one hero shows the official wordmark without a service label, Pause and th
   }
   const network = hero.querySelector('.os-network[aria-hidden=true]');
   assert.equal(network.querySelectorAll('.orbit-track').length,5);
-  assert.match(hero.querySelector('.os-signature p').text,/SEO·AEO·GEO/);
   assert.deepEqual(hero.querySelectorAll('.signal-note b').map(el=>el.text),['SEO','AEO','GEO']);
   for(const name of ['Google Analytics','BigQuery','Google Tag Manager','Threads','네이버 블로그']){
     assert.ok(network.querySelector(`img[data-platform="${name}"]`));

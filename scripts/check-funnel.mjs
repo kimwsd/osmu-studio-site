@@ -88,7 +88,8 @@ for(const path of paths){
  if(regionalTargets[path]){
   const target=regionalTargets[path];
   assert.ok(doc.querySelector('title').text.includes(target),path+' title');
-  assert.ok(doc.querySelector('main').text.includes('천안 '+target),path+' regional example');
+  const regionalCopy=path==='/services/geo/'?'천안 전세 보증금 반환 변호사':'천안 '+target;
+  assert.ok(doc.querySelector('main').text.includes(regionalCopy),path+' regional example');
   const canonical=doc.querySelector('link[rel=canonical]').getAttribute('href');
   assert.equal(new URL(canonical).pathname,path);
   assert.equal(doc.querySelector('meta[property="og:url"]').getAttribute('content'),canonical);
