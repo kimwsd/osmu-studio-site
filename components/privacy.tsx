@@ -29,7 +29,7 @@ export function Privacy() {
     <header className="policy-intro">
       <h1>개인정보처리방침</h1>
       <p>오스무스튜디오는 상담에 답하고, 사이트를 진단하고, 신청한 자료를 보내기 위해 개인정보를 처리합니다. 아래에서 이용한 서비스의 수집 항목과 보관 기간, 삭제 요청 방법을 확인할 수 있습니다.</p>
-      <small>시행일 <time dateTime="2026-12-20">2026년 12월 20일</time></small>
+      <small>시행일 <time dateTime="2026-12-30">2026년 12월 30일</time></small>
     </header>
     <div className="policy-layout">
       <nav aria-label="개인정보처리방침 목차"><strong>목차</strong><ol>{sections.map(([id, title]) =>
@@ -55,9 +55,10 @@ export function Privacy() {
           <p>파기 대상에는 접수 데이터베이스와 메일함, 운영자가 보유한 백업·내려받은 사본이 포함됩니다. 전자파일은 복원할 수 없도록 삭제하고 종이 사본은 파쇄합니다.</p>
         </section>
         <section id="choices"><h2>3. 쿠키와 선택적 측정</h2>
-          <p>이 페이지 하단의 ‘쿠키·측정 설정’에서 방문 분석, 광고 측정, 상담 경로 저장을 각각 선택하거나 철회할 수 있습니다. 모두 거절해도 페이지 열람과 상담 신청을 이용할 수 있습니다.</p>
+          <p>공개 페이지 하단의 ‘쿠키·측정 설정’에서 방문 분석, 광고 측정, 상담 경로 저장을 각각 선택하거나 철회할 수 있습니다. 모두 거절해도 페이지 열람과 상담 신청을 이용할 수 있습니다.</p>
           <ul>
-            <li><strong>방문 분석</strong>을 허용하면 Google Tag Manager를 통해 Google Analytics에 페이지·유입 경로, 접속 환경, 쿠키 식별자, 클릭·스크롤·참여 시간과 전환 이벤트를 보낼 수 있습니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></li>
+            <li><strong>방문 분석 · 네이버 애널리틱스</strong>를 허용하면 방문 수, 인기 페이지와 유입 경로를 분석하기 위해 공개 페이지를 볼 때 네이버㈜에 방문 주소(캠페인 정보 등 포함), 이전 페이지 주소, 접속 시각, IP 주소, 브라우저·화면 정보와 쿠키 식별자를 전송합니다. 관리자 페이지와 문의 양식 입력값은 측정 대상에서 제외합니다. Google 방문 분석과 별도로 선택할 수 있습니다. 철회하면 이후 전송을 중단하고 이 사이트의 wcs_bt 쿠키를 삭제합니다. 네이버 도메인의 쿠키는 브라우저 설정에서 삭제하거나 차단할 수 있습니다. <a href="https://analytics.naver.com/popup/termofuse.html">네이버 애널리틱스 이용약관</a> · <a href="https://www.naver.com/rules/privacy.html">네이버 개인정보처리방침</a></li>
+            <li><strong>방문 분석 · Google Analytics</strong>을 허용하면 Google Tag Manager를 통해 Google Analytics에 페이지·유입 경로, 접속 환경, 쿠키 식별자, 클릭·스크롤·참여 시간과 전환 이벤트를 보낼 수 있습니다. <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a></li>
             <li><strong>광고 측정</strong>을 허용하면 Meta Pixel로 페이지 조회와 상담 완료 이벤트, 쿠키 식별자와 접속 환경을 보낼 수 있습니다. Google과 Meta의 측정 정보는 미국 등 국외에서 처리될 수 있습니다. 이름·회신 연락처·문의 본문은 이벤트 항목에서 제외합니다. <a href="https://www.facebook.com/privacy/policy/">Meta 개인정보처리방침</a></li>
             <li><strong>상담 경로 저장</strong>을 허용하면 캠페인 값(UTM), 첫 방문 경로, 유입 도메인, 마지막 인사이트 경로를 현재 탭에 기록합니다. 신청 시 캠페인 값과 페이지 경로를 접수 기록에 연결합니다. 알려진 AI 서비스에서 유입된 경우 서비스명과 구분 근거(캠페인 값 또는 유입 도메인)를 함께 기록합니다. AI에 입력한 질문이나 대화 내용은 수집하지 않습니다.</li>
           </ul>
@@ -82,7 +83,7 @@ export function Privacy() {
           </ul>
         </section>
         <section id="notice"><h2>7. 시행일과 변경 안내</h2>
-          <p>이 방침은 <time dateTime="2026-12-20">2026년 12월 20일</time>부터 적용합니다. 이전 방침의 시행일은 2026년 12월 5일입니다. 이번 개정에서는 자가진단 답변 제출과 맞춤 개선안 회신에 관한 내용을 추가했습니다.</p>
+          <p>이 방침은 <time dateTime="2026-12-30">2026년 12월 30일</time>부터 적용합니다. 이전 방침의 시행일은 2026년 12월 20일입니다. 네이버 애널리틱스의 측정 항목과 별도 선택 및 철회 방법을 추가했습니다.</p>
           <p>처리 목적, 수집 항목, 이전 대상 등 방침이 바뀌면 변경 내용과 적용일을 이 페이지에 공개합니다. 새 동의가 필요한 경우에는 해당 신청 화면에서 별도로 요청합니다.</p>
         </section>
       </div>

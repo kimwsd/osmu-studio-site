@@ -4,10 +4,10 @@ import type {TrackingConfig} from './cms-types';
 const studioOrigins=['https://www.osmu-studio.com','https://osmu-studio.com'];
 export const tracking=snapshot.tracking as TrackingConfig;
 export const measurementConsentKey='osmu-measurement-consent-v1';
-export type MeasurementConsent={analytics:boolean;marketing:boolean;attribution:boolean;updatedAt:number};
+export type MeasurementConsent={naver:boolean;analytics:boolean;marketing:boolean;attribution:boolean;updatedAt:number};
 type TagFunction=((...args:unknown[])=>void)&{queue?:unknown[][];loaded?:boolean;version?:string;push?:TagFunction;callMethod?:TagFunction};
 declare global {interface Window {dataLayer:unknown[];gtag:TagFunction;fbq:TagFunction;_fbq:TagFunction}}
-export function readMeasurementConsent():MeasurementConsent|null{try{const c=JSON.parse(localStorage.getItem(measurementConsentKey)||'null');return c&&typeof c.analytics==='boolean'&&typeof c.marketing==='boolean'&&typeof c.attribution==='boolean'&&Number.isFinite(c.updatedAt)&&Date.now()-c.updatedAt<180*86400000?c:null}catch{return null}}
+export function readMeasurementConsent():MeasurementConsent|null{try{const c=JSON.parse(localStorage.getItem(measurementConsentKey)||'null');return c&&typeof c.analytics==='boolean'&&typeof c.marketing==='boolean'&&typeof c.attribution==='boolean'&&Number.isFinite(c.updatedAt)&&Date.now()-c.updatedAt<180*86400000?{...c,naver:c.naver===true}:null}catch{return null}}
 export function publicPage(path:string){return safeSitePath(path)||(/^\/(?:privacy|terms)\/?$/.test(path)?path:'')}
 export function pageGroup(path:string){return path.split('/').filter(Boolean)[0]||'home'}
 export function campaignParameters(search:string){const q=new URLSearchParams(search),result:Record<string,string>={};for(const [source,target] of [['utm_source','campaign_source'],['utm_medium','campaign_medium'],['utm_campaign','campaign_name'],['utm_content','campaign_content'],['utm_term','campaign_term']]){const value=safeLabel(q.get(source));if(value)result[target]=value}return result}
@@ -64,9 +64,61 @@ export function trackEvent(name:string,parameters:Record<string,string|number>={
  if(typeof parameters.link_id==='string'&&safeClickId(parameters.link_id))clean.link_id=parameters.link_id;
  try{window.gtag('event',name,{...clean,...referralFields(),send_to:tracking.ga4MeasurementId})}catch{}
 }
+
+const naverId='3a492a0d317f14';
+const naverSrc='https://wcs.pstatic.net/wcslog.js';
+type NaverWindow=Window & {wcs?:unknown; wcs_add?:{wa?:string}; wcs_do?:()=>void};
+let naverPage='',pendingPage='';
+
+// WCS reads the full URL and referrer. Skip private paths and arbitrary query values.
+function safeNaverUrl(url:URL){
+ if(url.hash && !/^#[a-z][a-z0-9_-]{0,50}$/i.test(url.hash))return false;
+ if(studioOrigins.includes(url.origin)){
+  if(!publicPage(url.pathname))return false;
+ }else if(url.pathname!=='/'||url.search)return false;
+ for(const [key,value] of url.searchParams){
+  if(!/^(utm_(source|medium|campaign|term|content)|service|scope|industry|category|page|n_media|n_query|n_rank|n_ad_group|n_ad|n_campaign_type|n_keyword|n_keyword_id|n_ad_group_type|n_match|NaPm|gclid|fbclid)$/.test(key)
+     ||!safeLabel(value))return false;
+ }
+ return true;
+}
+function naverAllowed(){
+ if(!studioOrigins.includes(location.origin)||tracking.mode==='off'||!tracking.analyticsEnabled||
+    readMeasurementConsent()?.naver!==true)return false;
+ try{return safeNaverUrl(new URL(location.href))&&(!document.referrer||safeNaverUrl(new URL(document.referrer)))}
+ catch{return false}
+}
+function sendNaverPage(){
+ const w=window as NaverWindow;
+ if(!pendingPage||pendingPage!==location.pathname||naverPage===pendingPage||!naverAllowed()||
+    !w.wcs||!w.wcs_do||w.wcs_add?.wa!==naverId)return;
+ naverPage=pendingPage;
+ try{w.wcs_do()}catch{naverPage=''}
+}
+function trackNaverPage(){
+ if(!naverAllowed()){pendingPage='';naverPage='';return}
+ pendingPage=location.pathname;
+ if(document.getElementById('osmu-naver')){sendNaverPage();return}
+ const w=window as NaverWindow;
+ // Do not take over another WCS installation (including a future GTM tag).
+ if(w.wcs_do||w.wcs_add?.wa||document.querySelector('script[src*="wcs.pstatic.net/wcslog.js"]'))return;
+ w.wcs_add={...w.wcs_add,wa:naverId};
+ const script=document.createElement('script');
+ script.id='osmu-naver';script.async=true;script.src=naverSrc;
+ script.onload=sendNaverPage;
+ script.onerror=()=>{script.remove();if(w.wcs_add?.wa===naverId)delete w.wcs_add.wa};
+ document.head.appendChild(script);
+}
+export function clearNaverCookies(){
+ for(const domain of ['',location.hostname,'osmu-studio.com']){
+  document.cookie='wcs_bt=;Max-Age=0;Path=/;'+(domain?'Domain='+domain+';':'')+'SameSite=Lax;Secure';
+ }
+}
 let analyticsPage='',pixelPage='';const leads=new Set<string>();
 export function trackPage(path:string){
- if(!publicPage(path))return;initializeMeasurement();
+ if(!publicPage(path))return;
+ trackNaverPage();
+ initializeMeasurement();
  if(measurementAllowed('analytics')&&window.gtag&&analyticsPage!==path){const prior=analyticsPage;analyticsPage=path;let referrer='';try{const r=new URL(document.referrer);referrer=r.origin===location.origin?location.origin+(publicPage(r.pathname)||'/'):r.origin+'/'}catch{}
   window.gtag('set',{page_location:location.origin+path,page_referrer:prior?location.origin+prior:referrer,page_title:document.title,...campaignParameters(location.search)});trackEvent('page_view',{page_path:path,content_group:pageGroup(path)});
   const article=path.match(/^\/insights\/([^/]+)\/?$/);
