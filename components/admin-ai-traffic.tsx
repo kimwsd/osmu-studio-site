@@ -25,6 +25,20 @@ export function platformSummary(pages:Landing[]){
   }
   return [...platform.values()].sort((a,b)=>b.sessions-a.sessions);
 }
+const pinned=['ChatGPT','Gemini'];
+function platformRows(r:AIReport){
+  const rows=platformSummary(r.pages);
+  const covered=(r.totals.all??0)>0;
+  return [...pinned,...rows.map(p=>p.platform).filter(name=>!pinned.includes(name))].map(platform=>{
+    const row=rows.find(p=>p.platform===platform);
+    const available=covered && (!!row || (!r.partial && r.notes.length===0));
+    const value=(key:'sessions'|'engaged'|'clicks'|'starts'|'leads')=>available?(row?.[key]??0):null;
+    const sessions=value('sessions');
+    return {platform,sessions,share:sessions===null?'—':percent(sessions,r.totals.sessions),
+      engaged:value('engaged'),clicks:value('clicks'),starts:value('starts'),leads:value('leads')};
+  });
+}
+const platformHeaders=['플랫폼','세션','AI 내 비중','참여 세션','상담 클릭','작성 시작','완료'];
 function download(r:AIReport){
   const t=r.totals,d=r.receipts;
   return {title:'AI 유입과 문의',source:'GA4 · 오스무 접수 기록',period:r.start+' ~ '+r.end,collectedAt:r.collected,
@@ -32,6 +46,7 @@ function download(r:AIReport){
       ...r.notes,...(r.partial?['페이지별 합계와 전체 집계 차이 있음']:[]),...(!d?['접수 기록 미확인']:[])],
     tables:[
       {name:'방문 요약',headers:['전체 세션','AI 세션','활성 사용자','신규 사용자','참여 세션','페이지 조회','참여 시간 합계(초)'],rows:[[t.all,t.sessions,t.active,t.newUsers,t.engaged,t.views,t.seconds]]},
+      {name:'플랫폼별 방문',headers:platformHeaders,rows:platformRows(r).map(p=>[p.platform,p.sessions??'—',p.share,p.engaged??'—',p.clicks??'—',p.starts??'—',p.leads??'—'])},
       {name:'행동',headers:['항목','이벤트','횟수','사용자'],rows:r.events.map(e=>[eventLabels[e.name],e.name,e.count,e.users])},
       {name:'첫 방문 페이지',headers:comparison,rows:r.pages.map(p=>[p.platform,p.path,p.sessions,p.engaged,time(p.seconds,p.sessions),p.clicks,p.starts,p.leads])},
       {name:'상담 접수',headers:['전체 접수','AI 출처 확인','출처 미확인'],rows:d?[[d.total,d.confirmed,d.unknown]]:[]}
@@ -41,7 +56,7 @@ function download(r:AIReport){
 export function AIResults({data:r}:{data:AIReport}){
   const [source,setSource]=useState('');
   const t=r.totals,d=r.receipts;
-  const platforms=platformSummary(r.pages);
+  const platforms=platformRows(r);
   const visible=r.pages.filter(p=>!source||p.platform===source);
   const leads=event(r,'generate_lead');
   const coverage=t.all!=null&&t.all>0;
@@ -62,15 +77,18 @@ export function AIResults({data:r}:{data:AIReport}){
         ['GA4 문의 완료',number(leads?.count)+'회','완료 사용자 '+number(leads?.users)+'명']
       ].map(([title,value,note])=><div key={title}><span>{title}</span><strong>{value}</strong><small>{note}</small></div>)}
     </div>
+    </>}
     <section className="ai-box"><h3>플랫폼별 방문과 상담 행동</h3>
-      {platforms.length?<div className="ai-scroll"><table><thead><tr>
-        {['플랫폼','세션','AI 내 비중','참여 세션','상담 클릭','작성 시작','완료'].map(h=><th scope="col" key={h}>{h}</th>)}
+      <div className="ai-scroll"><table><thead><tr>
+        {platformHeaders.map(h=><th scope="col" key={h}>{h}</th>)}
       </tr></thead><tbody>{platforms.map(p=><tr key={p.platform}><th scope="row">{p.platform}</th><td>{number(p.sessions)}</td>
-        <td><span className="ai-share"><i style={{width:Math.min(100,100*p.sessions/(t.sessions||1))+'%'}}/></span>{percent(p.sessions,t.sessions)}</td>
+        <td><span className="ai-share"><i style={{background:'var(--studio-cobalt,#3359e8)',width:Math.min(100,100*(p.sessions??0)/(t.sessions||1))+'%'}}/></span>{p.share}</td>
         <td>{number(p.engaged)}</td><td>{number(p.clicks)}</td><td>{number(p.starts)}</td><td>{number(p.leads)}</td>
-      </tr>)}</tbody></table></div>:<p>GA4에서 식별된 AI 세션이 없습니다.</p>}
+      </tr>)}</tbody></table></div>
+      <p>0은 선택한 기간에 확인된 기록이 없다는 뜻입니다. 집계가 불완전하거나 비중을 계산할 수 없으면 —로 표시합니다.</p>
       <p>ChatGPT, Gemini, Perplexity, Claude, Copilot 등 확인된 세션 출처만 집계합니다. 일반 검색과 직접 방문에서 AI 사용을 추정하지 않습니다.</p>
     </section>
+    {coverage&&<>
     <section className="ai-box"><h3>방문 후 행동</h3>
       <div className="ai-actions"><div><span>페이지 조회</span><strong>{number(t.views)}회</strong></div>
       {r.events.map(e=><div key={e.name}><span>{eventLabels[e.name]||e.name}</span><strong>{number(e.count)}회</strong><small>{number(e.users)}명</small></div>)}</div>
@@ -82,7 +100,7 @@ export function AIResults({data:r}:{data:AIReport}){
       <div className="ai-scroll" tabIndex={0}><table><thead><tr>{comparison.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
       <tbody>{visible.map(p=><tr key={p.platform+p.path}><th scope="row">{p.platform}</th><td className="ai-path" dir="ltr">{label(p.path)}</td>
         <td>{number(p.sessions)}</td><td>{number(p.engaged)}</td><td>{time(p.seconds,p.sessions)}</td><td>{number(p.clicks)}</td><td>{number(p.starts)}</td><td>{number(p.leads)}</td></tr>)}</tbody>
-      </table></div><p>세션의 첫 페이지를 기준으로 이후 발생한 이벤트를 묶었습니다. 평균 참여 시간은 세션당 활성 화면 시간입니다. 내려받기에는 전체 플랫폼이 포함됩니다.</p>
+      </table></div>{!visible.length&&<p role="status">{source}에서 확인된 첫 방문 페이지가 없습니다.</p>}<p>세션의 첫 페이지를 기준으로 이후 발생한 이벤트를 묶었습니다. 평균 참여 시간은 세션당 활성 화면 시간입니다. 내려받기에는 전체 플랫폼이 포함됩니다.</p>
     </section>}
     </>}
     <section className="ai-box"><h3>실제 문의 접수 · 사이트 기록</h3>
@@ -91,7 +109,7 @@ export function AIResults({data:r}:{data:AIReport}){
         <div><span>AI 출처 확인</span><strong>{number(d.confirmed)}건</strong></div>
         <div><span>기타 출처 확인</span><strong>{number(d.total-d.confirmed-d.unknown)}건</strong></div>
         <div><span>출처 미확인</span><strong>{number(d.unknown)}건</strong></div>
-      </div>{d.confirmed>0&&<p>{Object.entries(d.byPlatform).map(([s,n])=>s+' '+n+'건').join(' · ')}</p>}</>:<p role="alert">접수 기록을 불러오지 못했습니다. 다시 조회해 주세요.</p>}
+      </div><p>{Array.from(new Set([...pinned,...Object.keys(d.byPlatform)])).map(s=>s+' '+number(d.byPlatform[s]??0)+'건').join(' · ')}</p></>:<p role="alert">접수 기록을 불러오지 못했습니다. 다시 조회해 주세요.</p>}
       <p>프로젝트 문의, 무료 진단, 이전 문의함의 접수 기록을 합산하며 테스트와 자료 신청은 제외합니다. 상담 경로 저장에 동의한 방문에서 확인한 최초 출처를 사용합니다. 출처가 없었던 문의는 AI 성과로 계산하지 않습니다.</p>
     </section>
     <p>GA4 문의 완료는 분석 동의 후 기록한 generate_lead 이벤트입니다. 접수 기록과 일대일로 연결되지 않습니다. AI 답변에서의 인용 횟수나 질문은 이 보고서에서 알 수 없습니다.</p>
