@@ -239,7 +239,7 @@ const [ready,setReady]=useState(false);
  <fieldset className="fn-agreements">
    <legend>개인정보 수집·이용 동의 <span aria-label="필수">*</span></legend>
    <p>{purpose} 접수 기록은 최대 1년간 보관합니다.</p>
-   {project&&<p>제출 시 Vercel을 통해 접수하고 Supabase(싱가포르)에 저장합니다. 이메일은 Resend(미국)에서 발송합니다. <a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간·거부 방법 보기 <LinkArrow/></a></p>}
+   {project&&<p><a href="/privacy/transfer/" target="_blank" rel="noreferrer">국외 이전 항목·보관 기간·거부 방법 보기 <LinkArrow/></a></p>}
    <div><label><input type="checkbox" required name="consent" aria-label="개인정보 수집·이용에 동의합니다"/><span>동의합니다.</span></label><a href={audit?'/privacy/':'/privacy/#collection'} target="_blank" rel="noreferrer">{audit?'개인정보처리방침':'수집 항목·거부 안내'} <LinkArrow/></a></div>
  </fieldset>
  <div className="fn-material-action">
